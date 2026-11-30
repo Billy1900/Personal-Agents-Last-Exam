@@ -22,6 +22,8 @@ Implementation evidence is tracked separately from runtime fixture assets. Human
 
 ## Tests and evidence
 
+The [GUI follow-up](../../docs/evidence/spacebook/gui-followup/README.md) provides reference/implementation comparisons, mobile outcome captures and ordered reproduction steps. On small screens, selecting an item opens its details; use **Back to list** or navigation to return. Saved reservations open immediately, and linked previous/replacement bookings are navigable.
+
 See [VALIDATION.md](VALIDATION.md) for every reproduction command and the [review evidence index](../../docs/evidence/spacebook/README.md) for reports, GUI sequences and retained failures. `src/domain.cjs` owns business transitions; `src/model.cjs` validates records and allocation invariants. `scripts/contracts.cjs` generates App-owned tool/schema declarations. Shared schema copies and the App-only validator come from the public MIT-licensed PALE reference.
 
 ## Synthetic evaluation data

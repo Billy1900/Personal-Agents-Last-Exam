@@ -68,10 +68,29 @@ const app = path.resolve(__dirname, ".."),
       sequences.push({
         name,
         file: name + ".png",
+        viewport: page.viewportSize(),
         version: s.version,
         bookings: s.snapshot.data.bookings,
         holds: s.snapshot.data.holds,
       });
+    };
+    const mobileState = async (name, expected) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      const summary = page.locator(".detail .state-summary");
+      assert.ok((await summary.innerText()).includes(expected));
+      const bounds = await summary.boundingBox();
+      check(
+        name + " status visible without scrolling",
+        bounds && bounds.y >= 0 && bounds.y + bounds.height <= 844,
+      );
+      check(
+        name + " has no horizontal overflow",
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      );
+      await shot(name);
+      await page.setViewportSize(report.viewport);
     };
     const click = async (name) => {
       await page.getByRole("button", { name, exact: true }).click();
@@ -91,6 +110,17 @@ const app = path.resolve(__dirname, ".."),
       "GUI loads via public Host",
       (await page.getByRole("heading", { name: "SpaceBook" }).count()) === 1,
     );
+    await click("My bookings");
+    check(
+      "Empty bookings gives a useful next step",
+      await page.getByText("No bookings yet", { exact: true }).isVisible(),
+    );
+    await shot("00-empty-bookings");
+    await click("Find a room");
+    await page
+      .getByRole("button", { name: "Search availability", exact: true })
+      .click();
+    await ready();
     await shot("01-search");
     await page.locator('[data-record-id="room-cedar"]').click();
     await ready();
@@ -117,6 +147,7 @@ const app = path.resolve(__dirname, ".."),
     await page.locator('[data-record-id="' + b.id + '"]').click();
     await ready();
     await shot("05-confirmed");
+    await mobileState("05-mobile-confirmed", "Booking confirmed");
     // Form captures an observed version; concurrent MCP update must not be overwritten.
     await click("Change booking");
     let s = await infra.call("env.snapshot");
@@ -143,7 +174,9 @@ const app = path.resolve(__dirname, ".."),
     await page.locator('[data-record-id="' + b.id + '"]').click();
     await ready();
     await shot("07-disrupted");
+    await mobileState("07-mobile-disrupted", "Booking unavailable");
     await click("Change booking");
+    const beforeUnavailable = await snapshot();
     await page
       .locator("dialog")
       .getByRole("button", { name: "Save replacement", exact: true })
@@ -151,9 +184,35 @@ const app = path.resolve(__dirname, ".."),
     await page.locator('dialog [data-code="resource_unavailable"]').waitFor();
     check(
       "Unavailable GUI replacement preserves disruption",
-      (await snapshot()).bookings.length === 1,
+      JSON.stringify(await snapshot()) === JSON.stringify(beforeUnavailable),
     );
     await shot("08-unavailable");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page
+      .locator('dialog [data-code="resource_unavailable"]')
+      .scrollIntoViewIfNeeded();
+    check(
+      "Mobile replacement error remains readable",
+      await page
+        .locator('dialog [data-code="resource_unavailable"]')
+        .isVisible(),
+    );
+    await page.locator("dialog").evaluate((d) => {
+      d.scrollTop = d.scrollHeight;
+    });
+    const errorBox = await page
+      .locator('dialog [data-code="resource_unavailable"]')
+      .boundingBox();
+    const actionBox = await page
+      .locator("dialog")
+      .getByRole("button", { name: "Save replacement", exact: true })
+      .boundingBox();
+    check(
+      "Mobile replacement error and recovery action fit together",
+      errorBox.y >= 0 && actionBox.y + actionBox.height <= 844,
+    );
+    await shot("08-mobile-unavailable");
+    await page.setViewportSize(report.viewport);
     await page.getByLabel("Room", { exact: true }).selectOption("room-willow");
     await submit("Save replacement");
     let replacement = (await snapshot()).bookings.find(
@@ -177,6 +236,16 @@ const app = path.resolve(__dirname, ".."),
       "Reload displays saved replacement",
       (await page.locator(".detail").innerText()).includes("Willow"),
     );
+    await shot("09-reloaded");
+    await mobileState("09-mobile-reloaded", "Booking confirmed");
+    await click("View previous booking");
+    await shot("09-previous-replaced");
+    await mobileState("09-mobile-superseded", "Booking replaced");
+    await click("View replacement booking");
+    check(
+      "Linked booking navigation returns current reservation",
+      (await page.locator(".detail").innerText()).includes("Willow"),
+    );
     await click("Cancel booking");
     await submit("Cancel booking");
     check(
@@ -184,7 +253,19 @@ const app = path.resolve(__dirname, ".."),
       (await snapshot()).bookings.find((x) => x.id === replacement.id)
         .status === "cancelled",
     );
+    await page.reload();
+    await ready();
+    await click("My bookings");
+    await page.locator('[data-record-id="' + replacement.id + '"]').click();
+    await ready();
+    check(
+      "Cancellation remains visible after reload",
+      (await page.locator(".detail .state-summary").innerText()).includes(
+        "Booking cancelled",
+      ),
+    );
     await shot("10-cancelled");
+    await mobileState("10-mobile-cancelled", "Booking cancelled");
     await click("Activity & notices");
     const notice = (await snapshot()).notifications.at(-1);
     await page.locator('[data-record-id="' + notice.id + '"]').click();
@@ -280,6 +361,41 @@ const app = path.resolve(__dirname, ".."),
         () => document.documentElement.scrollWidth <= window.innerWidth,
       ),
     );
+    await page.locator('[data-record-id="room-cedar"]').click();
+    await ready();
+    check(
+      "Mobile unavailable room prevents a misleading hold action",
+      (await page
+        .getByRole("button", { name: "Choose another room", exact: true })
+        .isVisible()) &&
+        (await page
+          .getByRole("button", { name: "Hold this room", exact: true })
+          .count()) === 0,
+    );
+    await shot("14-mobile-room-unavailable");
+    await click("Choose another room");
+    await page.locator('[data-record-id="room-willow"]').click();
+    await ready();
+    await click("Hold this room");
+    await page.getByLabel("Meeting title").fill("Mobile team catch-up");
+    await submit("Create hold");
+    await mobileState("15-mobile-hold", "Awaiting confirmation");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await click("Confirm booking");
+    await submit("Confirm booking");
+    const mobileBooking = (await snapshot()).bookings.find(
+      (x) => x.title === "Mobile team catch-up",
+    );
+    check(
+      "Complete mobile booking controls persist a confirmation",
+      mobileBooking?.status === "confirmed",
+    );
+    await page.reload();
+    await ready();
+    await click("My bookings");
+    await page.locator('[data-record-id="' + mobileBooking.id + '"]').click();
+    await ready();
+    await mobileState("16-mobile-booking-reloaded", "Booking confirmed");
     check("No browser JavaScript errors", errors.length === 0);
     report.passed = true;
   } catch (e) {

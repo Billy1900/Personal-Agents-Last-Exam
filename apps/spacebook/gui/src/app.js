@@ -1,4 +1,44 @@
-import { el, tag, metadata, textBlock } from "/shared/client.js";
+import { el, metadata, textBlock } from "/shared/client.js";
+// App-local styles use the public Host's existing controller route and CSP.
+const styles = new CSSStyleSheet();
+styles.replaceSync(`
+:root { --accent:#176b62; --soft:#eaf5f2; --muted:#596779; }
+.sidebar { background:#f2f7f5; }
+.sidebar nav button[aria-current=page] { background:#deeee8; }
+.collection-head form, dialog form { display:grid; gap:14px; width:100%; }
+label { display:grid; gap:6px; font-weight:600; }
+label:has(input[type=checkbox]) { display:flex; align-items:center; font-weight:400; gap:10px; }
+input[type=checkbox] { width:18px; height:18px; accent-color:var(--accent); }
+button { min-height:42px; }
+.record strong { display:block; font-size:15px; }
+.record small { margin-top:5px; }
+.detail article { display:grid; gap:16px; }
+.detail article .tags { margin:0; }
+.detail article .metadata-line { padding:8px 0; }
+.detail article > button { justify-self:start; }
+.state-summary { padding:16px; border:1px solid #c5dfd4; border-radius:10px; background:#edf7f1; }
+.state-summary strong { display:block; font-size:16px; margin-bottom:5px; }
+.state-summary[data-state=disrupted], .state-summary[data-state=unavailable] { background:#fff4e5; border-color:#edcf9d; }
+.state-summary[data-state=cancelled], .state-summary[data-state=superseded], .state-summary[data-state=expired], .state-summary[data-state=released] { background:#f1f3f6; border-color:#dce1e9; }
+.empty { text-align:left; padding:24px; }
+dialog h2 { margin-bottom:4px; }
+dialog .actions { justify-content:flex-end; padding:12px 0 0; background:white; border-top:1px solid var(--line); }
+dialog [role=alert]:not(:empty) { padding:12px; color:#8b2922; background:#fff0ed; border-radius:8px; }
+.back-to-list { display:none; }
+@media(max-width:760px) {
+  body[data-detail=true] .collection { display:none; }
+  body[data-detail=true] .back-to-list { display:block; margin:14px 18px 0; }
+  body:not([data-detail=true]) .detail { display:none; }
+  .sidebar nav { flex-wrap:wrap; overflow:visible; }
+  .sidebar nav button { min-height:40px; }
+  .detail article { padding:20px; }
+  .detail article > button { width:100%; }
+  dialog { max-height:92dvh; padding:20px; }
+  input,select { font-size:16px; }
+  #status { height:auto; min-height:30px; }
+}
+`);
+document.adoptedStyleSheets = [...document.adoptedStyleSheets, styles];
 const tools = {
   context: "spacebook.context",
   search: "spacebook.resources.search",
@@ -54,6 +94,59 @@ const fmt = (value) =>
   }).format(new Date(value));
 const resourceName = (id) => resources.find((r) => r.id === id)?.name || id;
 const readable = (s) => s.replaceAll("_", " ");
+const primaryLabels = new Set([
+  "Hold this room",
+  "Confirm booking",
+  "Change booking",
+  "Mark read",
+]);
+const stateText = {
+  active: [
+    "Awaiting confirmation",
+    "Your room and equipment are held briefly. Confirm before the hold expires.",
+  ],
+  confirmed: ["Booking confirmed", "Your room and equipment are reserved."],
+  disrupted: [
+    "Booking unavailable",
+    "A resource is no longer available. The room and all equipment have been released. Choose a replacement to reserve again.",
+  ],
+  superseded: [
+    "Booking replaced",
+    "This reservation is no longer active. Open the replacement below for your current booking.",
+  ],
+  cancelled: [
+    "Booking cancelled",
+    "The room and equipment have been released.",
+  ],
+  expired: [
+    "Hold expired",
+    "This hold was not confirmed in time. Find an available room to try again.",
+  ],
+  released: [
+    "Hold released",
+    "The room and equipment are available to book again.",
+  ],
+};
+function stateSummary(state, fallback) {
+  const [title, message] = stateText[state] || fallback;
+  return el(
+    "section",
+    {
+      class: "state-summary",
+      "data-state": state,
+      "aria-label": "Reservation status",
+    },
+    el("strong", {}, title),
+    el("p", {}, message),
+  );
+}
+function selectRecord(id) {
+  selected = id;
+  document.body.dataset.detail = "true";
+  for (const row of list.querySelectorAll("[data-record-id]"))
+    row.setAttribute("aria-pressed", String(row.dataset.recordId === id));
+  if (matchMedia("(max-width:760px)").matches) window.scrollTo(0, 0);
+}
 const root = document.querySelector("#app");
 root.replaceChildren(
   el(
@@ -91,7 +184,14 @@ root.replaceChildren(
           filterArea,
           list,
         ),
-        el("section", { class: "detail" }, detail),
+        el(
+          "section",
+          { class: "detail" },
+          button("Back to list", () => navigate(section), {
+            class: "back-to-list",
+          }),
+          detail,
+        ),
       ),
     ),
   ),
@@ -203,11 +303,10 @@ async function refresh() {
   }
 }
 function can(label, name, fn) {
-  return button(
-    label,
-    fn,
-    allowed.has(name) ? {} : { disabled: true, "data-denied": "true" },
-  );
+  return button(label, fn, {
+    class: primaryLabels.has(label) ? "primary" : "",
+    ...(allowed.has(name) ? {} : { disabled: true, "data-denied": "true" }),
+  });
 }
 function navigate(id) {
   section = id;
@@ -215,6 +314,7 @@ function navigate(id) {
   render();
 }
 function render() {
+  document.body.dataset.detail = "false";
   nav.replaceChildren(
     ...[
       ["search", "Find a room"],
@@ -235,7 +335,26 @@ function render() {
   }[section];
   filterArea.replaceChildren();
   list.replaceChildren();
-  detail.replaceChildren(el("p", {}, "Choose a record to see details."));
+  detail.replaceChildren(
+    el(
+      "div",
+      { class: "empty" },
+      el(
+        "h2",
+        {},
+        section === "search"
+          ? "A space for your next meeting"
+          : "Your reservation details",
+      ),
+      el(
+        "p",
+        {},
+        section === "search"
+          ? "Choose a room to check availability, add equipment and reserve your time."
+          : "Select an item to see its current status and available actions.",
+      ),
+    ),
+  );
   if (section === "search") {
     const start = el("input", {
         type: "datetime-local",
@@ -255,7 +374,7 @@ function render() {
       el("label", {}, "From", start),
       el("label", {}, "Until", end),
       el("small", {}, context.office.timezone),
-      el("button", { type: "submit" }, "Search availability"),
+      el("button", { type: "submit", class: "primary" }, "Search availability"),
     );
     form.onsubmit = async (e) => {
       e.preventDefault();
@@ -309,7 +428,24 @@ function render() {
           () => showNotice(n.id),
         ),
       );
-  if (!list.children.length) list.append(el("p", {}, "Nothing here yet."));
+  if (!list.children.length) {
+    const emptyText = {
+      holds: ["No holds yet", "Choose a room to start a temporary hold."],
+      bookings: [
+        "No bookings yet",
+        "Find a room, then confirm your hold to reserve it.",
+      ],
+      notices: ["You’re all caught up", "Booking updates will appear here."],
+    }[section] || ["No matching rooms", "Try another time to find a room."];
+    list.append(
+      el(
+        "div",
+        { class: "empty" },
+        el("h3", {}, emptyText[0]),
+        el("p", {}, emptyText[1]),
+      ),
+    );
+  }
 }
 function row(id, title, subtitle, fn) {
   return button("", fn, { class: "record", "data-record-id": id }).appendChild(
@@ -319,7 +455,10 @@ function row(id, title, subtitle, fn) {
 function recordDetails(r) {
   return [
     el("h2", {}, r.title),
-    el("div", { class: "tags" }, tag(readable(r.status))),
+    stateSummary(r.status, [
+      readable(r.status),
+      "View the reservation details below.",
+    ]),
     metadata("Room", resourceName(r.room_id)),
     metadata(
       "Equipment",
@@ -330,7 +469,7 @@ function recordDetails(r) {
   ];
 }
 async function showResource(id) {
-  selected = id;
+  selectRecord(id);
   setBusy(true);
   try {
     const r = await call(tools.resource, { id, ...searchArgs });
@@ -347,12 +486,20 @@ async function showResource(id) {
         "Built-in video",
         x.video === null ? "Unknown" : x.video ? "Yes" : "No",
       ),
-      el(
-        "div",
-        { class: "tags" },
-        tag(x.available ? "Available" : "Unavailable"),
-      ),
-      el("h3", {}, "Busy intervals"),
+      stateSummary(x.available ? "available" : "unavailable", [
+        x.available
+          ? "Available for your meeting"
+          : "Unavailable for this time",
+        x.available
+          ? "Create a five-minute hold, then confirm your reservation."
+          : "Choose another room or search a different time.",
+      ]),
+      metadata("From", fmt(searchArgs.start_at)),
+      metadata("Until", fmt(searchArgs.end_at)),
+      el("h3", {}, "Room schedule"),
+      ...(x.busy.length
+        ? []
+        : [el("p", {}, "No conflicts during your selected time.")]),
       ...x.busy.map((b) =>
         el(
           "p",
@@ -360,7 +507,13 @@ async function showResource(id) {
           `${readable(b.kind)} · ${fmt(b.start_at)} – ${fmt(b.end_at)}`,
         ),
       ),
-      can("Hold this room", tools.hold, () => bundleForm(null, x.id)),
+      ...(x.available
+        ? [can("Hold this room", tools.hold, () => bundleForm(null, x.id))]
+        : [
+            button("Choose another room", () => navigate("search"), {
+              class: "primary",
+            }),
+          ]),
     );
   } finally {
     setBusy(false);
@@ -368,7 +521,7 @@ async function showResource(id) {
 }
 function showHold(id) {
   const h = context.holds.find((x) => x.id === id);
-  selected = id;
+  selectRecord(id);
   detail.replaceChildren(
     ...recordDetails(h),
     metadata("Hold expires", fmt(h.expires_at)),
@@ -398,7 +551,7 @@ function showHold(id) {
     );
 }
 async function showBooking(id) {
-  selected = id;
+  selectRecord(id);
   setBusy(true);
   try {
     const response = await call(tools.get, { id });
@@ -406,8 +559,18 @@ async function showBooking(id) {
     const b = response.item;
     detail.replaceChildren(
       ...recordDetails(b),
-      metadata("Previous booking", b.previous_id || "None"),
-      metadata("Replacement booking", b.replacement_id || "None"),
+      ...(b.previous_id
+        ? [button("View previous booking", () => showBooking(b.previous_id))]
+        : []),
+      ...(b.replacement_id
+        ? [
+            button(
+              "View replacement booking",
+              () => showBooking(b.replacement_id),
+              { class: "primary" },
+            ),
+          ]
+        : []),
       el("h3", {}, "Activity"),
       ...b.history.map((h) =>
         el(
@@ -437,6 +600,7 @@ async function showBooking(id) {
   }
 }
 function showNotice(id) {
+  selectRecord(id);
   const n = notices.find((x) => x.id === id);
   detail.replaceChildren(
     el("h2", {}, readable(n.type)),
@@ -462,7 +626,7 @@ function formShell(title, name, argsBuilder, contents, onSuccess = () => {}) {
   const captured = structuredClone(version);
   let pending = null;
   const msg = el("p", { role: "alert" }),
-    submit = el("button", { type: "submit" }, title),
+    submit = el("button", { type: "submit", class: "primary" }, title),
     close = button("Close", () => dialog.close()),
     form = el(
       "form",
@@ -486,10 +650,29 @@ function formShell(title, name, argsBuilder, contents, onSuccess = () => {}) {
       onSuccess(result);
       dialog.close();
       await refresh();
-      status.textContent = "Changes saved";
+      status.textContent =
+        {
+          [tools.hold]: "Hold created — confirm it to reserve your room.",
+          [tools.confirm]: "Booking confirmed.",
+          [tools.replace]: "Replacement confirmed.",
+          [tools.cancel]: "Booking cancelled.",
+          [tools.release]: "Hold released.",
+          [tools.read]: "Notice marked as read.",
+        }[name] || "Changes saved";
+      if (result.item?.id) {
+        if ([tools.confirm, tools.replace, tools.cancel].includes(name))
+          await showBooking(result.item.id);
+        else if ([tools.hold, tools.release].includes(name))
+          showHold(result.item.id);
+        else if (name === tools.read) showNotice(result.item.id);
+      }
     } catch (e) {
-      msg.textContent = e.message;
+      msg.textContent =
+        e.code === "resource_unavailable"
+          ? "This room or equipment is unavailable for the selected time. Your booking has not changed. Choose another room, equipment or time."
+          : e.message;
       msg.dataset.code = e.code || "request_failed";
+      msg.scrollIntoView({ block: "center" });
     } finally {
       submit.disabled = false;
       close.disabled = false;
