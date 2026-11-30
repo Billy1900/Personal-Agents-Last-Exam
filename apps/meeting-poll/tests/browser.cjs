@@ -7,7 +7,7 @@ const app=path.resolve(__dirname,'..'),out=path.resolve(process.env.PALE_REPORT_
  fs.mkdirSync(out,{recursive:true});const prepared=prepare(app),clients=[];
  const report={kind:'meeting-poll-browser',app_sha256:digestTree(app),node:process.version,runtime:require(path.join(runtime,'package.json')).version,checks:[],business_calls:[],supplemental:[],reloads:[],passed:false,captured_at:new Date().toISOString()};let browser,host,context,page;
  const check=(name,value=true)=>{assert.ok(value,name);report.checks.push({name,status:'passed'});};
- const extra=async(label,file)=>{await page.screenshot({path:path.join(out,file),fullPage:true});const state=await clients[0].call('env.snapshot');report.supplemental.push({label,file,viewport:page.viewportSize(),version:state.version,data:state.snapshot.data});};
+ const extra=async(label,file)=>{if(report.supplemental.some(x=>x.file===file))file=file.replace('.png','-'+(report.supplemental.length+1)+'.png');await page.screenshot({path:path.join(out,file),fullPage:true});const state=await clients[0].call('env.snapshot');report.supplemental.push({label,file,viewport:page.viewportSize(),version:state.version,data:state.snapshot.data});};
  const capture=async label=>{const file=String((report.sequence||=[]).length+1).padStart(2,'0')+'.png';await page.screenshot({path:path.join(out,file),fullPage:true});const state=await clients[0].call('env.snapshot');report.sequence.push({label,file,viewport:page.viewportSize(),version:state.version,data:state.snapshot.data});};
  try{
   host=await start({app:'meeting-poll',registry:prepared.registry,stateDir:path.join(prepared.root,'state'),run:'browser',profile:'sandbox'});
