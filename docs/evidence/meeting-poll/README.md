@@ -1,6 +1,8 @@
 # Meeting Poll implementation delivery
 
-Implements the scope approved at `452314ca5bc7e73132496362cf7c2ab19b540e11` in PR #179. The approved proposal file is unchanged. Public runtime 1.6.0 / Core API 1.2.0 / contribution contract 0.4.0; independent base is `25d559778696dff849bb88fcca03f325185f2599`. The current App package digest is `ce2ff830ffcbca9549be78533683a10dc3e4969ebc28819bb705e0bbb8efb5b2`. [Data-realism revision](REALISM.md) documents the regenerated corpus and fresh public load/query checks. Reports under `reports/realism-v2/` bind to this digest. The original v1 GUI, MCP and model reports remain bound to commit `246dee841b668fad1b2144e5ab0cf098ddc26811` and digest `177b0df3300446bed7637ba156715f675585e541301d6155e0f4efe6ce2d5a9a`; they are retained evidence, not fresh runs of the revised package. Runtime/domain/GUI code and smoke fixtures are unchanged.
+Implements the scope approved at `452314ca5bc7e73132496362cf7c2ab19b540e11` in PR #179. The approved proposal file is unchanged. Public runtime 1.6.0 / Core API 1.2.0 / contribution contract 0.4.0; independent base is `25d559778696dff849bb88fcca03f325185f2599`. The current App package digest is `32defad7fc3aa0e2734dcfe8247c88e032858a899ef4a5665d5c11bb3f5f9a6b`; tested source is `0f13260d51c41cfe2e1cc6705287de2c3e669f5c`. [GUI follow-up](GUI.md) supplies inline reference comparisons, polished desktop/mobile workflows, 13 post-operation reload checks and fresh browser/MCP/public-runtime evidence. Reports under `reports/gui-v3/` bind to the current digest. Evidence-only commits retain identical App bytes.
+
+[Data-realism revision](REALISM.md) documents the unchanged 192-poll corpus. Its earlier reports remain in `reports/realism-v2/`; current loading/query/reset checks have been rerun under `reports/gui-v3/`. Original v1 reports remain bound to `246dee841b668fad1b2144e5ab0cf098ddc26811` and digest `177b0df3300446bed7637ba156715f675585e541301d6155e0f4efe6ce2d5a9a`. The model trials are historical evidence, not a fresh run of this GUI revision.
 
 ## Reproduce
 
@@ -26,13 +28,13 @@ For independent compatibility, extract/check out the base revision separately an
 
 | Requirement | Result | Evidence |
 | --- | --- | --- |
-| Standalone business and data reproducibility | 15/15 passed | TAP retained in [common report](reports/realism-v2/common.json) |
-| Public runtime, Node 22 | 38/38 passed | [Report](reports/realism-v2/common.json) |
-| Public runtime, Node 18 | 38/38 passed | [Report](reports/realism-v2/node18.json) |
-| Untouched current base validator | 38/38 passed | [Report](reports/realism-v2/base-validator.json) |
-| Original v1 App-specific real MCP | 32/32 passed at `246dee8` | [Report](reports/integration.json) |
-| Original v1 real Chromium GUI | 27/27 passed at `246dee8` | [Ordered demonstration](GUI.md), [raw state/assertions](reports/browser.json) |
-| Full-window evaluation data | 24/24 partitions loaded, queried and reset | [Report](reports/realism-v2/evaluation-load.json), [dataset](../../../apps/meeting-poll/evaluation/README.md) |
+| Standalone business and data reproducibility | 15/15 passed | TAP retained in [common report](reports/gui-v3/common.json) |
+| Public runtime, Node 22 | 38/38 passed | [Report](reports/gui-v3/common.json) |
+| Public runtime, Node 18 | 38/38 passed | [Report](reports/gui-v3/node18.json) |
+| Untouched current base validator | 38/38 passed | [Report](reports/gui-v3/base-validator.json) |
+| Current App-specific real MCP | 32/32 passed | [Report](reports/gui-v3/integration.json) |
+| Current real Chromium GUI | 34/34 passed, plus 13 post-action reload comparisons | [Ordered demonstration and reference comparison](GUI.md), [raw state/assertions](reports/gui-v3/browser.json) |
+| Full-window evaluation data | 24/24 partitions loaded, queried and reset | [Report](reports/gui-v3/evaluation-load.json), [dataset](../../../apps/meeting-poll/evaluation/README.md) |
 | Positive/no-op/wrong/partial controls | Passed | [Log](reports/reference-controls.log) |
 | Original v1 frozen model smoke | 4/4 passed at `246dee8` | [Batch](reports/model/agent-smoke.json), traces [0](reports/model/smoke-0.json), [1](reports/model/smoke-1.json), [2](reports/model/smoke-2.json), [3](reports/model/smoke-3.json) |
 | Human realism/workflow reproduction and acceptance | Pending reviewer | Automated checks do not supply this decision |
@@ -43,6 +45,6 @@ The two frozen model configurations are `gpt-4.1-mini-2025-04-14` and `gpt-4.1-2
 
 ## Retained history and remaining review
 
-[Preapproval evidence](historical-preapproval/NOTICE.md) retains previous model transport failures and the older package's results; none substitutes for the current reports. The current data/compatibility checks passed. The original v1 model batch is retained without selective trial removal and was not rerun for this data-only revision. Reference captures are dated separately and never presented as private product data. Runtime code, global reference registry and CI workflows are unchanged. Existing public/base CI verifies the package's standalone tests; the browser and full dataset loading commands above are separately reproducible evidence.
+[Preapproval evidence](historical-preapproval/NOTICE.md) retains previous model transport failures and the older package's results; none substitutes for the current reports. The current GUI/MCP/data/compatibility checks passed. The original v1 model batch is retained without selective trial removal and was not rerun for this GUI revision. No backend tool contract, business logic or evaluation partition changed. One restricted-sandbox MCP attempt could not start its child server (zero checks); rerunning with the same process permissions as the public validator passed all 32 checks. Some fresh reference CDN requests timed out; the final-selection comparison transparently retains its original November 27 source capture. Reference captures are dated separately and never presented as private product data. Runtime code, global reference registry and CI workflows are unchanged. Existing public/base CI verifies the package's standalone tests; the browser and full dataset loading commands above are separately reproducible evidence.
 
 No cross-App delivery, remote authentication, real calendar/email, media or recurring meeting integration is claimed. Human review of usability, data realism, the intentional reference-product differences and final commit-bound acceptance remains pending. This submission does not self-approve or merge the contribution.
