@@ -1,5 +1,7 @@
 # SpaceBook implementation evidence
 
+**Latest GUI delivery:** [November 29 GUI follow-up](gui-followup/README.md) contains the polished interactive interface, side-by-side public reference comparisons, 25 new screenshots, 36 browser checks and fresh business/MCP/public-verifier reports for App revision `47ea05e455359d29a42d2ec17b98197d1d1741c0`. The sections below preserve the original v1 submission and its original package hashes; they are not relabeled as fresh GUI results.
+
 SpaceBook v1 implements the scope approved on PR #289 at proposal commit `958b33ff436cc52f148ff0a0ad1522113dbcd988`. The reviewer additionally confirmed the synthetic-only dataset and requested a real end-to-end replay/replacement case; that case is covered below. Implementation acceptance and final maintainer merge remain outstanding.
 
 Business implementation commit: `81561319a262e3d2008e2e642e7f2f63da797c59`. The business, MCP, dataset and final model-trial reports identify this tested package SHA-256:
