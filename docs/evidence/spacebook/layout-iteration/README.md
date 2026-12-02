@@ -53,8 +53,19 @@ The browser also checks search-interval persistence, unknown-route recovery, exp
 
 The unchanged Lyra example from latest main `a53babc...` was launched with its own public Host and its browser suite passed [all 12 checks](lyra-baseline.json), including shared persisted order state, lost-response recovery, reload and independent updates. This informed behavior checks; it is not SpaceBook's visual reference or evidence of SpaceBook passing any check.
 
-Reproduction used an archive of that main revision and `NODE_PATH` pointing at the repository's existing Playwright installation; no main files were copied into the candidate branch. Earlier dataset, model trials and GUI evidence remain in the parent index with their original revisions. They were not rerun solely for this routing/evidence change.
+Reproduction used an archive of that main revision and `NODE_PATH` pointing at the repository's existing Playwright installation; that baseline run did not copy main files into the candidate branch. Main was subsequently merged for the integration check below. Earlier dataset, model trials and GUI evidence remain in the parent index with their original revisions. They were not rerun solely for this routing/evidence change.
 
 ## Remaining review work
 
 Review the N/A rationale and determine whether authorized employee reference access is available or the documented qualitative alternative is sufficient for the approved standalone App. Assess the interactive UI and the workflow evidence independently of the unscored layout report. Final maintainer acceptance and merge remain pending.
+
+## Main integration follow-up
+
+Merged upstream main `a53babc328865678d04ca6d971ae7e4e0a3273ca` in `cb249b31cfe937b5e9716a0f00423924e0bb182b`. The new LifePack CI pins all App sources, so adding SpaceBook invalidated its existing `pale-apps` dependency snapshot. Updated only that dependency's version, source revision/URL and computed source hash in the offer-start-date manifest; integrity validation remains enabled. The snapshot matches the merged source tree.
+
+- [LifePack tests](lifepack-tests.log): 39 passed.
+- [Built LifePack scripted paths](lifepack-paths.log): all 7 expected outcomes passed, including intentionally unsuccessful tasks.
+- [SpaceBook on the merged main Host](merged-main-browser/browser.json): 48 checks passed, with captures retained alongside the report.
+- Manifest package file check: 101 files valid.
+
+The SpaceBook package remains `9f19c16ff2889b3a77fe845876c208b14c01196407325da7c799afae1cee1395`; this integration update changes no SpaceBook App files or approved proposal content.
