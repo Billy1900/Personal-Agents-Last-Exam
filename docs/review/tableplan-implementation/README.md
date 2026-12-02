@@ -4,7 +4,7 @@ This checkpoint adds the App package and a dedicated registry to the approved pr
 
 Implementation: 13 customer tools, four Infra event families, private candidates and quotes, atomic confirmations/amendments, cutoff rules, immutable disclosures, cancellation/rebooking, fulfillment and invoice reconciliation. The customer GUI uses the public Host. Twelve synthetic customer seeds provide 96 gathering histories.
 
-Validation environment: Node 22.16.0; public runtime 1.6.0; Core 1.2.0; Playwright 1.56.1 with Chromium 141.0.7390.37; Linux. The public verifier report pins the App package SHA-256, which can be reproduced with `runtime/verify.cjs`'s `digestTree`. Browser source and test scripts are part of that package. The final ID-allocation hardening changed only collision handling against catalog IDs after the browser run; fixtures have no such collision.
+Validation environment: Node 22.16.0; public runtime 1.6.0; Core 1.2.0; Playwright 1.56.1 with Chromium 141.0.7390.37; Linux. The public verifier report pins the App package SHA-256, which can be reproduced with `runtime/verify.cjs`'s `digestTree`. Browser source and test scripts are part of that package. Browser and public verifier checks were rerun after rebasing onto remote PR head `e30d128`, which includes updated shared Web Host behavior.
 
 | Report | Evidence |
 | --- | --- |
@@ -12,7 +12,8 @@ Validation environment: Node 22.16.0; public runtime 1.6.0; Core 1.2.0; Playwrig
 | `public-verifier.json` | Public package, lifecycle, schema, event, isolation and portable test checks |
 | `browser.json` | Real browser create/quote/confirm/amend/cancel, refresh, notices, stale form and mobile-width assertions |
 | `history.json` | All 12 seeds loaded separately and retrieved through customer APIs, hashes, request sizes and monthly counts |
-| `runtime-tests.txt` | Existing shared runtime regression suite |
+| `runtime-tests.txt` | Existing shared runtime regression suite (before remote main-sync rebase; Core files unchanged) |
+| `web-host-tests.tap` | Updated shared Web Host regression suite after rebase |
 
 Reproduction commands and detailed limitations are in `apps/tableplan/README.md` and `apps/tableplan/evidence/README.md`. Browser screenshots are reproducible locally under `.artifacts/tableplan/`; original-product comparison evidence is not supplied by these tests.
 
