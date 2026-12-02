@@ -22,3 +22,5 @@ Validation environment: Node 22.16.0, runtime 1.6.0, Core 1.2.0, Playwright 1.56
 Reproduction and limitations: [App README](../../../apps/tableplan/README.md), [evidence index](../../../apps/tableplan/evidence/README.md). Reports are outside the App so its verifier digest does not recursively include itself.
 
 [Firefox capture/replay record](firefox-reference.json): the live session produced three reference states, but a subsequent fresh-session helper replay was blocked again. Access remains intermittent; the helper is syntax-checked and its failed replay is retained rather than reported as passing.
+
+[Low-frequency Firefox follow-up](firefox-low-frequency.json): one session, 60/90/120-second wait windows, one actual refresh. The anonymous checkout sequence reached the real sign-up/sign-in requirement. The scored-pair count remains 3/7; the access-gate screenshot is not used as an order-page reference.

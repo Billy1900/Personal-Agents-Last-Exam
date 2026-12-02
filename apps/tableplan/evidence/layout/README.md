@@ -36,7 +36,7 @@ For public menu/configuration capture with installed Firefox and geckodriver on 
 python3 apps/tableplan/scripts/capture-firefox-reference.py /tmp/ezcater-firefox-new
 ```
 
-The helper uses an isolated anonymous profile, waits for styles and fonts, and allows at most one normal refresh. It does not solve challenges or mutate a cart. It captures menu/draft and explicitly retains the other five states as unscored. The current quote capture followed the manual anonymous-cart steps above. Site access is intermittent, so a failed rerun remains an error rather than replacing evidence with a challenge page.
+The helper uses an isolated anonymous profile, waits for styles and fonts, and waits 60/90/120 seconds in one session and allows at most two normal refreshes. It does not solve challenges or mutate a cart. It captures menu/draft and explicitly retains the other five states as unscored. The current quote capture followed the manual anonymous-cart steps above. Site access is intermittent, so a failed rerun remains an error rather than replacing evidence with a challenge page.
 
 Candidate and scoring commands:
 
@@ -54,3 +54,11 @@ Open `report/index.html` locally for side-by-side screenshots and measurements. 
 `reference-access.json/png` preserve the earlier Chromium failure; they do not describe the successful Firefox captures. The public help article is a service-fact reference only, never a workflow screenshot substitute. Images and published URLs were inspected for private account data. No raw MHTML, cookies, private profile or anonymous cart identifier is committed.
 
 [Authorized desktop capture instructions](AUTHORIZED-CAPTURE.md) remain available for a connected browser that can supply missing order states. The user reports desktop access but no existing orders.
+
+## Low-frequency follow-up
+
+A later Firefox session kept one browser/profile and waited in 60/90/120-second windows, with at most two normal refreshes per state. The actual run needed one refresh to recover the styled menu/cart. It then traversed item selection, tableware choice and headcount confirmation (13 people), without submitting an order. Proceed to Checkout navigated to **https://account.ezcater.com/u/signup/identifier**, showing sign-up and sign-in choices. `checkout-auth-gate.json/png` record that access prerequisite, not a scored workflow page. The gate screenshot is 1280 × 950 and is intentionally excluded from the 1280 × 900 comparison.
+
+The earlier three valid reference captures remain unchanged. No new score is claimed: the anonymous session cannot provide the final authenticated checkout or existing-order states. The operator's separate desktop account is reported to have no orders. More reloads do not create those required states. No authentication query parameters, email, cookies or private profile are included in the evidence.
+
+The helper now records each attempt, tolerates an initial navigation timeout by observing the current document after waiting, and rejects generic-serif fallback rendering. A previous overly permissive font check was detected and corrected; no unstyled capture was accepted for scoring. The full low-frequency action/timing record is in `docs/review/tableplan-implementation/firefox-low-frequency.json`.

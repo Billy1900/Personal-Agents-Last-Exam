@@ -3,6 +3,7 @@
 Usage: python3 capture-firefox-reference.py OUTPUT_DIRECTORY
 Requires Firefox, geckodriver on PATH; saves outside the repository.
 No account sign-in, cart mutation, purchase or order changes are performed.
+Uses one session, waits 60/90/120 seconds, and performs at most two refreshes.
 """
 import base64
 import json
@@ -37,6 +38,7 @@ def main():
     log = (out / 'geckodriver.log').open('w')
     process = subprocess.Popen([driver, '--host', '127.0.0.1', '--port', str(port)], stdout=log, stderr=log)
     session = None
+    attempts = []
     reference = {name: {'facts_version': 9, 'url': URL, 'measurement_error': 'Not captured by this public-page run.'}
                  for name in ['menu', 'draft', 'quote', 'orders', 'detail', 'amendment', 'cancellation']}
 
@@ -56,17 +58,36 @@ def main():
     def js(code):
         return call('POST', session + '/execute/sync', {'script': code, 'args': []})
 
+    def navigate(suffix, data):
+        try:
+            call('POST', session + suffix, data)
+        except RuntimeError as error:
+            if 'Navigation timed out' not in str(error):
+                raise
+            # A navigation timeout can leave a usable page or a challenge.
+            # Observe the existing document after the normal waiting period.
+            attempts.append({'navigation_timeout': True, 'operation': suffix})
+
     def settle():
-        # Wait for real fonts, styles and rendered controls, not just HTML.
-        for _ in range(30):
-            ready = js('return document.fonts.status === "loaded" && '
-                       'getComputedStyle(document.body).fontFamily.toLowerCase().indexOf("times") < 0 && '
-                       '[...document.querySelectorAll("button")].some(b => b.innerText === "Edit")')
-            if ready:
-                time.sleep(2)
+        # A DOM observation does not initiate another navigation. Keep the
+        # same profile and allow the site to finish before retrying slowly.
+        for number, delay in enumerate((60, 90, 120), 1):
+            print(f'Waiting {delay}s in the same Firefox session (attempt {number}/3)', flush=True)
+            for _ in range(delay // 30):
+                time.sleep(30)
+            state = js('return {title:document.title, '
+                       'challenge:/just a moment|performing security verification|verify you are human/i.test(document.title+document.body.innerText.slice(0,600)), '
+                       'ready:document.fonts.status === "loaded" && '
+                       'getComputedStyle(document.body).fontFamily.toLowerCase().indexOf("times") < 0 && getComputedStyle(document.body).fontFamily !== "serif" && '
+                       '[...document.querySelectorAll("button")].some(b => b.innerText === "Edit")}')
+            attempts.append(dict(state, attempt=number, waited_seconds=delay,
+                observed_at=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())))
+            print(json.dumps(attempts[-1]), flush=True)
+            if state['ready'] and not state['challenge']:
                 return
-            time.sleep(1)
-        raise RuntimeError('Styled interactive menu did not settle; no valid layout capture.')
+            if number < 3:
+                navigate('/refresh', {})
+        raise RuntimeError('Styled interactive menu unavailable after three spaced observations and at most two normal refreshes.')
 
     def capture(name):
         for _ in range(4):
@@ -101,18 +122,20 @@ def main():
         session = '/session/' + created['sessionId']
         version = created['capabilities']['browserVersion']
         call('POST', session + '/timeouts', {'pageLoad': 45000, 'script': 30000})
-        call('POST', session + '/url', {'url': URL})
-        time.sleep(12)
-        if 'Just a moment' in js('return document.title'):
-            call('POST', session + '/refresh', {})
-            time.sleep(12)  # One ordinary refresh, no challenge bypass.
+        navigate('/url', {'url': URL})
         settle()
         capture('menu')
         js('const b=[...document.querySelectorAll("button")].find(b=>b.innerText==="Edit" && b.getBoundingClientRect().width>0); b.click(); return true')
         time.sleep(2)
         assert js('return [...document.querySelectorAll("[role=dialog]")].some(d=>d.innerText.includes("Add event details"))'), 'Wrong draft state'
         capture('draft')
+    except Exception as error:
+        for name in ('menu', 'draft'):
+            if 'measurement_error' in reference[name]:
+                reference[name]['measurement_error'] = str(error)
+        raise
     finally:
+        (out / 'attempts.json').write_text(json.dumps(attempts, indent=2) + '\n')
         (out / 'reference.json').write_text(json.dumps(reference, indent=2) + '\n')
         if session:
             try:
