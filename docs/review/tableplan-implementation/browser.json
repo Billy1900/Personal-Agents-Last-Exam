@@ -17,6 +17,7 @@
     "Stale browser form is rejected without creating a gathering",
     "Cancelled gathering rebooks through a fresh GUI quote",
     "GUI distinguishes ETA, delivered-with-pending-invoice, and reconciled final invoice",
+    "Mobile order details, quotes, orders and editor have no horizontal overflow",
     "Mobile menu has no horizontal overflow",
     "No browser JavaScript errors"
   ]

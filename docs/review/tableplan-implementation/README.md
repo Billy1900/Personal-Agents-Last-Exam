@@ -9,7 +9,7 @@ The follow-up adds real service-fact provenance, past-only history selection and
 | [tests.tap](tests.tap) | 17 tests: domain, real MCP, six history-selection boundaries, concurrency, dropped acknowledgement and staged replay |
 | [public-verifier.json](public-verifier.json) | Public package digest, lifecycle, schema, events, isolation and portable checks |
 | [scenarios.json](scenarios.json) | Eight scenarios, 68 checked steps |
-| [browser.json](browser.json) | Twelve real browser checks including independent alternatives, rebooking, ETA, delivery and invoice |
+| [browser.json](browser.json) | Thirteen real browser checks including independent alternatives, rebooking, ETA, delivery and invoice |
 | [history.json](history.json) | Twelve separate seed loads and API readback, hashes, request sizes, dates, types and source partitions |
 | [model-smoke.json](model-smoke.json) | Four successful gpt-6-astra low/medium ordinary/changed-cutoff trials; complete tool traces, failed attempts and token usage |
 | [runtime-tests.txt](runtime-tests.txt) | Prior shared runtime regression suite; Core unchanged by this follow-up |
@@ -17,7 +17,7 @@ The follow-up adds real service-fact provenance, past-only history selection and
 
 Validation environment: Node 22.16.0, runtime 1.6.0, Core 1.2.0, Playwright 1.56.1, Chromium 141.0.7390.37 on Linux. Model trials use ChatGPT-authenticated Codex CLI 0.163.0 with native tools disabled and the real Agent MCP tool surface. Total recorded input/output usage: 497,786 tokens; no API credential or estimated dollar cost. Four trials are limited smoke evidence.
 
-[Active Spoonfed evidence](../../../apps/tableplan/evidence/layout/spoonfed/README.md) now has 7/7 measured pairs, averaging 0.18 (FAIL against 0.50). The complete demo create/edit/cancel lifecycle is verified; GUI adaptation remains pending. Existing test reports and package digests describe the earlier implementation checkpoint, not this documentation revision.
+[Active Spoonfed evidence](../../../apps/tableplan/evidence/layout/spoonfed/README.md) now has 7/7 measured pairs, averaging 0.51 (PASS against 0.50), up from the 0.18 baseline. The complete demo create/edit/cancel lifecycle is verified. The adapted GUI and expanded mobile checks have fresh browser evidence and package verification; menu and draft remain weak visual matches at 0.22 each. Model/scenario/history reports retain their earlier domain-code checkpoint; this iteration changes GUI presentation and list cancellation access, not domain logic.
 
 Historical ezCater [layout evidence](../../../apps/tableplan/evidence/layout/README.md) retains all seven requested pairs: candidate measurements and screenshots exist; Firefox subsequently captured three original states (menu 0.40, draft 0.39, provisional cart pricing 0.11). The scored-subset average is 0.30. Four order-related states remain missing, so the overall result is incomplete, with no final-acceptance claim. The accessible help article is not used as a workflow layout reference. This historical result is superseded by the complete Spoonfed capture above; independent review remains required.
 

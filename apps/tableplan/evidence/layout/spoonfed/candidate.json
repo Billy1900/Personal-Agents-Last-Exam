@@ -1,171 +1,163 @@
 {
   "menu": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40121/",
+    "url": "http://127.0.0.1:33205/",
     "viewport": 1280,
-    "scroll_h": 1525,
+    "scroll_h": 2723,
     "top": {
-      "h": 0,
-      "bg": null
+      "h": 64,
+      "bg": "rgb(16, 20, 17)"
     },
     "side": {
-      "w": 215
+      "w": 0
     },
     "columns": {
-      "n": 1,
-      "w": 744
+      "n": 2,
+      "w": 760
     },
     "content": {
-      "x": 34,
-      "w": 744
+      "x": 54,
+      "w": 1097
     },
-    "cards": {
-      "cols": 2,
-      "w": 489,
-      "h": 320
-    },
+    "cards": null,
     "rows": {
-      "w": 959,
-      "h": 35,
-      "cells": 2
+      "w": 760,
+      "h": 377,
+      "cells": 3
     },
     "pictures": 0,
     "type": {
-      "body_px": 14,
+      "body_px": 16,
       "heading_px": 22
     },
     "palette": {
-      "page_bg": "rgb(248, 250, 247)",
-      "text": "rgb(32, 51, 42)"
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(37, 42, 39)"
     },
     "shot": "menu.jpg"
   },
   "draft": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40121/",
+    "url": "http://127.0.0.1:33205/",
     "viewport": 1280,
-    "scroll_h": 1525,
+    "scroll_h": 2723,
     "top": {
-      "h": 0,
-      "bg": null
+      "h": 64,
+      "bg": "rgb(16, 20, 17)"
     },
     "side": {
-      "w": 215
+      "w": 0
     },
     "columns": {
-      "n": 1,
-      "w": 738
+      "n": 2,
+      "w": 760
     },
     "content": {
-      "x": 34,
-      "w": 738
+      "x": 54,
+      "w": 1124
     },
-    "cards": {
-      "cols": 2,
-      "w": 489,
-      "h": 320
-    },
+    "cards": null,
     "rows": {
-      "w": 562,
-      "h": 69,
+      "w": 721,
+      "h": 78,
       "cells": 1
     },
     "pictures": 0,
     "type": {
-      "body_px": 14,
+      "body_px": 16,
       "heading_px": 22
     },
     "palette": {
-      "page_bg": "rgb(248, 250, 247)",
-      "text": "rgb(32, 51, 42)"
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(37, 42, 39)"
     },
     "shot": "draft.jpg"
   },
   "quote": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40121/",
+    "url": "http://127.0.0.1:33205/",
     "viewport": 1280,
-    "scroll_h": 1791,
+    "scroll_h": 1849,
     "top": {
-      "h": 0,
-      "bg": null
+      "h": 64,
+      "bg": "rgb(16, 20, 17)"
     },
     "side": {
-      "w": 215
+      "w": 0
     },
     "columns": {
-      "n": 1,
-      "w": 316
+      "n": 2,
+      "w": 818
     },
     "content": {
-      "x": 59,
-      "w": 316
+      "x": 75,
+      "w": 1112
     },
     "cards": null,
     "rows": {
-      "w": 947,
-      "h": 35,
-      "cells": 2
+      "w": 560,
+      "h": 76,
+      "cells": 1
     },
     "pictures": 0,
     "type": {
-      "body_px": 14,
+      "body_px": 16,
       "heading_px": 22
     },
     "palette": {
-      "page_bg": "rgb(248, 250, 247)",
-      "text": "rgb(32, 51, 42)"
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(37, 42, 39)"
     },
     "shot": "quote.jpg"
   },
   "detail": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40121/",
+    "url": "http://127.0.0.1:33205/",
     "viewport": 1280,
-    "scroll_h": 1546,
+    "scroll_h": 1509,
     "top": {
-      "h": 0,
-      "bg": null
+      "h": 64,
+      "bg": "rgb(16, 20, 17)"
     },
     "side": {
-      "w": 215
+      "w": 0
     },
     "columns": {
-      "n": 1,
-      "w": 293
+      "n": 2,
+      "w": 849
     },
     "content": {
-      "x": 34,
-      "w": 293
+      "x": 54,
+      "w": 1154
     },
     "cards": null,
     "rows": {
-      "w": 997,
-      "h": 30,
-      "cells": 1
+      "w": 771,
+      "h": 42,
+      "cells": 2
     },
     "pictures": 0,
     "type": {
-      "body_px": 14,
+      "body_px": 16,
       "heading_px": 22
     },
     "palette": {
-      "page_bg": "rgb(248, 250, 247)",
-      "text": "rgb(32, 51, 42)"
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(37, 42, 39)"
     },
     "shot": "detail.jpg"
   },
   "orders": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40121/",
+    "url": "http://127.0.0.1:33205/",
     "viewport": 1280,
     "scroll_h": 900,
     "top": {
-      "h": 0,
-      "bg": null
+      "h": 64,
+      "bg": "rgb(16, 20, 17)"
     },
     "side": {
-      "w": 215
+      "w": 213
     },
     "columns": {
       "n": 1,
@@ -176,86 +168,82 @@
     "rows": null,
     "pictures": 0,
     "type": {
-      "body_px": 14,
+      "body_px": 16,
       "heading_px": 22
     },
     "palette": {
-      "page_bg": "rgb(248, 250, 247)",
-      "text": "rgb(32, 51, 42)"
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(37, 42, 39)"
     },
     "shot": "orders.jpg"
   },
   "amendment": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40121/",
+    "url": "http://127.0.0.1:33205/",
     "viewport": 1280,
-    "scroll_h": 2650,
+    "scroll_h": 2793,
     "top": {
-      "h": 0,
-      "bg": null
+      "h": 64,
+      "bg": "rgb(16, 20, 17)"
     },
     "side": {
-      "w": 215
+      "w": 0
     },
     "columns": {
-      "n": 1,
-      "w": 316
+      "n": 2,
+      "w": 818
     },
     "content": {
-      "x": 59,
-      "w": 316
+      "x": 75,
+      "w": 1112
     },
     "cards": null,
     "rows": {
-      "w": 947,
-      "h": 35,
-      "cells": 2
+      "w": 560,
+      "h": 76,
+      "cells": 1
     },
     "pictures": 0,
     "type": {
-      "body_px": 14,
+      "body_px": 16,
       "heading_px": 22
     },
     "palette": {
-      "page_bg": "rgb(248, 250, 247)",
-      "text": "rgb(32, 51, 42)"
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(37, 42, 39)"
     },
     "shot": "amendment.jpg"
   },
   "cancellation": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:40121/",
+    "url": "http://127.0.0.1:33205/",
     "viewport": 1280,
-    "scroll_h": 2282,
+    "scroll_h": 900,
     "top": {
-      "h": 0,
-      "bg": null
+      "h": 64,
+      "bg": "rgb(16, 20, 17)"
     },
     "side": {
-      "w": 215
+      "w": 213
     },
     "columns": {
       "n": 1,
-      "w": 335
+      "w": 977
     },
     "content": {
-      "x": 34,
-      "w": 335
+      "x": 24,
+      "w": 977
     },
     "cards": null,
-    "rows": {
-      "w": 997,
-      "h": 228,
-      "cells": 2
-    },
+    "rows": null,
     "pictures": 0,
     "type": {
-      "body_px": 14,
+      "body_px": 16,
       "heading_px": 22
     },
     "palette": {
-      "page_bg": "rgb(248, 250, 247)",
-      "text": "rgb(32, 51, 42)"
+      "page_bg": "rgb(255, 255, 255)",
+      "text": "rgb(37, 42, 39)"
     },
     "shot": "cancellation.jpg"
   }

@@ -2,12 +2,12 @@
 
 **Proposed PR title:** `[Environment Proposal] [Food & dining] TablePlan`
 
-TablePlan is an independently branded, synthetic advance-catering customer portal. This is a design proposal, not an implemented or validated App. It targets public runtime 1.6.0 / Core API 1.2.0. Template and evidence baseline: repository commit `25d559778696dff849bb88fcca03f325185f2599`.
+TablePlan is an independently branded, synthetic advance-catering customer portal. The design is implemented with linked validation evidence; maintainer acceptance remains pending. It targets public runtime 1.6.0 / Core API 1.2.0. Template and evidence baseline: repository commit `25d559778696dff849bb88fcca03f325185f2599`.
 
 ## 1. App and domains
 
 - **Authors / GitHub handles (required):** @Billy1900, responsible for implementation, data and review follow-up. Proposal prepared with Codex assistance.
-- **Reference app or website / URL (required):** [Spoonfed](https://www.getspoonfed.com/), primarily its public [Catering Demo Site](https://api.getspoonfed.com/1329/chco-demo-site/). The owner authorized replacing ezCater with Spoonfed on 2026-12-02. Spoonfed is the interaction and layout reference for advance catering, event configuration and customer order management; TablePlan remains independently branded with the explicit synthetic rules below. The demo test-order/edit/cancel flow has now been verified in Chromium with an authorized test account; the complete seven-pair layout baseline averages 0.18 and does not yet pass visual similarity. See the [reference transition and seven-state plan](../../apps/tableplan/evidence/layout/spoonfed/README.md).
+- **Reference app or website / URL (required):** [Spoonfed](https://www.getspoonfed.com/), primarily its public [Catering Demo Site](https://api.getspoonfed.com/1329/chco-demo-site/). The owner authorized replacing ezCater with Spoonfed on 2026-12-02. Spoonfed is the interaction and layout reference for advance catering, event configuration and customer order management; TablePlan remains independently branded with the explicit synthetic rules below. The demo test-order/edit/cancel flow has now been verified in Chromium with an authorized test account; the adapted seven-pair layout comparison averages 0.51 (default threshold 0.50), with menu/draft still weak at 0.22 each. See the [reference transition and seven-state plan](../../apps/tableplan/evidence/layout/spoonfed/README.md).
 - **Primary domain (required):** Food & dining
 - **Secondary domains (optional):** None. Group occasions motivate tasks, but v1 does not provide a social network or a payment service.
 
