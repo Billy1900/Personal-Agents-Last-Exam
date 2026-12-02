@@ -2,6 +2,8 @@
 
 A synthetic single-caterer customer portal for advance group ordering. One order feeds 4–40 people with one package and one preparation option. It supports independent private candidates, immutable quotes, meal-capacity windows, separate booking/change cutoffs, same-order amendments, exact merchant-disclosure history, delivery updates and final invoice reconciliation.
 
+The primary interaction and layout reference is now [Spoonfed’s catering demo](https://api.getspoonfed.com/1329/chco-demo-site/). See the [reference transition](evidence/layout/spoonfed/README.md); the GUI has not yet been adapted to the new reference.
+
 This is an implementation checkpoint for approved proposal PR #290, not a final acceptance submission. See [evidence and remaining work](evidence/README.md). No live vendor, payment service, Mail, Calendar or Messages integration is delivered.
 
 ## Run
@@ -67,4 +69,4 @@ Full history uses a virtual time of January 1, 2027, after the coverage window. 
 
 ## Limits
 
-Single merchant, one service-area label, no geocoding or address verification; the supplied address must be represented as in-area. No mixed menus, per-guest choices, vendor rejection/substitution, real payments/refunds, invoice correction or cross-App integrations. Commercial policies and menu declarations are fictional. Seven candidate workflow captures are supplied. Firefox captured three original states after earlier Chromium access failures; their average layout score is 0.30. Four order-related states remain missing, so the overall comparison is incomplete. Four model-policy trials (gpt-6-astra, low and medium reasoning, ordinary booking and changed cutoff) passed; this small smoke sample does not establish general reliability.
+Single merchant, one service-area label, no geocoding or address verification; the supplied address must be represented as in-area. No mixed menus, per-guest choices, vendor rejection/substitution, real payments/refunds, invoice correction or cross-App integrations. Commercial policies and menu declarations are fictional. Seven candidate workflow captures are supplied. The active Spoonfed comparison is incomplete at 0/7 measured pairs. Previous ezCater captures (3/7, subset average 0.30) are historical evidence only. Four model-policy trials (gpt-6-astra, low and medium reasoning, ordinary booking and changed cutoff) passed; this small smoke sample does not establish general reliability.

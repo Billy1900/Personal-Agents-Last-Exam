@@ -1,6 +1,6 @@
 # TablePlan implementation evidence
 
-Status: functional follow-up implemented; final acceptance remains pending complete reference layout measurement and independent review. The approved proposal is unchanged. Reports are stored [outside the App package](../../../docs/review/tableplan-implementation/README.md), avoiding a self-referential package hash.
+Status: functional follow-up implemented; final acceptance remains pending complete reference layout measurement and independent review. The proposal now names Spoonfed as the primary reference; the business scope is unchanged. Reports are stored [outside the App package](../../../docs/review/tableplan-implementation/README.md), avoiding a self-referential package hash.
 
 | Requirement | Evidence |
 | --- | --- |
@@ -11,7 +11,7 @@ Status: functional follow-up implemented; final acceptance remains pending compl
 | Real-source partition | Three official service facts, observation/hash/field mappings; synthetic menus and customer histories remain explicitly synthetic |
 | GUI workflows | Twelve browser checks, ordered screenshots, delivery/pending invoice/final invoice and mobile layout |
 | Model usability | Four gpt-6-astra trials across low/medium reasoning and ordinary/changed-cutoff tasks; all passed; failed tool attempts retained |
-| Original-product layout | Seven candidate states; Firefox supplied three real reference states (menu 0.40, draft 0.39, provisional cart pricing 0.11); four remain missing, overall incomplete |
+| Original-product layout | Spoonfed is the active reference: 0/7 measured pairs; demo landing/login access verified, complete test-order lifecycle pending. Prior ezCater 3/7 results are historical only |
 
 See [source evidence](sources/README.md), [workflow screenshots](workflows/README.md) and [layout report](layout/README.md). The help article is a service-fact reference, not a substitute for an original-product workflow capture.
 

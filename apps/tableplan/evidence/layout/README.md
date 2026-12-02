@@ -1,4 +1,8 @@
-# TablePlan / ezCater layout evidence
+# TablePlan layout evidence
+
+**Active reference: [Spoonfed](spoonfed/README.md), switched by owner authorization on 2026-12-02. Current Spoonfed result: INCOMPLETE — 0/7 measured pairs.** The files and report in this parent directory are retained historical ezCater evidence; their scores do not apply to Spoonfed.
+
+## Historical ezCater comparison
 
 **Result: INCOMPLETE — 3 of 7 pairs measured, scored-subset average 0.30 (pass mark 0.50).** The original Chromium capture returned HTTP 403. A later independent Firefox 161.0 session rendered the real restaurant menu, configuration dialog and anonymous cart pricing. Four existing-order states remain unscored; they are not silently omitted or labelled N/A.
 

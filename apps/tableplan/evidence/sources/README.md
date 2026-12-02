@@ -1,5 +1,7 @@
 # Public service-fact provenance
 
+Spoonfed is now the primary interaction/layout reference. The ezCater facts below remain supplementary historical sources with unchanged attribution; they are not Spoonfed observations or policy evidence.
+
 The official ezCater article [How to add special food instructions?](https://help.ezcater.io/en/articles/10305730-how-to-add-special-food-instructions) was read in Chromium on **2026-12-02 at 04:46:49 UTC**, returning HTTP 200. The article displayed October 1, 2026 as its publication date. See `capture.json` for the visible-text SHA-256, URL and title.
 
 `../../data/public-facts.json` contains three short, independently identified factual paraphrases: item-level special instructions, allergy/preparation requests, and support coordination for other requests. Each includes its observation time, source ID/hash and mapping to TablePlan fields, with the synthetic policy differences stated explicitly. These are actual observed service facts, not real customer transactions or observed historical menu prices. December 2 is close to the proposal's November reference window; no November collection date is claimed.

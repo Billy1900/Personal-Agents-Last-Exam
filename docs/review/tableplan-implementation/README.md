@@ -1,6 +1,6 @@
 # TablePlan implementation and follow-up verification
 
-The approved proposal remains unchanged. The App implements thirteen customer tools, four Infra event families, private alternatives, atomic confirmations/amendments, immutable merchant disclosures, cutoff rules, cancellation/rebooking, fulfillment and invoices through the public Host.
+The owner authorized switching the primary reference to Spoonfed on 2026-12-02; the business scope remains unchanged. The App implements thirteen customer tools, four Infra event families, private alternatives, atomic confirmations/amendments, immutable merchant disclosures, cutoff rules, cancellation/rebooking, fulfillment and invoices through the public Host.
 
 The follow-up adds real service-fact provenance, past-only history selection and staged event exports, eight reusable scenarios, true lost-response and concurrent-process tests, expanded browser evidence, and four model-policy trials. All menu offers and customer activity remain synthetic. The three real service facts were observed on December 2, 2026; they do not provide historical real-customer coverage.
 
@@ -17,7 +17,9 @@ The follow-up adds real service-fact provenance, past-only history selection and
 
 Validation environment: Node 22.16.0, runtime 1.6.0, Core 1.2.0, Playwright 1.56.1, Chromium 141.0.7390.37 on Linux. Model trials use ChatGPT-authenticated Codex CLI 0.163.0 with native tools disabled and the real Agent MCP tool surface. Total recorded input/output usage: 497,786 tokens; no API credential or estimated dollar cost. Four trials are limited smoke evidence.
 
-[Layout evidence](../../../apps/tableplan/evidence/layout/README.md) retains all seven requested pairs: candidate measurements and screenshots exist; Firefox subsequently captured three original states (menu 0.40, draft 0.39, provisional cart pricing 0.11). The scored-subset average is 0.30. Four order-related states remain missing, so the overall result is incomplete, with no final-acceptance claim. The accessible help article is not used as a workflow layout reference. Independent review and successful authorized original-site capture are still needed.
+[Active Spoonfed evidence](../../../apps/tableplan/evidence/layout/spoonfed/README.md) starts at 0/7 measured pairs. Complete demo lifecycle access and GUI adaptation remain pending. Existing test reports and package digests describe the earlier implementation checkpoint, not this documentation revision.
+
+Historical ezCater [layout evidence](../../../apps/tableplan/evidence/layout/README.md) retains all seven requested pairs: candidate measurements and screenshots exist; Firefox subsequently captured three original states (menu 0.40, draft 0.39, provisional cart pricing 0.11). The scored-subset average is 0.30. Four order-related states remain missing, so the overall result is incomplete, with no final-acceptance claim. The accessible help article is not used as a workflow layout reference. Independent review and successful authorized original-site capture are still needed.
 
 Reproduction and limitations: [App README](../../../apps/tableplan/README.md), [evidence index](../../../apps/tableplan/evidence/README.md). Reports are outside the App so its verifier digest does not recursively include itself.
 
