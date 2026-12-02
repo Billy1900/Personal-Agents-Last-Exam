@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "provenance": "synthetic",
+  "generator": "scripts/generate-history.cjs",
+  "timezone": "America/New_York",
+  "initial_virtual_now": "2027-01-01T05:00:00Z",
+  "coverage": [
+    "2025-01-01",
+    "2026-12-31"
+  ],
+  "real_source_partition": "pending",
+  "seeds": [
+    {
+      "file": "customer-1.json",
+      "sha256": "841a70dd75db092af25a5189a95f62bde0554a30e06e25f51fdb3d50ed45620b",
+      "file_bytes": 55324,
+      "request_bytes": 56227,
+      "occasions": 8,
+      "orders": 8
+    },
+    {
+      "file": "customer-2.json",
+      "sha256": "dd00d4b84e74bad13276b383d982c6279310c9c119ebd9bf9aea2862c465134a",
+      "file_bytes": 75681,
+      "request_bytes": 76584,
+      "occasions": 8,
+      "orders": 8
+    },
+    {
+      "file": "customer-3.json",
+      "sha256": "5bdf1971010eddefc3c4065f376916bc4a5e939246b0de29052331885881d8c8",
+      "file_bytes": 48984,
+      "request_bytes": 49887,
+      "occasions": 8,
+      "orders": 8
+    },
+    {
+      "file": "customer-4.json",
+      "sha256": "570c18f9b08c5029afb124eabf1721bccd7308ed8ceaae5c981b82dc36bd843f",
+      "file_bytes": 53359,
+      "request_bytes": 54262,
+      "occasions": 8,
+      "orders": 8
+    },
+    {
+      "file": "customer-5.json",
+      "sha256": "f397cfbbac24bd33a6dbeaeb29c5de06478d6f6bab89bbfbb5f33324967d6437",
+      "file_bytes": 78947,
+      "request_bytes": 79850,
+      "occasions": 8,
+      "orders": 8
+    },
+    {
+      "file": "customer-6.json",
+      "sha256": "2951ab4e557c4e60a56038940ee118ae400bb1759b4a0dd2f3f8e99ac3b0c53b",
+      "file_bytes": 46995,
+      "request_bytes": 47898,
+      "occasions": 8,
+      "orders": 8
+    },
+    {
+      "file": "customer-7.json",
+      "sha256": "03f2bbf1134802372ec78b047100764f6edcdb3d674df7504b5e0787b9c99bef",
+      "file_bytes": 56235,
+      "request_bytes": 57138,
+      "occasions": 8,
+      "orders": 8
+    },
+    {
+      "file": "customer-8.json",
+      "sha256": "a1ab807f28c6d2901fa29a18b5c8e86dd5ec43a08b99f1bda9dbda8944b68c0b",
+      "file_bytes": 73922,
+      "request_bytes": 74825,
+      "occasions": 8,
+      "orders": 8
+    },
+    {
+      "file": "customer-9.json",
+      "sha256": "11fa37035dcae98453fac16a16019a008be7d36a4150b4369d88f423d6465bb7",
+      "file_bytes": 48981,
+      "request_bytes": 49884,
+      "occasions": 8,
+      "orders": 8
+    },
+    {
+      "file": "customer-10.json",
+      "sha256": "c3123360109a1a1d8239f0b0110786fa767a8360381e155e685cad82fe6926da",
+      "file_bytes": 55213,
+      "request_bytes": 56116,
+      "occasions": 8,
+      "orders": 8
+    },
+    {
+      "file": "customer-11.json",
+      "sha256": "01c6e7b22ca66ba84c512fe630620e501a7ee64337ff16a45d6a9ab73178e853",
+      "file_bytes": 77293,
+      "request_bytes": 78196,
+      "occasions": 8,
+      "orders": 8
+    },
+    {
+      "file": "customer-12.json",
+      "sha256": "614bff80833f894bafa2e2d05028c1484aa0bd8772ebb369d5936bcdb29e5a86",
+      "file_bytes": 49279,
+      "request_bytes": 50182,
+      "occasions": 8,
+      "orders": 8
+    }
+  ],
+  "total_bytes": 720213
+}
