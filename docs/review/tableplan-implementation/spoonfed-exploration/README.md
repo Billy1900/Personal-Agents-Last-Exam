@@ -1,6 +1,6 @@
 # Spoonfed live workflow exploration
 
-Observed on 2026-12-02 in Chromium 141.0.7390.37 / Playwright 1.56.1, at 1280 × 900 CSS pixels. This is a real-browser workflow test, not a completed seven-pair layout comparison. See [checks.json](checks.json).
+Observed on 2026-12-02 in Chromium 141.0.7390.37 / Playwright 1.56.1, at 1280 × 900 CSS pixels. This real-browser workflow test now covers the complete create/edit/cancel lifecycle. A [seven-pair layout baseline](../../../../apps/tableplan/evidence/layout/spoonfed/README.md) is also complete, with average 0.18 (fails the 0.50 threshold). See [checks.json](checks.json).
 
 ## Results
 
@@ -11,7 +11,9 @@ Observed on 2026-12-02 in Chromium 141.0.7390.37 / Playwright 1.56.1, at 1280 ×
 - Edited the basket to twelve meals: GBP 102, retained after reloading the page. This is a pre-order basket edit, **not** an amendment of a confirmed order.
 - Created a separate demo account with explicit owner permission and a newly generated password. Registration required a telephone field; a fictional test number was used. The account signed in automatically without email verification. No account email, password or session state is included here.
 - Reached authenticated checkout, filled a clearly labelled test event and fictional delivery details, and captured the GBP 102 review with On Account selected and marketing opt-in off.
-- Confirm has **not** been clicked. Automatic approval rejected submitting the order because of possible external fulfillment/accounting effects; explicit order-submission and amendment/cancellation authorization was requested. Populated orders, confirmed detail, amendment and cancellation are therefore still untested.
+- After explicit owner authorization, submitted order 55 for twelve meals / GBP 102. Captured the populated order list and confirmation details.
+- Edited the confirmed order to thirteen meals / GBP 110.50; both confirmation and list retained order number 55. The edit form did not repopulate Building; its required-field validation rejected the first update, then passed after restoring the fictional value.
+- Captured the cancellation confirmation, chose Yes, and verified Order 55 (Cancelled), GBP 0, after reload. No active test order remains.
 
 ## Evidence
 
@@ -35,4 +37,4 @@ The datepicker's day anchors have `role="button"`, not link. Selecting a date as
 
 For basket editing, use the item's “Take me to Gourmet Sandwich Lunch” edit control, update the meal/sandwich/drink counts, Save Changes and reload before verifying the total. Do not publish its private cart-item query identifier. Checkout requires Login/Register. Registration's custom terms checkbox responded to keyboard Space when a direct check click did not retain its state.
 
-The complete confirmed-order lifecycle and candidate GUI adaptation remain outstanding. No payment card was entered and no actual payment was made.
+The confirmed-order lifecycle is verified. Candidate GUI adaptation remains outstanding. No payment card was entered and no card payment was made. The demo order was recorded as On Account before cancellation; the cancelled list displays GBP 0. Additional proof is in `amended-detail.png/json` and `cancelled.png/json`; the active layout directory holds the initial detail, populated list, amendment review and cancellation dialog.

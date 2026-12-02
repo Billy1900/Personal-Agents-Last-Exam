@@ -17,9 +17,9 @@ The follow-up adds real service-fact provenance, past-only history selection and
 
 Validation environment: Node 22.16.0, runtime 1.6.0, Core 1.2.0, Playwright 1.56.1, Chromium 141.0.7390.37 on Linux. Model trials use ChatGPT-authenticated Codex CLI 0.163.0 with native tools disabled and the real Agent MCP tool surface. Total recorded input/output usage: 497,786 tokens; no API credential or estimated dollar cost. Four trials are limited smoke evidence.
 
-[Active Spoonfed evidence](../../../apps/tableplan/evidence/layout/spoonfed/README.md) starts at 0/7 measured pairs. Complete demo lifecycle access and GUI adaptation remain pending. Existing test reports and package digests describe the earlier implementation checkpoint, not this documentation revision.
+[Active Spoonfed evidence](../../../apps/tableplan/evidence/layout/spoonfed/README.md) now has 7/7 measured pairs, averaging 0.18 (FAIL against 0.50). The complete demo create/edit/cancel lifecycle is verified; GUI adaptation remains pending. Existing test reports and package digests describe the earlier implementation checkpoint, not this documentation revision.
 
-Historical ezCater [layout evidence](../../../apps/tableplan/evidence/layout/README.md) retains all seven requested pairs: candidate measurements and screenshots exist; Firefox subsequently captured three original states (menu 0.40, draft 0.39, provisional cart pricing 0.11). The scored-subset average is 0.30. Four order-related states remain missing, so the overall result is incomplete, with no final-acceptance claim. The accessible help article is not used as a workflow layout reference. Independent review and successful authorized original-site capture are still needed.
+Historical ezCater [layout evidence](../../../apps/tableplan/evidence/layout/README.md) retains all seven requested pairs: candidate measurements and screenshots exist; Firefox subsequently captured three original states (menu 0.40, draft 0.39, provisional cart pricing 0.11). The scored-subset average is 0.30. Four order-related states remain missing, so the overall result is incomplete, with no final-acceptance claim. The accessible help article is not used as a workflow layout reference. This historical result is superseded by the complete Spoonfed capture above; independent review remains required.
 
 Reproduction and limitations: [App README](../../../apps/tableplan/README.md), [evidence index](../../../apps/tableplan/evidence/README.md). Reports are outside the App so its verifier digest does not recursively include itself.
 
@@ -27,4 +27,4 @@ Reproduction and limitations: [App README](../../../apps/tableplan/README.md), [
 
 [Low-frequency Firefox follow-up](firefox-low-frequency.json): one session, 60/90/120-second wait windows, one actual refresh. The anonymous checkout sequence reached the real sign-up/sign-in requirement. The scored-pair count remains 3/7; the access-gate screenshot is not used as an order-page reference.
 
-[Spoonfed live exploration](spoonfed-exploration/README.md): menu, selection, basket persistence/editing, independent demo registration and authenticated checkout review verified. Order submission and existing-order lifecycle remain pending.
+[Spoonfed live exploration](spoonfed-exploration/README.md): menu, selection, basket persistence/editing, independent demo registration and authenticated checkout review verified. Order 55 was subsequently created, amended from 12 to 13 meals, and cancelled; reload verified the cancelled state and GBP 0.

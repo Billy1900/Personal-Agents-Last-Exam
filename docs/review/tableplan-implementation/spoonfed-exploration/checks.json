@@ -49,15 +49,31 @@
     },
     {
       "name": "confirm_order",
-      "status": "pending",
-      "detail": "Automatic approval rejected Confirm because of possible fulfillment/accounting effects; explicit submission authorization requested."
+      "status": "passed",
+      "detail": "After explicit owner authorization, submitted demo order 55 for 12 meals, GBP 102, On Account; no payment card entered."
     },
     {
-      "name": "existing_order_lifecycle",
-      "status": "pending",
-      "detail": "Populated list, order detail, amendment and cancellation require a submitted demo order."
+      "name": "populated_orders",
+      "status": "passed",
+      "detail": "Customer list showed order 55 and GBP 102."
+    },
+    {
+      "name": "confirmed_detail",
+      "status": "passed",
+      "detail": "Confirmation showed order 55, 12 meals, test-only instructions and GBP 102."
+    },
+    {
+      "name": "same_order_amendment",
+      "status": "passed",
+      "detail": "Edited order 55 to 13 meals and GBP 110.50; confirmation retained order number 55 and list reflected the new total."
+    },
+    {
+      "name": "cancellation",
+      "status": "passed",
+      "detail": "Captured Cancel Order 55? dialog, chose Yes, then verified Order 55 (Cancelled) and GBP 0 after reload."
     }
   ],
-  "layout_status": "Exploratory reference captures only; not yet paired or scored.",
-  "sensitive_data": "No email, passwords, cookies, profile exports or private cart identifiers included."
+  "layout_status": "Seven reference pairs measured against the existing candidate baseline; average 0.18, below 0.50. Complete coverage, failed visual similarity.",
+  "sensitive_data": "No email, passwords, cookies, profile exports or private cart identifiers included.",
+  "date_timezone": "UTC"
 }
