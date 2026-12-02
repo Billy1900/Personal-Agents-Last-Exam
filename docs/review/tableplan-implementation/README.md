@@ -26,3 +26,5 @@ Reproduction and limitations: [App README](../../../apps/tableplan/README.md), [
 [Firefox capture/replay record](firefox-reference.json): the live session produced three reference states, but a subsequent fresh-session helper replay was blocked again. Access remains intermittent; the helper is syntax-checked and its failed replay is retained rather than reported as passing.
 
 [Low-frequency Firefox follow-up](firefox-low-frequency.json): one session, 60/90/120-second wait windows, one actual refresh. The anonymous checkout sequence reached the real sign-up/sign-in requirement. The scored-pair count remains 3/7; the access-gate screenshot is not used as an order-page reference.
+
+[Spoonfed live exploration](spoonfed-exploration/README.md): menu, selection, basket persistence/editing, independent demo registration and authenticated checkout review verified. Order submission and existing-order lifecycle remain pending.

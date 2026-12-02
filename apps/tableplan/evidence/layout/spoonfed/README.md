@@ -10,6 +10,10 @@ On 2026-12-02, a real Playwright/Chromium session on the development host receiv
 
 [Spoonfed's official case study](https://www.getspoonfed.com/case-study/the-university-of-sheffield) describes customer order placement, editing and cancellation. This establishes product relevance, not that this particular demo tenant exposes every operation. Complete lifecycle access remains to be verified.
 
+## Live workflow test follow-up
+
+[Live exploration results](../../../../../docs/review/tableplan-implementation/spoonfed-exploration/README.md) now verify menu configuration, GBP 85 basket creation, editing to GBP 102 with reload persistence, owner-authorized demo registration and authenticated checkout review. Confirm remains unsubmitted pending explicit authorization after automatic approval rejected that action. Four existing-order states remain untested. Exploratory DOM facts/screenshots are available, but no matched Spoonfed layout pairs have been scored.
+
 ## Capture plan
 
 First verify a complete demo/test-order lifecycle, including customer access to the resulting order and modification/cancellation controls. Use a separate test identity if registration is required; ezCater credentials are not authorized for reuse on Spoonfed. Do not create a paid or fulfilled catering order. If demo access requires email verification or vendor provisioning, record the actual prerequisite instead of repeatedly retrying navigation.
