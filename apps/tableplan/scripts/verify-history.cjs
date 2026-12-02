@@ -17,7 +17,7 @@ function dates(data){
 }
 (async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'tableplan-coverage-')),registry=path.resolve(__dirname,'../../../tableplan.registry.json');
- const report={passed:false,timezone:'America/New_York',source_partition:'synthetic',real_source_partition:'not yet collected',seeds:[],monthly:{},distinct_dates:0};const allDates=new Set();
+ const report={passed:false,timezone:'America/New_York',source_partition:'synthetic',real_source_partition:'Observed official service facts, kept separate from synthetic offers and customer activity',seeds:[],monthly:{},distinct_dates:0,invalid_dates:[],out_of_window_records:0,synthetic:{records:0,by_type:{},monthly:{}},real:{records:0,monthly:{},facts:[]}};const allDates=new Set(),realFacts=new Map(),syntheticDates=new Set();
  try{
  for(const entry of manifest.seeds){
   const bytes=fs.readFileSync(path.join(folder,entry.file));assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),entry.sha256);const seed=JSON.parse(bytes);
@@ -28,6 +28,8 @@ function dates(data){
    assert(Buffer.byteLength(JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'env.load_seed',arguments:args}}))<=512*1024);
    const load=await infra.call('env.load_seed',args);assert.equal(load.status,'ready',JSON.stringify(load));
    const list=async name=>{let offset=0,items=[];do{const r=await agent.call(name,{offset,limit:3});assert.equal(r.status,'ok');items.push(...r.items);offset=r.next_offset;}while(offset!==null);return items;};
+   assert.deepEqual((await agent.call('tableplan.catalog.get')).source_facts,seed.data.source_facts);
+   for(const f of seed.data.source_facts){if(realFacts.has(f.id))assert.deepEqual(realFacts.get(f.id),f);else realFacts.set(f.id,f);}
    const occasions=await list('tableplan.occasions.list'),orders=await list('tableplan.orders.list'),notices=await list('tableplan.notices.list');
    assert.deepEqual(occasions.map(o=>o.id),seed.data.occasions.map(o=>o.id));
    assert.deepEqual(orders.map(o=>o.id),seed.data.orders.map(o=>o.id));assert.deepEqual(notices,seed.data.notices);
@@ -36,10 +38,13 @@ function dates(data){
    for(const q of seed.data.quotes)assert.deepEqual((await agent.call('tableplan.quotes.get',{quote_id:q.id})).quote,q);
    for(const p of seed.data.packages)for(const v of p.versions)assert.deepEqual((await agent.call('tableplan.catalog.get',{package_id:p.id,package_revision:v.revision})).packages[0],{id:p.id,...v});
    for(const w of seed.data.windows)for(const t of w.terms)assert.deepEqual((await agent.call('tableplan.catalog.get',{window_id:w.id,terms_revision:t.revision})).windows[0].terms,t);
-   const records=dates(seed.data);for(const record of records){allDates.add(record.day);const month=record.day.slice(0,7);report.monthly[month]=(report.monthly[month]||0)+1;}
+   const records=dates(seed.data);for(const record of records){allDates.add(record.day);syntheticDates.add(record.day);const month=record.day.slice(0,7);report.monthly[month]=(report.monthly[month]||0)+1;report.synthetic.records++;report.synthetic.monthly[month]=(report.synthetic.monthly[month]||0)+1;report.synthetic.by_type[record.type]=(report.synthetic.by_type[record.type]||0)+1;}
    report.seeds.push({...entry,readback:'passed',represented_records:records.length,distinct_dates:new Set(records.map(r=>r.day)).size});
   }finally{await infra.close();await agent.close();}
  }
+ for(const f of realFacts.values()){const day=zone.format(new Date(f.observed_at));assert(day>='2025-01-01'&&day<='2026-12-31');allDates.add(day);const month=day.slice(0,7);report.real.monthly[month]=(report.real.monthly[month]||0)+1;report.monthly[month]=(report.monthly[month]||0)+1;report.real.facts.push({id:f.id,source_id:f.source_id,date:day,source_url:f.source_url,source_text_sha256:f.source_text_sha256});}
+ report.real.records=realFacts.size;report.real.distinct_dates=new Set(report.real.facts.map(f=>f.date)).size;report.synthetic.distinct_dates=syntheticDates.size;report.total_represented_records=report.synthetic.records+report.real.records;report.source_fact_file_sha256=crypto.createHash('sha256').update(fs.readFileSync(path.resolve(__dirname,'../data/public-facts.json'))).digest('hex');
+ report.gaps={synthetic_empty_months:[],real_fact_months:Object.keys(report.real.monthly),note:'Real facts were observed December 2, 2026; no real customer activity or historical menu prices are claimed. Other periods and all executable offers are synthetic.'};
  assert.equal(Object.keys(report.monthly).length,24);assert(allDates.has('2025-01-01'));assert(allDates.has('2026-12-31'));report.distinct_dates=allDates.size;report.earliest=[...allDates].sort()[0];report.latest=[...allDates].sort().at(-1);report.passed=true;
  const output=path.resolve(process.argv[2]||'.artifacts/tableplan/history.json');fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({passed:true,seeds:report.seeds.length,months:24,distinct_dates:report.distinct_dates}));
  }finally{fs.rmSync(dir,{recursive:true,force:true});}

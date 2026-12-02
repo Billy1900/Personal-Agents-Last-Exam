@@ -1,0 +1,16 @@
+
+amendment   unscored: reference measurement failed: Public entry point returned an access challenge; target workflow could not be reached.
+
+cancellation   unscored: reference measurement failed: Public entry point returned an access challenge; target workflow could not be reached.
+
+detail   unscored: reference measurement failed: Public entry point returned an access challenge; target workflow could not be reached.
+
+draft   unscored: reference measurement failed: Public entry point returned an access challenge; target workflow could not be reached.
+
+menu   unscored: reference measurement failed: Public entry point returned an access challenge; target workflow could not be reached.
+
+orders   unscored: reference measurement failed: Public entry point returned an access challenge; target workflow could not be reached.
+
+quote   unscored: reference measurement failed: Public entry point returned an access challenge; target workflow could not be reached.
+
+average - over 0 page(s), pass mark 0.50  ->  incomplete

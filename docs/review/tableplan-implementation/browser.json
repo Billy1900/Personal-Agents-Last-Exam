@@ -8,12 +8,15 @@
   },
   "checks": [
     "Draft is private and creates no order",
+    "Two independent candidates remain simultaneously confirmable",
     "GUI confirmation persists through real Agent MCP",
     "Reload reads the committed order",
     "GUI amendment retains order ID and appends commitment/disclosure",
     "GUI cancellation persists and releases allocation",
     "Infra change and read marking appear in the customer GUI",
     "Stale browser form is rejected without creating a gathering",
+    "Cancelled gathering rebooks through a fresh GUI quote",
+    "GUI distinguishes ETA, delivered-with-pending-invoice, and reconciled final invoice",
     "Mobile menu has no horizontal overflow",
     "No browser JavaScript errors"
   ]

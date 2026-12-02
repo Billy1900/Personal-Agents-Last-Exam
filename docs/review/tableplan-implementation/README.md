@@ -1,20 +1,22 @@
-# Initial TablePlan implementation checkpoint
+# TablePlan implementation and follow-up verification
 
-This checkpoint adds the App package and a dedicated registry to the approved proposal PR. It does not change `proposals/environment/tableplan.md` or claim final acceptance.
+The approved proposal remains unchanged. The App implements thirteen customer tools, four Infra event families, private alternatives, atomic confirmations/amendments, immutable merchant disclosures, cutoff rules, cancellation/rebooking, fulfillment and invoices through the public Host.
 
-Implementation: 13 customer tools, four Infra event families, private candidates and quotes, atomic confirmations/amendments, cutoff rules, immutable disclosures, cancellation/rebooking, fulfillment and invoice reconciliation. The customer GUI uses the public Host. Twelve synthetic customer seeds provide 96 gathering histories.
-
-Validation environment: Node 22.16.0; public runtime 1.6.0; Core 1.2.0; Playwright 1.56.1 with Chromium 141.0.7390.37; Linux. The public verifier report pins the App package SHA-256, which can be reproduced with `runtime/verify.cjs`'s `digestTree`. Browser source and test scripts are part of that package. Browser and public verifier checks were rerun after rebasing onto remote PR head `e30d128`, which includes updated shared Web Host behavior.
+The follow-up adds real service-fact provenance, past-only history selection and staged event exports, eight reusable scenarios, true lost-response and concurrent-process tests, expanded browser evidence, and four model-policy trials. All menu offers and customer activity remain synthetic. The three real service facts were observed on December 2, 2026; they do not provide historical real-customer coverage.
 
 | Report | Evidence |
 | --- | --- |
-| `tests.tap` | Twelve portable domain tests and one real Agent/Infra MCP integration test |
-| `public-verifier.json` | Public package, lifecycle, schema, event, isolation and portable test checks |
-| `browser.json` | Real browser create/quote/confirm/amend/cancel, refresh, notices, stale form and mobile-width assertions |
-| `history.json` | All 12 seeds loaded separately and retrieved through customer APIs, hashes, request sizes and monthly counts |
-| `runtime-tests.txt` | Existing shared runtime regression suite (before remote main-sync rebase; Core files unchanged) |
-| `web-host-tests.tap` | Updated shared Web Host regression suite after rebase |
+| [tests.tap](tests.tap) | 17 tests: domain, real MCP, six history-selection boundaries, concurrency, dropped acknowledgement and staged replay |
+| [public-verifier.json](public-verifier.json) | Public package digest, lifecycle, schema, events, isolation and portable checks |
+| [scenarios.json](scenarios.json) | Eight scenarios, 68 checked steps |
+| [browser.json](browser.json) | Twelve real browser checks including independent alternatives, rebooking, ETA, delivery and invoice |
+| [history.json](history.json) | Twelve separate seed loads and API readback, hashes, request sizes, dates, types and source partitions |
+| [model-smoke.json](model-smoke.json) | Four successful gpt-6-astra low/medium ordinary/changed-cutoff trials; complete tool traces, failed attempts and token usage |
+| [runtime-tests.txt](runtime-tests.txt) | Prior shared runtime regression suite; Core unchanged by this follow-up |
+| [web-host-tests.tap](web-host-tests.tap) | Prior updated Host regression suite; Host unchanged by this follow-up |
 
-Reproduction commands and detailed limitations are in `apps/tableplan/README.md` and `apps/tableplan/evidence/README.md`. Browser screenshots are reproducible locally under `.artifacts/tableplan/`; original-product comparison evidence is not supplied by these tests.
+Validation environment: Node 22.16.0, runtime 1.6.0, Core 1.2.0, Playwright 1.56.1, Chromium 141.0.7390.37 on Linux. Model trials use ChatGPT-authenticated Codex CLI 0.163.0 with native tools disabled and the real Agent MCP tool surface. Total recorded input/output usage: 497,786 tokens; no API credential or estimated dollar cost. Four trials are limited smoke evidence.
 
-Remaining: real public source anchors and catalog provenance fields; reference captures and eligible-pair layout scoring; staged history selection for earlier Task sessions; dedicated eight reusable scenario fixture packages; additional browser delivery/invoice and concurrency checks; model-agent usability trials and independent review. No model API spend has occurred. All historical menu and customer data in this checkpoint is synthetic, including dates after collection.
+[Layout evidence](../../../apps/tableplan/evidence/layout/README.md) retains all seven requested pairs: candidate measurements and screenshots exist, but the live original site returned HTTP 403 / Cloudflare verification. All seven remain incomplete, with no numeric score or final-acceptance claim. The accessible help article is not used as a workflow layout reference. Independent review and successful authorized original-site capture are still needed.
+
+Reproduction and limitations: [App README](../../../apps/tableplan/README.md), [evidence index](../../../apps/tableplan/evidence/README.md). Reports are outside the App so its verifier digest does not recursively include itself.

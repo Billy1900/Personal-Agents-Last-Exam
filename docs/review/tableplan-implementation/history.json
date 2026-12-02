@@ -2,13 +2,13 @@
   "passed": true,
   "timezone": "America/New_York",
   "source_partition": "synthetic",
-  "real_source_partition": "not yet collected",
+  "real_source_partition": "Observed official service facts, kept separate from synthetic offers and customer activity",
   "seeds": [
     {
       "file": "customer-1.json",
-      "sha256": "841a70dd75db092af25a5189a95f62bde0554a30e06e25f51fdb3d50ed45620b",
-      "file_bytes": 55324,
-      "request_bytes": 56227,
+      "sha256": "79b419a1ae270f82d81bde92faef2b72a833ff1109c49bbc4d3f779dcb00594b",
+      "file_bytes": 57523,
+      "request_bytes": 58426,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
@@ -17,9 +17,9 @@
     },
     {
       "file": "customer-2.json",
-      "sha256": "dd00d4b84e74bad13276b383d982c6279310c9c119ebd9bf9aea2862c465134a",
-      "file_bytes": 75681,
-      "request_bytes": 76584,
+      "sha256": "f9862bda24a6e8883715619ffb59eef71868a1138971a9a671b2e732744bb0bf",
+      "file_bytes": 77880,
+      "request_bytes": 78783,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
@@ -28,9 +28,9 @@
     },
     {
       "file": "customer-3.json",
-      "sha256": "5bdf1971010eddefc3c4065f376916bc4a5e939246b0de29052331885881d8c8",
-      "file_bytes": 48984,
-      "request_bytes": 49887,
+      "sha256": "8afb12609e03178c622e844a5680575711898aa5cc7d47cfc8e644114a6fbeef",
+      "file_bytes": 51183,
+      "request_bytes": 52086,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
@@ -39,9 +39,9 @@
     },
     {
       "file": "customer-4.json",
-      "sha256": "570c18f9b08c5029afb124eabf1721bccd7308ed8ceaae5c981b82dc36bd843f",
-      "file_bytes": 53359,
-      "request_bytes": 54262,
+      "sha256": "61a5cbd68c8740870438c68b2cdea6efce1e8762d30c5a8084aab958065471d2",
+      "file_bytes": 55558,
+      "request_bytes": 56461,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
@@ -50,9 +50,9 @@
     },
     {
       "file": "customer-5.json",
-      "sha256": "f397cfbbac24bd33a6dbeaeb29c5de06478d6f6bab89bbfbb5f33324967d6437",
-      "file_bytes": 78947,
-      "request_bytes": 79850,
+      "sha256": "450ab12d6a29df1cc4f59aebf9bc60d1b6c0d234e6c2485a0c354c3b56471b07",
+      "file_bytes": 81146,
+      "request_bytes": 82049,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
@@ -61,9 +61,9 @@
     },
     {
       "file": "customer-6.json",
-      "sha256": "2951ab4e557c4e60a56038940ee118ae400bb1759b4a0dd2f3f8e99ac3b0c53b",
-      "file_bytes": 46995,
-      "request_bytes": 47898,
+      "sha256": "e24c65e305db6f3f0b084874422ea8f9ee2156ee60d0f0c14f3a0c133adc3539",
+      "file_bytes": 49194,
+      "request_bytes": 50097,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
@@ -72,9 +72,9 @@
     },
     {
       "file": "customer-7.json",
-      "sha256": "03f2bbf1134802372ec78b047100764f6edcdb3d674df7504b5e0787b9c99bef",
-      "file_bytes": 56235,
-      "request_bytes": 57138,
+      "sha256": "1eaf01e60e2cced1aec8914de95e920c957e8aa0279666e7a76834daa8cdbd4f",
+      "file_bytes": 58434,
+      "request_bytes": 59337,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
@@ -83,9 +83,9 @@
     },
     {
       "file": "customer-8.json",
-      "sha256": "a1ab807f28c6d2901fa29a18b5c8e86dd5ec43a08b99f1bda9dbda8944b68c0b",
-      "file_bytes": 73922,
-      "request_bytes": 74825,
+      "sha256": "97383e0f83f6abc88e860457e0104f8c170703e9c29fc38659c8600ddafe991d",
+      "file_bytes": 76121,
+      "request_bytes": 77024,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
@@ -94,9 +94,9 @@
     },
     {
       "file": "customer-9.json",
-      "sha256": "11fa37035dcae98453fac16a16019a008be7d36a4150b4369d88f423d6465bb7",
-      "file_bytes": 48981,
-      "request_bytes": 49884,
+      "sha256": "03a459723d7ff4057b2b78adf7ec590c0d2586cca7973c6fad7ebdc9cf9cf4db",
+      "file_bytes": 51180,
+      "request_bytes": 52083,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
@@ -105,9 +105,9 @@
     },
     {
       "file": "customer-10.json",
-      "sha256": "c3123360109a1a1d8239f0b0110786fa767a8360381e155e685cad82fe6926da",
-      "file_bytes": 55213,
-      "request_bytes": 56116,
+      "sha256": "eca0bbc660fb9cdc528fd5eb1f51f1646f9a55ed5420d87862c943fa1ffdcd39",
+      "file_bytes": 57412,
+      "request_bytes": 58315,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
@@ -116,9 +116,9 @@
     },
     {
       "file": "customer-11.json",
-      "sha256": "01c6e7b22ca66ba84c512fe630620e501a7ee64337ff16a45d6a9ab73178e853",
-      "file_bytes": 77293,
-      "request_bytes": 78196,
+      "sha256": "2f6950c3c18c3bd67f7e4053b86c62077666224073b72ce505d775f74b2dfa1b",
+      "file_bytes": 79492,
+      "request_bytes": 80395,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
@@ -127,9 +127,9 @@
     },
     {
       "file": "customer-12.json",
-      "sha256": "614bff80833f894bafa2e2d05028c1484aa0bd8772ebb369d5936bcdb29e5a86",
-      "file_bytes": 49279,
-      "request_bytes": 50182,
+      "sha256": "da3b161309b5437319c0c586bcc4ef19bafbc253744b13926714ce374829c093",
+      "file_bytes": 51478,
+      "request_bytes": 52381,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
@@ -161,9 +161,92 @@
     "2026-03": 52,
     "2026-06": 59,
     "2026-09": 50,
-    "2026-12": 50
+    "2026-12": 53
   },
   "distinct_dates": 250,
+  "invalid_dates": [],
+  "out_of_window_records": 0,
+  "synthetic": {
+    "records": 1369,
+    "by_type": {
+      "catalog": 104,
+      "terms": 96,
+      "candidate": 128,
+      "occasion": 96,
+      "quote": 128,
+      "commitment": 128,
+      "fulfillment": 242,
+      "cancellation": 19,
+      "notice": 351,
+      "invoice": 77
+    },
+    "monthly": {
+      "2025-01": 126,
+      "2025-04": 54,
+      "2025-07": 52,
+      "2025-10": 52,
+      "2026-01": 61,
+      "2026-04": 54,
+      "2026-07": 52,
+      "2026-10": 54,
+      "2025-02": 53,
+      "2025-05": 53,
+      "2025-08": 62,
+      "2025-11": 53,
+      "2026-02": 53,
+      "2026-05": 53,
+      "2026-08": 53,
+      "2026-11": 62,
+      "2025-03": 57,
+      "2025-06": 52,
+      "2025-09": 52,
+      "2025-12": 50,
+      "2026-03": 52,
+      "2026-06": 59,
+      "2026-09": 50,
+      "2026-12": 50
+    },
+    "distinct_dates": 250
+  },
+  "real": {
+    "records": 3,
+    "monthly": {
+      "2026-12": 3
+    },
+    "facts": [
+      {
+        "id": "ezcater-item-instructions",
+        "source_id": "ezcater-instructions-20261202",
+        "date": "2026-12-01",
+        "source_url": "https://help.ezcater.io/en/articles/10305730-how-to-add-special-food-instructions",
+        "source_text_sha256": "31eaf0ce8af8b724b5b96d6d9584d72629f5a32a90292e9989dfa60f9e0011bd"
+      },
+      {
+        "id": "ezcater-preparation-requests",
+        "source_id": "ezcater-instructions-20261202",
+        "date": "2026-12-01",
+        "source_url": "https://help.ezcater.io/en/articles/10305730-how-to-add-special-food-instructions",
+        "source_text_sha256": "31eaf0ce8af8b724b5b96d6d9584d72629f5a32a90292e9989dfa60f9e0011bd"
+      },
+      {
+        "id": "ezcater-other-requests",
+        "source_id": "ezcater-instructions-20261202",
+        "date": "2026-12-01",
+        "source_url": "https://help.ezcater.io/en/articles/10305730-how-to-add-special-food-instructions",
+        "source_text_sha256": "31eaf0ce8af8b724b5b96d6d9584d72629f5a32a90292e9989dfa60f9e0011bd"
+      }
+    ],
+    "distinct_dates": 1
+  },
+  "total_represented_records": 1372,
+  "source_fact_file_sha256": "601c330d9a936f956b8d77ffaff946cf0e83c4ecef5a20d9928abc0c220d504f",
+  "gaps": {
+    "synthetic_empty_months": [],
+    "real_fact_months": [
+      "2026-12"
+    ],
+    "note": "Real facts were observed December 2, 2026; no real customer activity or historical menu prices are claimed. Other periods and all executable offers are synthetic."
+  },
   "earliest": "2025-01-01",
   "latest": "2026-12-31"
 }

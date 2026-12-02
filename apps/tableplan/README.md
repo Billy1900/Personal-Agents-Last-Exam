@@ -52,18 +52,19 @@ npx playwright install chromium
 node apps/tableplan/tests/browser.cjs
 node apps/tableplan/scripts/generate-history.cjs
 node apps/tableplan/scripts/verify-history.cjs
+node apps/tableplan/scripts/run-scenarios.cjs
 ```
 
 Browser screenshots and reports are generated under `.artifacts/tableplan/`. Core/MCP checks use temporary isolated state and remove it on completion. Tests retain synthetic data only.
 
 ## Historical dataset
 
-`fixtures/history/manifest.json` indexes 12 compact, independent customer seeds containing 96 occasion/order histories. The deterministic generator varies dates, quantities, packages, amendments, cancellation, delayed delivery and price revisions. Every customer record and menu offer is synthetic. Real public source anchors and their separate catalog annotations remain unfinished.
+`fixtures/history/manifest.json` indexes 12 compact, independent customer seeds containing 96 occasion/order histories. The deterministic generator varies dates, quantities, packages, amendments, cancellation, delayed delivery and price revisions. Every customer record and menu offer is synthetic. Three separately labelled public service facts from the official ezCater help article are exposed through `catalog.get`; source URL, observation time, content hash and field mappings are retained. These facts do not establish real menu prices or historical customer activity.
 
 Each history file contains `{data, binding, virtual_now}` for a separate `env.load_seed`; it is not a concatenatable fragment. Load with the supplied policies and an observed Core version. Whole-load replacement is intentional. The verifier checks the complete serialized request against a 512 KiB budget, loads one fresh run per seed, reads records through Agent tools and checks them against the hashed source before aggregating dates.
 
-Full history uses a virtual time of January 1, 2027, after the coverage window. **Do not load the full history into an earlier Task session.** A scenario-time selector and staged event exports are still required before claiming arbitrary Task-history support. Coverage is measured in America/New_York using actual record timestamps; no daily-activity claim is made.
+Full history uses a virtual time of January 1, 2027, after the coverage window. **Do not load the full history into an earlier Task session.** Use `node apps/tableplan/scripts/select-history.cjs 1 2026-06-01T09:00:00Z /tmp/tableplan-selected` to export past-only history and staged Infra events for already-known orders. Future customer actions are omitted. Coverage is measured in America/New_York using actual record timestamps; no daily-activity claim is made.
 
 ## Limits
 
-Single merchant, one service-area label, no geocoding or address verification; the supplied address must be represented as in-area. No mixed menus, per-guest choices, vendor rejection/substitution, real payments/refunds, invoice correction or cross-App integrations. Commercial policies and menu declarations are fictional. Public reference screenshots and GUI layout scores are not yet delivered. Model-agent usability trials have not been run.
+Single merchant, one service-area label, no geocoding or address verification; the supplied address must be represented as in-area. No mixed menus, per-guest choices, vendor rejection/substitution, real payments/refunds, invoice correction or cross-App integrations. Commercial policies and menu declarations are fictional. Seven candidate workflow captures are supplied, but the live reference returned HTTP 403 / Cloudflare verification; all seven layout comparisons remain incomplete. Four model-policy trials (gpt-6-astra, low and medium reasoning, ordinary booking and changed cutoff) passed; this small smoke sample does not establish general reliability.

@@ -1,35 +1,20 @@
 # TablePlan implementation evidence
 
-Status: initial runnable implementation, not final acceptance. Approved proposal remains unchanged. All checks below are reproducible; generated reports belong in `.artifacts/tableplan/` and must be regenerated against the reviewed commit/package hash.
+Status: functional follow-up implemented; final acceptance remains pending reference layout measurement and independent review. The approved proposal is unchanged. Reports are stored [outside the App package](../../../docs/review/tableplan-implementation/README.md), avoiding a self-referential package hash.
 
-| Requirement | Current executable evidence | Remaining work |
-| --- | --- | --- |
-| Independent candidates and quotes | Business tests; browser draft/quote sequence | Additional multi-candidate browser comparison |
-| Confirmation and disclosure | Business and real MCP retry tests; browser confirmation | Lost transport acknowledgement injection (current MCP test replays after discarding the first result at client logic level) |
-| Same-order amendment and capacity | Business tests; real MCP failed amendment; browser successful amendment | Concurrent two-process race test |
-| Cutoff, cancellation and rebooking | Business boundary/extension/rebooking tests; browser cancellation and stale form | Dedicated reusable smoke scenario packages |
-| Delivery and invoices | Business event and exact invoice tests | Browser delivery/invoice sequence and corresponding screenshots |
-| Public Core integration | Public verifier; real Agent/Infra process tests | Independent reviewer rerun |
-| Historical dataset | 12 seeds / 96 histories; generator and seed-by-seed MCP readback | Real-source fact partition; scenario-time history selection; expanded provenance/type breakdown |
-| GUI | Public Host; browser workflow and mobile-width assertions | Reference access/capture, reference pairing, layout measurement and human review |
-| Agent usability | Not run | Two recorded model configurations, ordinary and cutoff-change trials |
+| Requirement | Evidence |
+| --- | --- |
+| Private alternatives and confirmation | Domain/MCP tests and browser comparison of two confirmable quotes |
+| Atomicity and retry | Two real Agent processes race for capacity; transport proxy drops a committed confirmation response; identical retry preserves one order/disclosure |
+| Lifecycle and isolation | Eight reusable scenario fixtures, 68 checked steps: confirmation, amendment, shortened cutoff, stale capacity, privacy/dietary, cancel/rebook, delivery/invoice, multiple accounts |
+| History | Twelve seeds, 96 histories; real MCP readback; timestamp/type/provenance counts; six selection boundaries and staged-event replay |
+| Real-source partition | Three official service facts, observation/hash/field mappings; synthetic menus and customer histories remain explicitly synthetic |
+| GUI workflows | Twelve browser checks, ordered screenshots, delivery/pending invoice/final invoice and mobile layout |
+| Model usability | Four gpt-6-astra trials across low/medium reasoning and ordinary/changed-cutoff tasks; all passed; failed tool attempts retained |
+| Original-product layout | Seven measured candidate states; reference entry returned HTTP 403; seven incomplete pairs, no score or acceptance claim |
 
-## Commands and reports
+See [source evidence](sources/README.md), [workflow screenshots](workflows/README.md) and [layout report](layout/README.md). The help article is a service-fact reference, not a substitute for an original-product workflow capture.
 
-See the App README for commands. `tests/browser.cjs` writes ordered menu, draft, quote, confirmation, amendment, cancellation and mobile screenshots plus `browser.json`. `scripts/verify-history.cjs` writes `history.json` with hashes, measured bytes, per-seed readback and date counts. `runtime/cli.cjs verify` produces the package hash and public-runtime check results.
+The model runner uses ChatGPT-authenticated Codex CLI as a JSON action policy with native tools disabled. Only the thirteen declared customer tools are dispatched to real Agent MCP; event injection belongs to the test harness. Four trials used 497,786 input/output tokens in total (including repeated prompt context). No metered API credential or dollar conversion was used. The report includes actual actions, responses, usage, failures and final state assertions. This is a small smoke test, not a statistical performance benchmark. Repeating `scripts/model-smoke.cjs` consumes subscription quota.
 
-The seed size figures in the reviewer reply were targets. Use the generated manifest for actual byte counts. No padding is added to meet a target minimum.
-
-## Planned reference pairs
-
-| TablePlan state | Reference state to capture | Measurement status |
-| --- | --- | --- |
-| Menu and package selection | ezCater caterer/menu selection | Not captured |
-| Gathering/draft editor | Delivery and quantity configuration | Not captured |
-| Quote/confirmation | Order review and pricing summary | Not captured |
-| Orders list | Customer orders | Access not yet assessed |
-| Order detail | Order status and details | Access not yet assessed |
-| Amendment comparison | Order modification/review | Access not yet assessed |
-| Cancellation confirmation | Cancellation workflow | Access not yet assessed |
-
-Reference navigation starts at https://www.ezcater.com/. These are capture targets, not claims that an equivalent public page has been found. Use live pages or MHTML captured from a live authorized session for layout measurement. Keep MHTML outside Git. Genuine sign-in-only states need documented N/A; failed expected captures remain incomplete. Every eligible pair needs a score, with complete average at least 0.5. Functional tests do not establish visual fidelity.
+See the App README for reproduction commands. Source-fact suitability and visual fidelity still require human review. The actual byte counts and package digest are recorded in the manifest and public verifier; no minimum-size padding is used.

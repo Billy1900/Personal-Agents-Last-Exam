@@ -1,0 +1,37 @@
+{
+  "menu": {
+    "facts_version": 9,
+    "url": "https://www.ezcater.com/",
+    "measurement_error": "Public entry point returned an access challenge; target workflow could not be reached."
+  },
+  "draft": {
+    "facts_version": 9,
+    "url": "https://www.ezcater.com/",
+    "measurement_error": "Public entry point returned an access challenge; target workflow could not be reached."
+  },
+  "quote": {
+    "facts_version": 9,
+    "url": "https://www.ezcater.com/",
+    "measurement_error": "Public entry point returned an access challenge; target workflow could not be reached."
+  },
+  "orders": {
+    "facts_version": 9,
+    "url": "https://www.ezcater.com/",
+    "measurement_error": "Public entry point returned an access challenge; target workflow could not be reached."
+  },
+  "detail": {
+    "facts_version": 9,
+    "url": "https://www.ezcater.com/",
+    "measurement_error": "Public entry point returned an access challenge; target workflow could not be reached."
+  },
+  "amendment": {
+    "facts_version": 9,
+    "url": "https://www.ezcater.com/",
+    "measurement_error": "Public entry point returned an access challenge; target workflow could not be reached."
+  },
+  "cancellation": {
+    "facts_version": 9,
+    "url": "https://www.ezcater.com/",
+    "measurement_error": "Public entry point returned an access challenge; target workflow could not be reached."
+  }
+}

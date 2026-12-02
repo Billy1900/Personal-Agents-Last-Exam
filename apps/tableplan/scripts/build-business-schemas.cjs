@@ -11,6 +11,8 @@ const packageDefinition=seed.properties.packages.items.properties.versions.items
 const terms=seed.properties.windows.items.properties.terms.items.properties.definition;
 const version=tools.find(t=>!t.read_only).inputSchema.properties.expected_version;
 const amount=obj({package_id:id,package_revision:rev,option_id:id,headcount:{type:'integer',minimum:4,maximum:40},...Object.fromEntries(['unit_price_cents','option_surcharge_cents','subtotal_cents','tax_rate_bps','tax_cents','delivery_fee_cents','total_cents'].map(k=>[k,num]))});
+const fact=obj({id,source_id:id,source_url:{type:'string',pattern:'^https://'},observed_at:time,published_date:{type:'string',pattern:'^\\d{4}-\\d{2}-\\d{2}$'},source_text_sha256:{type:'string',pattern:'^[a-f0-9]{64}$'},kind:{const:'real_public_fact'},claim:str,mapping:obj({fields:arr(str),relation:{const:'service_reference'},synthetic_difference:str})});
+seed.properties.source_facts=arr(fact);if(!seed.required.includes('source_facts'))seed.required.push('source_facts');
 const base={id,account_id:id,created_at:time};
 const occasion=obj({...base,title:{type:'string',minLength:1,maxLength:200}});
 const candidate=obj({...base,occasion_id:id,revisions:arr(obj({revision:rev,at:time,configuration}))});
@@ -28,7 +30,7 @@ const candidateView=obj({...candidate.properties,quote_ids:arr(id)});
 const occasionView=obj({...occasion.properties,status:{enum:['open','active_order','complete','rebookable']},candidates:arr(candidateView)});
 const page=items=>({items:arr(items),next_offset:nullable(num),total:num});
 const fields={
- 'catalog.get':{packages:arr(obj({id,revision:rev,at:time,definition:packageDefinition})),windows:arr(obj({...seed.properties.windows.items.properties,terms:seed.properties.windows.items.properties.terms.items,committed_meals:num,remaining_meals:num})),service_area:str,merchant_id:id,virtual_now:time},
+ 'catalog.get':{source_facts:arr(fact),packages:arr(obj({id,revision:rev,at:time,definition:packageDefinition})),windows:arr(obj({...seed.properties.windows.items.properties,terms:seed.properties.windows.items.properties.terms.items,committed_meals:num,remaining_meals:num})),service_area:str,merchant_id:id,virtual_now:time},
  'occasions.list':page(occasionView),'orders.list':page(orderView),'orders.get':{order:orderView},'quotes.get':{quote,validity_reason:nullable(str)},'quotes.create':{quote,validity_reason:nullable(str)},'draft.save':{occasion_id:id,candidate_id:id,candidate_revision:rev},'orders.confirm':{order_id:id,order_revision:rev,total_cents:num},'orders.amend':{order_id:id,order_revision:rev,total_cents:num},'orders.cancel':{order_id:id,remaining_obligation_cents:num},'invoices.get':{invoice_status:{enum:['pending','issued']},invoice:nullable(invoice)},'notices.list':page(notice),'notices.read':{notice_id:id}
 };
 for(const t of tools)t.outputSchema=obj({status:{const:t.read_only?'ok':'committed'},app_id:{const:'tableplan'},version,...fields[t.name.slice('tableplan.'.length)]});
