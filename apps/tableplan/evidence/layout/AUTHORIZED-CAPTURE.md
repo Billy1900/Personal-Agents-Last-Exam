@@ -2,15 +2,17 @@
 
 The server retry of the direct restaurant menu and homepage still returned HTTP 403. A separate headed browser could not start because this process lacks desktop-display authorization. No connected Codex browser session was available. The operator reports normal desktop access and a signed-in account without orders. These are distinct from the server's observed failures.
 
+A subsequent independent Firefox run captured menu, event configuration and provisional cart pricing; see [current results](README.md). The instructions below now primarily support missing order states.
+
 ## Simplest handoff: save actual pages
 
 On the accessible desktop Chrome, reach each state listed below and use Save page as → Webpage, Single File (`.mhtml`, when offered by Chrome). Keep the captures outside Git, record the source URL and state name, and transfer the files to a local directory accessible to this checkout. MHTML may include account information; do not publish raw files. A screenshot alone cannot supply DOM geometry. Use the automated option below if Single File is unavailable.
 
 | Name | State required | Current availability |
 | --- | --- | --- |
-| menu | Actual restaurant menu | User reports accessible |
-| draft | Delivery and quantity configuration | Needs capture |
-| quote | Review/pricing before Place order | Needs capture; stop before purchase |
+| menu | Actual restaurant menu | Captured with Firefox |
+| draft | Delivery and quantity configuration | Captured with Firefox |
+| quote | Review/pricing before Place order | Provisional cart captured; final checkout not captured |
 | orders | Orders list corresponding to the candidate | Only empty list available; capture separately, do not score against a populated list |
 | detail | Existing confirmed order details | No order available |
 | amendment | Existing order edit/review | No order available; never submit a change for capture |
