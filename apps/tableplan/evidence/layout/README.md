@@ -41,3 +41,7 @@ Open `report/index.html` from a checkout. `reference-access.json` and `reference
 TablePlan deliberately uses one fictional caterer, one package per group, private alternatives and guaranteed quote acceptance. These scope differences are not claimed as measured layout agreement. Source access is required before making layout changes based on evidence or evaluating the average ≥0.5 target. Genuine purchase/sign-in restrictions may be documented as N/A only when established for the actual workflow, not inferred from this network challenge.
 
 No reference MHTML is committed. The separately captured help article is a source-fact reference only, never a substitute workflow page. Candidate screenshots contain synthetic data and were checked for access tokens and personal information.
+
+## Accessible desktop handoff
+
+[Capture instructions and helper](AUTHORIZED-CAPTURE.md) support a normal authorized desktop session. The server direct-menu retry also returned 403; the operator reports desktop access but no existing orders. No additional workflow measurements or scores are claimed.
