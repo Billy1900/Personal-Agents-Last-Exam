@@ -1,6 +1,8 @@
 # SpaceBook implementation evidence
 
-**Latest GUI delivery:** [November 29 GUI follow-up](gui-followup/README.md) contains the polished interactive interface, side-by-side public reference comparisons, 25 new screenshots, 36 browser checks and fresh business/MCP/public-verifier reports for App revision `47ea05e455359d29a42d2ec17b98197d1d1741c0`. The sections below preserve the original v1 submission and its original package hashes; they are not relabeled as fresh GUI results.
+**Latest iteration:** [layout coverage, route restoration and GUI/MCP readback](layout-iteration/README.md). Final package `49ec89f` passes 48 browser checks, 35 MCP checks and both 40-check public verifiers. The #319 HTML report explicitly remains **Incomplete / N/A (0 eligible reference pairs)**; the companion retains all 26 workflow states and reference-access reasons.
+
+**Previous GUI delivery:** [November 29 GUI follow-up](gui-followup/README.md) contains the polished interactive interface, side-by-side public reference comparisons, 25 new screenshots, 36 browser checks and fresh business/MCP/public-verifier reports for App revision `47ea05e455359d29a42d2ec17b98197d1d1741c0`. The sections below preserve the original v1 submission and its original package hashes; they are not relabeled as fresh GUI results.
 
 SpaceBook v1 implements the scope approved on PR #289 at proposal commit `958b33ff436cc52f148ff0a0ad1522113dbcd988`. The reviewer additionally confirmed the synthetic-only dataset and requested a real end-to-end replay/replacement case; that case is covered below. Implementation acceptance and final maintainer merge remain outstanding.
 
