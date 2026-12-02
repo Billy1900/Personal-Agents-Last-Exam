@@ -19,6 +19,9 @@ const app = path.resolve(__dirname, ".."),
     browser = await chromium.launch({ headless: true }),
     checks = [],
     sequences = [];
+  const factsScript = process.env.SPACEBOOK_LAYOUT_FACTS
+    ? fs.readFileSync(process.env.SPACEBOOK_LAYOUT_FACTS, "utf8")
+    : null;
   const report = {
     package_sha256: digestTree(app),
     node: process.version,
@@ -29,7 +32,7 @@ const app = path.resolve(__dirname, ".."),
     sequences,
     passed: false,
   };
-  let host, infra, context;
+  let host, infra, agent, context;
   const check = (name, value = true) => {
     assert.ok(value, name);
     checks.push(name);
@@ -51,6 +54,15 @@ const app = path.resolve(__dirname, ".."),
       { registry: host.registry },
     );
     await infra.initialize();
+    agent = new Client(
+      "spacebook",
+      "agent",
+      host.run,
+      stateDir,
+      "spacebook-gui-readback",
+      { registry: host.registry },
+    );
+    await agent.initialize();
     context = await browser.newContext({ viewport: report.viewport });
     const page = await context.newPage();
     page.setDefaultTimeout(10000);
@@ -65,7 +77,37 @@ const app = path.resolve(__dirname, ".."),
         fullPage: true,
       });
       const s = await infra.call("env.snapshot");
+      const readbacks = [];
+      for (const booking of s.snapshot.data.bookings) {
+        const result = await agent.call("spacebook.bookings.get", {
+          id: booking.id,
+        });
+        assert.equal(result.status, "ok");
+        for (const key of [
+          "id",
+          "status",
+          "room_id",
+          "equipment_ids",
+          "previous_id",
+          "replacement_id",
+        ])
+          assert.deepEqual(
+            result.item[key],
+            booking[key],
+            "GUI snapshot and independent Agent MCP agree: " + key,
+          );
+        assert.deepEqual(result.version, s.version);
+        readbacks.push({
+          tool: "spacebook.bookings.get",
+          arguments: { id: booking.id },
+          result,
+        });
+      }
+      const facts = factsScript ? await page.evaluate("(" + factsScript + ")()") : null;
       sequences.push({
+        ...(facts ? { layout_facts: facts } : {}),
+        route: new URL(page.url()).hash,
+        mcp_readbacks: readbacks,
         name,
         file: name + ".png",
         viewport: page.viewportSize(),
@@ -136,6 +178,14 @@ const app = path.resolve(__dirname, ".."),
       h.room_id === "room-cedar" && h.equipment_ids[0] === "equipment-1",
     );
     await page.locator('[data-record-id="' + h.id + '"]').click();
+    await page.reload();
+    await ready();
+    check(
+      "Hold detail survives reload",
+      (await page.locator(".detail .state-summary").innerText()).includes(
+        "Awaiting confirmation",
+      ),
+    );
     await shot("04-hold-review");
     await click("Confirm booking");
     await submit("Confirm booking");
@@ -148,6 +198,44 @@ const app = path.resolve(__dirname, ".."),
     await ready();
     await shot("05-confirmed");
     await mobileState("05-mobile-confirmed", "Booking confirmed");
+    const confirmedUrl = page.url();
+    await page.reload();
+    await ready();
+    check(
+      "Reload preserves the exact booking route and detail",
+      page.url() === confirmedUrl &&
+        (await page.locator(".detail .state-summary").innerText()).includes(
+          "Booking confirmed",
+        ),
+    );
+    await click("Find a room");
+    await page.goBack();
+    await ready();
+    check(
+      "Browser Back restores booking detail",
+      page.url() === confirmedUrl &&
+        (await page.locator(".detail .state-summary").innerText()).includes(
+          "Booking confirmed",
+        ),
+    );
+    await page.goForward();
+    await ready();
+    check(
+      "Browser Forward restores room search",
+      new URL(page.url()).hash.startsWith("#/search") &&
+        (await page
+          .getByRole("button", { name: "Search availability", exact: true })
+          .isVisible()),
+    );
+    await page.goto(confirmedUrl);
+    await ready();
+    check(
+      "Direct booking URL restores saved booking",
+      (await page.locator(".detail .state-summary").innerText()).includes(
+        "Booking confirmed",
+      ),
+    );
+    await shot("05-route-reloaded");
     // Form captures an observed version; concurrent MCP update must not be overwritten.
     await click("Change booking");
     let s = await infra.call("env.snapshot");
@@ -275,7 +363,30 @@ const app = path.resolve(__dirname, ".."),
       "Read flag explicit and persisted",
       (await snapshot()).notifications.find((n) => n.id === notice.id).read,
     );
+    await page.reload();
+    await ready();
+    check(
+      "Notice detail survives reload",
+      await page
+        .getByRole("button", { name: "View booking", exact: true })
+        .isVisible(),
+    );
     await shot("11-notices");
+    await click("View booking");
+    check(
+      "Notice link opens the related persisted booking",
+      (await page.locator(".detail .state-summary").innerText()).includes(
+        "Booking cancelled",
+      ),
+    );
+    await page.goBack();
+    await ready();
+    check(
+      "Back from a notice link restores the notice",
+      await page
+        .getByRole("button", { name: "View booking", exact: true })
+        .isVisible(),
+    );
     // Lost acknowledgement retries must preserve request identity.
     await click("Find a room");
     await page.locator('[data-record-id="room-willow"]').click();
@@ -396,6 +507,41 @@ const app = path.resolve(__dirname, ".."),
     await page.locator('[data-record-id="' + mobileBooking.id + '"]').click();
     await ready();
     await mobileState("16-mobile-booking-reloaded", "Booking confirmed");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await click("Back to list");
+    check(
+      "Mobile Back to list exposes saved bookings",
+      await page
+        .locator('[data-record-id="' + mobileBooking.id + '"]')
+        .isVisible(),
+    );
+    await click("Find a room");
+    await page.getByLabel("Search start").fill("2026-12-09T10:00");
+    await page.getByLabel("Search end").fill("2026-12-09T11:00");
+    await page
+      .getByRole("button", { name: "Search availability", exact: true })
+      .click();
+    await ready();
+    await page.reload();
+    await ready();
+    check(
+      "Search interval survives reload",
+      (await page.getByLabel("Search start").inputValue()) ===
+        "2026-12-09T10:00",
+    );
+    await page.goto(host.url + "/#/invalid");
+    await ready();
+    check(
+      "Unknown route has visible recovery navigation",
+      (await page.locator("#status").innerText()).includes("unavailable"),
+    );
+    await click("Find a room");
+    check(
+      "Invalid route can recover to search",
+      await page
+        .getByRole("button", { name: "Search availability", exact: true })
+        .isVisible(),
+    );
     check("No browser JavaScript errors", errors.length === 0);
     report.passed = true;
   } catch (e) {
@@ -403,6 +549,7 @@ const app = path.resolve(__dirname, ".."),
     process.exitCode = 1;
   } finally {
     await context?.close();
+    await agent?.close();
     await infra?.close();
     await host?.close();
     await browser.close();

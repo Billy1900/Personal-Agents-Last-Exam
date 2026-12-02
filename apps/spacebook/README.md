@@ -20,6 +20,12 @@ Only the bound employee can read or change their bookings and notices. Other emp
 
 Implementation evidence is tracked separately from runtime fixture assets. Human scope, provenance and usability acceptance remains required.
 
+## GUI routes and layout review
+
+Navigation and saved records have hash routes (`#/search`, `#/holds/<id>`, `#/bookings/<id>`, `#/notices/<id>`). Reload, browser Back/Forward and direct visits retain the selected item; the search interval is encoded in the fragment. Use the Host access link once to establish the session before opening a saved route. Unknown routes provide navigation back to search. Business state remains in Core, never browser storage.
+
+The [layout evidence](evidence/layout/README.md) links the unmodified #319 HTML report and a complete workflow coverage companion. Envoy help material is qualitative: it is not a source of measured DOM facts. Any inaccessible employee state is explicitly N/A; the report does not claim a passing score without valid original pages.
+
 ## Tests and evidence
 
 The [GUI follow-up](../../docs/evidence/spacebook/gui-followup/README.md) provides reference/implementation comparisons, mobile outcome captures and ordered reproduction steps. On small screens, selecting an item opens its details; use **Back to list** or navigation to return. Saved reservations open immediately, and linked previous/replacement bookings are navigable.

@@ -140,8 +140,77 @@ function stateSummary(state, fallback) {
     el("p", {}, message),
   );
 }
+const sections = new Set(["search", "holds", "bookings", "notices"]);
+let restoringRoute = false;
+function routeState() {
+  const raw = location.hash.slice(1) || "/search";
+  const route = new URL(raw, "https://spacebook.invalid");
+  const pieces = route.pathname.split("/").filter(Boolean);
+  if (!sections.has(pieces[0]) || pieces.length > 2)
+    throw Error(
+      "This page is unavailable. Use the navigation to choose a page.",
+    );
+  const start = route.searchParams.get("start"),
+    end = route.searchParams.get("end");
+  if (
+    (start || end) &&
+    (!start ||
+      !end ||
+      !Number.isFinite(Date.parse(start)) ||
+      !Number.isFinite(Date.parse(end)))
+  )
+    throw Error(
+      "This search link has invalid dates. Use Find a room to start again.",
+    );
+  return {
+    section: pieces[0],
+    id: pieces[1] ? decodeURIComponent(pieces[1]) : null,
+    interval: start ? { start_at: start, end_at: end } : null,
+  };
+}
+function writeRoute(id = null, replace = false) {
+  if (restoringRoute) return;
+  const query = searchArgs
+    ? "?" +
+      new URLSearchParams({
+        start: searchArgs.start_at,
+        end: searchArgs.end_at,
+      })
+    : "";
+  const hash =
+    "#/" + section + (id ? "/" + encodeURIComponent(id) : "") + query;
+  if (location.hash !== hash)
+    history[replace ? "replaceState" : "pushState"](null, "", hash);
+}
+async function restoreRoute(route) {
+  restoringRoute = true;
+  try {
+    section = route.section;
+    selected = null;
+    render();
+    if (!route.id) return;
+    if (section === "search") await showResource(route.id);
+    else if (section === "bookings") await showBooking(route.id);
+    else if (section === "holds") {
+      if (!context.holds.some((h) => h.id === route.id))
+        throw Error(
+          "This hold is unavailable. Choose another hold from the list.",
+        );
+      showHold(route.id);
+    } else {
+      if (!notices.some((n) => n.id === route.id))
+        throw Error(
+          "This notice is unavailable. Choose another notice from the list.",
+        );
+      showNotice(route.id);
+    }
+  } finally {
+    restoringRoute = false;
+  }
+}
 function selectRecord(id) {
   selected = id;
+  writeRoute(id);
   document.body.dataset.detail = "true";
   for (const row of list.querySelectorAll("[data-record-id]"))
     row.setAttribute("aria-pressed", String(row.dataset.recordId === id));
@@ -284,7 +353,16 @@ async function refresh() {
     const c = await call(tools.context);
     context = c;
     version = c.version;
-    searchArgs = searchArgs || defaultInterval();
+    let route;
+    try {
+      route = routeState();
+    } catch (e) {
+      section = "search";
+      searchArgs ||= defaultInterval();
+      render();
+      throw e;
+    }
+    searchArgs = route.interval || searchArgs || defaultInterval();
     const r = await call(tools.search, searchArgs);
     resources = r.items;
     version = r.version;
@@ -295,7 +373,8 @@ async function refresh() {
     notices = n.items;
     version = n.version;
     clock.textContent = `${context.office.name} · ${context.office.timezone} · ${fmt(context.virtual_now)}`;
-    render();
+    await restoreRoute(route);
+    writeRoute(selected, true);
     status.textContent = "Availability refreshed";
     delete status.dataset.error;
   } finally {
@@ -311,7 +390,10 @@ function can(label, name, fn) {
 function navigate(id) {
   section = id;
   selected = null;
+  writeRoute();
   render();
+  status.textContent = "";
+  delete status.dataset.error;
 }
 function render() {
   document.body.dataset.detail = "false";
@@ -383,6 +465,7 @@ function render() {
           start_at: toInstant(start.value),
           end_at: toInstant(end.value),
         };
+        writeRoute();
         await refresh();
       } catch (e) {
         error(e);
@@ -469,6 +552,7 @@ function recordDetails(r) {
   ];
 }
 async function showResource(id) {
+  section = "search";
   selectRecord(id);
   setBusy(true);
   try {
@@ -551,6 +635,10 @@ function showHold(id) {
     );
 }
 async function showBooking(id) {
+  if (section !== "bookings") {
+    section = "bookings";
+    render();
+  }
   selectRecord(id);
   setBusy(true);
   try {
@@ -649,6 +737,11 @@ function formShell(title, name, argsBuilder, contents, onSuccess = () => {}) {
       const result = await call(name, { ...args, request_id: pending.id });
       onSuccess(result);
       dialog.close();
+      if ([tools.confirm, tools.replace, tools.cancel].includes(name))
+        section = "bookings";
+      else if ([tools.hold, tools.release].includes(name)) section = "holds";
+      else if (name === tools.read) section = "notices";
+      writeRoute(result.item?.id);
       await refresh();
       status.textContent =
         {
@@ -768,10 +861,14 @@ function bundleForm(booking, roomId) {
     },
   );
 }
+window.addEventListener("popstate", () => {
+  dialog.close();
+  refresh().catch(error);
+});
 try {
   const token = new URLSearchParams(location.hash.slice(1)).get("access");
   if (token) {
-    history.replaceState(null, "", location.pathname);
+    history.replaceState(null, "", location.pathname + "#/search");
     ({ csrf } = await request("/session", "POST", { token }));
   } else ({ csrf } = await request("/session"));
   await refresh();
