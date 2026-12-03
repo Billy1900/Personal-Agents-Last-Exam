@@ -67,7 +67,7 @@ Desktop: all 5 pairs scored, average **0.1400**, fail. Mobile edit: 1 pair score
 
 ## Final package verification
 
-Package revision `8774e7e0a798f3b1b34802b45fcd0a4bc9758632`; SHA-256 `e041c75ba18e558d2d754eedd3f3b27f5b7ba353f1b00ed6b792e251c62d775e`. After adding the layout reports, [48 browser checks](final-candidate/browser.json) and [40 public verifier checks](common.json) pass on this exact package. The final browser run retains its own screenshots; original layout observations and their earlier package hash remain under `candidate/`. Executable App code is unchanged by the artifact commit. [HTML validation](html-check.json): 10 desktop and 2 mobile images decoded, zero broken images.
+Package revision `21c5ab736939b077fa0384b7d50a311704bf1e52`; SHA-256 `620631a5e9bc7117bf03bc0775072d12ad168c01e757b023f241bccd262bb321`. After adding the layout reports, [48 browser checks](final-candidate/browser.json) and [40 public verifier checks](common.json) pass on this exact package. The final browser run retains its own screenshots; original layout observations and their earlier package hash remain under `candidate/`. Executable App code is unchanged by the artifact commit. [HTML validation](html-check.json): 10 desktop and 2 mobile images decoded, zero broken images.
 
 The repository's LifePack `pale-apps` source lock is refreshed to the artifact revision because it hashes all files under `apps/`. No dependency integrity checks are disabled.
 
