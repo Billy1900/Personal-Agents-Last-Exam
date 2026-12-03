@@ -62,8 +62,8 @@
       "id": "pale-apps",
       "kind": "apps",
       "version": "mail 1.3.0, calendar 1.3.0, notes 1.0.0, files 1.0.0, messages 1.0.0, tasks 1.0.0, contacts 1.0.0, lyra 1.0.0",
-      "revision": "7cea5eed1d43d92c18ca7ead793491568cfe308a",
-      "source": "https://github.com/Billy1900/Personal-Agents-Last-Exam/tree/7cea5eed1d43d92c18ca7ead793491568cfe308a",
+      "revision": "8ec317098fc1aa90ddbb75bce8a3ec9b5aa0e63b",
+      "source": "https://github.com/Billy1900/Personal-Agents-Last-Exam/tree/8ec317098fc1aa90ddbb75bce8a3ec9b5aa0e63b",
       "content_snapshot": {
         "algorithm": "sha256",
         "roots": [
@@ -72,7 +72,7 @@
           "apps.registry.json",
           "examples/registry.json"
         ],
-        "sha256": "86490b62c7dacd03515616f897d47f820166a666855905b39f4afe3edeeac8e4"
+        "sha256": "26218ab4bf9e1716d19a292649b8ef948378a020a4dc3476381fa7e7caf7d5a2"
       }
     },
     {
