@@ -1,6 +1,8 @@
 # SpaceBook implementation evidence
 
-**Latest iteration:** [layout coverage, route restoration and GUI/MCP readback](layout-iteration/README.md). Final package `49ec89f` passes 48 browser checks, 35 MCP checks and both 40-check public verifiers. The #319 HTML report explicitly remains **Incomplete / N/A (0 eligible reference pairs)**; the companion retains all 26 workflow states and reference-access reasons.
+**Latest reference iteration:** [LibreBooking live ordinary-user workflows](librebooking/README.md), with six measured pairs. Desktop average **0.1400 (fail)**; mobile edit **0.6243 (pass for one pair)**. Reference substitution and final GUI acceptance remain pending. Historical Envoy limitations and earlier validation hashes are preserved below.
+
+**Previous iteration:** [layout coverage, route restoration and GUI/MCP readback](layout-iteration/README.md). Final package `49ec89f` passes 48 browser checks, 35 MCP checks and both 40-check public verifiers. The #319 HTML report explicitly remains **Incomplete / N/A (0 eligible reference pairs)**; the companion retains all 26 workflow states and reference-access reasons.
 
 **Previous GUI delivery:** [November 29 GUI follow-up](gui-followup/README.md) contains the polished interactive interface, side-by-side public reference comparisons, 25 new screenshots, 36 browser checks and fresh business/MCP/public-verifier reports for App revision `47ea05e455359d29a42d2ec17b98197d1d1741c0`. The sections below preserve the original v1 submission and its original package hashes; they are not relabeled as fresh GUI results.
 
