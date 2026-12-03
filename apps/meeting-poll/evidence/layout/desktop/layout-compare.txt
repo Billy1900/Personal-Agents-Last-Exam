@@ -1,0 +1,13 @@
+
+organizer-create   0.42  (similarity 0.403, ceiling 0.97)
+   fact                 candidate  reference  agree
+   top bar height              88         89    99%  ####################
+   content starts at          253        220    87%  #################
+   content width              537        964    56%  ###########
+   list row width             934          -     0%  
+   list row height             72          -     0%  
+   cells per row                1          -     0%  
+   on neither page (not compared): side rail width, columns, widest column, cards across, card width, card height, picture share
+   style, not scored: top bar colour #ffffff / #ffffff; page colour #f6f7fa / #f8f9fa; text colour #253144 / #000000; body text size 15 / 16; heading size 30 / 32
+
+average 0.42 over 1 page(s), pass mark 0.50  ->  fail

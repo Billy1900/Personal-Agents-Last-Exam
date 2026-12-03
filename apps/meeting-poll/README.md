@@ -56,3 +56,10 @@ No recurring meetings, public anonymous links, participant-list changes after pu
 ## Full-window evaluation dataset
 
 See [evaluation data](evaluation/README.md) for the separately delivered 24 monthly partitions, 192 polls, provenance, UTC date-field mapping, reproducible monthly report and real MCP load/query/reset commands. Small smoke fixtures do not substitute for that dataset. The [delivery evidence index](../../docs/evidence/meeting-poll/README.md) links ordered browser screenshots, raw checks and model trials.
+
+The latest [GUI evidence index](../../docs/evidence/meeting-poll/GUI.md) separates
+organizer and participant states. [Live Doodle layout evidence](evidence/layout/README.md)
+includes same-state desktop/mobile creation pairs and the #319 HTML reports;
+inaccessible post-publication reference states are explicitly N/A. Browser routes
+`#/new`, `#/poll/<id>` and `#/notifications` restore the corresponding page after
+reload. Creation reload restores an empty form; only committed drafts persist.
