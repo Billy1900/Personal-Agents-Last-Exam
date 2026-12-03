@@ -7,7 +7,10 @@
     "height": 900
   },
   "checks": [
+    "Package navigation, collapse and Back create no draft or order",
+    "Inline package switching preserves input and updates minimum guests",
     "Draft is private and creates no order",
+    "Backing out of candidate editing preserves the saved revision",
     "Two independent candidates remain simultaneously confirmable",
     "GUI confirmation persists through real Agent MCP",
     "Reload reads the committed order",

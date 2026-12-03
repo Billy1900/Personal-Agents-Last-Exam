@@ -1,30 +1,26 @@
 {
   "menu": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:33205/",
+    "url": "http://127.0.0.1:42697/",
     "viewport": 1280,
-    "scroll_h": 2723,
+    "scroll_h": 900,
     "top": {
-      "h": 64,
+      "h": 177,
       "bg": "rgb(16, 20, 17)"
     },
     "side": {
       "w": 0
     },
     "columns": {
-      "n": 2,
-      "w": 760
+      "n": 1,
+      "w": 562
     },
     "content": {
-      "x": 54,
-      "w": 1097
+      "x": 24,
+      "w": 562
     },
     "cards": null,
-    "rows": {
-      "w": 760,
-      "h": 377,
-      "cells": 3
-    },
+    "rows": null,
     "pictures": 0,
     "type": {
       "body_px": 16,
@@ -38,30 +34,26 @@
   },
   "draft": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:33205/",
+    "url": "http://127.0.0.1:42697/",
     "viewport": 1280,
-    "scroll_h": 2723,
+    "scroll_h": 1283,
     "top": {
-      "h": 64,
+      "h": 177,
       "bg": "rgb(16, 20, 17)"
     },
     "side": {
       "w": 0
     },
     "columns": {
-      "n": 2,
-      "w": 760
+      "n": 1,
+      "w": 422
     },
     "content": {
-      "x": 54,
-      "w": 1124
+      "x": 45,
+      "w": 422
     },
     "cards": null,
-    "rows": {
-      "w": 721,
-      "h": 78,
-      "cells": 1
-    },
+    "rows": null,
     "pictures": 0,
     "type": {
       "body_px": 16,
@@ -75,7 +67,7 @@
   },
   "quote": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:33205/",
+    "url": "http://127.0.0.1:42697/",
     "viewport": 1280,
     "scroll_h": 1849,
     "top": {
@@ -112,7 +104,7 @@
   },
   "detail": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:33205/",
+    "url": "http://127.0.0.1:42697/",
     "viewport": 1280,
     "scroll_h": 1509,
     "top": {
@@ -149,7 +141,7 @@
   },
   "orders": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:33205/",
+    "url": "http://127.0.0.1:42697/",
     "viewport": 1280,
     "scroll_h": 900,
     "top": {
@@ -179,7 +171,7 @@
   },
   "amendment": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:33205/",
+    "url": "http://127.0.0.1:42697/",
     "viewport": 1280,
     "scroll_h": 2793,
     "top": {
@@ -216,7 +208,7 @@
   },
   "cancellation": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:33205/",
+    "url": "http://127.0.0.1:42697/",
     "viewport": 1280,
     "scroll_h": 900,
     "top": {

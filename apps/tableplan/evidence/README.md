@@ -9,9 +9,9 @@ Status: functional follow-up implemented; Spoonfed GUI adaptation and seven-pair
 | Lifecycle and isolation | Eight reusable scenario fixtures, 68 checked steps: confirmation, amendment, shortened cutoff, stale capacity, privacy/dietary, cancel/rebook, delivery/invoice, multiple accounts |
 | History | Twelve seeds, 96 histories; real MCP readback; timestamp/type/provenance counts; six selection boundaries and staged-event replay |
 | Real-source partition | Three official service facts, observation/hash/field mappings; synthetic menus and customer histories remain explicitly synthetic |
-| GUI workflows | Thirteen browser checks, ordered screenshots, delivery/pending invoice/final invoice and mobile layout |
+| GUI workflows | Sixteen browser checks, ordered screenshots, delivery/pending invoice/final invoice and mobile layout |
 | Model usability | Four gpt-6-astra trials across low/medium reasoning and ordinary/changed-cutoff tasks; all passed; failed tool attempts retained |
-| Original-product layout | Spoonfed: 7/7 measured pairs, average 0.51 (PASS at 0.50; menu/draft remain 0.22); live test-order creation, same-order amendment and cancellation verified. Prior ezCater 3/7 results are historical only |
+| Original-product layout | Spoonfed: 7/7 measured pairs, average 0.63 (PASS at 0.50; menu 0.65 / draft 0.61); live test-order creation, same-order amendment and cancellation verified. Prior ezCater 3/7 results are historical only |
 
 See [source evidence](sources/README.md), [workflow screenshots](workflows/README.md) and [active layout report](layout/spoonfed/README.md). The help article is a service-fact reference, not a substitute for an original-product workflow capture.
 
