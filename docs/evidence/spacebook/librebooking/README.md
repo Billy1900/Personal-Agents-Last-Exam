@@ -64,3 +64,11 @@ To regenerate the reports from committed facts and screenshots, run `python3 doc
 ## Measured outcome
 
 Desktop: all 5 pairs scored, average **0.1400**, fail. Mobile edit: 1 pair scored, **0.6243**, pass for that pair. No overall layout pass is claimed. This is a workflow reference proposal with disclosed structural differences, awaiting reviewer assessment.
+
+## Final package verification
+
+Package revision `8774e7e0a798f3b1b34802b45fcd0a4bc9758632`; SHA-256 `e041c75ba18e558d2d754eedd3f3b27f5b7ba353f1b00ed6b792e251c62d775e`. After adding the layout reports, [48 browser checks](final-candidate/browser.json) and [40 public verifier checks](common.json) pass on this exact package. The final browser run retains its own screenshots; original layout observations and their earlier package hash remain under `candidate/`. Executable App code is unchanged by the artifact commit. [HTML validation](html-check.json): 10 desktop and 2 mobile images decoded, zero broken images.
+
+The repository's LifePack `pale-apps` source lock is refreshed to the artifact revision because it hashes all files under `apps/`. No dependency integrity checks are disabled.
+
+LifePack regression: [39 tests passed](lifepack-tests.log).
