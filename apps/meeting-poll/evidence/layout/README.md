@@ -19,7 +19,7 @@ our approved scope; the comparison concerns the scheduling form, not authenticat
 | Mobile | 390 × 844 | [Reference](mobile/reference.json), [candidate](mobile/candidate.json), [score](mobile/layout-compare.txt) | [Open from checkout](mobile/report/index.html) |
 
 GitHub displays HTML source; download/checkout the report and open `index.html`
-in a browser. Each report embeds its two screenshots. Desktop and mobile are
+in a browser. Keep each report’s `shots/` directory beside `index.html`; it uses local images and makes no external requests. Desktop and mobile are
 separate runs, with the default pass mark 0.5 and ceiling 0.97. No scoring weights,
 visibility rules, source classes or reference DOM were changed to alter scores.
 
