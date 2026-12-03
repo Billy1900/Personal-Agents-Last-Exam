@@ -79,7 +79,7 @@
   "unpaired": [
     {
       "name": "02-resource",
-      "reason": "Not scored in this comparison: retained as behavior evidence; reference detail is an editable form and success is an overlay, so it is not a direct counterpart to this read-only/linked-detail state. Search/edit counterparts are explicitly paired above."
+      "reason": "Outside the six planned pairs: no same-state reference capture is included for this specific candidate state. Retained as behavior evidence. This is a capture-coverage limit, not proof that LibreBooking lacks the feature; read-only detail, additional mobile search/results and reload variants are not all measured."
     },
     {
       "name": "04-hold-review",
@@ -87,15 +87,15 @@
     },
     {
       "name": "05-confirmed",
-      "reason": "Not scored in this comparison: retained as behavior evidence; reference detail is an editable form and success is an overlay, so it is not a direct counterpart to this read-only/linked-detail state. Search/edit counterparts are explicitly paired above."
+      "reason": "Outside the six planned pairs: no same-state reference capture is included for this specific candidate state. Retained as behavior evidence. This is a capture-coverage limit, not proof that LibreBooking lacks the feature; read-only detail, additional mobile search/results and reload variants are not all measured."
     },
     {
       "name": "05-mobile-confirmed",
-      "reason": "Not scored in this comparison: retained as behavior evidence; reference detail is an editable form and success is an overlay, so it is not a direct counterpart to this read-only/linked-detail state. Search/edit counterparts are explicitly paired above."
+      "reason": "Outside the six planned pairs: no same-state reference capture is included for this specific candidate state. Retained as behavior evidence. This is a capture-coverage limit, not proof that LibreBooking lacks the feature; read-only detail, additional mobile search/results and reload variants are not all measured."
     },
     {
       "name": "05-route-reloaded",
-      "reason": "Not scored in this comparison: retained as behavior evidence; reference detail is an editable form and success is an overlay, so it is not a direct counterpart to this read-only/linked-detail state. Search/edit counterparts are explicitly paired above."
+      "reason": "Outside the six planned pairs: no same-state reference capture is included for this specific candidate state. Retained as behavior evidence. This is a capture-coverage limit, not proof that LibreBooking lacks the feature; read-only detail, additional mobile search/results and reload variants are not all measured."
     },
     {
       "name": "06-stale",
@@ -123,11 +123,11 @@
     },
     {
       "name": "09-reloaded",
-      "reason": "Not scored in this comparison: retained as behavior evidence; reference detail is an editable form and success is an overlay, so it is not a direct counterpart to this read-only/linked-detail state. Search/edit counterparts are explicitly paired above."
+      "reason": "Outside the six planned pairs: no same-state reference capture is included for this specific candidate state. Retained as behavior evidence. This is a capture-coverage limit, not proof that LibreBooking lacks the feature; read-only detail, additional mobile search/results and reload variants are not all measured."
     },
     {
       "name": "09-mobile-reloaded",
-      "reason": "Not scored in this comparison: retained as behavior evidence; reference detail is an editable form and success is an overlay, so it is not a direct counterpart to this read-only/linked-detail state. Search/edit counterparts are explicitly paired above."
+      "reason": "Outside the six planned pairs: no same-state reference capture is included for this specific candidate state. Retained as behavior evidence. This is a capture-coverage limit, not proof that LibreBooking lacks the feature; read-only detail, additional mobile search/results and reload variants are not all measured."
     },
     {
       "name": "09-previous-replaced",
@@ -155,7 +155,7 @@
     },
     {
       "name": "13-mobile",
-      "reason": "Not scored in this comparison: retained as behavior evidence; reference detail is an editable form and success is an overlay, so it is not a direct counterpart to this read-only/linked-detail state. Search/edit counterparts are explicitly paired above."
+      "reason": "Outside the six planned pairs: no same-state reference capture is included for this specific candidate state. Retained as behavior evidence. This is a capture-coverage limit, not proof that LibreBooking lacks the feature; read-only detail, additional mobile search/results and reload variants are not all measured."
     },
     {
       "name": "14-mobile-room-unavailable",
@@ -167,7 +167,7 @@
     },
     {
       "name": "16-mobile-booking-reloaded",
-      "reason": "Not scored in this comparison: retained as behavior evidence; reference detail is an editable form and success is an overlay, so it is not a direct counterpart to this read-only/linked-detail state. Search/edit counterparts are explicitly paired above."
+      "reason": "Outside the six planned pairs: no same-state reference capture is included for this specific candidate state. Retained as behavior evidence. This is a capture-coverage limit, not proof that LibreBooking lacks the feature; read-only detail, additional mobile search/results and reload variants are not all measured."
     }
   ],
   "tool_sha256": {

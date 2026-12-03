@@ -30,7 +30,7 @@ for s in c['sequences']:
  name=s['name']
  if any(x in name for x in ['hold-review','mobile-hold','expired','stale','disrupted','unavailable','replaced','superseded','previous','notices']): reason='N/A: no equivalent hold, fault, atomic replacement, linked history or notice state established in the ordinary-user reference workflow.'
  elif 'cancelled' in name: reason='N/A: SpaceBook retains a cancelled record; LibreBooking deletes it and removes it from the list.'
- else: reason='Not scored in this comparison: retained as behavior evidence; reference detail is an editable form and success is an overlay, so it is not a direct counterpart to this read-only/linked-detail state. Search/edit counterparts are explicitly paired above.'
+ else: reason='Outside the six planned pairs: no same-state reference capture is included for this specific candidate state. Retained as behavior evidence. This is a capture-coverage limit, not proof that LibreBooking lacks the feature; read-only detail, additional mobile search/results and reload variants are not all measured.'
  coverage['unpaired'].append({'name':name,'reason':reason})
 (out/'coverage.json').write_text(json.dumps(coverage,indent=2)+'\n')
 print(json.dumps({g:json.loads((out/g/'result.json').read_text()) for g in ['desktop','mobile']},indent=2))
