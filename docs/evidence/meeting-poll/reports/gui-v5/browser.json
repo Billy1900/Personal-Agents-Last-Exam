@@ -1,6 +1,6 @@
 {
   "kind": "meeting-poll-browser",
-  "app_sha256": "37e3a654ff410d822028fdbe5288296431565ae7eaaf62a28d43e2a20dcd3cca",
+  "app_sha256": "e1fe13bd8e41dbb8af8de8b7185cc0ff1de3d4f131adb14843fd6aea9a25f0f9",
   "node": "v22.16.0",
   "runtime": "1.6.0",
   "checks": [
@@ -30,6 +30,10 @@
     },
     {
       "name": "Keyboard selection adds the second candidate",
+      "status": "passed"
+    },
+    {
+      "name": "Calendar selection retains keyboard focus after rerender",
       "status": "passed"
     },
     {
@@ -624,7 +628,7 @@
             "epoch": 1,
             "revision": 0
           },
-          "request_id": "5ebea843-47e1-4372-a10b-0923d9c08a54"
+          "request_id": "87bcbb8c-0c2a-47c2-a98c-6fa66bb4aa09"
         }
       },
       "result": {
@@ -1296,7 +1300,7 @@
             "epoch": 1,
             "revision": 1
           },
-          "request_id": "8e0622c6-389a-4885-a9f8-1f3a2b5c5099"
+          "request_id": "d3672def-63ae-46d0-a559-ed1791d73572"
         }
       },
       "result": {
@@ -2221,7 +2225,7 @@
             "epoch": 1,
             "revision": 2
           },
-          "request_id": "384aaf4d-8271-4fc5-883f-f16fb35b9684"
+          "request_id": "7cb8bea9-e789-4a83-93dd-8577ed04f38e"
         }
       },
       "result": {
@@ -2827,7 +2831,7 @@
             "epoch": 1,
             "revision": 3
           },
-          "request_id": "b3d84c91-b6db-4885-99f3-45aa75f50e1b"
+          "request_id": "b22bbe07-658d-4c06-99f3-10a6cc0cd8b5"
         }
       },
       "result": {
@@ -3507,7 +3511,7 @@
             "epoch": 1,
             "revision": 4
           },
-          "request_id": "f2d82f8f-016d-4449-a161-2b7f5914edd1"
+          "request_id": "1c15067c-9719-428b-95c5-7a7a74e644c6"
         }
       },
       "result": {
@@ -4251,7 +4255,7 @@
             "epoch": 1,
             "revision": 5
           },
-          "request_id": "29ef5ba9-893c-4ef4-a768-5df4a9e127c9"
+          "request_id": "f41f0e7e-cfbb-45e9-8ea0-264d90deb24b"
         }
       },
       "result": {
@@ -5067,7 +5071,7 @@
             "epoch": 1,
             "revision": 6
           },
-          "request_id": "9360554a-c911-459d-a664-f647f948b088"
+          "request_id": "ce9b400b-36e3-4e8f-bf45-0b8d5fa1f722"
         }
       },
       "result": {
@@ -5941,7 +5945,7 @@
             "epoch": 1,
             "revision": 7
           },
-          "request_id": "75f82002-fb68-419b-acba-f0d84b184da7"
+          "request_id": "0726365f-1725-487e-a8d5-3b8af4262920"
         }
       },
       "result": {
@@ -6865,7 +6869,7 @@
             "epoch": 1,
             "revision": 8
           },
-          "request_id": "2a3c862f-3563-4e76-9158-8148a39771df"
+          "request_id": "6b08be84-fcf1-43a3-b749-dab9e99a4a43"
         }
       },
       "result": {
@@ -7831,7 +7835,7 @@
             "epoch": 1,
             "revision": 9
           },
-          "request_id": "4d8f9b05-827e-4bcb-97e7-c8326b06a554"
+          "request_id": "d8ffd825-b542-4c73-a9b6-21d153e0c156"
         }
       },
       "result": {
@@ -8460,7 +8464,7 @@
             "epoch": 1,
             "revision": 10
           },
-          "request_id": "b474f448-e915-4fe9-a94f-324af2927139"
+          "request_id": "d0aed029-11c8-4266-abac-42d6a5b7d57a"
         }
       },
       "result": {
@@ -11408,7 +11412,7 @@
             "epoch": 1,
             "revision": 11
           },
-          "request_id": "73b552f3-89c6-4fdd-ae8a-cc605e6ff977"
+          "request_id": "89951993-04bf-445d-8f5e-d7ffa49f412e"
         }
       },
       "result": {
@@ -12552,7 +12556,7 @@
             "epoch": 1,
             "revision": 12
           },
-          "request_id": "5f04bfbc-e843-4ba7-9526-3e80b44f9b99"
+          "request_id": "ebed12ce-4ac3-418e-9c51-e6d2ff35e449"
         }
       },
       "result": {
@@ -13256,7 +13260,7 @@
             "epoch": 1,
             "revision": 13
           },
-          "request_id": "6d662249-ed2b-4b99-8fe1-886bab22b8c7"
+          "request_id": "e47ee402-59f6-41b8-b3f5-a084b859ae17"
         }
       },
       "result": {
@@ -14542,7 +14546,7 @@
             "epoch": 1,
             "revision": 14
           },
-          "request_id": "aad22153-5a83-4b70-9434-a6c237e9be32"
+          "request_id": "ed8b7a62-e331-418e-a712-b3bf94b5d447"
         }
       },
       "result": {
@@ -16346,7 +16350,7 @@
             "epoch": 1,
             "revision": 16
           },
-          "request_id": "c53cd34a-6cf2-4a4c-bc1e-d5682953682f"
+          "request_id": "d429ecb2-0d59-44a6-8a57-3aec6e9262d9"
         }
       },
       "result": {
@@ -17765,7 +17769,7 @@
             "epoch": 1,
             "revision": 17
           },
-          "request_id": "c7015354-b7a6-44a9-9824-1d26d2ff5fdb"
+          "request_id": "9ad2c7d1-cca3-4c79-914b-134460c35a47"
         }
       },
       "result": {
@@ -32033,7 +32037,7 @@
     }
   ],
   "passed": true,
-  "captured_at": "2026-12-03T02:52:29.297Z",
+  "captured_at": "2026-12-03T02:56:03.588Z",
   "browser": "141.0.7390.37",
   "sequence": [
     {
@@ -43382,10 +43386,10 @@
         "app_id": "meeting-poll",
         "event_id": "browser-independent-response",
         "cloud_event": null,
-        "received_at": "2026-12-03T02:52:39.588Z",
+        "received_at": "2026-12-03T02:56:13.795Z",
         "virtual_received_at": "2026-11-18T17:00:00Z",
         "applied_at": "2026-11-18T17:30:00Z",
-        "processed_at": "2026-12-03T02:52:39.590Z"
+        "processed_at": "2026-12-03T02:56:13.797Z"
       },
       "app_id": "meeting-poll",
       "version": {

@@ -1,10 +1,10 @@
 # Meeting Poll GUI revision: calendar creation, roles and mobile confirmation
 
-Tested source: `b7b85643e1b74e1df5773c21e2c4d535d97289a3`; App SHA-256: `37e3a654ff410d822028fdbe5288296431565ae7eaaf62a28d43e2a20dcd3cca`. Evidence-only commits preserve
+Tested source: `e265ad81be418faf296ef3c36b33ff6fe4366f24`; App SHA-256: `e1fe13bd8e41dbb8af8de8b7185cc0ff1de3d4f131adb14843fd6aea9a25f0f9`. Evidence-only commits preserve
 these App bytes. Public Host 1.6.0 / Core API 1.2.0, Node 22.16.0,
 Chromium 141.0.7390.37, synthetic run `browser`, account `poll-maya` / `person-maya`.
-Captured at 2026-12-03T02:52:29.297Z. [Raw browser evidence](reports/gui-v5/browser.json)
-contains **55 passed checks**, **14 post-action reloads**,
+Captured at 2026-12-03T02:56:03.588Z. [Raw browser evidence](reports/gui-v5/browser.json)
+contains **56 passed checks**, **14 post-action reloads**,
 HTTP business calls, versions, snapshots and matching independent Agent MCP readback.
 
 ## Reviewer request mapping
@@ -162,10 +162,12 @@ model trials remain historical. Human GUI/reference review, the N/A reference st
 
 ## Calendar revision validation
 
-The final source is `b7b85643e1b74e1df5773c21e2c4d535d97289a3`; the package includes the completed layout reports
+The final source is `e265ad81be418faf296ef3c36b33ff6fe4366f24`; the package includes the completed layout reports
 before its digest is computed. Reports above bind to this same package. The
 approved proposal, business contracts and 192-poll evaluation corpus are unchanged.
 The LifePack `pale-apps` source lock was refreshed using the official hashing function;
 [all 39 LifePack tests passed](reports/gui-v5/lifepack-tests.log). No workflow/runtime
 changes differ from upstream. Original-account/private-link N/A coverage is deliberately
 unchanged in this revision and remains for later work and reviewer consideration.
+
+The calendar also preserves the focused time cell after selection/redraw, so keyboard users can continue navigating without restarting at the page header. This behavior has a dedicated browser assertion; the initial-state layout is unchanged.

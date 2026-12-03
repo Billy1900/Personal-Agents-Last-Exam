@@ -1,6 +1,6 @@
 # Meeting Poll implementation delivery
 
-Implements the scope approved at `452314ca5bc7e73132496362cf7c2ab19b540e11` in PR #179. The approved proposal file is unchanged. Public runtime 1.6.0 / Core API 1.2.0 / contribution contract 0.4.0; independent base is `4d815e7c733d100a6783b1d59048c7eb0e450af6`. The current App package digest is `37e3a654ff410d822028fdbe5288296431565ae7eaaf62a28d43e2a20dcd3cca`; tested source is `b7b85643e1b74e1df5773c21e2c4d535d97289a3`. [GUI follow-up](GUI.md) supplies live same-role creation comparisons, explicit N/A states, desktop/mobile workflows, 14 post-operation reload and Agent readback checks and fresh browser/MCP/public-runtime evidence. Reports under `reports/gui-v5/` bind to the current digest. Evidence-only commits retain identical App bytes.
+Implements the scope approved at `452314ca5bc7e73132496362cf7c2ab19b540e11` in PR #179. The approved proposal file is unchanged. Public runtime 1.6.0 / Core API 1.2.0 / contribution contract 0.4.0; independent base is `4d815e7c733d100a6783b1d59048c7eb0e450af6`. The current App package digest is `e1fe13bd8e41dbb8af8de8b7185cc0ff1de3d4f131adb14843fd6aea9a25f0f9`; tested source is `e265ad81be418faf296ef3c36b33ff6fe4366f24`. [GUI follow-up](GUI.md) supplies live same-role creation comparisons, explicit N/A states, desktop/mobile workflows, 14 post-operation reload and Agent readback checks and fresh browser/MCP/public-runtime evidence. Reports under `reports/gui-v5/` bind to the current digest. Evidence-only commits retain identical App bytes.
 
 [Data-realism revision](REALISM.md) documents the unchanged 192-poll corpus. Its earlier reports remain in `reports/realism-v2/`; current loading/query/reset checks have been rerun under `reports/gui-v5/`. Original v1 reports remain bound to `246dee841b668fad1b2144e5ab0cf098ddc26811` and digest `177b0df3300446bed7637ba156715f675585e541301d6155e0f4efe6ce2d5a9a`. The model trials are historical evidence, not a fresh run of this GUI revision.
 
@@ -33,7 +33,7 @@ For independent compatibility, extract/check out the base revision separately an
 | Public runtime, Node 18 | 38/38 passed | [Report](reports/gui-v5/node18.json) |
 | Untouched pinned base validator | 38/38 passed | [Report](reports/gui-v5/base-validator.json) |
 | Current App-specific real MCP | 32/32 passed | [Report](reports/gui-v5/integration.json) |
-| Current real Chromium GUI | 55/55 passed, plus 14 post-action reload/readback comparisons | [Ordered demonstration and reference comparison](GUI.md), [raw state/assertions](reports/gui-v5/browser.json) |
+| Current real Chromium GUI | 56/56 passed, plus 14 post-action reload/readback comparisons | [Ordered demonstration and reference comparison](GUI.md), [raw state/assertions](reports/gui-v5/browser.json) |
 | Full-window evaluation data | 24/24 partitions loaded, queried and reset | [Report](reports/gui-v5/evaluation-load.json), [dataset](../../../apps/meeting-poll/evaluation/README.md) |
 | Positive/no-op/wrong/partial controls | Passed | [Log](reports/reference-controls.log) |
 | Original v1 frozen model smoke | 4/4 passed at `246dee8` | [Batch](reports/model/agent-smoke.json), traces [0](reports/model/smoke-0.json), [1](reports/model/smoke-1.json), [2](reports/model/smoke-2.json), [3](reports/model/smoke-3.json) |
@@ -52,7 +52,7 @@ No cross-App delivery, remote authentication, real calendar/email, media or recu
 
 ## Calendar revision validation
 
-The final source is `b7b85643e1b74e1df5773c21e2c4d535d97289a3`; the package includes the completed layout reports
+The final source is `e265ad81be418faf296ef3c36b33ff6fe4366f24`; the package includes the completed layout reports
 before its digest is computed. Reports above bind to this same package. The
 approved proposal, business contracts and 192-poll evaluation corpus are unchanged.
 The LifePack `pale-apps` source lock was refreshed using the official hashing function;
