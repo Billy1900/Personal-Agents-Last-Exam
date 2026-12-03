@@ -103,7 +103,9 @@ const app = path.resolve(__dirname, ".."),
           result,
         });
       }
-      const facts = factsScript ? await page.evaluate("(" + factsScript + ")()") : null;
+      const facts = factsScript
+        ? await page.evaluate("(" + factsScript + ")()")
+        : null;
       sequences.push({
         ...(facts ? { layout_facts: facts } : {}),
         route: new URL(page.url()).hash,
@@ -238,6 +240,10 @@ const app = path.resolve(__dirname, ".."),
     await shot("05-route-reloaded");
     // Form captures an observed version; concurrent MCP update must not be overwritten.
     await click("Change booking");
+    await shot("05-edit-form");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await shot("05-mobile-edit-form");
+    await page.setViewportSize(report.viewport);
     let s = await infra.call("env.snapshot");
     await infra.call("env.apply_event", {
       expected_version: s.version,
@@ -335,6 +341,7 @@ const app = path.resolve(__dirname, ".."),
       (await page.locator(".detail").innerText()).includes("Willow"),
     );
     await click("Cancel booking");
+    await shot("09-cancel-confirmation");
     await submit("Cancel booking");
     check(
       "Browser cancellation releases reservation",
