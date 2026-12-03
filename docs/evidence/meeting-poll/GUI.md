@@ -148,3 +148,18 @@ checks to the same package digest. The approved proposal and all 192 evaluation
 polls are unchanged; all 24 partitions were loaded and queried again. Historical
 model trials remain historical. Human GUI/reference review, the desktop layout
 difference and final commit-bound acceptance are still pending.
+
+## Upstream integration follow-up
+
+Synchronized upstream `4d815e7c733d100a6783b1d59048c7eb0e450af6` after CI exposed
+LifePack's whole-`apps/` source lock. Adding Meeting Poll changes that directory
+hash even though the offer-start-date task does not use it. Refreshed only the
+`pale-apps` dependency revision/source/hash with the official `sourceHash` function;
+no integrity checks were weakened and no workflow/runtime edits differ from upstream.
+
+At `5c876226b34ae23608c33294775e397b1dbe91a5`, the unchanged App package passed another
+41 browser checks, 32 MCP checks and 38 public checks on both Node 18 and 22.
+LifePack's 39 tests and all seven scripted expected outcomes passed.
+[Compatibility report](reports/gui-v4/upstream-compatibility.json) retains the checks.
+Existing screenshots and layout facts remain valid because the App bytes are identical.
+The original untouched `25d5597` validator report also remains available.

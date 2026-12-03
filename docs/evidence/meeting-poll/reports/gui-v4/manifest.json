@@ -67,9 +67,11 @@
     "participant-saved-mobile.png": "b5e3959f6460c4057bce4634320744e2b5ba20fcac0b45dcac7795d50c43f22f",
     "participant-saved.png": "befb00dafd080b627619a1b0fa4a35e6e93d966c042e7cb216ea75b2406ebbca",
     "selected-time-12.png": "6f01bea02ef48198071d3a6b85cdf44945575fd24e72d0ce1bc0872f52dd2a48",
-    "selected-time.png": "bd4c51f15b4984cb5199f0302f5e6398a016c3cb9187086c35fc44d6e5f9d911"
+    "selected-time.png": "bd4c51f15b4984cb5199f0302f5e6398a016c3cb9187086c35fc44d6e5f9d911",
+    "upstream-compatibility.json": "ff925431c19759339fe840101d1d112f2d433ac6e6ed959eb0ac40ba285400e4"
   },
   "layout_tool_revision": "ceac187caad5668223c80d529b6cb5cca6a16b8a",
   "business_controls": "Reference, no-op, wrong-slot and partial-outcome controls passed.",
-  "dataset": "Unchanged: 24 partitions, 192 polls, 545 unique UTC dates; generator --check passed."
+  "dataset": "Unchanged: 24 partitions, 192 polls, 545 unique UTC dates; generator --check passed.",
+  "upstream_compatibility_source": "5c876226b34ae23608c33294775e397b1dbe91a5"
 }
