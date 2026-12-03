@@ -13,18 +13,14 @@
     },
     "columns": {
       "n": 1,
-      "w": 537
+      "w": 881
     },
     "content": {
       "x": 253,
-      "w": 537
+      "w": 881
     },
     "cards": null,
-    "rows": {
-      "w": 934,
-      "h": 72,
-      "cells": 1
-    },
+    "rows": null,
     "pictures": 0,
     "type": {
       "body_px": 15,

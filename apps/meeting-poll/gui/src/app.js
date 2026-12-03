@@ -17,6 +17,10 @@ body:has(dialog.create-flow[open]) #app{display:none}dialog.create-flow{inset:0;
 @media(max-width:1050px){.app-shell{grid-template-columns:180px minmax(0,1fr)}.workspace{grid-template-columns:220px minmax(0,1fr)}.detail article{padding:24px}.brand{gap:8px;padding:0}.brand h1{font-size:18px}}
 @media(max-width:760px){.app-shell,.workspace{display:block}.sidebar{display:grid;grid-template-columns:1fr auto;gap:12px;padding:16px}.sidebar>.actions button.primary{padding:10px 16px}.sidebar nav{grid-column:1/-1;display:flex;flex-wrap:wrap;overflow:visible;gap:4px}.sidebar nav button{font-size:12px;min-height:40px;padding:8px}.sidebar>.field{grid-column:1/-1}.sidebar>.field select{padding:8px 12px}.toolbar{height:64px;padding:10px 16px}#status{padding:8px 16px;font-size:12px}.detail article{padding:20px 16px}.detail h2{font-size:26px}.detail .actions{gap:8px}.detail .actions button{flex:1 1 140px}.confirmed-meeting{padding:16px}.confirmed-meeting h3{font-size:18px}.collection-head{padding:16px}#records{max-height:none}.back-button{display:block;margin-bottom:12px}#app[data-view=detail] .sidebar{display:none}#app[data-view=detail] #status{min-height:0;padding:6px 16px}#app[data-view=detail] .confirmed-meeting{margin:0 0 20px}#app:not([data-view=detail]) .detail{display:none}#app[data-view=detail] .collection{display:none}#app[data-view=detail] .toolbar{display:none}.availability{overflow:visible;border:0}table,tbody{display:block}thead{display:none}tbody tr{display:block;border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow:hidden}tbody th{display:block;padding:14px;background:#f4f7f6}tbody td{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px}tbody td:before{content:attr(data-person);font-weight:500}.selected-slot th{background:#e2f0e8}.slot-editor{grid-template-columns:1fr}.slot-editor .field:first-of-type{grid-column:auto}dialog{padding:20px;width:calc(100% - 24px);max-height:92dvh}.form-actions{bottom:-20px}input,select,textarea{font-size:16px}
 }
+
+.participant-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.participant-picker .check-field{padding:10px;border:1px solid var(--line);border-radius:8px}.agenda-editor{display:grid;gap:7px}.agenda-editor>span{font-size:14px;font-weight:600}.agenda-tools{display:flex;gap:8px;padding:6px;background:#f5f7f9;border:1px solid var(--line);border-bottom:0}.agenda-tools button{min-height:32px;padding:4px 12px;font-size:13px}.agenda-editor textarea{min-height:120px;border-top-left-radius:0;border-top-right-radius:0}.agenda-editor small{color:var(--muted)}
+.create-flow>header button{font-size:14px;font-weight:500}.week-picker{margin-top:24px;min-width:0}.week-picker>h3{font-size:24px;margin-bottom:12px}.calendar-controls{display:flex;align-items:end;gap:16px;flex-wrap:wrap;margin:18px 0}.calendar-controls .field{flex:1;min-width:140px}.week-navigation{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 12px}.week-navigation strong{font-size:18px}.week-navigation .actions{display:flex;gap:8px}.calendar-scroll{min-width:0;max-width:100%;height:420px;overflow:auto;border:1px solid var(--line);border-radius:8px}.week-grid{display:grid;grid-template-columns:64px repeat(7,minmax(64px,1fr));min-width:540px;position:relative}.week-grid .day-heading{position:sticky;top:0;z-index:1;background:#f4f7f6;text-align:center;padding:12px 4px;border-bottom:1px solid var(--line);font-size:13px}.week-grid .day-heading span{display:block;font-size:18px;margin-top:4px}.time-heading{padding:9px 6px;text-align:right;font-size:12px;color:var(--muted)}.week-grid button{min-height:34px;height:34px;border:0;border-bottom:1px solid #e8ecef;border-left:1px solid #e8ecef;border-radius:0;padding:2px;font-size:11px;background:white;color:var(--accent)}.week-grid button:hover{background:#edf6f3}.week-grid button[aria-pressed=true]{background:#235d57;color:white}.week-grid button:focus-visible{outline:2px solid #154943;outline-offset:-3px}.selection-list{padding:0;list-style:none}.selection-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0}.selection-list button{font-size:13px}.picker-message{min-height:24px;color:#a3332c;margin-top:8px}.manual-time{margin:20px 0}.manual-time summary{cursor:pointer;color:var(--accent);padding:12px 0}.create-flow>form{padding-bottom:96px}.create-flow .form-actions{position:fixed;left:0;right:0;bottom:0;margin:0;padding:14px max(24px,calc((100vw - 956px)/2));z-index:3}.calendar-help{color:var(--muted);line-height:1.6}
+@media(max-width:760px){.calendar-controls{gap:10px}.week-navigation{flex-wrap:wrap}.calendar-scroll{height:360px}.week-navigation strong{font-size:16px}.create-flow .form-actions{padding:12px 16px}.selection-list li{align-items:start}.calendar-help{font-size:13px}}
 `);document.adoptedStyleSheets=[...document.adoptedStyleSheets,styles];
 
 // App-owned business GUI. Only the public fixed-account Agent bridge is used.
@@ -86,26 +90,65 @@ function slotEditor(index,initial){
  const row=el('fieldset',{class:'slot-editor'},el('legend',{},'Candidate time '+(index+1)),label('Local start',start),label('Minutes',duration),label('Timezone',tz),label('Repeated clock time',occurrence));
  return {row,read:()=>{const iso=utc(start.value,tz.value,occurrence.value),minutes=Number(duration.value);if(!Number.isFinite(minutes)||minutes<15||minutes>120)throw Error('Duration must be 15–120 minutes.');return {start:iso,end:new Date(Date.parse(iso)+minutes*60000).toISOString(),timezone:tz.value};}};
 }
+// Calendar choices are local form input until Create draft commits through Core.
+function weekPicker(){
+ const instants=new Map(),chosen=[],root=el('section',{class:'week-picker','aria-label':'Candidate times'}),grid=el('div',{class:'week-grid'}),summary=el('ul',{class:'selection-list'}),message=el('p',{class:'picker-message',role:'status'});
+ const duration=select('calendar-duration',[15,30,60,90,120].map(n=>({value:String(n),label:n+' minutes'})),'30'),tz=select('calendar-timezone',zones,zone);
+ const dayISO=d=>d.toISOString().slice(0,10),anchor=new Date(localParts(context.virtual_now,zone).slice(0,10)+'T12:00:00Z');anchor.setUTCDate(anchor.getUTCDate()+5);anchor.setUTCDate(anchor.getUTCDate()-(anchor.getUTCDay()+6)%7);
+ const weekTitle=el('strong',{'aria-live':'polite'}),selectedCount=el('p',{'aria-live':'polite'});
+ const format=s=>new Intl.DateTimeFormat('en-GB',{timeZone:tz.value,dateStyle:'medium',timeStyle:'short'}).format(new Date(s));
+ function draw(){
+  const days=Array.from({length:7},(_,i)=>{const d=new Date(anchor);d.setUTCDate(d.getUTCDate()+i);return d;});
+  weekTitle.textContent=days.map(d=>new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}).format(d)).filter((_,i)=>i===0||i===6).join(' – ');
+  grid.replaceChildren(el('div',{class:'day-heading'},'Time'),...days.map(d=>el('div',{class:'day-heading'},new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'short'}).format(d),el('span',{},String(d.getUTCDate())))));
+  for(let half=16;half<40;half++){
+   const clock=String(Math.floor(half/2)).padStart(2,'0')+':'+(half%2?'30':'00');grid.append(el('div',{class:'time-heading'},clock));
+   for(const day of days){const local=dayISO(day)+'T'+clock;const key=tz.value+'|'+local;let instant=instants.get(key);if(instant===undefined){try{instant=utc(local,tz.value);}catch{instant=null;}instants.set(key,instant);}
+    const selected=chosen.some(s=>s.start===instant),label=dayISO(day)+' '+clock+' '+tz.value;
+    grid.append(button(selected?'Selected':'',()=>{message.textContent='';const index=chosen.findIndex(s=>s.start===instant);if(index>=0)chosen.splice(index,1);else addTime(local,Number(duration.value),tz.value);draw();},{'aria-label':label,'aria-pressed':selected,'data-calendar-time':local,disabled:!instant}));
+   }
+  }
+  selectedCount.textContent=chosen.length+' of 10 candidate times selected';
+  summary.replaceChildren(...chosen.map((s,i)=>el('li',{},el('span',{},format(s.start)+' – '+new Intl.DateTimeFormat('en-GB',{timeZone:tz.value,timeStyle:'short'}).format(new Date(s.end))+' · '+tz.value),button('Remove',()=>{chosen.splice(i,1);message.textContent='';draw();},{'aria-label':'Remove '+format(s.start)}))));
+ }
+ function addTime(local,minutes,timeZone,occurrence='auto'){
+  if(chosen.length>=10){message.textContent='You can choose up to 10 candidate times.';return;}
+  const start=utc(local,timeZone,occurrence),end=new Date(Date.parse(start)+minutes*60000).toISOString();
+  if(chosen.some(s=>s.start===start)){message.textContent='That start time is already selected.';return;}
+  chosen.push({start,end,timezone:timeZone});
+ }
+ const manual=slotEditor(0),manualBox=el('details',{class:'manual-time'},el('summary',{},'Enter an exact time or another timezone'),manual.row,button('Add this time',()=>{try{const s=manual.read();message.textContent='';if(chosen.length>=10)throw Error('You can choose up to 10 candidate times.');if(chosen.some(x=>x.start===s.start))throw Error('That start time is already selected.');chosen.push(s);draw();}catch(e){message.textContent=e.message;}}));
+ const shift=n=>{anchor.setUTCDate(anchor.getUTCDate()+n*7);draw();};
+ root.append(el('h3',{},'Add your times'),el('p',{class:'calendar-help'},'Select times in the week below. Click a selected time again to remove it. Duration applies to new choices; your selected times stay fixed when you change the display timezone.'),el('div',{class:'calendar-controls'},label('Duration',duration),label('Calendar timezone',tz)),el('div',{class:'week-navigation'},weekTitle,el('div',{class:'actions'},button('Previous week',()=>shift(-1)),button('Next week',()=>shift(1)))),el('div',{class:'calendar-scroll',tabindex:'0','aria-label':'Weekly time choices'},grid),message,selectedCount,summary,manualBox);
+ grid.addEventListener('keydown',e=>{const delta={ArrowRight:1,ArrowLeft:-1,ArrowDown:7,ArrowUp:-7}[e.key];if(!delta||e.target.tagName!=='BUTTON')return;const buttons=Array.from(grid.querySelectorAll('button')),next=buttons[buttons.indexOf(e.target)+delta];if(next){e.preventDefault();next.focus();}});
+ tz.addEventListener('change',draw);draw();return {root,read:()=>{if(chosen.length<2)throw Error('Choose at least two candidate times.');return structuredClone(chosen);}};
+}
+function agendaEditor(description){
+ const count=el('small',{'aria-live':'polite'}),update=()=>{count.textContent=description.value.length+' characters';};
+ const insert=text=>{const start=description.selectionStart,end=description.selectionEnd;description.setRangeText(text,start,end,'end');description.dispatchEvent(new Event('input'));description.focus();};
+ const box=el('section',{class:'agenda-editor','aria-label':'Meeting agenda'},el('span',{},'Agenda and requirements'),el('div',{class:'agenda-tools'},button('Add bullet',()=>insert((description.selectionStart&&description.value[description.selectionStart-1]!=='\n'?'\n':'')+'• ')),button('Clear agenda',()=>{description.value='';update();description.focus();})),description,count);
+ description.setAttribute('aria-label','Agenda and requirements');description.addEventListener('input',update);update();return box;
+}
 function editor(edit=false){
  if(!edit)route('/new');
  const p=edit?selected:null,title=input('title',p?.title||''),description=el('textarea',{'data-field':'description'},p?.description||''),location=input('location',p?.location||''),deadline=input('deadline',localParts(p?.deadline||new Date(Date.parse(context.virtual_now)+2*86400000).toISOString(),zone),'datetime-local'),deadlineOccurrence=select('deadline-occurrence',[{value:'auto',label:'Automatic'},{value:'first',label:'First occurrence'},{value:'second',label:'Second occurrence'}],'auto');
- const body=el('div',{class:'fields'},el('section',{class:'fields','aria-label':'Meeting details'},label('Meeting title',title),label('Agenda and requirements',description),label('Location',location)));
+ const body=el('div',{class:'fields'},el('section',{class:'fields','aria-label':'Meeting details'},label('Meeting title',title),agendaEditor(description),label('Location',location)));
  const timing=el('fieldset',{class:'fields'},el('legend',{},'Reply deadline'),label('Reply by ('+zone+')',deadline),label('If the deadline clock time repeats',deadlineOccurrence));
  const members=[];let participants=null;
  if(!p||p.status==='draft'){
-  const fieldset=el('fieldset',{},el('legend',{},'Participants (2–12)'));
+  const fieldset=el('fieldset',{class:'participant-picker'},el('legend',{},'Participants (2–12)'));
   for(const person of context.people){const box=input('participant-'+person.person_id,'','checkbox');box.checked=p?p.participant_ids.includes(person.person_id):person.person_id===context.owner_person_id;members.push([person.person_id,box]);fieldset.append(label(person.name,box));}participants=fieldset;
  }
  const remove=[];
  if(p){const existing=el('fieldset',{},el('legend',{},'Existing candidate times'));for(const s of p.slots.filter(s=>s.active)){const checkbox=input('remove-'+s.id,'','checkbox');remove.push([s.id,checkbox]);existing.append(label('Remove '+period(s),checkbox));}body.append(existing);}
- const editors=[],holder=el('div',{});function add(){if(editors.length>=10)return;const s=slotEditor(editors.length);editors.push(s);holder.append(s.row);}if(!p){add();add();}
- body.append(el('section',{'aria-label':'Candidate times'},el('h3',{},'Add your times'),holder,button('Add candidate time',add)),timing);if(participants)body.append(participants);
+ const calendar=p?null:weekPicker();const editors=[],holder=el('div',{});function add(){if(editors.length>=10)return;const s=slotEditor(editors.length);editors.push(s);holder.append(s.row);}
+ body.append(calendar?calendar.root:el('section',{'aria-label':'Candidate times'},el('h3',{},'Add your times'),holder,button('Add candidate time',add)),timing);if(participants)body.append(participants);
  modal(edit?'Edit poll':'New poll',body,edit?'edit':'create',()=>{
   if(!title.value.trim())throw Error('Enter a meeting title.');
   const fields={title:title.value,description:description.value,location:location.value,deadline:utc(deadline.value,zone,deadlineOccurrence.value)};
   if(members.length){fields.participant_ids=members.filter(([,box])=>box.checked).map(([id])=>id);if(fields.participant_ids.length<2||fields.participant_ids.length>12)throw Error('Choose 2–12 participants.');}
   if(p)return {id:p.id,patch:{...fields,add_slots:editors.map(x=>x.read()),remove_slot_ids:remove.filter(([,box])=>box.checked).map(([id])=>id)}};
-  return {...fields,slots:editors.map(x=>x.read())};
+  return {...fields,slots:calendar.read()};
  },edit?'Save changes':'Create draft');
 }
 function respond(){const p=selected,last=latest(p,context.owner_person_id),fields=[];const body=el('div',{class:'fields'},el('p',{},'Choose your availability for every candidate time. “Not answered” is not agreement.'));

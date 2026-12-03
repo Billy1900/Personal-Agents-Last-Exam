@@ -69,9 +69,21 @@ Host before opening `#/new`. Business data never resides in browser storage.
 ## Intentional differences
 
 Meeting Poll omits remote login, Google conferencing, advertising and paid upgrade
-controls. It creates an app-local draft before publishing invitations. Candidate
-times use explicit timezone-aware controls rather than Doodle's week grid; the
-bounded app requires 2–12 known participants and a reply deadline, including an
-explicit choice for a repeated daylight-saving clock time. These controls remain
+controls. It creates an app-local draft before publishing invitations. Candidate times now
+use a functional week calendar with duration, timezone, previous/next week, keyboard
+selection and removal. An expandable exact-time form supports other times and
+explicit daylight-saving occurrence selection. The bounded app requires 2–12
+known participants and a reply deadline. Participants use compact paired choices
+rather than oversized full-width rows. Agenda controls insert bullets or clear text. These controls remain
 functional rather than decorative copies. Differences in content width and detected
 form rows are reported by the unmodified tool; no score substitutes for testing.
+
+## Calendar revision result
+
+Desktop **0.95 → pass**, mobile **1.00 → pass**, both at the unchanged 0.5 threshold.
+The old desktop result was 0.42. The calendar distributes time choices across the
+content area, and compact participant choices remove the oversized form-list
+structure. Desktop content width is now 881 px versus the reference's 964 px;
+top bars are 88 versus 89 px. These are structural scores, not pixel identity or
+coverage of the N/A states. The latest screenshots, facts and HTML replace the
+previous creation measurements; earlier artifacts remain in Git history.
