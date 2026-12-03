@@ -98,6 +98,7 @@ function weekPicker(){
  const weekTitle=el('strong',{'aria-live':'polite'}),selectedCount=el('p',{'aria-live':'polite'});
  const format=s=>new Intl.DateTimeFormat('en-GB',{timeZone:tz.value,dateStyle:'medium',timeStyle:'short'}).format(new Date(s));
  function draw(){
+  const focusedTime=document.activeElement?.getAttribute('data-calendar-time');
   const days=Array.from({length:7},(_,i)=>{const d=new Date(anchor);d.setUTCDate(d.getUTCDate()+i);return d;});
   weekTitle.textContent=days.map(d=>new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}).format(d)).filter((_,i)=>i===0||i===6).join(' – ');
   grid.replaceChildren(el('div',{class:'day-heading'},'Time'),...days.map(d=>el('div',{class:'day-heading'},new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',weekday:'short'}).format(d),el('span',{},String(d.getUTCDate())))));
@@ -108,6 +109,7 @@ function weekPicker(){
     grid.append(button(selected?'Selected':'',()=>{message.textContent='';const index=chosen.findIndex(s=>s.start===instant);if(index>=0)chosen.splice(index,1);else addTime(local,Number(duration.value),tz.value);draw();},{'aria-label':label,'aria-pressed':selected,'data-calendar-time':local,disabled:!instant}));
    }
   }
+  if(focusedTime)Array.from(grid.querySelectorAll('button')).find(b=>b.dataset.calendarTime===focusedTime)?.focus({preventScroll:true});
   selectedCount.textContent=chosen.length+' of 10 candidate times selected';
   summary.replaceChildren(...chosen.map((s,i)=>el('li',{},el('span',{},format(s.start)+' – '+new Intl.DateTimeFormat('en-GB',{timeZone:tz.value,timeStyle:'short'}).format(new Date(s.end))+' · '+tz.value),button('Remove',()=>{chosen.splice(i,1);message.textContent='';draw();},{'aria-label':'Remove '+format(s.start)}))));
  }
