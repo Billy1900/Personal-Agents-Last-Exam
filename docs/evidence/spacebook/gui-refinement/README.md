@@ -56,3 +56,7 @@ Ordered candidate sequence and saved-state evidence: search → room detail → 
 Reference replay initially failed on network-idle waiting, then on submitting before asynchronous initialization. [Network wait](failed-captures/network-wait/workflow.json), [early submission](failed-captures/early-submit/workflow.json), and [diagnostic capture](failed-captures/diagnostic/workflow.json) are retained, not relabeled successful. The final replay waits for the calculated duration before interacting.
 
 Successful reference captured 2026-12-04T06:35:59.543Z; reported version `LibreBooking - GPLv3 - v8.0.0-3-g938ef28ed (custom)`. Five persisted workflow assertions passed.
+
+## Final package verification
+
+Package revision `74d06116e51ee840b715668da422768f9522ec96`; SHA-256 `555590c86b379ed2541f2c71ae31cff17a9fc8e83258ffc3a6ee0bcb1323e8cd`. [Final browser replay](final-candidate/browser.json): 51 checks passed; [public verifier](final-common.json): 40 checks passed; [LifePack regression](lifepack-tests.log): 39 tests passed after refreshing the source lock; [HTML image check](html-check.json): both reports and all 16 images passed. [Business/history](business-tests.log): 18 tests passed; [MCP integration](integration.json): 35 checks passed (source package before documentation packaging, hash recorded in report). Layout screenshots remain pinned to the source capture; the final replay verifies the packaged distribution.
