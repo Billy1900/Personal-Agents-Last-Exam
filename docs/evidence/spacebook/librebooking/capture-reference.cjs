@@ -78,14 +78,20 @@ const base = "https://librebooking-demo.fly.dev/Web/";
     await page.locator("button[name=SUBMIT]").click();
     await page.locator(".opening").first().waitFor();
     await shot("01-search");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await shot("01-search-mobile");
+    await page.setViewportSize({ width: 1360, height: 900 });
     report.checks.push("Availability search returns bookable rooms");
     await page.locator(".opening .dates").first().click();
-    await page.waitForLoadState("networkidle");
+    await page.locator("#reservationTitle").waitFor({ state: "visible" });
     await page.waitForTimeout(2000);
     await page
       .locator("#reservationTitle")
       .fill("SpaceBook reference comparison");
     await shot("02-create");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await shot("02-create-mobile");
+    await page.setViewportSize({ width: 1360, height: 900 });
     await page.locator("button.btnCreate").first().click();
     await page
       .getByText("Your reservation was successfully created!", { exact: true })
@@ -133,6 +139,9 @@ const base = "https://librebooking-demo.fly.dev/Web/";
     await page.locator("button").filter({ hasText: /More/ }).first().click();
     await page.locator("a.triggerDeletePrompt").first().click();
     await shot("08-cancel-confirmation");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await shot("08-cancel-confirmation-mobile");
+    await page.setViewportSize({ width: 1360, height: 900 });
     await page.locator("button.confirmDelete:visible").click();
     await page
       .getByText("Your reservation was removed", { exact: true })

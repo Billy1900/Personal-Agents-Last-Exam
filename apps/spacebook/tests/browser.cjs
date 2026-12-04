@@ -166,13 +166,27 @@ const app = path.resolve(__dirname, ".."),
       .click();
     await ready();
     await shot("01-search");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await shot("01-mobile-search");
+    await page.setViewportSize({ width: 1360, height: 900 });
     await page.locator('[data-record-id="room-cedar"]').click();
     await ready();
     await shot("02-resource");
     await click("Hold this room");
     await page.getByLabel("Meeting title").fill("Team planning");
     await page.getByLabel("Camera One", { exact: true }).check();
+    check(
+      "Summary follows selected equipment",
+      (
+        await page
+          .getByRole("region", { name: "Reservation summary" })
+          .innerText()
+      ).includes("Camera One"),
+    );
     await shot("03-hold-form");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await shot("03-mobile-hold-form");
+    await page.setViewportSize({ width: 1360, height: 900 });
     await submit("Create hold");
     let h = (await snapshot()).holds[0];
     check(
@@ -259,10 +273,7 @@ const app = path.resolve(__dirname, ".."),
       (await snapshot()).bookings[0].status === "disrupted",
     );
     await shot("06-stale");
-    await page
-      .locator("dialog")
-      .getByRole("button", { name: "Close", exact: true })
-      .click();
+    await page.locator("dialog").locator("[data-close]").click();
     await click("Refresh");
     await click("My bookings");
     await page.locator('[data-record-id="' + b.id + '"]').click();
@@ -341,7 +352,27 @@ const app = path.resolve(__dirname, ".."),
       (await page.locator(".detail").innerText()).includes("Willow"),
     );
     await click("Cancel booking");
+    const beforeKeep = JSON.stringify(await snapshot());
+    check(
+      "Cancellation identifies booked room",
+      (
+        await page
+          .getByRole("region", { name: "Reservation summary" })
+          .innerText()
+      ).includes("Willow"),
+    );
+    await page
+      .getByRole("button", { name: "Keep booking", exact: true })
+      .click();
+    check(
+      "Keep booking leaves state unchanged",
+      JSON.stringify(await snapshot()) === beforeKeep,
+    );
+    await click("Cancel booking");
     await shot("09-cancel-confirmation");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await shot("09-mobile-cancel-confirmation");
+    await page.setViewportSize({ width: 1360, height: 900 });
     await submit("Cancel booking");
     check(
       "Browser cancellation releases reservation",
@@ -435,10 +466,7 @@ const app = path.resolve(__dirname, ".."),
       .getByRole("button", { name: "Confirm booking", exact: true })
       .click();
     await page.locator('dialog [data-code="stale_version"]').waitFor();
-    await page
-      .locator("dialog")
-      .getByRole("button", { name: "Close", exact: true })
-      .click();
+    await page.locator("dialog").locator("[data-close]").click();
     await click("Refresh");
     await click("My holds");
     await page.locator('[data-record-id="' + h.id + '"]').click();

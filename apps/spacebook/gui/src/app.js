@@ -24,6 +24,16 @@ button { min-height:42px; }
 dialog h2 { margin-bottom:4px; }
 dialog .actions { justify-content:flex-end; padding:12px 0 0; background:white; border-top:1px solid var(--line); }
 dialog [role=alert]:not(:empty) { padding:12px; color:#8b2922; background:#fff0ed; border-radius:8px; }
+dialog.booking-editor { width:100vw; max-width:none; height:100dvh; max-height:none; margin:0; border:0; border-radius:0; padding:32px max(24px, calc((100vw - 1120px)/2)); box-sizing:border-box; }
+body:has(dialog.booking-editor[open]) .app-shell { display:none; }
+dialog.booking-editor form { max-width:1120px; margin:auto; }
+.booking-summary { background:var(--soft); border:1px solid #c5dfd4; border-radius:8px; padding:18px; display:grid; gap:8px; }
+.booking-summary p { margin:0; }
+.booking-fields { margin:0; border:1px solid var(--line); border-radius:8px; padding:20px; display:grid; gap:16px; min-width:0; }
+.booking-fields legend { display:block; font-weight:700; padding:0 8px; }
+.booking-times { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+dialog .actions button { min-width:140px; }
+dialog .danger { background:#a33227; color:white; border-color:#a33227; }
 .back-to-list { display:none; }
 @media(max-width:760px) {
   body[data-detail=true] .collection { display:none; }
@@ -34,7 +44,12 @@ dialog [role=alert]:not(:empty) { padding:12px; color:#8b2922; background:#fff0e
   .detail article { padding:20px; }
   .detail article > button { width:100%; }
   dialog { max-height:92dvh; padding:20px; }
-  input,select { font-size:16px; }
+  dialog.booking-editor { padding:20px 16px; }
+  .booking-times { grid-template-columns:1fr; gap:16px; }
+  .booking-fields { padding:16px; }
+  dialog .actions { flex-wrap:wrap; }
+  dialog .actions button { flex:1; min-width:120px; }
+  input,select { font-size:16px; min-width:0; max-width:100%; box-sizing:border-box; }
   #status { height:auto; min-height:30px; }
 }
 `);
@@ -675,12 +690,14 @@ async function showBooking(id) {
       detail.append(
         can("Change booking", tools.replace, () => bundleForm(b)),
         can("Cancel booking", tools.cancel, () =>
-          simpleForm(
-            "Cancel booking",
-            tools.cancel,
-            { id },
-            "Cancel this booking and release its resources?",
-          ),
+          formShell("Cancel booking", tools.cancel, () => ({ id }), [
+            bookingSummary(b),
+            el(
+              "p",
+              {},
+              "Cancel this booking and release its room and equipment? The cancelled booking and its activity history remain available.",
+            ),
+          ]),
         ),
       );
   } finally {
@@ -710,16 +727,53 @@ function showNotice(id) {
   if (bookings.some((b) => b.id === n.object_id))
     detail.append(button("View booking", () => showBooking(n.object_id)));
 }
+function bookingSummary(b) {
+  return el(
+    "section",
+    { class: "booking-summary", "aria-label": "Reservation summary" },
+    el("strong", {}, resourceName(b.room_id)),
+    el("p", {}, `${fmt(b.start_at)} – ${fmt(b.end_at)}`),
+    el("small", {}, context.office.timezone),
+    el(
+      "p",
+      {},
+      `Equipment: ${b.equipment_ids.map(resourceName).join(", ") || "None"}`,
+    ),
+  );
+}
 function formShell(title, name, argsBuilder, contents, onSuccess = () => {}) {
+  const editor = [tools.hold, tools.replace].includes(name);
+  dialog.className = editor ? "booking-editor" : "";
+  dialog.setAttribute("aria-labelledby", "booking-form-title");
   const captured = structuredClone(version);
   let pending = null;
   const msg = el("p", { role: "alert" }),
-    submit = el("button", { type: "submit", class: "primary" }, title),
-    close = button("Close", () => dialog.close()),
+    submit = el(
+      "button",
+      { type: "submit", class: name === tools.cancel ? "danger" : "primary" },
+      title,
+    ),
+    close = button(
+      name === tools.cancel
+        ? "Keep booking"
+        : editor
+          ? "Cancel changes"
+          : "Close",
+      () => dialog.close(),
+      { "data-close": "true" },
+    ),
     form = el(
       "form",
       {},
-      el("h2", {}, title),
+      el(
+        "h2",
+        { id: "booking-form-title" },
+        editor
+          ? name === tools.replace
+            ? "Edit booking"
+            : "Booking details"
+          : title,
+      ),
       ...contents,
       msg,
       el("div", { class: "actions" }, close, submit),
@@ -826,14 +880,44 @@ function bundleForm(booking, roomId) {
       required: true,
       "aria-label": "Booking end",
     });
+  const summary = bookingSummary(initial);
+  const updateSummary = () => {
+    if (!start.value || !end.value) return;
+    const next = bookingSummary({
+      room_id: room.value,
+      start_at: toInstant(start.value),
+      end_at: toInstant(end.value),
+      equipment_ids: equipment
+        .filter((x) => x.input.checked)
+        .map((x) => x.r.id),
+    });
+    summary.replaceChildren(...next.childNodes);
+  };
+  [room, start, end, ...equipment.map((x) => x.input)].forEach((input) =>
+    input.addEventListener("change", updateSummary),
+  );
   const controls = [
-    el("label", {}, "Meeting title", title),
-    el("label", {}, "Room", room),
-    el("label", {}, "Starts", start),
-    el("label", {}, "Ends", end),
-    el("small", {}, context.office.timezone),
-    el("h3", {}, "Equipment (up to two)"),
-    ...equipment.map(({ r, input }) => el("label", {}, input, r.name)),
+    summary,
+    el(
+      "fieldset",
+      { class: "booking-fields" },
+      el("legend", {}, "Reservation details"),
+      el("label", {}, "Meeting title", title),
+      el("label", {}, "Room", room),
+      el(
+        "div",
+        { class: "booking-times" },
+        el("label", {}, "Starts", start),
+        el("label", {}, "Ends", end),
+      ),
+      el("small", {}, `All times in ${context.office.timezone}`),
+    ),
+    el(
+      "fieldset",
+      { class: "booking-fields" },
+      el("legend", {}, "Equipment (up to two)"),
+      ...equipment.map(({ r, input }) => el("label", {}, input, r.name)),
+    ),
     el(
       "p",
       {},
