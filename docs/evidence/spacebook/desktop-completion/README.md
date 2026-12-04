@@ -50,3 +50,7 @@ node --test tests/lifepack/*.test.cjs
 ```
 
 The builder reproduces reports from the committed candidate and fixed reference captures; live replay outputs go to a separate directory. Facts-tool hashes are in coverage. Earlier failing iterations and capture failures are preserved, not overwritten.
+
+## Final package verification
+
+Package revision `74250f08727d570ba60ea54fe10a2b3984c848a6`; SHA-256 `f64321669a6c2050fcb78c58e41be0cf4810e8c1f571ef2fda882f9083eb134f`. [Final browser replay](final-candidate/browser.json): 60 checks passed; [public verifier](common.json): 40 checks passed; [business/history](business.log): 18 tests passed; [MCP](integration.json): 35 checks passed; [LifePack](lifepack.log): 39 tests passed with refreshed source lock. [HTML report check](html-check.json): all 16 paired images load. Captured layout screenshots pin the source package; final replay verifies the packaged distribution.
