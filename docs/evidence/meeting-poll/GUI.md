@@ -50,6 +50,19 @@ selection rejection, keyboard input, retained choices across weeks, changed time
 new-choice duration, removal, nonexistent DST time and explicit repeated-time
 occurrence, then creates the poll and checks persistence/MCP readback.
 
+## Live participant-facing preview follow-up
+
+[New public-preview evidence and qualitative gallery](references/preview-v1/README.md)
+adds real desktop/mobile No, Yes and If need be interactions, matched local choice
+screenshots, a reproducible capture driver and fresh local save/withdraw/reload/MCP
+receipts. The App digest above is unchanged; the full 56-check browser suite and
+14 reload/readbacks were rerun successfully.
+
+The original is an organizer previewing a participant-facing interface, not an
+authenticated participant in a published poll. These supplemental pairs are **unscored**
+and do not replace any N/A saved-response or organizer state below. The documented
+alternative is proposed for reviewer approval; it is not an acceptance claim.
+
 ## Post-publication states: reference N/A, implementation demonstrated
 
 No authorized Doodle account or private invitation URL was available. The live public
@@ -168,6 +181,7 @@ approved proposal, business contracts and 192-poll evaluation corpus are unchang
 The LifePack `pale-apps` source lock was refreshed using the official hashing function;
 [all 39 LifePack tests passed](reports/gui-v5/lifepack-tests.log). No workflow/runtime
 changes differ from upstream. Original-account/private-link N/A coverage is deliberately
-unchanged in this revision and remains for later work and reviewer consideration.
+unchanged in the calendar revision. The later public-preview follow-up above supplies
+additional evidence and an explicit alternative for reviewer consideration.
 
 The calendar also preserves the focused time cell after selection/redraw, so keyboard users can continue navigating without restarting at the page header. This behavior has a dedicated browser assertion; the initial-state layout is unchanged.

@@ -4,6 +4,19 @@ Implements the scope approved at `452314ca5bc7e73132496362cf7c2ab19b540e11` in P
 
 [Data-realism revision](REALISM.md) documents the unchanged 192-poll corpus. Its earlier reports remain in `reports/realism-v2/`; current loading/query/reset checks have been rerun under `reports/gui-v5/`. Original v1 reports remain bound to `246dee841b668fad1b2144e5ab0cf098ddc26811` and digest `177b0df3300446bed7637ba156715f675585e541301d6155e0f4efe6ce2d5a9a`. The model trials are historical evidence, not a fresh run of this GUI revision.
 
+## Public-preview follow-up (same App bytes)
+
+[Live participant-facing preview evidence](references/preview-v1/README.md) now adds
+real Doodle desktop/mobile choice interactions and a qualitative side-by-side gallery.
+The original explicitly prevents submission in preview mode. Fresh local participant
+checks demonstrate save, withdraw, reload and independent Agent readback; the full
+56-check / 14-reload browser suite also passed again. This documentation-only update
+preserves the exact App digest and all prior package validation.
+
+The five authenticated original states remain N/A. The evidence proposes a documented
+alternative for human review; it does not claim authenticated end-to-end parity or
+reviewer approval. Current creation-layout scores remain 0.95 desktop and 1.00 mobile.
+
 ## Reproduce
 
 Use Node 22.16.0 (also verified under Node 18.20.8), then from repository root:
@@ -58,4 +71,5 @@ approved proposal, business contracts and 192-poll evaluation corpus are unchang
 The LifePack `pale-apps` source lock was refreshed using the official hashing function;
 [all 39 LifePack tests passed](reports/gui-v5/lifepack-tests.log). No workflow/runtime
 changes differ from upstream. Original-account/private-link N/A coverage is deliberately
-unchanged in this revision and remains for later work and reviewer consideration.
+unchanged in the calendar revision; the subsequent public-preview follow-up above
+adds real pre-submit reference evidence and proposes an alternative for human review.
