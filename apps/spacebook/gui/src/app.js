@@ -35,6 +35,41 @@ dialog.booking-editor form { max-width:1120px; margin:auto; }
 dialog .actions button { min-width:140px; }
 dialog .danger { background:#a33227; color:white; border-color:#a33227; }
 .back-to-list { display:none; }
+@media(min-width:761px) {
+  .app-shell { display:block; }
+  .sidebar { padding:18px 28px 12px; border-right:0; border-bottom:1px solid var(--line); gap:16px; display:grid; grid-template-columns:1fr auto; }
+  .brand { padding:0; }
+  .sidebar nav { flex-direction:row; grid-column:1/-1; grid-row:2; }
+  .sidebar-foot { margin:0; align-self:center; }
+  .toolbar { height:56px; padding:8px 28px; }
+  #status { padding-left:28px; }
+  .workspace { display:block; min-height:0; }
+  .collection { border:0; padding:0 12px 24px; }
+  .collection-head { padding:16px; }
+  .section-title { font-size:30px; }
+  .collection-head form { grid-template-columns:1fr 1fr; padding:20px; background:white; border:1px solid var(--line); border-radius:8px; }
+  .collection-head form > small, .collection-head form > button { grid-column:1/-1; }
+  #records { margin:0 16px; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .record { padding:10px 16px; min-height:48px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+  .record strong { font-size:16px; }
+  .record small { margin:0; }
+  body:not([data-detail=true]) .detail { display:none; }
+  body[data-detail=true] .collection { display:none; }
+  body[data-detail=true] .back-to-list { display:block; margin:12px 28px; }
+  .detail article { padding:20px 28px; max-width:none; margin:0; }
+  .reservation-facts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; }
+  .reservation-facts .metadata-line { display:flex; flex-direction:column; gap:8px; }
+  dialog.booking-editor { padding:28px; }
+  dialog.booking-editor form { max-width:none; grid-template-columns:1fr auto; align-items:start; }
+  dialog.booking-editor form > * { grid-column:1/-1; }
+  dialog.booking-editor form > h2 { grid-column:1; grid-row:1; font-size:28px; padding:8px 0; }
+  dialog.booking-editor form > .actions { grid-column:2; grid-row:1; padding:0; border:0; }
+  .booking-summary { display:flex; flex-wrap:wrap; align-items:center; gap:12px 28px; border-radius:4px; }
+  .booking-fields { padding:20px 0; border:0; border-bottom:1px solid var(--line); border-radius:0; }
+  .booking-fields legend { padding:0; font-size:16px; }
+  .booking-fields:has(input[type=checkbox]) { display:flex; flex-wrap:wrap; gap:16px 32px; }
+  .booking-fields:has(input[type=checkbox]) label { padding:10px 16px; background:var(--soft); border-radius:4px; }
+}
 @media(max-width:760px) {
   body[data-detail=true] .collection { display:none; }
   body[data-detail=true] .back-to-list { display:block; margin:14px 18px 0; }
@@ -557,13 +592,17 @@ function recordDetails(r) {
       readable(r.status),
       "View the reservation details below.",
     ]),
-    metadata("Room", resourceName(r.room_id)),
-    metadata(
-      "Equipment",
-      r.equipment_ids.map(resourceName).join(", ") || "None",
+    el(
+      "section",
+      { class: "reservation-facts", "aria-label": "Reservation details" },
+      metadata("Room", resourceName(r.room_id)),
+      metadata(
+        "Equipment",
+        r.equipment_ids.map(resourceName).join(", ") || "None",
+      ),
+      metadata("Starts", fmt(r.start_at)),
+      metadata("Ends", fmt(r.end_at)),
     ),
-    metadata("Starts", fmt(r.start_at)),
-    metadata("Ends", fmt(r.end_at)),
   ];
 }
 async function showResource(id) {

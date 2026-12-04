@@ -72,6 +72,33 @@ const app = path.resolve(__dirname, ".."),
     const snapshot = async () =>
       (await infra.call("env.snapshot")).snapshot.data;
     const shot = async (name) => {
+      if (
+        [
+          "01-search",
+          "03-hold-form",
+          "05-edit-form",
+          "09-cancel-confirmation",
+        ].includes(name)
+      ) {
+        check(
+          `${name}: desktop has no horizontal overflow`,
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+        );
+        const action = page.locator(
+          name === "01-search"
+            ? ".collection-head button[type=submit]"
+            : "dialog button[type=submit]",
+        );
+        const box = await action.boundingBox();
+        check(
+          `${name}: primary action is visible without scrolling`,
+          !!box &&
+            box.y >= 0 &&
+            box.y + box.height <= page.viewportSize().height,
+        );
+      }
       await page.screenshot({
         path: path.join(out, name + ".png"),
         fullPage: true,
@@ -140,6 +167,12 @@ const app = path.resolve(__dirname, ".."),
       await page.getByRole("button", { name, exact: true }).click();
       await ready();
     };
+    const openRecord = async (id) => {
+      const record = page.locator(`[data-record-id="${id}"]`);
+      if (!(await record.isVisible())) await click("Back to list");
+      await record.click();
+      await ready();
+    };
     const submit = async (name) => {
       await page
         .locator("dialog")
@@ -169,7 +202,7 @@ const app = path.resolve(__dirname, ".."),
     await page.setViewportSize({ width: 390, height: 844 });
     await shot("01-mobile-search");
     await page.setViewportSize({ width: 1360, height: 900 });
-    await page.locator('[data-record-id="room-cedar"]').click();
+    await openRecord("room-cedar");
     await ready();
     await shot("02-resource");
     await click("Hold this room");
@@ -193,7 +226,7 @@ const app = path.resolve(__dirname, ".."),
       "Browser creates actual bundle hold",
       h.room_id === "room-cedar" && h.equipment_ids[0] === "equipment-1",
     );
-    await page.locator('[data-record-id="' + h.id + '"]').click();
+    await openRecord(h.id);
     await page.reload();
     await ready();
     check(
@@ -210,7 +243,7 @@ const app = path.resolve(__dirname, ".."),
       "Browser confirmation persists one booking",
       b.status === "confirmed",
     );
-    await page.locator('[data-record-id="' + b.id + '"]').click();
+    await openRecord(b.id);
     await ready();
     await shot("05-confirmed");
     await mobileState("05-mobile-confirmed", "Booking confirmed");
@@ -254,6 +287,14 @@ const app = path.resolve(__dirname, ".."),
     await shot("05-route-reloaded");
     // Form captures an observed version; concurrent MCP update must not be overwritten.
     await click("Change booking");
+    const beforeDismiss = JSON.stringify(await snapshot());
+    await page.keyboard.press("Escape");
+    await page.locator("dialog").waitFor({ state: "hidden" });
+    check(
+      "Escape dismisses desktop editor without changing the booking",
+      JSON.stringify(await snapshot()) === beforeDismiss,
+    );
+    await click("Change booking");
     await shot("05-edit-form");
     await page.setViewportSize({ width: 390, height: 844 });
     await shot("05-mobile-edit-form");
@@ -276,7 +317,7 @@ const app = path.resolve(__dirname, ".."),
     await page.locator("dialog").locator("[data-close]").click();
     await click("Refresh");
     await click("My bookings");
-    await page.locator('[data-record-id="' + b.id + '"]').click();
+    await openRecord(b.id);
     await ready();
     await shot("07-disrupted");
     await mobileState("07-mobile-disrupted", "Booking unavailable");
@@ -329,13 +370,13 @@ const app = path.resolve(__dirname, ".."),
         (await snapshot()).bookings.filter((x) => x.status === "confirmed")
           .length === 1,
     );
-    await page.locator('[data-record-id="' + replacement.id + '"]').click();
+    await openRecord(replacement.id);
     await ready();
     await shot("09-replaced");
     await page.reload();
     await ready();
     await click("My bookings");
-    await page.locator('[data-record-id="' + replacement.id + '"]').click();
+    await openRecord(replacement.id);
     await ready();
     check(
       "Reload displays saved replacement",
@@ -382,7 +423,7 @@ const app = path.resolve(__dirname, ".."),
     await page.reload();
     await ready();
     await click("My bookings");
-    await page.locator('[data-record-id="' + replacement.id + '"]').click();
+    await openRecord(replacement.id);
     await ready();
     check(
       "Cancellation remains visible after reload",
@@ -394,7 +435,7 @@ const app = path.resolve(__dirname, ".."),
     await mobileState("10-mobile-cancelled", "Booking cancelled");
     await click("Activity & notices");
     const notice = (await snapshot()).notifications.at(-1);
-    await page.locator('[data-record-id="' + notice.id + '"]').click();
+    await openRecord(notice.id);
     await click("Mark read");
     await submit("Mark read");
     check(
@@ -427,7 +468,7 @@ const app = path.resolve(__dirname, ".."),
     );
     // Lost acknowledgement retries must preserve request identity.
     await click("Find a room");
-    await page.locator('[data-record-id="room-willow"]').click();
+    await openRecord("room-willow");
     await ready();
     await click("Hold this room");
     await page.getByLabel("Meeting title").fill("Retry hold");
@@ -453,7 +494,7 @@ const app = path.resolve(__dirname, ".."),
         .length === 1,
     );
     h = (await snapshot()).holds.find((x) => x.title === "Retry hold");
-    await page.locator('[data-record-id="' + h.id + '"]').click();
+    await openRecord(h.id);
     await click("Confirm booking");
     s = await infra.call("env.snapshot");
     await infra.call("env.advance_time", {
@@ -469,7 +510,7 @@ const app = path.resolve(__dirname, ".."),
     await page.locator("dialog").locator("[data-close]").click();
     await click("Refresh");
     await click("My holds");
-    await page.locator('[data-record-id="' + h.id + '"]').click();
+    await openRecord(h.id);
     check(
       "Expired hold shown and confirmation unavailable",
       (await page.locator(".detail").innerText()).includes("expired") &&
@@ -479,7 +520,7 @@ const app = path.resolve(__dirname, ".."),
     );
     await shot("12-expired");
     await click("Find a room");
-    await page.locator('[data-record-id="room-willow"]').click();
+    await openRecord("room-willow");
     await ready();
     await click("Hold this room");
     await page
@@ -487,7 +528,7 @@ const app = path.resolve(__dirname, ".."),
       .fill('<img src=x onerror="window.injected=true">');
     await submit("Create hold");
     h = (await snapshot()).holds.at(-1);
-    await page.locator('[data-record-id="' + h.id + '"]').click();
+    await openRecord(h.id);
     check(
       "Untrusted title rendered as text",
       !(await page.evaluate(() => window.injected)),
@@ -507,7 +548,7 @@ const app = path.resolve(__dirname, ".."),
         () => document.documentElement.scrollWidth <= window.innerWidth,
       ),
     );
-    await page.locator('[data-record-id="room-cedar"]').click();
+    await openRecord("room-cedar");
     await ready();
     check(
       "Mobile unavailable room prevents a misleading hold action",
@@ -520,7 +561,7 @@ const app = path.resolve(__dirname, ".."),
     );
     await shot("14-mobile-room-unavailable");
     await click("Choose another room");
-    await page.locator('[data-record-id="room-willow"]').click();
+    await openRecord("room-willow");
     await ready();
     await click("Hold this room");
     await page.getByLabel("Meeting title").fill("Mobile team catch-up");
@@ -539,7 +580,7 @@ const app = path.resolve(__dirname, ".."),
     await page.reload();
     await ready();
     await click("My bookings");
-    await page.locator('[data-record-id="' + mobileBooking.id + '"]').click();
+    await openRecord(mobileBooking.id);
     await ready();
     await mobileState("16-mobile-booking-reloaded", "Booking confirmed");
     await page.setViewportSize({ width: 390, height: 844 });
