@@ -1,6 +1,8 @@
 # SpaceBook implementation evidence
 
-**Latest reference iteration:** [LibreBooking live ordinary-user workflows](librebooking/README.md), with six measured pairs. Desktop average **0.1400 (fail)**; mobile edit **0.6243 (pass for one pair)**. Reference substitution and final GUI acceptance remain pending. Historical Envoy limitations and earlier validation hashes are preserved below.
+**Latest:** [four-stage GUI refinement](gui-refinement/README.md): full-page create/edit and reservation-aware cancellation; 8 desktop/mobile pairs. Desktop **0.1979 (fail)**, mobile **0.7251 (pass, four stages)**. GUI/reference acceptance remains pending.
+
+**Previous reference iteration:** [LibreBooking live ordinary-user workflows](librebooking/README.md), with six measured pairs. Desktop average **0.1400 (fail)**; mobile edit **0.6243 (pass for one pair)**. Reference substitution and final GUI acceptance remain pending. Historical Envoy limitations and earlier validation hashes are preserved below.
 
 **Previous iteration:** [layout coverage, route restoration and GUI/MCP readback](layout-iteration/README.md). Final package `49ec89f` passes 48 browser checks, 35 MCP checks and both 40-check public verifiers. The #319 HTML report explicitly remains **Incomplete / N/A (0 eligible reference pairs)**; the companion retains all 26 workflow states and reference-access reasons.
 

@@ -84,7 +84,9 @@ const base = "https://librebooking-demo.fly.dev/Web/";
     report.checks.push("Availability search returns bookable rooms");
     await page.locator(".opening .dates").first().click();
     await page.locator("#reservationTitle").waitFor({ state: "visible" });
-    await page.waitForTimeout(2000);
+    await page
+      .getByText("0 days 1 hours 0 minutes", { exact: true })
+      .waitFor({ timeout: 120000 });
     await page
       .locator("#reservationTitle")
       .fill("SpaceBook reference comparison");
@@ -158,6 +160,7 @@ const base = "https://librebooking-demo.fly.dev/Web/";
     report.passed = true;
   } catch (e) {
     report.error = String(e);
+    await shot("failed-state").catch(() => {});
     throw e;
   } finally {
     save();

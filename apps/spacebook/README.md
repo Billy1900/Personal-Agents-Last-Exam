@@ -49,3 +49,5 @@ All people, resource names, booking titles and records are synthetic. Public Env
 ## Alternative live GUI reference
 
 The [LibreBooking comparison](evidence/layout/librebooking/README.md) adds actual ordinary-user reference captures and measured desktop/mobile pairs. [Workflow evidence and reproduction](../../docs/evidence/spacebook/librebooking/README.md) records search, create, persisted detail, update and delete. It proposes a reviewed alternative to the inaccessible Envoy employee interface; it does not change the approved business scope or imply reviewer acceptance. Historical Envoy evidence remains available.
+
+Latest refinement: [four-stage desktop/mobile comparison](evidence/layout/librebooking-refinement/README.md). LibreBooking substitutes only for availability results, booking details, editing a confirmed booking and the cancellation confirmation. Envoy employee screens remain inaccessible without an authorized account. Temporary holds, atomic replacement, disruptions and retained cancellation history are SpaceBook-only behavior evidence.
