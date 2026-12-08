@@ -6,9 +6,9 @@
   "seeds": [
     {
       "file": "customer-1.json",
-      "sha256": "79b419a1ae270f82d81bde92faef2b72a833ff1109c49bbc4d3f779dcb00594b",
-      "file_bytes": 57523,
-      "request_bytes": 58426,
+      "sha256": "cccae072b7d8d743c9583fad68776521480ee6de5d77b5dc1b6352f1fb72e277",
+      "file_bytes": 61464,
+      "request_bytes": 62367,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
@@ -17,9 +17,9 @@
     },
     {
       "file": "customer-2.json",
-      "sha256": "f9862bda24a6e8883715619ffb59eef71868a1138971a9a671b2e732744bb0bf",
-      "file_bytes": 77880,
-      "request_bytes": 78783,
+      "sha256": "df42c267055f73513d93e0c6a3c55d9a311a177c6af3178f08c78a41662bcdaf",
+      "file_bytes": 83109,
+      "request_bytes": 84012,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
@@ -28,9 +28,9 @@
     },
     {
       "file": "customer-3.json",
-      "sha256": "8afb12609e03178c622e844a5680575711898aa5cc7d47cfc8e644114a6fbeef",
-      "file_bytes": 51183,
-      "request_bytes": 52086,
+      "sha256": "d0ce80676fbbe8e4e3c78684f3603157c06a0de1843087fea9a5a075064ae43c",
+      "file_bytes": 53406,
+      "request_bytes": 54309,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
@@ -39,9 +39,9 @@
     },
     {
       "file": "customer-4.json",
-      "sha256": "61a5cbd68c8740870438c68b2cdea6efce1e8762d30c5a8084aab958065471d2",
-      "file_bytes": 55558,
-      "request_bytes": 56461,
+      "sha256": "c15c59381a30d8962638851b14a9ae04aa6388767df70102e05375ef26f096e5",
+      "file_bytes": 57819,
+      "request_bytes": 58722,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
@@ -50,9 +50,9 @@
     },
     {
       "file": "customer-5.json",
-      "sha256": "450ab12d6a29df1cc4f59aebf9bc60d1b6c0d234e6c2485a0c354c3b56471b07",
-      "file_bytes": 81146,
-      "request_bytes": 82049,
+      "sha256": "6bb28647d95f1356431596ad176adea737b67a843ca45863fb023f93a8562c2e",
+      "file_bytes": 86037,
+      "request_bytes": 86940,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
@@ -61,9 +61,9 @@
     },
     {
       "file": "customer-6.json",
-      "sha256": "e24c65e305db6f3f0b084874422ea8f9ee2156ee60d0f0c14f3a0c133adc3539",
-      "file_bytes": 49194,
-      "request_bytes": 50097,
+      "sha256": "39521f8f4ffe7e771ff4f79e75514c19ed3195bdb9e158111df9f06b5173e691",
+      "file_bytes": 51767,
+      "request_bytes": 52670,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
@@ -72,9 +72,9 @@
     },
     {
       "file": "customer-7.json",
-      "sha256": "1eaf01e60e2cced1aec8914de95e920c957e8aa0279666e7a76834daa8cdbd4f",
-      "file_bytes": 58434,
-      "request_bytes": 59337,
+      "sha256": "c7c5060ddae69bcf8c294c79fd6adb373ceb37453fcee3d0727676a2fd635763",
+      "file_bytes": 62375,
+      "request_bytes": 63278,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
@@ -83,9 +83,9 @@
     },
     {
       "file": "customer-8.json",
-      "sha256": "97383e0f83f6abc88e860457e0104f8c170703e9c29fc38659c8600ddafe991d",
-      "file_bytes": 76121,
-      "request_bytes": 77024,
+      "sha256": "d2d1e05f1ba6383f2939ea5688896e0637f9a794ac40f879c068a7a12b3a9a2d",
+      "file_bytes": 81350,
+      "request_bytes": 82253,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
@@ -94,9 +94,9 @@
     },
     {
       "file": "customer-9.json",
-      "sha256": "03a459723d7ff4057b2b78adf7ec590c0d2586cca7973c6fad7ebdc9cf9cf4db",
-      "file_bytes": 51180,
-      "request_bytes": 52083,
+      "sha256": "11bd6e95975d80019d4114feb1b6568e0641ca342a3a1cd69b1d1244399b752c",
+      "file_bytes": 53403,
+      "request_bytes": 54306,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
@@ -105,9 +105,9 @@
     },
     {
       "file": "customer-10.json",
-      "sha256": "eca0bbc660fb9cdc528fd5eb1f51f1646f9a55ed5420d87862c943fa1ffdcd39",
-      "file_bytes": 57412,
-      "request_bytes": 58315,
+      "sha256": "f6d9c3b12be25f63fb528819c9b26897306372900d73205f6adfe29a22d88267",
+      "file_bytes": 59673,
+      "request_bytes": 60576,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
@@ -116,9 +116,9 @@
     },
     {
       "file": "customer-11.json",
-      "sha256": "2f6950c3c18c3bd67f7e4053b86c62077666224073b72ce505d775f74b2dfa1b",
-      "file_bytes": 79492,
-      "request_bytes": 80395,
+      "sha256": "3d0ee6d781265900d0bfee16c25cb7949efe7e635ea40200159c6bde9e1ad7d9",
+      "file_bytes": 84376,
+      "request_bytes": 85279,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
@@ -127,9 +127,9 @@
     },
     {
       "file": "customer-12.json",
-      "sha256": "da3b161309b5437319c0c586bcc4ef19bafbc253744b13926714ce374829c093",
-      "file_bytes": 51478,
-      "request_bytes": 52381,
+      "sha256": "843c9afc49fa5a17c772d0496a4fa8fa3a8586657f72535120142278e1ff6b88",
+      "file_bytes": 54051,
+      "request_bytes": 54954,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
@@ -163,7 +163,7 @@
     "2026-09": 50,
     "2026-12": 53
   },
-  "distinct_dates": 250,
+  "distinct_dates": 251,
   "invalid_dates": [],
   "out_of_window_records": 0,
   "synthetic": {
@@ -215,31 +215,31 @@
     },
     "facts": [
       {
-        "id": "ezcater-item-instructions",
-        "source_id": "ezcater-instructions-20261202",
-        "date": "2026-12-01",
-        "source_url": "https://help.ezcater.io/en/articles/10305730-how-to-add-special-food-instructions",
-        "source_text_sha256": "31eaf0ce8af8b724b5b96d6d9584d72629f5a32a90292e9989dfa60f9e0011bd"
+        "id": "spoonfed-package-price",
+        "source_id": "spoonfed-demo-lunch-menu-20261202",
+        "date": "2026-12-02",
+        "source_url": "https://api.getspoonfed.com/1329/chco-demo-site/menus/?c=10682",
+        "source_text_sha256": "aed1c6a4f2e4fffef113bb052f93580c6bf43e6eb663e535993b7127e73648b5"
       },
       {
-        "id": "ezcater-preparation-requests",
-        "source_id": "ezcater-instructions-20261202",
-        "date": "2026-12-01",
-        "source_url": "https://help.ezcater.io/en/articles/10305730-how-to-add-special-food-instructions",
-        "source_text_sha256": "31eaf0ce8af8b724b5b96d6d9584d72629f5a32a90292e9989dfa60f9e0011bd"
+        "id": "spoonfed-package-components",
+        "source_id": "spoonfed-demo-lunch-menu-20261202",
+        "date": "2026-12-02",
+        "source_url": "https://api.getspoonfed.com/1329/chco-demo-site/menus/?c=10682",
+        "source_text_sha256": "aed1c6a4f2e4fffef113bb052f93580c6bf43e6eb663e535993b7127e73648b5"
       },
       {
-        "id": "ezcater-other-requests",
-        "source_id": "ezcater-instructions-20261202",
-        "date": "2026-12-01",
-        "source_url": "https://help.ezcater.io/en/articles/10305730-how-to-add-special-food-instructions",
-        "source_text_sha256": "31eaf0ce8af8b724b5b96d6d9584d72629f5a32a90292e9989dfa60f9e0011bd"
+        "id": "spoonfed-package-inclusions",
+        "source_id": "spoonfed-demo-lunch-menu-20261202",
+        "date": "2026-12-02",
+        "source_url": "https://api.getspoonfed.com/1329/chco-demo-site/menus/?c=10682",
+        "source_text_sha256": "aed1c6a4f2e4fffef113bb052f93580c6bf43e6eb663e535993b7127e73648b5"
       }
     ],
     "distinct_dates": 1
   },
   "total_represented_records": 1372,
-  "source_fact_file_sha256": "601c330d9a936f956b8d77ffaff946cf0e83c4ecef5a20d9928abc0c220d504f",
+  "source_fact_file_sha256": "e84d89b9840df87977caf7087c81f2f54c9cd6cf9d512a398597fbc3c3b2cb61",
   "gaps": {
     "synthetic_empty_months": [],
     "real_fact_months": [

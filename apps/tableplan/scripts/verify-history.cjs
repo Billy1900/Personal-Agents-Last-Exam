@@ -16,7 +16,7 @@ function dates(data){
  return values;
 }
 (async()=>{
- const dir=fs.mkdtempSync(path.join(os.tmpdir(),'tableplan-coverage-')),registry=path.resolve(__dirname,'../../../tableplan.registry.json');
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'tableplan-coverage-')),registry=path.resolve(__dirname,'../tableplan.registry.json');
  const report={passed:false,timezone:'America/New_York',source_partition:'synthetic',real_source_partition:'Observed official service facts, kept separate from synthetic offers and customer activity',seeds:[],monthly:{},distinct_dates:0,invalid_dates:[],out_of_window_records:0,synthetic:{records:0,by_type:{},monthly:{}},real:{records:0,monthly:{},facts:[]}};const allDates=new Set(),realFacts=new Map(),syntheticDates=new Set();
  try{
  for(const entry of manifest.seeds){

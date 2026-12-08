@@ -14,6 +14,7 @@
     "Two independent candidates remain simultaneously confirmable",
     "GUI confirmation persists through real Agent MCP",
     "Reload reads the committed order",
+    "Reload, Back and Forward return the same page; dates and order numbers use customer wording",
     "GUI amendment retains order ID and appends commitment/disclosure",
     "GUI cancellation persists and releases allocation",
     "Infra change and read marking appear in the customer GUI",

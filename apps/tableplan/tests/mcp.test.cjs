@@ -1,7 +1,7 @@
 'use strict';
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const {Client}=require('../../../runtime/client.cjs');
-const registry=path.resolve(__dirname,'../../../tableplan.registry.json');
+const registry=path.resolve(__dirname,'../tableplan.registry.json');
 test('real Agent/Infra MCP: writes, retries, stale business quotes, events, reset, isolation and seed replacement',async()=>{
  const stateDir=fs.mkdtempSync(path.join(os.tmpdir(),'tableplan-mcp-'));
  const clients=[];const client=async(role,run='test')=>{const c=new Client('tableplan',role,run,stateDir,'tableplan-tests',{registry});clients.push(c);await c.initialize();return c;};

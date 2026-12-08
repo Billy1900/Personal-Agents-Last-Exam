@@ -11,7 +11,7 @@ This is an implementation checkpoint for approved proposal PR #290, not a final 
 Node 18+ is required (verified with Node 22.16.0). From the repository root:
 
 ```sh
-node runtime/web/server.cjs --app tableplan --registry tableplan.registry.json --run tableplan-demo --profile scenario
+node runtime/web/server.cjs --app tableplan --registry apps/tableplan/tableplan.registry.json --run tableplan-demo --profile scenario
 ```
 
 Open the local access link printed by the Host. A new run starts at December 2, 2026; the sample delivery window is December 10. Both example profiles explicitly permit the 13 customer operations. Only Infra can load/reset state, move the clock or apply merchant events. Existing runs retain their state and policies.
@@ -61,7 +61,7 @@ Browser screenshots and reports are generated under `.artifacts/tableplan/`. Cor
 
 ## Historical dataset
 
-`fixtures/history/manifest.json` indexes 12 compact, independent customer seeds containing 96 occasion/order histories. The deterministic generator varies dates, quantities, packages, amendments, cancellation, delayed delivery and price revisions. Every customer record and menu offer is synthetic. Three separately labelled public service facts from the official ezCater help article are exposed through `catalog.get`; source URL, observation time, content hash and field mappings are retained. These facts do not establish real menu prices or historical customer activity.
+`fixtures/history/manifest.json` indexes 12 compact, independent customer seeds containing 96 occasion/order histories. The deterministic generator varies dates, quantities, packages, amendments, cancellation, delayed delivery and price revisions. Every customer record and menu offer is synthetic. Three separately labelled public menu facts from the Spoonfed Catering Demo Site's public Lunch menu are exposed through `catalog.get`; source URL, observation time, content hash and field mappings are retained. They are the only real-source records. TablePlan's own package names, prices and declarations are fictional and are not derived from them, and the facts do not establish historical customer activity.
 
 Each history file contains `{data, binding, virtual_now}` for a separate `env.load_seed`; it is not a concatenatable fragment. Load with the supplied policies and an observed Core version. Whole-load replacement is intentional. The verifier checks the complete serialized request against a 512 KiB budget, loads one fresh run per seed, reads records through Agent tools and checks them against the hashed source before aggregating dates.
 

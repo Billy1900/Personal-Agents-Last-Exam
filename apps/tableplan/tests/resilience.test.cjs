@@ -1,7 +1,7 @@
 'use strict';
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const {Client}=require('../../../runtime/client.cjs'),{generate}=require('../scripts/generate-history.cjs');
-const registry=path.resolve(__dirname,'../../../tableplan.registry.json');
+const registry=path.resolve(__dirname,'../tableplan.registry.json');
 const configuration={headcount:10,package_id:'package-1',option_id:'standard',window_id:'lunch-10',address:'100 Broadway',service_area:'Manhattan',instructions:'Label trays.'};
 async function session(fn){const stateDir=fs.mkdtempSync(path.join(os.tmpdir(),'tableplan-resilience-')),clients=[];const connect=async(role,options={})=>{const c=new Client('tableplan',role,'resilience',stateDir,'resilience',{registry,...options});clients.push(c);await c.initialize();return c;};try{const infra=await connect('infra'),agent=await connect('agent');let seq=0;const version=async()=>(await agent.call('tableplan.catalog.get')).version;const write=async(name,args)=>agent.call('tableplan.'+name,{...args,expected_version:await version(),request_id:'resilience-'+(++seq)});const quote=async()=>{const c=await write('draft.save',{title:'Resilience lunch',configuration});assert.equal(c.status,'committed');const q=await write('quotes.create',{candidate_id:c.candidate_id,candidate_revision:1});assert.equal(q.status,'committed');return q.quote;};await fn({infra,agent,connect,stateDir,version,write,quote});}finally{await Promise.all(clients.map(c=>c.close()));fs.rmSync(stateDir,{recursive:true,force:true});}}
 test('two independent MCP processes race; loser cannot overbook on retry',()=>session(async h=>{

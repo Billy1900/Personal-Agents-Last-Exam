@@ -16,7 +16,7 @@ function invoke(prompt,effort,workDir,schema){return new Promise((resolve,reject
  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'tableplan-model-')),schema=path.join(temp,'response.schema.json');fs.writeFileSync(schema,JSON.stringify(responseSchema));let tokens=0;
  const report={model,configurations:['low','medium'],transport:'ChatGPT-authenticated Codex CLI 0.163.0, JSON action policy; native shell/web/apps/plugins/multi-agent tools disabled',budget:{max_trials:4,max_steps_per_trial:maxSteps,max_batch_tokens:maxBatchTokens,billing:'No metered API credential used; consumes the existing ChatGPT/Codex subscription quota. No claimed dollar conversion.'},trials:[]};
  try{for(const effort of report.configurations)for(const scenario of ['ordinary','changed-cutoff']){
-  const trial={effort,scenario,passed:false,steps:[],errors:[]},run=effort+'-'+scenario,options={registry:path.join(root,'tableplan.registry.json')},infra=new Client('tableplan','infra',run,temp,'model-smoke',options),agent=new Client('tableplan','agent',run,temp,'model-smoke',options);
+  const trial={effort,scenario,passed:false,steps:[],errors:[]},run=effort+'-'+scenario,options={registry:path.join(root,'apps/tableplan/tableplan.registry.json')},infra=new Client('tableplan','infra',run,temp,'model-smoke',options),agent=new Client('tableplan','agent',run,temp,'model-smoke',options);
   try{
    await infra.initialize();await agent.initialize();const version=async()=>(await agent.call('tableplan.catalog.get')).version;
    if(scenario==='changed-cutoff'){

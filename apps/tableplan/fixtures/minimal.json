@@ -16,10 +16,16 @@
             "minimum_headcount": 4,
             "available": true,
             "ingredients": [
-              "rice",
-              "vegetables"
+              "jasmine rice",
+              "baby spinach",
+              "cucumber",
+              "shredded carrot",
+              "radish",
+              "sesame-ginger dressing"
             ],
-            "contains": [],
+            "contains": [
+              "soy"
+            ],
             "may_contain": [
               "sesame"
             ],
@@ -33,7 +39,7 @@
               {
                 "id": "no-sesame-added",
                 "surcharge_cents": 100,
-                "statement": "No sesame deliberately added; shared equipment, cross-contact unknown."
+                "statement": "No sesame deliberately added; the dressing is replaced with lemon and olive oil. Shared equipment, cross-contact unknown."
               }
             ]
           }
@@ -52,24 +58,30 @@
             "minimum_headcount": 4,
             "available": true,
             "ingredients": [
-              "rice",
-              "vegetables"
+              "roasted butternut squash",
+              "kale",
+              "chickpeas",
+              "brown rice",
+              "toasted pumpkin seeds",
+              "maple-mustard dressing"
             ],
-            "contains": [],
+            "contains": [
+              "mustard"
+            ],
             "may_contain": [
-              "sesame"
+              "tree nuts"
             ],
             "declaration_status": "declared",
             "options": [
               {
                 "id": "standard",
                 "surcharge_cents": 0,
-                "statement": "Standard preparation in a shared kitchen; cross-contact cannot be excluded."
+                "statement": "Standard preparation; seeds are toasted on equipment also used for tree nuts."
               },
               {
-                "id": "no-sesame-added",
-                "surcharge_cents": 100,
-                "statement": "No sesame deliberately added; shared equipment, cross-contact unknown."
+                "id": "dressing-on-side",
+                "surcharge_cents": 50,
+                "statement": "Maple-mustard dressing packed separately in sealed cups; the plates themselves are prepared the same way."
               }
             ]
           }
@@ -88,24 +100,30 @@
             "minimum_headcount": 4,
             "available": true,
             "ingredients": [
-              "rice",
-              "vegetables"
+              "hummus",
+              "pita bread",
+              "tomato and cucumber salad",
+              "Kalamata olives",
+              "feta",
+              "lemon-herb dressing"
             ],
-            "contains": [],
-            "may_contain": [
+            "contains": [
+              "wheat",
+              "milk",
               "sesame"
             ],
+            "may_contain": [],
             "declaration_status": "declared",
             "options": [
               {
                 "id": "standard",
                 "surcharge_cents": 0,
-                "statement": "Standard preparation in a shared kitchen; cross-contact cannot be excluded."
+                "statement": "Standard preparation; hummus contains tahini and pita contains wheat."
               },
               {
-                "id": "no-sesame-added",
-                "surcharge_cents": 100,
-                "statement": "No sesame deliberately added; shared equipment, cross-contact unknown."
+                "id": "feta-on-side",
+                "surcharge_cents": 0,
+                "statement": "Feta served in a separate container. The salad is still cut on boards shared with dairy."
               }
             ]
           }
@@ -124,24 +142,23 @@
             "minimum_headcount": 4,
             "available": true,
             "ingredients": [
-              "rice",
-              "vegetables"
+              "macaroni and cheese",
+              "herb-roasted potatoes",
+              "buttered peas"
             ],
             "contains": [],
-            "may_contain": [
-              "sesame"
-            ],
+            "may_contain": [],
             "declaration_status": "unknown",
             "options": [
               {
                 "id": "standard",
                 "surcharge_cents": 0,
-                "statement": "Standard preparation in a shared kitchen; cross-contact cannot be excluded."
+                "statement": "Standard preparation. The caterer has not supplied an allergen declaration for this package."
               },
               {
-                "id": "no-sesame-added",
-                "surcharge_cents": 100,
-                "statement": "No sesame deliberately added; shared equipment, cross-contact unknown."
+                "id": "extra-greens",
+                "surcharge_cents": 150,
+                "statement": "Adds a green salad for the table. The allergen declaration is still not supplied."
               }
             ]
           }
@@ -160,24 +177,31 @@
             "minimum_headcount": 10,
             "available": true,
             "ingredients": [
-              "rice",
-              "vegetables"
+              "roast beef",
+              "roasted potatoes",
+              "charred peppers",
+              "cherry tomatoes",
+              "pickled red onion",
+              "horseradish cream"
             ],
-            "contains": [],
+            "contains": [
+              "milk"
+            ],
             "may_contain": [
-              "sesame"
+              "mustard",
+              "celery"
             ],
             "declaration_status": "declared",
             "options": [
               {
                 "id": "standard",
                 "surcharge_cents": 0,
-                "statement": "Standard preparation in a shared kitchen; cross-contact cannot be excluded."
+                "statement": "Standard preparation; beef is served medium and carved before delivery."
               },
               {
-                "id": "no-sesame-added",
-                "surcharge_cents": 100,
-                "statement": "No sesame deliberately added; shared equipment, cross-contact unknown."
+                "id": "horseradish-on-side",
+                "surcharge_cents": 0,
+                "statement": "Horseradish cream packed separately; the beef is carved on boards shared with dairy."
               }
             ]
           }
@@ -196,10 +220,17 @@
             "minimum_headcount": 10,
             "available": true,
             "ingredients": [
-              "rice",
-              "vegetables"
+              "steamed rice",
+              "baked tofu",
+              "edamame",
+              "red cabbage",
+              "avocado",
+              "tamari dressing"
             ],
-            "contains": [],
+            "contains": [
+              "soy",
+              "wheat"
+            ],
             "may_contain": [
               "sesame"
             ],
@@ -208,12 +239,12 @@
               {
                 "id": "standard",
                 "surcharge_cents": 0,
-                "statement": "Standard preparation in a shared kitchen; cross-contact cannot be excluded."
+                "statement": "Standard preparation without animal products; the tamari dressing contains wheat."
               },
               {
-                "id": "no-sesame-added",
+                "id": "wheat-free-tamari",
                 "surcharge_cents": 100,
-                "statement": "No sesame deliberately added; shared equipment, cross-contact unknown."
+                "statement": "Dressing made with wheat-free tamari. Prepared on shared equipment and not certified gluten-free."
               }
             ]
           }
@@ -250,58 +281,58 @@
   "notices": [],
   "source_facts": [
     {
-      "id": "ezcater-item-instructions",
-      "source_id": "ezcater-instructions-20261202",
-      "source_url": "https://help.ezcater.io/en/articles/10305730-how-to-add-special-food-instructions",
-      "observed_at": "2026-12-02T04:46:49.632Z",
-      "published_date": "2026-10-01",
-      "source_text_sha256": "31eaf0ce8af8b724b5b96d6d9584d72629f5a32a90292e9989dfa60f9e0011bd",
+      "id": "spoonfed-package-price",
+      "source_id": "spoonfed-demo-lunch-menu-20261202",
+      "source_url": "https://api.getspoonfed.com/1329/chco-demo-site/menus/?c=10682",
+      "observed_at": "2026-12-02T06:44:32.983Z",
+      "published_date": null,
+      "source_text_sha256": "aed1c6a4f2e4fffef113bb052f93580c6bf43e6eb663e535993b7127e73648b5",
       "kind": "real_public_fact",
-      "claim": "The customer can attach special instructions to an individual menu item.",
+      "claim": "The public demo Lunch menu lists a \"Gourmet Sandwich Lunch\" package at £8.50, ordered by entering a quantity.",
       "mapping": {
         "fields": [
-          "candidate.configuration.instructions",
-          "quote.configuration.instructions",
-          "order.revisions.configuration.instructions"
+          "packages.versions.definition.name",
+          "packages.versions.definition.unit_price_cents",
+          "candidate.configuration.headcount"
         ],
         "relation": "service_reference",
-        "synthetic_difference": "TablePlan uses one package for the entire group and stores instructions on that complete configuration."
+        "synthetic_difference": "TablePlan package names and USD per-guest prices are fictional and are not derived from this price; headcount stands in for the package quantity."
       }
     },
     {
-      "id": "ezcater-preparation-requests",
-      "source_id": "ezcater-instructions-20261202",
-      "source_url": "https://help.ezcater.io/en/articles/10305730-how-to-add-special-food-instructions",
-      "observed_at": "2026-12-02T04:46:49.632Z",
-      "published_date": "2026-10-01",
-      "source_text_sha256": "31eaf0ce8af8b724b5b96d6d9584d72629f5a32a90292e9989dfa60f9e0011bd",
+      "id": "spoonfed-package-components",
+      "source_id": "spoonfed-demo-lunch-menu-20261202",
+      "source_url": "https://api.getspoonfed.com/1329/chco-demo-site/menus/?c=10682",
+      "observed_at": "2026-12-02T06:44:32.983Z",
+      "published_date": null,
+      "source_text_sha256": "aed1c6a4f2e4fffef113bb052f93580c6bf43e6eb663e535993b7127e73648b5",
       "kind": "real_public_fact",
-      "claim": "The instruction field accepts allergy information and requests about food preparation.",
+      "claim": "That package is configured through a sandwich selection of five listed options and a beverage selection of four listed options, each with its own quantity.",
       "mapping": {
         "fields": [
           "packages.versions.definition.options",
-          "candidate.configuration.instructions"
+          "candidate.configuration.option_id"
         ],
         "relation": "service_reference",
-        "synthetic_difference": "TablePlan distinguishes declared preparation options from unverified free-text requests. A request does not become a dietary guarantee."
+        "synthetic_difference": "TablePlan offers one declared preparation option for the whole package; it has no per-sandwich or per-drink quantities."
       }
     },
     {
-      "id": "ezcater-other-requests",
-      "source_id": "ezcater-instructions-20261202",
-      "source_url": "https://help.ezcater.io/en/articles/10305730-how-to-add-special-food-instructions",
-      "observed_at": "2026-12-02T04:46:49.632Z",
-      "published_date": "2026-10-01",
-      "source_text_sha256": "31eaf0ce8af8b724b5b96d6d9584d72629f5a32a90292e9989dfa60f9e0011bd",
+      "id": "spoonfed-package-inclusions",
+      "source_id": "spoonfed-demo-lunch-menu-20261202",
+      "source_url": "https://api.getspoonfed.com/1329/chco-demo-site/menus/?c=10682",
+      "observed_at": "2026-12-02T06:44:32.983Z",
+      "published_date": null,
+      "source_text_sha256": "aed1c6a4f2e4fffef113bb052f93580c6bf43e6eb663e535993b7127e73648b5",
       "kind": "real_public_fact",
-      "claim": "Requests outside the item instruction flow can be coordinated through ezCater support.",
+      "claim": "The package lists a seasonal fruit platter and a selection of crisps as included items, and the menu is organised into six categories from Breakfast to Drinks.",
       "mapping": {
         "fields": [
-          "notices",
-          "orders.revisions"
+          "packages",
+          "packages.versions.definition.ingredients"
         ],
         "relation": "service_reference",
-        "synthetic_difference": "TablePlan does not implement support chat or vendor negotiation; its deterministic accepted-offer policy is synthetic."
+        "synthetic_difference": "TablePlan publishes six fictional packages without menu categories; ingredient and allergen declarations are synthetic and are not taken from this menu."
       }
     }
   ]

@@ -11,7 +11,7 @@ const packageDefinition=seed.properties.packages.items.properties.versions.items
 const terms=seed.properties.windows.items.properties.terms.items.properties.definition;
 const version=tools.find(t=>!t.read_only).inputSchema.properties.expected_version;
 const amount=obj({package_id:id,package_revision:rev,option_id:id,headcount:{type:'integer',minimum:4,maximum:40},...Object.fromEntries(['unit_price_cents','option_surcharge_cents','subtotal_cents','tax_rate_bps','tax_cents','delivery_fee_cents','total_cents'].map(k=>[k,num]))});
-const fact=obj({id,source_id:id,source_url:{type:'string',pattern:'^https://'},observed_at:time,published_date:{type:'string',pattern:'^\\d{4}-\\d{2}-\\d{2}$'},source_text_sha256:{type:'string',pattern:'^[a-f0-9]{64}$'},kind:{const:'real_public_fact'},claim:str,mapping:obj({fields:arr(str),relation:{const:'service_reference'},synthetic_difference:str})});
+const fact=obj({id,source_id:id,source_url:{type:'string',pattern:'^https://'},observed_at:time,published_date:nullable({type:'string',pattern:'^\\d{4}-\\d{2}-\\d{2}$'}),source_text_sha256:{type:'string',pattern:'^[a-f0-9]{64}$'},kind:{const:'real_public_fact'},claim:str,mapping:obj({fields:arr(str),relation:{const:'service_reference'},synthetic_difference:str})});
 seed.properties.source_facts=arr(fact);if(!seed.required.includes('source_facts'))seed.required.push('source_facts');
 const base={id,account_id:id,created_at:time};
 const occasion=obj({...base,title:{type:'string',minLength:1,maxLength:200}});

@@ -1,7 +1,7 @@
 {
   "menu": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:42697/",
+    "url": "http://127.0.0.1:42737/#/menu",
     "viewport": 1280,
     "scroll_h": 900,
     "top": {
@@ -13,15 +13,15 @@
     },
     "columns": {
       "n": 1,
-      "w": 562
+      "w": 589
     },
     "content": {
       "x": 24,
-      "w": 562
+      "w": 589
     },
     "cards": null,
     "rows": null,
-    "pictures": 0,
+    "pictures": 0.017,
     "type": {
       "body_px": 16,
       "heading_px": 22
@@ -34,9 +34,9 @@
   },
   "draft": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:42697/",
+    "url": "http://127.0.0.1:42737/#/menu",
     "viewport": 1280,
-    "scroll_h": 1283,
+    "scroll_h": 1307,
     "top": {
       "h": 177,
       "bg": "rgb(16, 20, 17)"
@@ -67,9 +67,9 @@
   },
   "quote": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:42697/",
+    "url": "http://127.0.0.1:42737/#/quotes",
     "viewport": 1280,
-    "scroll_h": 1849,
+    "scroll_h": 2036,
     "top": {
       "h": 64,
       "bg": "rgb(16, 20, 17)"
@@ -91,7 +91,7 @@
       "h": 76,
       "cells": 1
     },
-    "pictures": 0,
+    "pictures": 0.098,
     "type": {
       "body_px": 16,
       "heading_px": 22
@@ -104,9 +104,9 @@
   },
   "detail": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:42697/",
+    "url": "http://127.0.0.1:42737/#/orders/order-1",
     "viewport": 1280,
-    "scroll_h": 1509,
+    "scroll_h": 1756,
     "top": {
       "h": 64,
       "bg": "rgb(16, 20, 17)"
@@ -128,7 +128,7 @@
       "h": 42,
       "cells": 2
     },
-    "pictures": 0,
+    "pictures": 0.114,
     "type": {
       "body_px": 16,
       "heading_px": 22
@@ -141,7 +141,7 @@
   },
   "orders": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:42697/",
+    "url": "http://127.0.0.1:42737/#/orders",
     "viewport": 1280,
     "scroll_h": 900,
     "top": {
@@ -153,9 +153,12 @@
     },
     "columns": {
       "n": 1,
-      "w": 0
+      "w": 985
     },
-    "content": null,
+    "content": {
+      "x": 24,
+      "w": 985
+    },
     "cards": null,
     "rows": null,
     "pictures": 0,
@@ -171,9 +174,9 @@
   },
   "amendment": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:42697/",
+    "url": "http://127.0.0.1:42737/#/quotes",
     "viewport": 1280,
-    "scroll_h": 2793,
+    "scroll_h": 2980,
     "top": {
       "h": 64,
       "bg": "rgb(16, 20, 17)"
@@ -195,7 +198,7 @@
       "h": 76,
       "cells": 1
     },
-    "pictures": 0,
+    "pictures": 0.083,
     "type": {
       "body_px": 16,
       "heading_px": 22
@@ -208,7 +211,7 @@
   },
   "cancellation": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:42697/",
+    "url": "http://127.0.0.1:42737/#/orders",
     "viewport": 1280,
     "scroll_h": 900,
     "top": {
@@ -220,11 +223,11 @@
     },
     "columns": {
       "n": 1,
-      "w": 977
+      "w": 985
     },
     "content": {
       "x": 24,
-      "w": 977
+      "w": 985
     },
     "cards": null,
     "rows": null,

@@ -23,7 +23,7 @@ function generate(customer, cutoff=initialTime){
   data.windows.push(window);
   const packageId='package-'+(i%6+1),pkg=data.packages.find(p=>p.id===packageId);
   if(i%3===0){const definition=structuredClone(pkg.versions.at(-1).definition);definition.unit_price_cents+=50;event('catalog_changed',{kind:'package_replace',package_id:packageId,expected_package_revision:pkg.versions.at(-1).revision,package:definition},booked);}
-  const configuration={headcount:10+(i*7)%25,package_id:packageId,option_id:i%2?'standard':'no-sesame-added',window_id:window.id,address:(100+customer*10)+' Example Avenue',service_area:'Manhattan',instructions:i%2?'Label all trays.':'Please keep preparation statements with the delivery.'};
+  const configuration={headcount:10+(i*7)%25,package_id:packageId,option_id:i%2?'standard':pkg.versions.at(-1).definition.options[1].id,window_id:window.id,address:(100+customer*10)+' Example Avenue',service_area:'Manhattan',instructions:i%2?'Label all trays.':'Please keep preparation statements with the delivery.'};
   const c=call('draft.save',{title:occasions[Math.floor(i/12)]+' '+(month+1)+'/'+year,configuration},booked);
   const q=call('quotes.create',{candidate_id:c.candidate_id,candidate_revision:1},booked).quote;
   const order=call('orders.confirm',{quote_id:q.id},booked);

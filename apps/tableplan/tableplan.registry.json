@@ -5,7 +5,7 @@
     {
       "app_id": "tableplan",
       "version": "1.0.0",
-      "path": "apps/tableplan"
+      "path": "."
     }
   ]
 }

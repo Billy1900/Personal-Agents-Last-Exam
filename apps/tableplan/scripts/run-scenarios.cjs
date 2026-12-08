@@ -6,7 +6,7 @@ const get=(value,route)=>route.split('.').reduce((v,k)=>v?.[k],value);
 function resolve(value,results){if(typeof value==='string'&&value.startsWith('$')){const found=get(results,value.slice(1));assert.notEqual(found,undefined,'Unknown scenario reference '+value);return structuredClone(found);}if(Array.isArray(value))return value.map(v=>resolve(v,results));if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,resolve(v,results)]));return value;}
 async function run(file,stateDir){
  const scenario=JSON.parse(fs.readFileSync(file)),base=path.dirname(file),read=ref=>JSON.parse(fs.readFileSync(path.resolve(base,ref)));
- const registry=path.resolve(__dirname,'../../../tableplan.registry.json'),clients=[];
+ const registry=path.resolve(__dirname,'../tableplan.registry.json'),clients=[];
  const connect=async(role,run=scenario.id)=>{const c=new Client('tableplan',role,run,stateDir,'tableplan-scenario',{registry});clients.push(c);await c.initialize();return c;};
  const result={id:scenario.id,description:scenario.description,passed:false,steps:[]};
  try{

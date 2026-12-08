@@ -2,7 +2,7 @@
   "schema_version": "pale.dataset.v1",
   "dataset_id": "tableplan-smoke",
   "version": "1.0.0",
-  "description": "Synthetic catering transactions with a separately marked partition of observed public service facts. Full historical seed manifests and readback reports are linked in the App README.",
+  "description": "Synthetic catering transactions with a separately marked partition of observed public menu facts. Full historical seed manifests and readback reports are linked in the App README.",
   "record_source_ids": [
     "authored"
   ],
@@ -24,15 +24,15 @@
       }
     },
     {
-      "source_id": "ezcater-instructions-20261202",
+      "source_id": "spoonfed-demo-lunch-menu-20261202",
       "kind": "collected",
-      "description": "Three paraphrased service facts from the official special-instructions help article. Full source HTML/MHTML is not redistributed. Observed December 2, near the November reference window; not claimed to have been collected in November.",
-      "uri": "https://help.ezcater.io/en/articles/10305730-how-to-add-special-food-instructions",
-      "license": "Original page copyright ezCater; factual paraphrases and source links only.",
+      "description": "Three paraphrased menu facts from the public Lunch menu of the Spoonfed Catering Demo Site: one package price, its selections and its inclusions. Read without login. Page HTML/MHTML and photography are not redistributed. First observed December 2, 2026; not claimed to have been collected in November.",
+      "uri": "https://api.getspoonfed.com/1329/chco-demo-site/menus/?c=10682",
+      "license": "Original page copyright Spoonfed; factual paraphrases and source links only.",
       "usage": "review_required",
       "collection": {
-        "method": "Public Chromium page inspection; visible-text SHA-256 and capture metadata in data/public-facts.json.",
-        "collected_at": "2026-12-02T04:46:49.632Z"
+        "method": "Public Chromium page inspection without login; visible-text SHA-256 and capture metadata in evidence/sources/capture.json and data/public-facts.json.",
+        "collected_at": "2026-12-02T06:44:32.983Z"
       },
       "generation": null
     }
