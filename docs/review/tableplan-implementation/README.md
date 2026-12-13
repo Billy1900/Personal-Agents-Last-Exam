@@ -2,14 +2,15 @@
 
 The primary reference is the Spoonfed Catering Demo Site. Renewed plan approval is pending. The App implements thirteen customer tools, four Infra event families, private alternatives, atomic confirmations/amendments, immutable merchant disclosures, cutoff rules, cancellation/rebooking, fulfillment and invoices through the public Host.
 
-The [data report](../../../apps/tableplan/evidence/data/record-kinds.md) covers the 13 December Spoonfed capture and the twelve history seeds. The GUI run loads all 223 observations in a fresh account. The eight regression scenarios use separate fixtures. The original model trials still show historical ezCater facts.
+The [data report](../../../apps/tableplan/evidence/data/record-kinds.md) covers the 13 December Spoonfed capture and the twelve history seeds. The browser loads all 223 observations in a fresh account and then repeats booking and cancellation on a task export. Model trials predate these changes. The eight regression scenarios use separate fixtures. The original model trials still show historical ezCater facts.
 
 | Report | Evidence |
 | --- | --- |
-| [tests.tap](tests.tap) | 20 tests including observation boundaries and foreign keys, domain, real MCP, six history-selection boundaries, concurrency, dropped acknowledgement and staged replay |
+| [tests.tap](tests.tap) | 23 tests including observation boundaries and foreign keys, domain, real MCP, six history-selection boundaries, concurrency, dropped acknowledgement and staged replay |
 | [public-verifier.json](public-verifier.json) | Public package digest, lifecycle, schema, events, isolation and portable checks |
 | [scenarios.json](scenarios.json) | Eight scenarios, 68 checked steps |
-| [browser.json](browser.json) | Twenty-two browser checks with a per-screenshot state log including reload and Back/Forward on page addresses, independent alternatives, rebooking, ETA, delivery and invoice |
+| [browser.json](browser.json) | Twenty-four browser checks with a per-screenshot state log including reload and Back/Forward on page addresses, independent alternatives, rebooking, ETA, delivery and invoice |
+| [booking.json](booking.json) | Twelve accounts at three clocks, capacity and invoice checks, initial order diversity |
 | [history.json](history.json) | Twelve separate seed loads and API readback, hashes, request sizes, dates, types and source partitions |
 | [catalogue-trials.json](catalogue-trials.json) | Four structured catalogue trials at low and medium reasoning, including failed attempts. Exact checks pass 2/4. |
 | [catalogue-trial-review.json](catalogue-trial-review.json) | Offline readback review passes 4/4 with a precisely scoped address equivalence. |

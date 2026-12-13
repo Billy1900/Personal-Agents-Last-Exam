@@ -7,9 +7,10 @@ Status: functional follow-up implemented; Spoonfed GUI adaptation and seven-pair
 | Private alternatives and confirmation | Domain/MCP tests and browser comparison of two confirmable quotes |
 | Atomicity and retry | Two real Agent processes race for capacity; transport proxy drops a committed confirmation response; identical retry preserves one order/disclosure |
 | Lifecycle and isolation | Eight reusable scenario fixtures, 68 checked steps: confirmation, amendment, shortened cutoff, stale capacity, privacy/dietary, cancel/rebook, delivery/invoice, multiple accounts |
+| Task booking | [All 36 exports](../../../docs/review/tableplan-implementation/booking.json) support booking, cancellation and capacity restoration |
 | History | Twelve seeds, 96 histories; real MCP readback; timestamp/type/provenance counts; six selection boundaries and staged-event replay |
 | Real-source partition | [Coverage and limits](data/record-kinds.md), [HTML report](data/real-data-report.html), [monthly ledger](data/monthly.csv) and [checker output](data/real-data-report.md) for 223 observed records across two sites |
-| GUI workflows | [Twenty-two browser checks](../../../docs/review/tableplan-implementation/browser.json), ordered screenshots, reload and Back/Forward on page addresses, delivery/pending invoice/final invoice and mobile layout |
+| GUI workflows | [Twenty-four browser checks](../../../docs/review/tableplan-implementation/browser.json), ordered screenshots, reload and Back/Forward on page addresses, delivery/pending invoice/final invoice and mobile layout |
 | Model usability | [Catalogue trials](../../../docs/review/tableplan-implementation/catalogue-trials.json) scored 2/4 under exact street matching. [Separate review](../../../docs/review/tableplan-implementation/catalogue-trial-review.json) verified 4/4 with one permitted service-area suffix. |
 | Original-product layout | Spoonfed: 7/7 measured pairs, average 0.72 (PASS at 0.50; menu and draft 0.53); live test-order creation, same-order amendment and cancellation verified. Prior ezCater 3/7 results are historical only |
 

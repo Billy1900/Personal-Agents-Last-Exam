@@ -1401,6 +1401,22 @@
     "label": "synthetic",
     "reason": "Simulated private history"
   },
+  "candidate-9": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "candidate-10": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "candidate-11": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "candidate-12": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
   "quote-1": {
     "label": "synthetic",
     "reason": "Simulated private history"
@@ -1430,6 +1446,22 @@
     "reason": "Simulated private history"
   },
   "quote-8": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "quote-9": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "quote-10": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "quote-11": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "quote-12": {
     "label": "synthetic",
     "reason": "Simulated private history"
   },
@@ -1469,23 +1501,27 @@
     "label": "synthetic",
     "reason": "Simulated private history"
   },
-  "invoice-24": {
+  "invoice-20": {
     "label": "synthetic",
     "reason": "Simulated private history"
   },
-  "invoice-36": {
+  "invoice-26": {
     "label": "synthetic",
     "reason": "Simulated private history"
   },
-  "invoice-48": {
+  "invoice-58": {
     "label": "synthetic",
     "reason": "Simulated private history"
   },
-  "invoice-60": {
+  "invoice-63": {
     "label": "synthetic",
     "reason": "Simulated private history"
   },
-  "invoice-84": {
+  "invoice-79": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-89": {
     "label": "synthetic",
     "reason": "Simulated private history"
   },
@@ -1617,14 +1653,6 @@
     "label": "synthetic",
     "reason": "Simulated private history"
   },
-  "notice-33": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "notice-34": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
   "package-1": {
     "label": "mixed",
     "source_id": "menu-921a0a8dc7",
@@ -1727,539 +1755,43 @@
     ],
     "reason": "USD scenario rate and price revisions, simplified selections and simulated preparation rules"
   },
+  "service-2027-01-04-10": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "service-2027-01-04-12": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "service-2027-01-04-15": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "service-2027-01-06-10": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "service-2027-01-06-12": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "service-2027-01-06-15": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "service-2027-01-08-10": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "service-2027-01-08-12": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "service-2027-01-08-15": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
   "window-0": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-12": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-24": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-36": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-48": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-60": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-72": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-84": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "candidate-9": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "candidate-10": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "candidate-11": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "candidate-12": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "candidate-13": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "candidate-14": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "candidate-15": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "candidate-16": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "quote-9": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "quote-10": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "quote-11": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "quote-12": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "quote-13": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "quote-14": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "quote-15": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "quote-16": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-1": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-13": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-25": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-49": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-61": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-73": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-85": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "window-1": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-13": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-25": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-37": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-49": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-61": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-73": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-85": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "invoice-14": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-26": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-38": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-50": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-74": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-86": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "window-2": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-14": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-26": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-38": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-50": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-62": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-74": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-86": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "invoice-3": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-15": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-39": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-51": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-63": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-75": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "window-3": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-15": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-27": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-39": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-51": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-63": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-75": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-87": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "invoice-4": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-16": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-28": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-40": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-64": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-76": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-88": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "window-4": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-16": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-28": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-40": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-52": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-64": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-76": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-88": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "invoice-5": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-29": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-41": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-53": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-65": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-89": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "window-5": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-17": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-29": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-41": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-53": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-65": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-77": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-89": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "invoice-6": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-18": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-30": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-54": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-66": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-78": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-90": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "notice-35": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "notice-36": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "window-6": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-18": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-30": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-42": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-54": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-66": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-78": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-90": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "invoice-19": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-31": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-43": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-55": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-79": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-91": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "window-7": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-19": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-31": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-43": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-55": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-67": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-79": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-91": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "invoice-8": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-20": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-44": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-56": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-68": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-80": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "window-8": {
     "label": "synthetic",
     "reason": "Simulated New York delivery window"
   },
@@ -2267,7 +1799,7 @@
     "label": "synthetic",
     "reason": "Simulated New York delivery window"
   },
-  "window-32": {
+  "window-26": {
     "label": "synthetic",
     "reason": "Simulated New York delivery window"
   },
@@ -2275,87 +1807,27 @@
     "label": "synthetic",
     "reason": "Simulated New York delivery window"
   },
-  "window-56": {
+  "window-58": {
     "label": "synthetic",
     "reason": "Simulated New York delivery window"
   },
-  "window-68": {
+  "window-63": {
     "label": "synthetic",
     "reason": "Simulated New York delivery window"
   },
-  "window-80": {
+  "window-79": {
     "label": "synthetic",
     "reason": "Simulated New York delivery window"
   },
-  "window-92": {
+  "window-89": {
     "label": "synthetic",
     "reason": "Simulated New York delivery window"
   },
-  "invoice-9": {
+  "invoice-1": {
     "label": "synthetic",
     "reason": "Simulated private history"
   },
-  "invoice-21": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-33": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-45": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-69": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-81": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "invoice-93": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "notice-37": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "window-9": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-21": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-33": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-45": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-57": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-69": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-81": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "window-93": {
-    "label": "synthetic",
-    "reason": "Simulated New York delivery window"
-  },
-  "invoice-10": {
+  "invoice-16": {
     "label": "synthetic",
     "reason": "Simulated private history"
   },
@@ -2363,27 +1835,23 @@
     "label": "synthetic",
     "reason": "Simulated private history"
   },
-  "invoice-46": {
+  "invoice-37": {
     "label": "synthetic",
     "reason": "Simulated private history"
   },
-  "invoice-58": {
+  "invoice-77": {
     "label": "synthetic",
     "reason": "Simulated private history"
   },
-  "invoice-70": {
+  "invoice-84": {
     "label": "synthetic",
     "reason": "Simulated private history"
   },
-  "invoice-94": {
-    "label": "synthetic",
-    "reason": "Simulated private history"
-  },
-  "window-10": {
+  "window-1": {
     "label": "synthetic",
     "reason": "Simulated New York delivery window"
   },
-  "window-22": {
+  "window-16": {
     "label": "synthetic",
     "reason": "Simulated New York delivery window"
   },
@@ -2391,31 +1859,31 @@
     "label": "synthetic",
     "reason": "Simulated New York delivery window"
   },
-  "window-46": {
+  "window-37": {
     "label": "synthetic",
     "reason": "Simulated New York delivery window"
   },
-  "window-58": {
+  "window-54": {
     "label": "synthetic",
     "reason": "Simulated New York delivery window"
   },
-  "window-70": {
+  "window-61": {
     "label": "synthetic",
     "reason": "Simulated New York delivery window"
   },
-  "window-82": {
+  "window-77": {
     "label": "synthetic",
     "reason": "Simulated New York delivery window"
   },
-  "window-94": {
+  "window-84": {
     "label": "synthetic",
     "reason": "Simulated New York delivery window"
   },
-  "invoice-11": {
+  "invoice-2": {
     "label": "synthetic",
     "reason": "Simulated private history"
   },
-  "invoice-23": {
+  "invoice-15": {
     "label": "synthetic",
     "reason": "Simulated private history"
   },
@@ -2423,11 +1891,63 @@
     "label": "synthetic",
     "reason": "Simulated private history"
   },
-  "invoice-59": {
+  "invoice-78": {
     "label": "synthetic",
     "reason": "Simulated private history"
   },
-  "invoice-71": {
+  "invoice-85": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "window-2": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-15": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-35": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-36": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-49": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-64": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-78": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-85": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "invoice-3": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-23": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-33": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-47": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-59": {
     "label": "synthetic",
     "reason": "Simulated private history"
   },
@@ -2439,7 +1959,15 @@
     "label": "synthetic",
     "reason": "Simulated private history"
   },
-  "window-11": {
+  "notice-33": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "notice-34": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "window-3": {
     "label": "synthetic",
     "reason": "Simulated New York delivery window"
   },
@@ -2447,7 +1975,7 @@
     "label": "synthetic",
     "reason": "Simulated New York delivery window"
   },
-  "window-35": {
+  "window-33": {
     "label": "synthetic",
     "reason": "Simulated New York delivery window"
   },
@@ -2459,7 +1987,7 @@
     "label": "synthetic",
     "reason": "Simulated New York delivery window"
   },
-  "window-71": {
+  "window-62": {
     "label": "synthetic",
     "reason": "Simulated New York delivery window"
   },
@@ -2468,6 +1996,486 @@
     "reason": "Simulated New York delivery window"
   },
   "window-95": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "invoice-12": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-24": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-45": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-57": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-66": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-87": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "window-4": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-12": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-24": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-45": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-57": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-66": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-82": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-87": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "invoice-5": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-14": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-70": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-76": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-91": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "window-5": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-14": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-31": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-41": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-51": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-70": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-76": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-91": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "invoice-6": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-27": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-42": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-48": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-60": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-73": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-92": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "window-6": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-22": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-27": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-42": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-48": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-60": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-73": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-92": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "invoice-7": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-21": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-32": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-38": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-55": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-67": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-81": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-86": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "notice-35": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "window-7": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-21": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-32": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-38": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-55": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-67": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-81": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-86": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "invoice-8": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-18": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-30": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-43": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-53": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-69": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-75": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "window-8": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-18": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-30": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-43": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-53": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-69": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-75": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-88": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "invoice-9": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-17": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-29": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-46": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-52": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-68": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-80": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-90": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "window-9": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-17": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-29": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-46": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-52": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-68": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-80": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-90": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "invoice-10": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-13": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-25": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-39": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-50": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-71": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-74": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "window-10": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-13": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-25": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-39": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-50": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-71": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-74": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-94": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "invoice-11": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-19": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-28": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-40": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-56": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-65": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "invoice-93": {
+    "label": "synthetic",
+    "reason": "Simulated private history"
+  },
+  "window-11": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-19": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-28": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-40": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-56": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-65": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-72": {
+    "label": "synthetic",
+    "reason": "Simulated New York delivery window"
+  },
+  "window-93": {
     "label": "synthetic",
     "reason": "Simulated New York delivery window"
   }

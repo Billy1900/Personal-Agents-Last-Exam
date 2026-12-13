@@ -101,3 +101,15 @@ test('two quoted bookings compete at commit, without overbooking',()=>{
  const a=h.quote(h.draft()),b=h.quote(h.draft());h.call('orders.confirm',{quote_id:a.id});
  rejectsUnchanged(h,()=>h.call('orders.confirm',{quote_id:b.id}),'insufficient_capacity');assert.equal(d.meals(h.data,'lunch-10'),10);
 });
+test('cancellation preserves prices, clears current liability and ends invoice eligibility',()=>{
+ const h=harness(),{order_id}=h.book();
+ const view=()=>h.call('orders.get',{order_id}).order;
+ const original=view();
+ assert.equal(original.remaining_obligation_cents,original.revisions.at(-1).amounts.total_cents);
+ assert.equal(h.call('invoices.get',{order_id}).invoice_status,'pending');
+ h.call('orders.cancel',{order_id});
+ assert.deepEqual(view().revisions,original.revisions);
+ assert.equal(view().remaining_obligation_cents,0);
+ assert.deepEqual(h.call('orders.list').items,[view()]);
+ assert.deepEqual(h.call('invoices.get',{order_id}),{invoice_status:'not_applicable',invoice:null});
+});

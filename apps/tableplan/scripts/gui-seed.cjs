@@ -6,6 +6,8 @@ module.exports=function guiSeed(){
  data.observations=structuredClone(require('../data/catalogue.json'));
  data.source_facts=[];
  data.packages=structuredClone(require('../fixtures/history/customer-2.json').data.packages);
+ // The preview uses initial prices, independent of customer-specific history.
+ for(const p of data.packages)p.versions=p.versions.slice(0,1);
  const w=data.windows[0],t=w.terms[0].definition;
  w.id='lunch-15';
  w.start='2026-12-15T17:00:00Z';w.end='2026-12-15T18:00:00Z';

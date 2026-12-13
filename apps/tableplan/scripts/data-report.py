@@ -82,7 +82,7 @@ for entry in manifest['seeds']:
     for w in d['windows']:
         labels[w['id']]=dict(label='synthetic',reason='Simulated New York delivery window')
         for t in w['terms']:
-            record(d['account_id']+'/'+w['id']+'/'+str(t['revision']),'scenario_terms',t['at'],
+            record(d['account_id']+'/'+w['id']+'/'+str(t['revision']),'booking_windows' if w['id'].startswith('service-') else 'scenario_terms',t['at'],
                    dict(label='synthetic',reason='Simulated New York service, capacity, deadlines, tax and USD fee'))
     for o in d['orders']:
         for r,dis in zip(o['revisions'],o['disclosures'],strict=True):

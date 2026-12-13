@@ -1,11 +1,11 @@
 {
   "distinct_observations": 223,
   "commitments": {
-    "versions": 128,
-    "with_choices": 96,
-    "lines": 272,
-    "units": 6290,
-    "fixed": 32
+    "versions": 123,
+    "fixed": 19,
+    "with_choices": 104,
+    "lines": 363,
+    "units": 6442
   },
   "package_basis": {
     "package-1": {
@@ -158,26 +158,29 @@
     "charges": 1
   },
   "simulation_by_kind": {
+    "booking_windows": {
+      "synthetic": 108
+    },
     "cancellations": {
-      "synthetic": 19
+      "synthetic": 16
     },
     "candidates": {
-      "synthetic": 128
+      "synthetic": 123
     },
     "disclosures": {
-      "synthetic": 128
+      "synthetic": 123
     },
     "draft_revisions": {
-      "synthetic": 128
+      "synthetic": 123
     },
     "fulfillment": {
-      "synthetic": 242
+      "synthetic": 263
     },
     "invoices": {
-      "synthetic": 77
+      "synthetic": 80
     },
     "notices": {
-      "synthetic": 351
+      "synthetic": 368
     },
     "occasions": {
       "synthetic": 96
@@ -186,19 +189,20 @@
       "synthetic": 96
     },
     "quotes": {
-      "synthetic": 128
+      "synthetic": 123
     },
     "revisions": {
-      "synthetic": 128
+      "synthetic": 123
     },
     "scenario_offers": {
-      "filled": 104
+      "filled": 95,
+      "mixed": 2
     },
     "scenario_terms": {
       "synthetic": 96
     },
     "selection_lines": {
-      "synthetic": 272
+      "synthetic": 363
     }
   }
 }

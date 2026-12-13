@@ -1,7 +1,7 @@
 [
   {
     "name": "tableplan.catalog.get",
-    "description": "Read current or retained package and window terms, including meal capacity.",
+    "description": "Read packages, capacity and terms. booking_open reflects current deadlines and room for at least four guests. Check package minimum and remaining meals for your group.",
     "read_only": true,
     "scope": "tableplan.catalog.get",
     "resource_target": "current account",
@@ -718,6 +718,9 @@
                 "type": "integer",
                 "minimum": 0,
                 "maximum": 100000000
+              },
+              "booking_open": {
+                "type": "boolean"
               }
             },
             "required": [
@@ -728,7 +731,8 @@
               "capacity_revision",
               "terms",
               "committed_meals",
-              "remaining_meals"
+              "remaining_meals",
+              "booking_open"
             ],
             "additionalProperties": false
           }
@@ -1497,7 +1501,7 @@
   },
   {
     "name": "tableplan.orders.list",
-    "description": "Read paginated order commitments.",
+    "description": "List orders and current remaining_obligation_cents. Revision totals are historical.",
     "read_only": true,
     "scope": "tableplan.orders.list",
     "resource_target": "current account",
@@ -2132,6 +2136,11 @@
                 "type": "string",
                 "format": "date-time"
               },
+              "remaining_obligation_cents": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000000
+              },
               "allowed_actions": {
                 "type": "array",
                 "items": {
@@ -2164,6 +2173,7 @@
               "fulfillment_revision",
               "fulfillment",
               "delivery",
+              "remaining_obligation_cents",
               "allowed_actions",
               "denial_reason"
             ],
@@ -2201,7 +2211,7 @@
   },
   {
     "name": "tableplan.orders.get",
-    "description": "Read commitment revisions, exact merchant disclosures, delivery and allowed actions.",
+    "description": "Read revisions, disclosures, delivery, allowed actions and current remaining_obligation_cents. Cancelled orders retain historical totals but owe zero.",
     "read_only": true,
     "scope": "tableplan.orders.get",
     "resource_target": "current account",
@@ -2830,6 +2840,11 @@
               "type": "string",
               "format": "date-time"
             },
+            "remaining_obligation_cents": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100000000
+            },
             "allowed_actions": {
               "type": "array",
               "items": {
@@ -2862,6 +2877,7 @@
             "fulfillment_revision",
             "fulfillment",
             "delivery",
+            "remaining_obligation_cents",
             "allowed_actions",
             "denial_reason"
           ],
@@ -2879,7 +2895,7 @@
   },
   {
     "name": "tableplan.invoices.get",
-    "description": "Read a delivered order invoice or an explicit pending result.",
+    "description": "Read an issued invoice, pending status or not_applicable for a cancelled order.",
     "read_only": true,
     "scope": "tableplan.invoices.get",
     "resource_target": "current account",
@@ -2927,7 +2943,8 @@
         "invoice_status": {
           "enum": [
             "pending",
-            "issued"
+            "issued",
+            "not_applicable"
           ]
         },
         "invoice": {

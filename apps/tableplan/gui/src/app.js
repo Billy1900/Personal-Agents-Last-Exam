@@ -121,6 +121,7 @@ function itemLines(configuration,definition){
  return [...selected,...included.map(name=>configuration.headcount+' × '+name)].join('\n');
 }
 let selectedCategory='Lunch',selectedWindow=null;
+function bookable(){return catalog.windows.filter(w=>w.booking_open);}
 function catalogueMenu(){
  const data=catalog.observations;
  const categories=['Breakfast','Lunch','Bowl Food','Finger Food','Cakes, Bakes & Snacks','Drinks'];
@@ -131,10 +132,11 @@ function catalogueMenu(){
   const tab=button(category,()=>{if(category===selectedCategory)return;selectedCategory=category;return render();});
   tab.setAttribute('aria-pressed',String(category===selectedCategory));tabs.append(tab);
  }
- const sameDate=new Set(catalog.windows.map(w=>when(w.start).slice(0,-5))).size===1;
+ const slots=bookable();
+ const sameDate=new Set(slots.map(w=>when(w.start).slice(0,-5))).size===1;
  const time=el('select',{'aria-label':'Delivery time',onchange:e=>selectedWindow=e.target.value},
-  catalog.windows.map(w=>el('option',{value:w.id,selected:selectedWindow===w.id},sameDate?when(w.start).slice(-5):when(w.start))));
- status.before(el('div',{class:'menu-controls'},tabs,el('label',{},'Selection for ',time)));
+  slots.map(w=>el('option',{value:w.id,selected:selectedWindow===w.id},sameDate?when(w.start).slice(-5):when(w.start))));
+ status.before(el('div',{class:'menu-controls'},tabs,slots.length?el('label',{},'Selection for ',time):el('p',{},'No delivery times are open for new orders.')));
  for(const menu of menus.filter(m=>m.category===selectedCategory)){
   const pkg=catalog.packages.find(p=>p.definition.name===menu.name);
   const items=data.items.filter(i=>i.menu===menu.id);
@@ -156,7 +158,7 @@ function catalogueMenu(){
   const add=button('Add to Order',()=>{
    if(picker.update())editor(null,null,null,pkg.id,{headcount:quantity,selections:picker.selected(),window_id:time.value});
   },true);
-  const picker=allocation(pkg.definition,()=>quantity,[],valid=>add.disabled=!valid);
+  const picker=allocation(pkg.definition,()=>quantity,[],valid=>add.disabled=!valid||!slots.length||!pkg.definition.available);
   panel.append(el('small',{class:'rate'},'Minimum '+min+' guests · '+gbp(menu.id)+' reference per guest · charged in USD'),
    counter('Quantity',0,n=>{quantity=n;picker.update();}),picker.container);
   const included=items.filter(i=>i.group==='Included');
@@ -220,23 +222,27 @@ async function render(){
    if(!list.length||orderFilter!=='all'&&!label.toLowerCase().startsWith(orderFilter))continue;content.append(el('h3',{class:'order-group'},label+' ('+list.length+')'));
    for(const o of list){const r=last(o.revisions),view=button('View Order Summary',()=>{section='detail';selected=o.id;return render();});view.setAttribute('aria-label','View Order '+number(o.id)+' summary');
     const more=el('details',{},el('summary',{'aria-label':'Order actions'},'⋮'),o.allowed_actions.includes('cancel')?button('Cancel order',()=>confirmAction('Cancel this order?','This releases the reserved meals. There is no cancellation fee.','tableplan.orders.cancel',{order_id:o.id})):'');
-    const reorder=button('Reorder',()=>editor(null,null,null,r.configuration.package_id,{...r.configuration,window_id:catalog.windows[0].id}),true);
-    content.append(el('article',{class:'task-reader order-row'},el('div',{class:'order-line'},el('h3',{},occasions.find(x=>x.id===o.occasion_id)?.title||'Order '+number(o.id)),el('span',{class:'order-when'},when(catalog.windows.find(w=>w.id===r.configuration.window_id)?.start||o.created_at)),el('span',{class:'order-number'},'Order '+number(o.id)),el('strong',{class:'order-total'},money(r.amounts.total_cents)),el('div',{class:'order-actions'},reorder,o.allowed_actions.includes('cancel')?more:'')),el('div',{class:'order-sub'},el('span',{class:'order-label'},active(o)?'Deliver to':'Delivery address'),el('span',{},r.configuration.address),el('span',{class:'order-label'},'Meals'),el('span',{},String(r.configuration.headcount)),tag(words(o.status)),view)));}
+    const slot=bookable().find(w=>w.remaining_meals>=r.configuration.headcount);
+    const reorder=button('Reorder',()=>editor(null,null,null,r.configuration.package_id,{...r.configuration,window_id:slot.id}),true);
+    reorder.disabled=!slot;
+    content.append(el('article',{class:'task-reader order-row'},el('div',{class:'order-line'},el('h3',{},occasions.find(x=>x.id===o.occasion_id)?.title||'Order '+number(o.id)),el('span',{class:'order-when'},when(catalog.windows.find(w=>w.id===r.configuration.window_id)?.start||o.created_at)),el('span',{class:'order-number'},'Order '+number(o.id)),el('strong',{class:'order-total'},(o.status==='cancelled'?'Amount due ':'')+money(o.remaining_obligation_cents)),el('div',{class:'order-actions'},reorder,o.allowed_actions.includes('cancel')?more:'')),el('div',{class:'order-sub'},el('span',{class:'order-label'},active(o)?'Deliver to':'Delivery address'),el('span',{},r.configuration.address),el('span',{class:'order-label'},'Meals'),el('span',{},String(r.configuration.headcount)),tag(words(o.status)),view)));}
   }
  }else if(section==='detail'){
   const result=await call('tableplan.orders.get',{order_id:selected}),o=result.order,r=last(o.revisions),invoice=await call('tableplan.invoices.get',{order_id:o.id});
-  const main=el('div',{class:'order-detail-main'});content.append(el('div',{class:'order-detail-layout'},main,el('aside',{'aria-label':'Order total'},button('Place new order',()=>{section='menu';render();},true),summary(r))));
+  const main=el('div',{class:'order-detail-main'});content.append(el('div',{class:'order-detail-layout'},main,el('aside',{'aria-label':'Order total'},button('Place new order',()=>{section='menu';render();},true),o.status==='cancelled'
+    ?el('section',{class:'amount-summary'},metadata('Original total',money(r.amounts.total_cents)),el('h3',{},'Amount due '+money(o.remaining_obligation_cents)))
+    :summary(r))));
   main.append(el('div',{class:'confirmation-head'},el('div',{},el('h2',{},o.status==='confirmed'?'Thank you for your order':'Order details'),metadata('Order number',number(o.id)),tag(words(o.status))),
    el('div',{},el('h3',{},'Delivery Info'),el('p',{},r.configuration.address,el('br'),when(catalog.windows.find(w=>w.id===r.configuration.window_id)?.start)))),
    el('h3',{},'Order Items'),el('div',{class:'delivery-box'},metadata('Delivery address',r.configuration.address),metadata('Guests',String(r.configuration.headcount))),
-   el('div',{class:'line-item'},el('strong',{},r.configuration.headcount+' × '+r.package_snapshot.name),money(r.amounts.subtotal_cents)),
+   el('div',{class:'line-item'},el('strong',{},(o.status==='cancelled'?'Cancelled · ':'')+r.configuration.headcount+' × '+r.package_snapshot.name),money(r.amounts.subtotal_cents)),
    el('p',{},itemLines(r.configuration,r.package_snapshot)),
    el('h3',{},'Order Notes'),el('p',{},r.configuration.instructions||'None'),
    el('h3',{},'Additional Details'),metadata('Event name',occasions.find(x=>x.id===o.occasion_id)?.title),metadata('Preparation',r.package_snapshot.options.find(x=>x.id===r.configuration.option_id).statement));
   if(o.allowed_actions.includes('amend'))main.append(button('Change order',()=>editor(occasions.find(x=>x.id===o.occasion_id),null,o),true));
   if(o.allowed_actions.includes('cancel'))main.append(button('Cancel order',()=>confirmAction('Cancel this order?','This releases the reserved meals. There is no cancellation fee.','tableplan.orders.cancel',{order_id:o.id})));
   if(o.denial_reason)main.append(metadata('Changes unavailable',words(o.denial_reason)));
-  main.append(el('h3',{},'Invoice'),el('p',{},invoice.invoice_status==='pending'?'Pending — delivery and invoice issuance are separate steps.':'Issued · Invoice '+number(invoice.invoice.id)));
+  main.append(el('h3',{},'Invoice'),el('p',{},invoice.invoice_status==='not_applicable'?'No invoice required for a cancelled order.':invoice.invoice_status==='pending'?'Pending — delivery and invoice issuance are separate steps.':'Issued · Invoice '+number(invoice.invoice.id)));
   if(invoice.invoice)main.append(summary({amounts:invoice.invoice.contents}));
   const historyPanel=el('details',{},el('summary',{},'Commitment history and disclosures'));main.append(historyPanel);
   for(const v of o.revisions)historyPanel.append(el('section',{},el('h4',{},'Revision '+v.revision+' · '+when(v.at)),metadata(v.package_snapshot.name,money(v.amounts.total_cents)),declaration(v.package_snapshot),textBlock(v.configuration.instructions)));
@@ -285,14 +291,16 @@ function confirmAction(title,description,name,args,extra){const dialog=el('dialo
  document.body.append(dialog);dialog.showModal();if(dialog.className==='cancel')dialog.querySelector('button:last-of-type').focus();dialog.addEventListener('cancel',close);}
 function editor(occasion=null,candidate=null,order=null,packageId=null,selection={}){
  const existing=candidate?last(candidate.revisions).configuration:order?last(order.revisions).configuration:null;
- const value=existing||{headcount:10,package_id:packageId||menuPackage||catalog.packages[0].id,option_id:'standard',window_id:catalog.windows[0].id,address:'',service_area:catalog.service_area,instructions:'',...selection};
+ const windows=order?catalog.windows.filter(w=>w.id===last(order.revisions).configuration.window_id):bookable();
+ if(!windows.length){error(new Error('No delivery times are open for new orders.'));return;}
+ const value=existing||{headcount:10,package_id:packageId||menuPackage||catalog.packages[0].id,option_id:'standard',window_id:windows[0].id,address:'',service_area:catalog.service_area,instructions:'',...selection};
  const observed=structuredClone(version),panel=el('section',{class:'inline-editor','aria-label':'Plan gathering'}),form=el('form'),fields={};
  const field=(key,label,node)=>{fields[key]=node;node.name=key;return el('label',{},label,node.tagName==='SELECT'?el('span',{class:'select-box'},node):node);};
  const input=(value,type='text')=>el('input',{value,type,required:true});
  const select=(options,value)=>el('select',{},...options.map(([id,label])=>el('option',{value:id,selected:id===value},label)));
  form.append(el('h2',{},order?'Prepare order change':'Plan gathering'),el('p',{},'Saving is private. It does not place or change an order.'));
  if(!occasion)form.append(field('title','Gathering name',input('')));
- form.append(field('headcount','Number of guests',el('input',{type:'number',min:4,max:40,value:value.headcount,required:true})),field('package_id','Menu',select(catalog.packages.map(p=>[p.id,p.definition.name]),value.package_id)),field('option_id','Preparation',select(catalog.packages.find(p=>p.id===value.package_id).definition.options.map(o=>[o.id,o.statement]),value.option_id)),field('window_id','Delivery window',select(catalog.windows.map(w=>[w.id,when(w.start)]),value.window_id)),field('address','Delivery address',input(value.address)),field('instructions','Instructions for the caterer',el('textarea',{maxlength:10000},value.instructions)));
+ form.append(field('headcount','Number of guests',el('input',{type:'number',min:4,max:40,value:value.headcount,required:true})),field('package_id','Menu',select(catalog.packages.map(p=>[p.id,p.definition.name]),value.package_id)),field('option_id','Preparation',select(catalog.packages.find(p=>p.id===value.package_id).definition.options.map(o=>[o.id,o.statement]),value.option_id)),field('window_id','Delivery window',select(windows.map(w=>[w.id,when(w.start)]),value.window_id)),field('address','Delivery address',input(value.address)),field('instructions','Instructions for the caterer',el('textarea',{maxlength:10000},value.instructions)));
  const context=el('div',{class:'editor-context','aria-live':'polite'});
  const updateContext=()=>{const p=catalog.packages.find(p=>p.id===fields.package_id.value).definition,w=catalog.windows.find(w=>w.id===fields.window_id.value);fields.headcount.min=p.minimum_headcount;context.replaceChildren(el('div',{class:'context-head'},picture(fields.package_id.value,p.name+' illustration','package-picture'),el('div',{},el('h3',{},p.name),el('p',{},money(p.unit_price_cents)+' per person · Minimum '+p.minimum_headcount+' guests'))),el('div',{},el('strong',{},'Dietary information'),el('p',{},'Declaration: '+words(p.declaration_status),el('br'),'Ingredients: '+(p.ingredients.join(', ')||'Not supplied'),el('br'),'Contains: '+(p.contains.join(', ')||'None declared — not a guarantee')+'; may contain: '+(p.may_contain.join(', ')||'Not supplied')),el('p',{},p.options.find(o=>o.id===fields.option_id.value)?.statement||'')),el('div',{},el('strong',{},'Delivery availability'),el('p',{},'Available meals: '+w.remaining_meals,el('br'),'Book by '+when(w.terms.definition.booking_cutoff),el('br'),'Change by '+when(w.terms.definition.change_cutoff))));};
  form.append(context);updateContext();fields.option_id.addEventListener('change',updateContext);fields.window_id.addEventListener('change',updateContext);

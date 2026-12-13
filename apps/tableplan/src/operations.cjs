@@ -12,7 +12,9 @@ function handleTool(ctx,data,name,args) {
       });
       const windows=(args.window_id?[d.find(data,'windows',args.window_id)]:data.windows).map(w=>{
         const t=args.terms_revision?w.terms.find(t=>t.revision===args.terms_revision):d.last(w.terms);
-        d.check(t,'not_found','Terms revision not found.'); return {...d.copy(w),terms:d.copy(t),committed_meals:d.meals(data,w.id),remaining_meals:w.capacity_meals-d.meals(data,w.id)};
+        d.check(t,'not_found','Terms revision not found.'); const committed=d.meals(data,w.id),remaining=w.capacity_meals-committed;
+        const booking_open=Date.parse(ctx.virtual_now)<Date.parse(d.last(w.terms).definition.booking_cutoff)&&remaining>=4;
+        return {...d.copy(w),terms:d.copy(t),committed_meals:committed,remaining_meals:remaining,booking_open};
       });
       result={observations:d.copy(data.observations??null),source_facts:d.copy(data.source_facts),packages,windows,service_area:data.service_area,merchant_id:data.merchant_id,virtual_now:ctx.virtual_now}; break;
     }
@@ -66,12 +68,17 @@ function handleTool(ctx,data,name,args) {
     }
     case 'tableplan.orders.list': result=d.page(data.orders.map(o=>orderView(ctx,data,o)),args);break;
     case 'tableplan.orders.get': result={order:orderView(ctx,data,d.find(data,'orders',args.order_id))};break;
-    case 'tableplan.invoices.get': { d.find(data,'orders',args.order_id);const invoice=data.invoices.find(i=>i.order_id===args.order_id);result={invoice_status:invoice?'issued':'pending',invoice:d.copy(invoice||null)};break; }
+    case 'tableplan.invoices.get': {
+      const order=d.find(data,'orders',args.order_id);
+      const invoice=data.invoices.find(i=>i.order_id===order.id);
+      result={invoice_status:order.status==='cancelled'?'not_applicable':invoice?'issued':'pending',invoice:d.copy(invoice||null)};
+      break;
+    }
     case 'tableplan.notices.list':result=d.page(data.notices,args);break;
     case 'tableplan.notices.read': {const n=d.find(data,'notices',args.notice_id);n.read=true;result={notice_id:n.id};break;}
     default:d.fail('unknown_tool','Unknown TablePlan tool.');
   }
   return {data,result};
 }
-function orderView(ctx,data,order) {const reason=d.editable(ctx,data,order);return {...d.copy(order),allowed_actions:reason?[]:['amend','cancel'],denial_reason:reason};}
+function orderView(ctx,data,order) {const reason=d.editable(ctx,data,order);return {...d.copy(order),remaining_obligation_cents:order.status==='cancelled'?0:d.last(order.revisions).amounts.total_cents,allowed_actions:reason?[]:['amend','cancel'],denial_reason:reason};}
 module.exports={handleTool};

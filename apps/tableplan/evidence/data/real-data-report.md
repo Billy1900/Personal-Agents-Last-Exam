@@ -12,11 +12,11 @@ Collected sources (dataset.json): spoonfed-demo-lunch-menu-20261202 (2026-12-02)
 | windows | 2026-12 | 2 | 0 | 0 | 0 | real+mixed 100% |
 | charges | 2026-12 | 1 | 0 | 0 | 0 | real+mixed 100% |
 | occasions | all | 0 | 0 | 0 | 96 | private |
-| candidates | all | 0 | 0 | 0 | 128 | private |
-| quotes | all | 0 | 0 | 0 | 128 | private |
+| candidates | all | 0 | 0 | 0 | 123 | private |
+| quotes | all | 0 | 0 | 0 | 123 | private |
 | orders | all | 0 | 0 | 0 | 96 | private |
-| invoices | all | 0 | 0 | 0 | 77 | private |
-| notices | all | 0 | 0 | 0 | 351 | private |
+| invoices | all | 0 | 0 | 0 | 80 | private |
+| notices | all | 0 | 0 | 0 | 368 | private |
 
 ## Local collection against the seed
 
@@ -47,8 +47,7 @@ Collected sources (dataset.json): spoonfed-demo-lunch-menu-20261202 (2026-12-02)
 
 ## Examples: the saved original page (names masked) beside the stored record, one picture each
 
-- items: items-25, items-54
-- dietary: dietary-19
+- items: items-62, items-99, items-55
 
 ## Review notes (advisory)
 

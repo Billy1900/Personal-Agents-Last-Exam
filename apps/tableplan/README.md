@@ -39,6 +39,8 @@ Quotes reserve no meals. A successful confirmation or amendment commits an exact
 
 Money is integer cents, with tax rounded half up once on the subtotal. Delivery is untaxed. All business time uses the Core virtual clock; equality closes cutoffs. Entering preparation permanently locks customer changes. Delivered meals remain consumed in that delivery window; cancellation releases allocation. Identical business invoice duplicates produce no additional invoice or notice.
 
+Order list and detail responses expose `remaining_obligation_cents`. A cancellation sets this to zero and `invoices.get` returns `not_applicable` with a null invoice. Revisions keep the agreed amounts. For other orders the latest total remains due because payment processing is outside the simulation.
+
 ## Verify
 
 Portable App-only checks need no runtime sibling:
@@ -60,12 +62,15 @@ npx playwright install chromium
 node apps/tableplan/tests/browser.cjs
 node apps/tableplan/scripts/generate-history.cjs
 node apps/tableplan/scripts/verify-history.cjs
+node apps/tableplan/scripts/verify-booking.cjs /tmp/tableplan-booking.json
 node apps/tableplan/scripts/run-scenarios.cjs
 ```
 
 Browser screenshots and reports are generated under `.artifacts/tableplan/`. Core/MCP checks use temporary isolated state and remove it on completion. Customer activity is simulated.
 
 ## Historical dataset
+
+Each task export publishes simulated one-hour delivery slots for 10 am, noon and 3 pm New York time on local days 3, 5 and 7 after the first session. Existing overlapping windows take precedence. Terms are visible before the session. New bookings close 24 hours before service and changes close 12 hours before service for these slots. `catalog.get` reports `booking_open` when the current booking cutoff has not passed and at least four meals remain. Check the party size and package minimum before quoting. The schedule is set at export and does not roll forward automatically.
 
 The [history manifest](fixtures/history/manifest.json) indexes 12 isolated seeds with 96 simulated occasions. [Coverage and limitations](evidence/data/record-kinds.md) describe the 223 public Spoonfed observations exposed via `catalog.get`, the six adapted USD packages and reconstructed history. The separate minimal fixture retains three Lunch facts.
 

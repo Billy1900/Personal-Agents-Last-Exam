@@ -14,7 +14,7 @@ const seeds=require('../fixtures/history/manifest.json').seeds.map(s=>read(path.
   const file=Object.keys(captures).find(k=>captures[k].page_sha256===labels[id].page_sha256);
   const png=fs.readFileSync(path.join(raw,file+'.png')).toString('base64');
   // Crop the original viewport to the relevant text, excluding photos and contacts.
-  const box={'items-25':[15,482,625,68],'items-54':[12,462,617,56],'dietary-19':[204,238,420,168]}[id];
+  const box={'items-55':[15,524,601,58],'items-62':[15,930,601,57],'items-99':[16,599,600,60],'items-25':[15,482,625,68],'items-54':[12,462,617,56],'dietary-19':[204,238,420,168]}[id];
   if(!box)throw Error('Review capture and choose a safe text crop for '+id);
   const [x,y,width,height]=box;
   const html=fs.readFileSync(path.join(raw,file+'.html'),'utf8');
@@ -26,10 +26,14 @@ const seeds=require('../fixtures/history/manifest.json').seeds.map(s=>read(path.
     const img=document.querySelector('img');
     Object.assign(img.parentNode.style,{width:width+'px',height:height+'px'});
     Object.assign(img.style,{left:-x+'px',top:-y+'px'});
+    if(id==='items-62'||id==='items-55'){
+      const width=id==='items-62'?130:129;
+      img.parentNode.insertAdjacentHTML('beforeend','<div style="position:absolute;left:54px;top:'+(id==='items-55'?4:8)+'px;background:#263241;width:'+width+'px;height:'+(id==='items-55'?20:27)+'px"></div>');
+    }
     if(id==='items-54')img.parentNode.insertAdjacentHTML('beforeend','<div style="position:absolute;left:59px;top:5px;background:#263241;width:131px;height:23px"></div>');
     const doc=new DOMParser().parseFromString(html,'text/html');
-    const el=[...doc.querySelectorAll('.mod-item')].find(e=>e.querySelector('.product-name').textContent.trim().endsWith(item.name));
-    const name=el.querySelector('.product-name').textContent.trim().replace('Clipper Fairtrade','[masked]');
+    const el=[...doc.querySelectorAll('.mod-item')].find(e=>e.querySelector('.product-name').textContent.trim().endsWith(id==='items-62'?'San Pellegrino':item.name));
+    const name=el.querySelector('.product-name').textContent.trim().replace('San Pellegrino','[masked brand] → Sparkling soft drink').replace('Clipper Fairtrade','[masked]');
     const [source,seed]=document.querySelectorAll('pre');
     source.textContent=name+(record.tags?' · aria-label="'+el.querySelector('[aria-label=Vegetarian]').getAttribute('aria-label')+'"':'');
     seed.textContent=JSON.stringify(record,null,2);

@@ -6,7 +6,7 @@ const zone=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'nu
 function dates(data){
  const values=[];const add=(type,id,at)=>{const day=zone.format(new Date(at));if(day>='2025-01-01'&&day<='2026-12-31')values.push({type,id,at,day});};
  for(const p of data.packages)for(const v of p.versions)add('catalog',p.id+':'+v.revision,v.at);
- for(const w of data.windows)for(const t of w.terms)add('terms',w.id+':'+t.revision,t.at);
+ for(const w of data.windows)if(!w.id.startsWith('service-'))for(const t of w.terms)add('terms',w.id+':'+t.revision,t.at);
  for(const c of data.candidates)for(const v of c.revisions)add('candidate',c.id+':'+v.revision,v.at);
  for(const o of data.occasions)add('occasion',o.id,o.created_at);
  for(const q of data.quotes)add('quote',q.id,q.issued_at);
@@ -39,7 +39,7 @@ function dates(data){
    assert.deepEqual(occasions.map(o=>o.id),seed.data.occasions.map(o=>o.id));
    assert.deepEqual(orders.map(o=>o.id),seed.data.orders.map(o=>o.id));assert.deepEqual(notices,seed.data.notices);
    for(const o of occasions){const {status,candidates,...raw}=o;assert.deepEqual(raw,seed.data.occasions.find(x=>x.id===o.id));for(const c of candidates){const {quote_ids,...candidate}=c;assert.deepEqual(candidate,seed.data.candidates.find(x=>x.id===c.id));}}
-   for(const order of orders){const {allowed_actions,denial_reason,...raw}=order;assert.deepEqual(raw,seed.data.orders.find(o=>o.id===order.id));const invoice=await agent.call('tableplan.invoices.get',{order_id:order.id});assert.deepEqual(invoice.invoice,seed.data.invoices.find(i=>i.order_id===order.id)||null);}
+   for(const order of orders){const {allowed_actions,denial_reason,remaining_obligation_cents,...raw}=order;assert.equal(remaining_obligation_cents,order.status==='cancelled'?0:order.revisions.at(-1).amounts.total_cents);assert.deepEqual(raw,seed.data.orders.find(o=>o.id===order.id));const invoice=await agent.call('tableplan.invoices.get',{order_id:order.id});assert.equal(invoice.invoice_status,order.status==='cancelled'?'not_applicable':'issued');assert.deepEqual(invoice.invoice,seed.data.invoices.find(i=>i.order_id===order.id)||null);}
    for(const q of seed.data.quotes)assert.deepEqual((await agent.call('tableplan.quotes.get',{quote_id:q.id})).quote,q);
    for(const p of seed.data.packages)for(const v of p.versions)assert.deepEqual((await agent.call('tableplan.catalog.get',{package_id:p.id,package_revision:v.revision})).packages[0],{id:p.id,...v});
    for(const w of seed.data.windows)for(const t of w.terms)assert.deepEqual((await agent.call('tableplan.catalog.get',{window_id:w.id,terms_revision:t.revision})).windows[0].terms,t);

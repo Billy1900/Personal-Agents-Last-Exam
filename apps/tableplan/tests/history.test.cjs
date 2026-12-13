@@ -29,3 +29,29 @@ test('task export has all observed site/category rows while customer orders rema
   assert.equal(data.orders.length,8);
  }
 });
+test('service offers follow the local task date through both DST changes',()=>{
+ const zone=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',hourCycle:'h23'});
+ for(const cutoff of ['2025-01-01T05:00:00.001Z','2025-01-01T14:00:01Z','2026-03-07T23:00:00Z','2026-10-31T23:00:00Z']){
+  const {data,expected_after_events}=generate(1,cutoff);
+  const offers=data.windows.filter(w=>w.id.startsWith('service-'));
+  assert(offers.length>=8);
+  for(const w of offers){
+   const t=w.terms[0];
+   assert(Date.parse(t.at)<Date.parse(cutoff)&&Date.parse(t.definition.booking_cutoff)>Date.parse(cutoff));
+   assert.equal(zone.format(new Date(w.start)),w.id.slice(-2));
+   assert(!data.windows.some(x=>x!==w&&x.start<w.end&&x.end>w.start));
+   assert.deepEqual(expected_after_events.windows.find(x=>x.id===w.id),w);
+  }
+ }
+});
+test('reproducible customer histories vary initial choices independently of amendments',()=>{
+ for(let customer=1;customer<=12;customer++){
+  const {data}=generate(customer);
+  assert.deepEqual(data,generate(customer).data);
+  const visits=data.orders.map(o=>o.revisions[0].configuration);
+  const distinct=k=>new Set(visits.map(v=>v[k])).size;
+  assert(distinct('package_id')>=4&&distinct('option_id')===2&&distinct('headcount')>=4);
+  assert(data.orders.some(o=>o.revisions.length>1)&&data.orders.some(o=>o.revisions.length===1));
+  assert(new Set(data.orders.map(o=>o.revisions[0].at.slice(8,10))).size>=3);
+ }
+});

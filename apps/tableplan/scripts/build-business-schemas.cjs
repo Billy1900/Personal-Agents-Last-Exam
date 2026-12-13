@@ -43,14 +43,21 @@ const order=obj({...base,occasion_id:id,status:{enum:['confirmed','preparing','d
 const invoice=obj({...base,issued_at:time,order_id:id,contents:obj({invoice_id:id,order_id:id,order_revision:rev,delivery_id:id,...amount.properties})});
 const notice=obj({...base,kind:{enum:['catalog','terms','fulfillment','invoice']},subject_id:id,message:str,read:{type:'boolean'}});
 for(const [key,schema] of Object.entries({occasions:occasion,candidates:candidate,quotes:quote,orders:order,invoices:invoice,notices:notice}))seed.properties[key]=arr(schema);
-const orderView=obj({...order.properties,allowed_actions:arr({enum:['amend','cancel']}),denial_reason:nullable(str)},[...order.required,'allowed_actions','denial_reason']);
+const orderView=obj({...order.properties,remaining_obligation_cents:num,allowed_actions:arr({enum:['amend','cancel']}),denial_reason:nullable(str)},[...order.required,'remaining_obligation_cents','allowed_actions','denial_reason']);
 const candidateView=obj({...candidate.properties,quote_ids:arr(id)});
 const occasionView=obj({...occasion.properties,status:{enum:['open','active_order','complete','rebookable']},candidates:arr(candidateView)});
 const page=items=>({items:arr(items),next_offset:nullable(num),total:num});
 const fields={
- 'catalog.get':{observations:nullable(catalogue),source_facts:arr(fact),packages:arr(obj({id,revision:rev,at:time,definition:packageDefinition})),windows:arr(obj({...seed.properties.windows.items.properties,terms:seed.properties.windows.items.properties.terms.items,committed_meals:num,remaining_meals:num})),service_area:str,merchant_id:id,virtual_now:time},
- 'occasions.list':page(occasionView),'orders.list':page(orderView),'orders.get':{order:orderView},'quotes.get':{quote,validity_reason:nullable(str)},'quotes.create':{quote,validity_reason:nullable(str)},'draft.save':{occasion_id:id,candidate_id:id,candidate_revision:rev},'orders.confirm':{order_id:id,order_revision:rev,total_cents:num},'orders.amend':{order_id:id,order_revision:rev,total_cents:num},'orders.cancel':{order_id:id,remaining_obligation_cents:num},'invoices.get':{invoice_status:{enum:['pending','issued']},invoice:nullable(invoice)},'notices.list':page(notice),'notices.read':{notice_id:id}
+ 'catalog.get':{observations:nullable(catalogue),source_facts:arr(fact),packages:arr(obj({id,revision:rev,at:time,definition:packageDefinition})),windows:arr(obj({...seed.properties.windows.items.properties,terms:seed.properties.windows.items.properties.terms.items,committed_meals:num,remaining_meals:num,booking_open:{type:"boolean"}})),service_area:str,merchant_id:id,virtual_now:time},
+ 'occasions.list':page(occasionView),'orders.list':page(orderView),'orders.get':{order:orderView},'quotes.get':{quote,validity_reason:nullable(str)},'quotes.create':{quote,validity_reason:nullable(str)},'draft.save':{occasion_id:id,candidate_id:id,candidate_revision:rev},'orders.confirm':{order_id:id,order_revision:rev,total_cents:num},'orders.amend':{order_id:id,order_revision:rev,total_cents:num},'orders.cancel':{order_id:id,remaining_obligation_cents:num},'invoices.get':{invoice_status:{enum:['pending','issued','not_applicable']},invoice:nullable(invoice)},'notices.list':page(notice),'notices.read':{notice_id:id}
 };
+const descriptions={
+ 'catalog.get':'Read packages, capacity and terms. booking_open reflects current deadlines and room for at least four guests. Check package minimum and remaining meals for your group.',
+ 'orders.get':'Read revisions, disclosures, delivery, allowed actions and current remaining_obligation_cents. Cancelled orders retain historical totals but owe zero.',
+ 'orders.list':'List orders and current remaining_obligation_cents. Revision totals are historical.',
+ 'invoices.get':'Read an issued invoice, pending status or not_applicable for a cancelled order.'
+};
+for(const t of tools)if(descriptions[t.name.slice(10)])t.description=descriptions[t.name.slice(10)];
 for(const t of tools)t.outputSchema=obj({status:{const:t.read_only?'ok':'committed'},app_id:{const:'tableplan'},version,...fields[t.name.slice('tableplan.'.length)]});
 for(const [file,value] of [['schemas/seed.schema.json',seed],['tools.json',tools],['schemas/events.schema.json',events]]){
  const text=JSON.stringify(value,null,2)+'\n';if(process.argv.includes('--check')){if(fs.readFileSync(path.join(root,file),'utf8')!==text)throw Error('Business schema drift: '+file);}else fs.writeFileSync(path.join(root,file),text);

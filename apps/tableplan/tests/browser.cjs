@@ -83,7 +83,19 @@ const {chromium}=require('playwright'),{start}=require('../../../runtime/web/ser
   const filter=page.getByLabel('Filter orders');await filter.selectOption('past');assert.equal(await page.locator('.order-row').count(),0);
   await page.getByLabel('Filter orders').selectOption('all');await click('Reorder');assert.equal(await form.locator('[name=headcount]').inputValue(),'13');await click('Back');
   checks.push('List filter, Reorder preview and Back preserve the existing commitment');
-  await page.getByLabel('Order actions').click();await click('Cancel order');await click('No');assert.equal((await snapshot()).data.orders[0].status,'confirmed');await page.getByLabel('Order actions').click();await click('Cancel order');await shot('07-cancel-dialog');await click('Yes');await idle();await page.getByText('Cancelled',{exact:true}).waitFor();assert.equal((await snapshot()).data.orders[0].status,'cancelled');assert.equal((await snapshot()).data.orders[0].id,order.id);checks.push('GUI cancellation persists and releases allocation');await shot('07-cancelled');await click('Plan a gathering');await form.getByText(/Available meals: 60/).waitFor();await click('Back');
+  await page.getByLabel('Order actions').click();await click('Cancel order');await click('No');assert.equal((await snapshot()).data.orders[0].status,'confirmed');await page.getByLabel('Order actions').click();await click('Cancel order');await shot('07-cancel-dialog');await click('Yes');await idle();await page.getByText('Cancelled',{exact:true}).waitFor();assert.equal((await snapshot()).data.orders[0].status,'cancelled');assert.equal((await snapshot()).data.orders[0].id,order.id);checks.push('GUI cancellation persists and releases allocation');const zeroDue=async()=>{
+   await page.getByText('Amount due $0.00',{exact:true}).waitFor();
+   await page.getByText('No invoice required for a cancelled order.',{exact:true}).waitFor();
+   await page.getByText('Original total',{exact:true}).waitFor();
+  };
+  await zeroDue();await shot('07-cancelled');await click('Orders');
+  await page.locator('.order-total').getByText('Amount due $0.00',{exact:true}).or(page.locator('.order-total').filter({hasText:'Amount due $0.00'})).first().waitFor();
+  assert.equal(await page.locator('.order-total').innerText(),'Amount due $0.00');
+  await shot('07-cancelled-list');checks.push('Cancelled list and detail show zero due and no invoice, preserving the original total');
+  await page.setViewportSize({width:390,height:844});
+  await click('Plan a gathering');await form.getByText(/Available meals: 60/).waitFor();
+  assert(await form.evaluate(e=>e.scrollWidth<=e.clientWidth),'Mobile editor overflow');await click('Back');
+  await page.setViewportSize({width:1280,height:900});
   // External event changes must become visible after public refresh.
   state=await snapshot();const e={event_id:'gui-terms',at:'2026-12-13T22:10:00Z',operation:'tableplan.terms_changed',payload:{window_id:'lunch-15',expected_terms_revision:1,booking_cutoff:'2026-12-14T14:00:00Z',change_cutoff:'2026-12-14T16:00:00Z',reason:'Kitchen staffing changed.'}};
   assert.equal((await infra.call('env.apply_event',{expected_version:{epoch:state.epoch,revision:state.revision},event:e})).status,'committed');
@@ -109,9 +121,28 @@ const {chromium}=require('playwright'),{start}=require('../../../runtime/web/ser
   await page.locator('.quote-card').first().waitFor();
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Mobile quotes overflow');
   await click('Orders');assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'Mobile orders overflow');
-  await click('Plan a gathering');await form.waitFor();assert(await form.evaluate(e=>e.scrollWidth<=e.clientWidth),'Mobile editor overflow');await click('Back');
+  await click('Plan a gathering');await page.getByText('No delivery times are open for new orders.',{exact:true}).first().waitFor();assert.equal(await form.count(),0);
   checks.push('Mobile order details, quotes, orders and editor have no horizontal overflow');
   await click('Menu');assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));await shot('08-mobile-menu');checks.push('Mobile menu has no horizontal overflow');
+  // Load the same full history export used by tasks, without preview overrides.
+  const folder=path.join(stateDir,'task-export');
+  execFileSync(process.execPath,[path.resolve(__dirname,'../scripts/select-history.cjs'),'1',seed.virtual_now,folder]);
+  const task=require(path.join(folder,'seed.json'));
+  provenance.history_run={from:'14-history-order',selection:require(path.join(folder,'selection.json')),account:task.data.account_id};
+  const loaded=await infra.call('env.load_seed',{...task,policies:seed.policies,expected_version:(await infra.call('env.snapshot')).version,request_id:'gui-history'});
+  assert.equal(loaded.status,'ready');
+  await page.setViewportSize({width:1280,height:900});await page.reload();await idle();
+  assert.equal(await times.locator('option').count(),task.data.windows.filter(w=>w.id.startsWith('service-')).length);
+  await selections(10);await click('Add to Order');
+  await form.locator('[name=title]').fill('History booking');await form.locator('[name=address]').fill('100 Broadway');
+  await click('Save candidate');await page.locator('article').filter({hasText:'History booking'}).getByText('Get quote',{exact:true}).click();
+  await click('Review confirmation');await click('Confirm');await page.getByText('Thank you for your order',{exact:true}).waitFor();await idle();
+  const booked=(await snapshot()).data.orders;
+  assert.equal(booked.length,task.data.orders.length+1);
+  assert(booked.at(-1).revisions[0].configuration.window_id.startsWith('service-'));
+  await shot('14-history-order');await click('Cancel order');await click('Yes');await zeroDue();await idle();
+  assert.equal((await snapshot()).data.orders.at(-1).status,'cancelled');
+  await shot('15-history-cancelled');checks.push('Full task export supports GUI booking and cancellation alongside prior orders');
   assert.deepEqual(errors,[]);checks.push('No browser JavaScript errors');
   fs.writeFileSync(path.join(out,'browser.json'),JSON.stringify({passed:true,provenance,node:process.version,browser:browser.version(),viewport:{width:1280,height:900},checks,sequence},null,2)+'\n');console.log(JSON.stringify({passed:true,checks},null,2));
  }catch(e){console.error((await page?.locator('body').innerText())?.slice(0,400));throw e;}finally{await infra?.close();await host?.close();await browser?.close();fs.rmSync(stateDir,{recursive:true,force:true});}
