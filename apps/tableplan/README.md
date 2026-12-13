@@ -2,19 +2,23 @@
 
 A synthetic single-caterer customer portal for advance group ordering. One order feeds 4–40 people with one package and one preparation option. It supports independent private candidates, immutable quotes, meal-capacity windows, separate booking/change cutoffs, same-order amendments, exact merchant-disclosure history, delivery updates and final invoice reconciliation.
 
-The primary interaction and layout reference is now [Spoonfed’s catering demo](https://api.getspoonfed.com/1329/chco-demo-site/). See the [reference transition](evidence/layout/spoonfed/README.md); the GUI has not yet been adapted to the new reference.
+The primary interaction and layout reference is now [Spoonfed’s catering demo](https://api.getspoonfed.com/1329/chco-demo-site/). See the [seven-pair catalogue run](evidence/layout/spoonfed/README.md).
 
-This is an implementation checkpoint for approved proposal PR #290, not a final acceptance submission. See [evidence and remaining work](evidence/README.md). No live vendor, payment service, Mail, Calendar or Messages integration is delivered.
+This is an implementation checkpoint for proposal PR #290, not a final acceptance submission. See [evidence and remaining work](evidence/README.md). No live vendor, payment service, Mail, Calendar or Messages integration is delivered.
 
 ## Run
 
 Node 18+ is required (verified with Node 22.16.0). From the repository root:
 
 ```sh
+# Interactive review with all 223 observations in a disposable account
+node apps/tableplan/scripts/gui-seed.cjs
+
+# Separate persistent smoke run
 node runtime/web/server.cjs --app tableplan --registry apps/tableplan/tableplan.registry.json --run tableplan-demo --profile scenario
 ```
 
-Open the local access link printed by the Host. A new run starts at December 2, 2026; the sample delivery window is December 10. Both example profiles explicitly permit the 13 customer operations. Only Infra can load/reset state, move the clock or apply merchant events. Existing runs retain their state and policies.
+Open the local access link printed by the Host. The catalogue preview opens after collection on December 13 and uses a December 15 window. A new persistent smoke run starts at December 2, 2026; the sample delivery window is December 10. Both example profiles explicitly permit the 13 customer operations. Only Infra can load/reset state, move the clock or apply merchant events. Existing runs retain their state and policies.
 
 The GUI reads and writes through the public Agent MCP bridge. It does not store authoritative business data in the browser. Forms retain the observed version and reuse an identical request after a transport failure. Known denials require rereading and opening a fresh form. Refresh retrieves independently changed backend state.
 
@@ -69,4 +73,4 @@ Full history uses a virtual time of January 1, 2027, after the coverage window. 
 
 ## Limits
 
-Single merchant, one service-area label, no geocoding or address verification; the supplied address must be represented as in-area. No mixed menus, per-guest choices, vendor rejection/substitution, real payments/refunds, invoice correction or cross-App integrations. Commercial policies and menu declarations are fictional. Seven candidate workflow captures are supplied. The active Spoonfed baseline covers 7/7 measured pairs, averaging 0.18 (below 0.50); the demo create/edit/cancel workflow is verified, but visual adaptation remains outstanding. Previous ezCater captures (3/7, subset average 0.30) are historical evidence only. Four model-policy trials (gpt-6-astra, low and medium reasoning, ordinary booking and changed cutoff) passed; this small smoke sample does not establish general reliability.
+Single merchant, one service-area label, no geocoding or address verification; the supplied address must be represented as in-area. No mixed menus, per-guest choices, vendor rejection/substitution, real payments/refunds, invoice correction or cross-App integrations. Commercial policies and menu declarations are fictional. Seven candidate workflow captures are supplied. The catalogue run covers 7/7 Spoonfed pairs and averages 0.72 against a pass mark of 0.50. Human review remains pending. Previous ezCater captures (3/7, subset average 0.30) are historical evidence only. Four model-policy trials (gpt-6-astra, low and medium reasoning, ordinary booking and changed cutoff) passed; this small smoke sample does not establish general reliability.

@@ -48,7 +48,7 @@ Each of the twelve [history seeds](../../fixtures/history/manifest.json) carries
 - Wayback availability queries for all six category URLs around 2026-01-01 returned empty snapshot maps. A wildcard index request timed out. No archived version was recovered. Earlier months, including November 2026, have no observed records. December 13 is the anchor. Later December dates were still in the future at capture.
 - Each site offered 32 displayed times from 09:00 to 16:45. The picker establishes neither capacity nor guaranteed availability. No explicit lead-time policy was found. The five-person £42.50 lunch basket showed £0 charges and £0 tax before checkout. This single observation cannot establish a general delivery fee.
 - Badges and allergen lists are transcribed where present. Missing fields are unknown. [Juice](examples/dietary-19.png) shows VE in summary text and Vegetarian on the item control. The record uses the latter. [Chicken](examples/items-25.png) is behind the sticky action bar in the screenshot. The saved DOM supplies its name. [Drinks](examples/items-54.png) masks the supplier. Each pair uses a browser crop and a text extract from the same hash-checked HTML alongside the seed.
-- No real customer orders, completed deliveries or issued invoices were collected. The prior GUI comparison used separate fixtures and was not rerun as part of this dataset check.
+- No real customer orders, completed deliveries or issued invoices were collected. The [GUI validation](../layout/spoonfed/README.md) loads the combined observations in a separate disposable account. Its transactions are excluded from these counts.
 
 ## Reproduction
 

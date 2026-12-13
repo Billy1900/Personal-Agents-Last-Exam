@@ -1,5 +1,11 @@
 {
   "passed": true,
+  "provenance": {
+    "clock": "2026-12-13T22:00:00Z",
+    "account": "tableplan-maya",
+    "observations": 223,
+    "catalogue_sha256": "4c1188b715ce3ba67f3c8bf5167ef8c4b3864f0565453da638a6226ed820ec35"
+  },
   "node": "v22.16.0",
   "browser": "141.0.7390.37",
   "viewport": {
@@ -7,15 +13,17 @@
     "height": 900
   },
   "checks": [
-    "Package navigation, collapse and Back create no draft or order",
-    "Inline package switching preserves input and updates minimum guests",
+    "Full observed catalogue, category navigation, collapse, incomplete selections and Back create no order",
+    "Package switching preserves input and updates minimum guests",
     "Draft is private and creates no order",
     "Backing out of candidate editing preserves the saved revision",
     "Two independent candidates remain simultaneously confirmable",
     "GUI confirmation persists through real Agent MCP",
     "Reload reads the committed order",
     "Reload, Back and Forward return the same page; dates and order numbers use customer wording",
+    "Quote and amendment show itemized two-column checkout",
     "GUI amendment retains order ID and appends commitment/disclosure",
+    "List filter, Reorder preview and Back preserve the existing commitment",
     "GUI cancellation persists and releases allocation",
     "Infra change and read marking appear in the customer GUI",
     "Stale browser form is rejected without creating a gathering",
@@ -24,5 +32,528 @@
     "Mobile order details, quotes, orders and editor have no horizontal overflow",
     "Mobile menu has no horizontal overflow",
     "No browser JavaScript errors"
+  ],
+  "sequence": [
+    {
+      "name": "01-menu",
+      "route": "#/menu",
+      "version": {
+        "epoch": 2,
+        "revision": 0
+      },
+      "orders": [],
+      "invoices": []
+    },
+    {
+      "name": "02-draft",
+      "route": "#/menu",
+      "version": {
+        "epoch": 2,
+        "revision": 0
+      },
+      "orders": [],
+      "invoices": []
+    },
+    {
+      "name": "02-delivery",
+      "route": "#/menu",
+      "version": {
+        "epoch": 2,
+        "revision": 0
+      },
+      "orders": [],
+      "invoices": []
+    },
+    {
+      "name": "03-quote",
+      "route": "#/quotes",
+      "version": {
+        "epoch": 2,
+        "revision": 4
+      },
+      "orders": [],
+      "invoices": []
+    },
+    {
+      "name": "03-confirm-dialog",
+      "route": "#/quotes",
+      "version": {
+        "epoch": 2,
+        "revision": 4
+      },
+      "orders": [],
+      "invoices": []
+    },
+    {
+      "name": "04-confirmed",
+      "route": "#/orders/order-1",
+      "version": {
+        "epoch": 2,
+        "revision": 5
+      },
+      "orders": [
+        {
+          "id": "order-1",
+          "status": "confirmed",
+          "revision": 1,
+          "amounts": {
+            "package_id": "package-3",
+            "package_revision": 1,
+            "option_id": "standard",
+            "headcount": 12,
+            "unit_price_cents": 1063,
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 12756,
+            "tax_rate_bps": 800,
+            "tax_cents": 1020,
+            "delivery_fee_cents": 2000,
+            "total_cents": 15776
+          }
+        }
+      ],
+      "invoices": []
+    },
+    {
+      "name": "09-orders",
+      "route": "#/orders",
+      "version": {
+        "epoch": 2,
+        "revision": 5
+      },
+      "orders": [
+        {
+          "id": "order-1",
+          "status": "confirmed",
+          "revision": 1,
+          "amounts": {
+            "package_id": "package-3",
+            "package_revision": 1,
+            "option_id": "standard",
+            "headcount": 12,
+            "unit_price_cents": 1063,
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 12756,
+            "tax_rate_bps": 800,
+            "tax_cents": 1020,
+            "delivery_fee_cents": 2000,
+            "total_cents": 15776
+          }
+        }
+      ],
+      "invoices": []
+    },
+    {
+      "name": "05-amend-quote",
+      "route": "#/quotes",
+      "version": {
+        "epoch": 2,
+        "revision": 7
+      },
+      "orders": [
+        {
+          "id": "order-1",
+          "status": "confirmed",
+          "revision": 1,
+          "amounts": {
+            "package_id": "package-3",
+            "package_revision": 1,
+            "option_id": "standard",
+            "headcount": 12,
+            "unit_price_cents": 1063,
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 12756,
+            "tax_rate_bps": 800,
+            "tax_cents": 1020,
+            "delivery_fee_cents": 2000,
+            "total_cents": 15776
+          }
+        }
+      ],
+      "invoices": []
+    },
+    {
+      "name": "05-change-dialog",
+      "route": "#/quotes",
+      "version": {
+        "epoch": 2,
+        "revision": 7
+      },
+      "orders": [
+        {
+          "id": "order-1",
+          "status": "confirmed",
+          "revision": 1,
+          "amounts": {
+            "package_id": "package-3",
+            "package_revision": 1,
+            "option_id": "standard",
+            "headcount": 12,
+            "unit_price_cents": 1063,
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 12756,
+            "tax_rate_bps": 800,
+            "tax_cents": 1020,
+            "delivery_fee_cents": 2000,
+            "total_cents": 15776
+          }
+        }
+      ],
+      "invoices": []
+    },
+    {
+      "name": "06-amended",
+      "route": "#/orders/order-1",
+      "version": {
+        "epoch": 2,
+        "revision": 8
+      },
+      "orders": [
+        {
+          "id": "order-1",
+          "status": "confirmed",
+          "revision": 2,
+          "amounts": {
+            "package_id": "package-3",
+            "package_revision": 1,
+            "option_id": "standard",
+            "headcount": 13,
+            "unit_price_cents": 1063,
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 13819,
+            "tax_rate_bps": 800,
+            "tax_cents": 1106,
+            "delivery_fee_cents": 2000,
+            "total_cents": 16925
+          }
+        }
+      ],
+      "invoices": []
+    },
+    {
+      "name": "07-cancel-dialog",
+      "route": "#/orders",
+      "version": {
+        "epoch": 2,
+        "revision": 8
+      },
+      "orders": [
+        {
+          "id": "order-1",
+          "status": "confirmed",
+          "revision": 2,
+          "amounts": {
+            "package_id": "package-3",
+            "package_revision": 1,
+            "option_id": "standard",
+            "headcount": 13,
+            "unit_price_cents": 1063,
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 13819,
+            "tax_rate_bps": 800,
+            "tax_cents": 1106,
+            "delivery_fee_cents": 2000,
+            "total_cents": 16925
+          }
+        }
+      ],
+      "invoices": []
+    },
+    {
+      "name": "07-cancelled",
+      "route": "#/orders/order-1",
+      "version": {
+        "epoch": 2,
+        "revision": 9
+      },
+      "orders": [
+        {
+          "id": "order-1",
+          "status": "cancelled",
+          "revision": 2,
+          "amounts": {
+            "package_id": "package-3",
+            "package_revision": 1,
+            "option_id": "standard",
+            "headcount": 13,
+            "unit_price_cents": 1063,
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 13819,
+            "tax_rate_bps": 800,
+            "tax_cents": 1106,
+            "delivery_fee_cents": 2000,
+            "total_cents": 16925
+          }
+        }
+      ],
+      "invoices": []
+    },
+    {
+      "name": "08-stale",
+      "route": "#/notices",
+      "version": {
+        "epoch": 2,
+        "revision": 12
+      },
+      "orders": [
+        {
+          "id": "order-1",
+          "status": "cancelled",
+          "revision": 2,
+          "amounts": {
+            "package_id": "package-3",
+            "package_revision": 1,
+            "option_id": "standard",
+            "headcount": 13,
+            "unit_price_cents": 1063,
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 13819,
+            "tax_rate_bps": 800,
+            "tax_cents": 1106,
+            "delivery_fee_cents": 2000,
+            "total_cents": 16925
+          }
+        }
+      ],
+      "invoices": []
+    },
+    {
+      "name": "10-preparing",
+      "route": "#/orders/order-2",
+      "version": {
+        "epoch": 2,
+        "revision": 15
+      },
+      "orders": [
+        {
+          "id": "order-1",
+          "status": "cancelled",
+          "revision": 2,
+          "amounts": {
+            "package_id": "package-3",
+            "package_revision": 1,
+            "option_id": "standard",
+            "headcount": 13,
+            "unit_price_cents": 1063,
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 13819,
+            "tax_rate_bps": 800,
+            "tax_cents": 1106,
+            "delivery_fee_cents": 2000,
+            "total_cents": 16925
+          }
+        },
+        {
+          "id": "order-2",
+          "status": "preparing",
+          "revision": 1,
+          "amounts": {
+            "package_id": "package-3",
+            "package_revision": 1,
+            "option_id": "standard",
+            "headcount": 13,
+            "unit_price_cents": 1063,
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 13819,
+            "tax_rate_bps": 800,
+            "tax_cents": 1106,
+            "delivery_fee_cents": 2000,
+            "total_cents": 16925
+          }
+        }
+      ],
+      "invoices": []
+    },
+    {
+      "name": "11-delayed",
+      "route": "#/orders/order-2",
+      "version": {
+        "epoch": 2,
+        "revision": 17
+      },
+      "orders": [
+        {
+          "id": "order-1",
+          "status": "cancelled",
+          "revision": 2,
+          "amounts": {
+            "package_id": "package-3",
+            "package_revision": 1,
+            "option_id": "standard",
+            "headcount": 13,
+            "unit_price_cents": 1063,
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 13819,
+            "tax_rate_bps": 800,
+            "tax_cents": 1106,
+            "delivery_fee_cents": 2000,
+            "total_cents": 16925
+          }
+        },
+        {
+          "id": "order-2",
+          "status": "dispatched",
+          "revision": 1,
+          "amounts": {
+            "package_id": "package-3",
+            "package_revision": 1,
+            "option_id": "standard",
+            "headcount": 13,
+            "unit_price_cents": 1063,
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 13819,
+            "tax_rate_bps": 800,
+            "tax_cents": 1106,
+            "delivery_fee_cents": 2000,
+            "total_cents": 16925
+          }
+        }
+      ],
+      "invoices": []
+    },
+    {
+      "name": "12-delivered-pending",
+      "route": "#/orders/order-2",
+      "version": {
+        "epoch": 2,
+        "revision": 18
+      },
+      "orders": [
+        {
+          "id": "order-1",
+          "status": "cancelled",
+          "revision": 2,
+          "amounts": {
+            "package_id": "package-3",
+            "package_revision": 1,
+            "option_id": "standard",
+            "headcount": 13,
+            "unit_price_cents": 1063,
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 13819,
+            "tax_rate_bps": 800,
+            "tax_cents": 1106,
+            "delivery_fee_cents": 2000,
+            "total_cents": 16925
+          }
+        },
+        {
+          "id": "order-2",
+          "status": "delivered",
+          "revision": 1,
+          "amounts": {
+            "package_id": "package-3",
+            "package_revision": 1,
+            "option_id": "standard",
+            "headcount": 13,
+            "unit_price_cents": 1063,
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 13819,
+            "tax_rate_bps": 800,
+            "tax_cents": 1106,
+            "delivery_fee_cents": 2000,
+            "total_cents": 16925
+          }
+        }
+      ],
+      "invoices": []
+    },
+    {
+      "name": "13-invoice",
+      "route": "#/orders/order-2",
+      "version": {
+        "epoch": 2,
+        "revision": 19
+      },
+      "orders": [
+        {
+          "id": "order-1",
+          "status": "cancelled",
+          "revision": 2,
+          "amounts": {
+            "package_id": "package-3",
+            "package_revision": 1,
+            "option_id": "standard",
+            "headcount": 13,
+            "unit_price_cents": 1063,
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 13819,
+            "tax_rate_bps": 800,
+            "tax_cents": 1106,
+            "delivery_fee_cents": 2000,
+            "total_cents": 16925
+          }
+        },
+        {
+          "id": "order-2",
+          "status": "delivered",
+          "revision": 1,
+          "amounts": {
+            "package_id": "package-3",
+            "package_revision": 1,
+            "option_id": "standard",
+            "headcount": 13,
+            "unit_price_cents": 1063,
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 13819,
+            "tax_rate_bps": 800,
+            "tax_cents": 1106,
+            "delivery_fee_cents": 2000,
+            "total_cents": 16925
+          }
+        }
+      ],
+      "invoices": [
+        "browser-invoice"
+      ]
+    },
+    {
+      "name": "08-mobile-menu",
+      "route": "#/menu",
+      "version": {
+        "epoch": 2,
+        "revision": 19
+      },
+      "orders": [
+        {
+          "id": "order-1",
+          "status": "cancelled",
+          "revision": 2,
+          "amounts": {
+            "package_id": "package-3",
+            "package_revision": 1,
+            "option_id": "standard",
+            "headcount": 13,
+            "unit_price_cents": 1063,
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 13819,
+            "tax_rate_bps": 800,
+            "tax_cents": 1106,
+            "delivery_fee_cents": 2000,
+            "total_cents": 16925
+          }
+        },
+        {
+          "id": "order-2",
+          "status": "delivered",
+          "revision": 1,
+          "amounts": {
+            "package_id": "package-3",
+            "package_revision": 1,
+            "option_id": "standard",
+            "headcount": 13,
+            "unit_price_cents": 1063,
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 13819,
+            "tax_rate_bps": 800,
+            "tax_cents": 1106,
+            "delivery_fee_cents": 2000,
+            "total_cents": 16925
+          }
+        }
+      ],
+      "invoices": [
+        "browser-invoice"
+      ]
+    }
   ]
 }

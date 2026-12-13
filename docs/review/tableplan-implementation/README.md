@@ -2,14 +2,14 @@
 
 The primary reference is Spoonfed's public Catering Demo Site; the business scope is unchanged from the approved proposal. The App implements thirteen customer tools, four Infra event families, private alternatives, atomic confirmations/amendments, immutable merchant disclosures, cutoff rules, cancellation/rebooking, fulfillment and invoices through the public Host.
 
-The [data report](../../../apps/tableplan/evidence/data/record-kinds.md) covers the 13 December Spoonfed capture and the twelve history seeds. The earlier GUI and scenario runs used separate fixtures. The original model trials still show historical ezCater facts.
+The [data report](../../../apps/tableplan/evidence/data/record-kinds.md) covers the 13 December Spoonfed capture and the twelve history seeds. The GUI run loads all 223 observations in a fresh account. The eight regression scenarios use separate fixtures. The original model trials still show historical ezCater facts.
 
 | Report | Evidence |
 | --- | --- |
 | [tests.tap](tests.tap) | 18 tests including observation boundaries and foreign keys, domain, real MCP, six history-selection boundaries, concurrency, dropped acknowledgement and staged replay |
 | [public-verifier.json](public-verifier.json) | Public package digest, lifecycle, schema, events, isolation and portable checks |
 | [scenarios.json](scenarios.json) | Eight scenarios, 68 checked steps |
-| [browser.json](browser.json) | Seventeen real browser checks including reload and Back/Forward on page addresses, independent alternatives, rebooking, ETA, delivery and invoice |
+| [browser.json](browser.json) | Nineteen browser checks with a per-screenshot state log including reload and Back/Forward on page addresses, independent alternatives, rebooking, ETA, delivery and invoice |
 | [history.json](history.json) | Twelve separate seed loads and API readback, hashes, request sizes, dates, types and source partitions |
 | [model-smoke.json](model-smoke.json) | Four successful gpt-6-astra low/medium ordinary/changed-cutoff trials; complete tool traces, failed attempts and token usage |
 | [runtime-tests.txt](runtime-tests.txt) | Prior shared runtime regression suite; Core unchanged by this follow-up |
@@ -17,7 +17,7 @@ The [data report](../../../apps/tableplan/evidence/data/record-kinds.md) covers 
 
 Validation environment: Node 22.16.0, runtime 1.6.0, Core 1.2.0, Playwright 1.56.1, Chromium 141.0.7390.37 on Linux. Model trials use ChatGPT-authenticated Codex CLI 0.163.0 with native tools disabled and the real Agent MCP tool surface. Total recorded input/output usage: 497,786 tokens; no API credential or estimated dollar cost. Four trials are limited smoke evidence.
 
-[Active Spoonfed evidence](../../../apps/tableplan/evidence/layout/spoonfed/README.md) now has 7/7 measured pairs, averaging 0.78 (PASS against 0.50), up from the 0.18 baseline and 0.63 before the December 8 GUI pass (pictures, page addresses, customer wording for dates and order numbers, no Refresh/Updated bar, a fuller order-list row, and distinct ingredients and preparation options for each of the six packages). The complete demo create/edit/cancel lifecycle is verified. The adapted GUI and expanded mobile checks have fresh browser evidence and package verification; menu and draft now score 0.90 and 0.61 respectively. Model/scenario/history reports retain their earlier domain-code checkpoint; this iteration changes GUI presentation and list cancellation access, not domain logic.
+[Active Spoonfed evidence](../../../apps/tableplan/evidence/layout/spoonfed/README.md) compares all seven states against the captured live DOM. The catalogue run averages 0.72 at a 0.50 pass mark. See [ordered evidence](../../../apps/tableplan/evidence/workflows/README.md) for outcomes and limitations.
 
 Historical ezCater [layout evidence](../../../apps/tableplan/evidence/layout/README.md) retains all seven requested pairs: candidate measurements and screenshots exist; Firefox subsequently captured three original states (menu 0.40, draft 0.39, provisional cart pricing 0.11). The scored-subset average is 0.30. Four order-related states remain missing, so the overall result is incomplete, with no final-acceptance claim. The accessible help article is not used as a workflow layout reference. This historical result is superseded by the complete Spoonfed capture above; independent review remains required.
 

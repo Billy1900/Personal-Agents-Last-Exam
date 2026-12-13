@@ -1,17 +1,17 @@
 
-amendment   0.64  (similarity 0.624, ceiling 0.97)
+amendment   0.66  (similarity 0.645, ceiling 0.97)
    fact                 candidate  reference  agree
    top bar height              64         64   100%  ####################
    columns                      2          2   100%  ####################
-   widest column              818        900    91%  ##################
-   content starts at           75         55    80%  ################
-   content width             1112       1140    98%  ####################
-   list row width             560          -     0%
-   list row height             76          -     0%
-   cells per row                1          -     0%
-   picture share               8%         9%    93%  ###################
-   on neither page (not compared): side rail width, cards across, card width, card height
-   style, not scored: top bar colour #101411 / #000000; page colour #ffffff / #ffffff; text colour #252a27 / #333333; body text size 16 / 16; heading size 22 / 22
+   widest column              870        900    97%  ###################
+   content starts at           54         55    99%  ####################
+   content width             1162       1140    98%  ####################
+   cards across                 1          -     0%
+   card width                 440          -     0%
+   card height                346          -     0%
+   picture share              10%         9%    87%  #################
+   on neither page (not compared): side rail width, list row width, list row height, cells per row
+   style, not scored: top bar colour #000000 / #000000; page colour #ffffff / #ffffff; text colour #252a27 / #333333; body text size 16 / 16; heading size - / 22
 
 cancellation   1.00  (similarity 0.995, ceiling 0.97)
    fact                 candidate  reference  agree
@@ -20,41 +20,46 @@ cancellation   1.00  (similarity 0.995, ceiling 0.97)
    content starts at           24         24   100%  ####################
    content width              985       1006    98%  ####################
    on neither page (not compared): columns, widest column, cards across, card width, card height, list row width, list row height, cells per row, picture share
-   style, not scored: top bar colour #101411 / #000000; page colour #ffffff / #ffffff; text colour #252a27 / #212529; body text size 16 / 16; heading size 22 / 32
+   style, not scored: top bar colour #000000 / #000000; page colour #ffffff / #ffffff; text colour #252a27 / #212529; body text size 16 / 16; heading size 24 / 32
 
-detail   0.64  (similarity 0.624, ceiling 0.97)
-   more alike the reference page quote (0.65): check that this pair shows the same page
+detail   0.66  (similarity 0.644, ceiling 0.97)
    fact                 candidate  reference  agree
    top bar height              64         64   100%  ####################
    columns                      2          2   100%  ####################
-   widest column              849        900    94%  ###################
+   widest column              870        900    97%  ###################
    content starts at           54         55    99%  ####################
    content width             1154       1155   100%  ####################
-   list row width             771          -     0%
+   list row width             870          -     0%
    list row height             42          -     0%
    cells per row                2          -     0%
-   picture share              11%        17%    68%  ##############
+   picture share              14%        17%    84%  #################
    on neither page (not compared): side rail width, cards across, card width, card height
-   style, not scored: top bar colour #101411 / #000000; page colour #ffffff / #ffffff; text colour #252a27 / #333333; body text size 16 / 16; heading size 22 / 36
+   style, not scored: top bar colour #000000 / #000000; page colour #ffffff / #ffffff; text colour #252a27 / #333333; body text size 16 / 16; heading size 32 / 36
 
-draft   0.61  (similarity 0.596, ceiling 0.97)
+draft   0.51  (similarity 0.499, ceiling 0.97)
+   more alike the reference page menu (0.52): check that this pair shows the same page
    fact                 candidate  reference  agree
-   top bar height             177        176    99%  ####################
+   top bar height             182        176    97%  ###################
    content starts at           45         35    90%  ##################
-   content width              422        863    49%  ##########
-   picture share                -         1%     0%
-   on neither page (not compared): side rail width, columns, widest column, cards across, card width, card height, list row width, list row height, cells per row
-   style, not scored: top bar colour #101411 / #000000; page colour #ffffff / #ffffff; text colour #252a27 / #212529; body text size 16 / 16; heading size 22 / 18
+   content width              560        863    65%  #############
+   list row width             574          -     0%
+   list row height             24          -     0%
+   cells per row                1          -     0%
+   picture share               1%         1%    98%  ####################
+   on neither page (not compared): side rail width, columns, widest column, cards across, card width, card height
+   style, not scored: top bar colour #000000 / #000000; page colour #ffffff / #ffffff; text colour #252a27 / #212529; body text size 16 / 16; heading size - / 18
 
-menu   0.90  (similarity 0.872, ceiling 0.97)
-   more alike the reference page draft (0.90): check that this pair shows the same page
+menu   0.52  (similarity 0.501, ceiling 0.97)
    fact                 candidate  reference  agree
-   top bar height             177        176    99%  ####################
-   content starts at           24         35    89%  ##################
-   content width              589        863    68%  ##############
-   picture share               2%         1%    92%  ##################
-   on neither page (not compared): side rail width, columns, widest column, cards across, card width, card height, list row width, list row height, cells per row
-   style, not scored: top bar colour #101411 / #000000; page colour #ffffff / #ffffff; text colour #252a27 / #212529; body text size 16 / 16; heading size 22 / 18
+   top bar height             182        176    97%  ###################
+   content starts at           45         35    90%  ##################
+   content width              560        863    65%  #############
+   list row width             574          -     0%
+   list row height             24          -     0%
+   cells per row                1          -     0%
+   picture share               1%         1%    99%  ####################
+   on neither page (not compared): side rail width, columns, widest column, cards across, card width, card height
+   style, not scored: top bar colour #000000 / #000000; page colour #ffffff / #ffffff; text colour #252a27 / #212529; body text size 16 / 16; heading size - / 18
 
 orders   1.00  (similarity 0.995, ceiling 0.97)
    fact                 candidate  reference  agree
@@ -63,20 +68,20 @@ orders   1.00  (similarity 0.995, ceiling 0.97)
    content starts at           24         24   100%  ####################
    content width              985       1006    98%  ####################
    on neither page (not compared): columns, widest column, cards across, card width, card height, list row width, list row height, cells per row, picture share
-   style, not scored: top bar colour #101411 / #000000; page colour #ffffff / #ffffff; text colour #252a27 / #212529; body text size 16 / 16; heading size 22 / 32
+   style, not scored: top bar colour #000000 / #000000; page colour #ffffff / #ffffff; text colour #252a27 / #212529; body text size 16 / 16; heading size 24 / 32
 
-quote   0.64  (similarity 0.623, ceiling 0.97)
+quote   0.65  (similarity 0.635, ceiling 0.97)
    fact                 candidate  reference  agree
    top bar height              64         64   100%  ####################
    columns                      2          2   100%  ####################
-   widest column              818        900    91%  ##################
-   content starts at           75         55    80%  ################
-   content width             1112       1140    98%  ####################
-   list row width             560          -     0%
-   list row height             76          -     0%
-   cells per row                1          -     0%
-   picture share              10%         9%    92%  ##################
-   on neither page (not compared): side rail width, cards across, card width, card height
-   style, not scored: top bar colour #101411 / #000000; page colour #ffffff / #ffffff; text colour #252a27 / #333333; body text size 16 / 16; heading size 22 / 22
+   widest column              870        900    97%  ###################
+   content starts at           54         55    99%  ####################
+   content width             1162       1140    98%  ####################
+   cards across                 1          -     0%
+   card width                 440          -     0%
+   card height                346          -     0%
+   picture share              12%         9%    78%  ################
+   on neither page (not compared): side rail width, list row width, list row height, cells per row
+   style, not scored: top bar colour #000000 / #000000; page colour #ffffff / #ffffff; text colour #252a27 / #333333; body text size 16 / 16; heading size - / 22
 
-average 0.78 over 7 page(s), pass mark 0.50  ->  pass
+average 0.72 over 7 page(s), pass mark 0.50  ->  pass
