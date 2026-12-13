@@ -1,9 +1,9 @@
 {
   "menu": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:44503/#/menu",
+    "url": "http://127.0.0.1:39549/#/menu",
     "viewport": 1280,
-    "scroll_h": 1598,
+    "scroll_h": 1595,
     "top": {
       "h": 179,
       "bg": "rgb(0, 0, 0)"
@@ -38,9 +38,9 @@
   },
   "draft": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:44503/#/menu",
+    "url": "http://127.0.0.1:39549/#/menu",
     "viewport": 1280,
-    "scroll_h": 1598,
+    "scroll_h": 1595,
     "top": {
       "h": 179,
       "bg": "rgb(0, 0, 0)"
@@ -75,7 +75,7 @@
   },
   "quote": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:44503/#/quotes",
+    "url": "http://127.0.0.1:39549/#/quotes",
     "viewport": 1280,
     "scroll_h": 1607,
     "top": {
@@ -112,7 +112,7 @@
   },
   "detail": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:44503/#/orders/order-1",
+    "url": "http://127.0.0.1:39549/#/orders/order-1",
     "viewport": 1280,
     "scroll_h": 1284,
     "top": {
@@ -149,7 +149,7 @@
   },
   "orders": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:44503/#/orders",
+    "url": "http://127.0.0.1:39549/#/orders",
     "viewport": 1280,
     "scroll_h": 900,
     "top": {
@@ -182,7 +182,7 @@
   },
   "amendment": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:44503/#/quotes",
+    "url": "http://127.0.0.1:39549/#/quotes",
     "viewport": 1280,
     "scroll_h": 1807,
     "top": {
@@ -219,7 +219,7 @@
   },
   "cancellation": {
     "facts_version": 9,
-    "url": "http://127.0.0.1:44503/#/orders",
+    "url": "http://127.0.0.1:39549/#/orders",
     "viewport": 1280,
     "scroll_h": 900,
     "top": {
@@ -231,11 +231,11 @@
     },
     "columns": {
       "n": 1,
-      "w": 985
+      "w": 984
     },
     "content": {
       "x": 24,
-      "w": 985
+      "w": 984
     },
     "cards": null,
     "rows": null,

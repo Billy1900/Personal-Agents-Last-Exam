@@ -43,6 +43,11 @@ dialog.cancel{margin:28px auto auto;padding:0 0 16px;width:min(500px,95vw)}dialo
 .parts,.order-detail-main>p{font-size:14px;line-height:1.45}.detail[data-view=quotes]{padding-top:10px}.quote-body>section label.guest-count{display:flex;align-items:center;justify-content:space-between}.guest-count input{max-width:44%}.quote-card>aside .parts{margin-left:16px;color:#545454}.quote-card aside .amount-summary{margin:10px 0}.amount-summary h3{margin-top:12px;padding-top:10px}
 .menu-actions{position:sticky;bottom:0;background:white;padding:0 10px 12px;border-top:1px solid #ddd}.menu-actions>button{padding:4px 0;background:none;border:none;display:block;font-size:14px}.menu-actions small{margin-left:12px}.choices input:disabled{background:#e2e2eb;border-color:#e2e2eb}.choices h4{margin:0}.menu-package .choices{padding-top:0}.choices .quantity span{max-width:54%}.menu-package .choices h4{margin-top:0}.detail[data-view=menu]{padding:16px}.menu-package>summary .package-name{font-size:18px}
 @media(max-width:850px){.app-shell[data-section=orders] .account-menu summary{color:white}.app-shell[data-section=orders] .account-menu>div{position:absolute}.quote-switch{flex-wrap:wrap}.account-menu>div{right:auto;left:0}.sidebar nav{justify-content:center}.menu-actions small{display:block;margin:6px 0}.app-shell[data-section=orders] .account-menu[open]>div{position:static}.quote-switch select{max-width:100%}}
+.quantity .item-facts{flex:1;min-width:0;font-size:15px}
+.quantity .item-facts summary{cursor:pointer;overflow-wrap:anywhere}
+.item-facts p,.selection-facts p,.order-breakdown p{font-size:14px;line-height:1.45;margin:6px 0}
+.order-breakdown{margin:12px 0 0;white-space:pre-line}
+.order-breakdown summary{cursor:pointer;font-size:14px}
 `);document.adoptedStyleSheets=[...document.adoptedStyleSheets,sheet];
 const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n/100);
 const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -94,13 +99,30 @@ function allocation(definition,headcount,initial,onChange){
   const badge=el('span',{'aria-live':'polite'});badges.push(badge);
   const section=el('section',{class:'choices'},el('h4',{},(index+1)+'. '+group.name,badge));
   for(const item of group.items){
-   section.append(counter(item.name,counts.get(item.id),n=>{counts.set(item.id,n);update();}));
+   section.append(counter(item.name,counts.get(item.id),n=>{counts.set(item.id,n);update();},itemFacts(item)));
   }
   container.append(section);
  });
  return {container,selected,update};
 }
-function counter(name,value,onChange){
+// Join by published item ID and name only within the loaded observation set.
+function itemFacts(item){
+ const data=catalog.observations;
+ if(!data?.items.some(i=>i.id===item.id&&i.name===item.name))return null;
+ const row=data.dietary.find(d=>d.subject===item.id);
+ if(!row)return null;
+ return [row.tags.length?'Labels: '+row.tags.join(', '):'',row.allergens.length?'Listed allergens: '+row.allergens.join(', '):''].filter(Boolean).join(' · ');
+}
+function selectionFacts(q){
+ const items=(q.package_snapshot.choice_groups||[]).flatMap(g=>g.items);
+ if(!q.configuration.selections?.length)return '';
+ return el('section',{class:'selection-facts'},el('h4',{},'Selected items · current catalogue'),
+  ...q.configuration.selections.map(({item_id})=>{
+   const item=items.find(i=>i.id===item_id);
+   return el('p',{},item.name+' · '+(itemFacts(item)||'No item declaration available'));
+  }),el('p',{},'Cross-contact is unknown. Check with the caterer.'));
+}
+function counter(name,value,onChange,facts){
  const input=el('input',{type:'number',min:0,max:40,value:value||'','aria-label':name});
  function set(v){
   const n=Math.min(40,Math.max(0,Math.trunc(Number(v)||0)));
@@ -111,7 +133,8 @@ function counter(name,value,onChange){
   const b=button(delta>0?'+':'−',()=>set(Number(input.value)+delta));
   b.setAttribute('aria-label',(delta>0?'Increase ':'Decrease ')+name);return b;
  };
- return el('div',{class:'quantity'},el('span',{},name),step(-1),input,step(1));
+ const label=facts?el('details',{class:'item-facts'},el('summary',{},name),el('p',{},facts),el('p',{},'Cross-contact is unknown.')):el('span',{},name);
+ return el('div',{class:'quantity'},label,step(-1),input,step(1));
 }
 function itemLines(configuration,definition){
  const groups=definition.choice_groups||[];
@@ -149,7 +172,10 @@ function catalogueMenu(){
   content.append(panel);
   if(!pkg){
    panel.append(el('p',{},'Reference only · individual items are outside group ordering.'));
-   for(const i of items)panel.append(metadata(i.name,gbp(i.id)));
+   for(const i of items){
+    panel.append(metadata(i.name,gbp(i.id)));
+    if(itemFacts(i))panel.append(el('p',{},itemFacts(i)));
+   }
    continue;
   }
   menuPackage=pkg.id;
@@ -164,8 +190,8 @@ function catalogueMenu(){
   const included=items.filter(i=>i.group==='Included');
   if(included.length)panel.append(el('section',{},el('h4',{},'Includes'),el('ul',{class:'included'},included.map(i=>el('li',{},i.name)))));
   const dietary=items.flatMap(i=>{
-   const d=data.dietary.find(d=>d.subject===i.id);
-   return d?[el('p',{},i.name+' · '+[...d.tags,...d.allergens].join(', '))]:[];
+   const d=itemFacts(i);
+   return d?[el('p',{},i.name+' · '+d)]:[];
   });
   panel.append(el('details',{},el('summary',{},'Dietary information'),...dietary,el('p',{},'Check with the caterer. Cross-contact is unknown.')),
    el('div',{class:'menu-actions'},button('⌃ Close menu',()=>{panel.open=false;panel.scrollIntoView();}),el('div',{},add,el('small',{},'Review delivery details before saving.'))));
@@ -182,7 +208,14 @@ function summary(q){const a=q.amounts;return el('section',{class:'amount-summary
 function declaration(p){return el('section',{},metadata('Declaration',words(p.declaration_status)),metadata('Ingredients',p.ingredients.join(', ')||'Not supplied'),metadata('Contains',p.contains.join(', ')||'None declared — not a guarantee'),metadata('May contain',p.may_contain.join(', ')||'Not supplied'));}
 function currentOrder(id){return orders.find(o=>o.occasion_id===id&&['confirmed','preparing','dispatched'].includes(o.status));}
 // Each page has its own address, so reload, Back/Forward and a direct visit return the same page.
-let closeEditor=null,focusedQuote=null,orderFilter='all';
+let closeEditor=null,focusedQuote=null,orderFilter='all',orderRange='all';
+const localDay=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
+function sixMonthsAgo(now){
+ const [year,month,day]=localDay.format(new Date(now)).split('-').map(Number);
+ const end=new Date(Date.UTC(year,month-6,0));
+ end.setUTCDate(Math.min(day,end.getUTCDate()));
+ return end.toISOString().slice(0,10);
+}
 function route(){const m=/^#\/orders\/(.+)$/.exec(location.hash);if(m){section='detail';selected=decodeURIComponent(m[1]);}else{const name=location.hash.slice(2);section=routes.includes(name)?name:'menu';selected=null;}}
 window.addEventListener('popstate',()=>{if(busy)return;closeEditor?.();route();render().catch(error);});
 async function render(){
@@ -215,18 +248,26 @@ async function render(){
  }else if(section==='orders'){
   heading.textContent='Single Orders';
   const filter=el('select',{'aria-label':'Filter orders',onchange:e=>{orderFilter=e.target.value;render();}},['all','current','past'].map(x=>el('option',{value:x,selected:x===orderFilter},words(x))));
-  content.append(el('div',{class:'list-controls'},el('label',{},'Filter ',filter),button('Create new order',()=>{section='menu';render();},true)));
+  const range=el('select',{'aria-label':'Order date range',onchange:e=>{orderRange=e.target.value;render();}},
+   el('option',{value:'all',selected:orderRange==='all'},'All dates'),el('option',{value:'six',selected:orderRange==='six'},'Last 6 months'));
+  content.append(el('div',{class:'list-controls'},el('label',{},'Filter ',filter),range,button('Create new order',()=>{section='menu';render();},true)));
+  const since=sixMonthsAgo(catalog.virtual_now);
+  const visible=orders.filter(o=>orderRange==='all'||localDay.format(new Date(o.revisions[0].at))>=since);
   if(!orders.length)content.append(el('p',{},'No confirmed orders. Your saved candidates remain private.'));
   const active=o=>['confirmed','preparing','dispatched'].includes(o.status);
-  for(const [label,list] of [['Current orders',orders.filter(active)],['Past orders',orders.filter(o=>!active(o))]]){
+  for(const [label,list] of [['Current orders',visible.filter(active)],['Past orders',visible.filter(o=>!active(o))]]){
    if(!list.length||orderFilter!=='all'&&!label.toLowerCase().startsWith(orderFilter))continue;content.append(el('h3',{class:'order-group'},label+' ('+list.length+')'));
    for(const o of list){const r=last(o.revisions),view=button('View Order Summary',()=>{section='detail';selected=o.id;return render();});view.setAttribute('aria-label','View Order '+number(o.id)+' summary');
     const more=el('details',{},el('summary',{'aria-label':'Order actions'},'⋮'),o.allowed_actions.includes('cancel')?button('Cancel order',()=>confirmAction('Cancel this order?','This releases the reserved meals. There is no cancellation fee.','tableplan.orders.cancel',{order_id:o.id})):'');
     const slot=bookable().find(w=>w.remaining_meals>=r.configuration.headcount);
     const reorder=button('Reorder',()=>editor(null,null,null,r.configuration.package_id,{...r.configuration,window_id:slot.id}),true);
     reorder.disabled=!slot;
-    content.append(el('article',{class:'task-reader order-row'},el('div',{class:'order-line'},el('h3',{},occasions.find(x=>x.id===o.occasion_id)?.title||'Order '+number(o.id)),el('span',{class:'order-when'},when(catalog.windows.find(w=>w.id===r.configuration.window_id)?.start||o.created_at)),el('span',{class:'order-number'},'Order '+number(o.id)),el('strong',{class:'order-total'},(o.status==='cancelled'?'Amount due ':'')+money(o.remaining_obligation_cents)),el('div',{class:'order-actions'},reorder,o.allowed_actions.includes('cancel')?more:'')),el('div',{class:'order-sub'},el('span',{class:'order-label'},active(o)?'Deliver to':'Delivery address'),el('span',{},r.configuration.address),el('span',{class:'order-label'},'Meals'),el('span',{},String(r.configuration.headcount)),tag(words(o.status)),view)));}
+    content.append(el('article',{class:'task-reader order-row'},el('div',{class:'order-line'},el('h3',{},occasions.find(x=>x.id===o.occasion_id)?.title||'Order '+number(o.id)),el('span',{class:'order-when'},when(catalog.windows.find(w=>w.id===r.configuration.window_id)?.start||o.created_at)),el('span',{class:'order-number'},'Order '+number(o.id)),el('strong',{class:'order-total'},(o.status==='cancelled'?'Amount due ':'')+money(o.remaining_obligation_cents)),el('div',{class:'order-actions'},reorder,o.allowed_actions.includes('cancel')?more:'')),el('div',{class:'order-sub'},el('span',{class:'order-label'},active(o)?'Deliver to':'Delivery address'),el('span',{},r.configuration.address),el('span',{class:'order-label'},'Meals'),el('span',{},String(r.configuration.headcount)),tag(words(o.status)),view),
+     el('details',{class:'order-breakdown'},el('summary',{},'Show Details'),
+      el('p',{},r.configuration.headcount+' × '+r.package_snapshot.name),el('p',{},itemLines(r.configuration,r.package_snapshot)))));}
+
   }
+  if(orders.length&&!content.querySelector('.order-row'))content.append(el('p',{},'No orders match these filters.'));
  }else if(section==='detail'){
   const result=await call('tableplan.orders.get',{order_id:selected}),o=result.order,r=last(o.revisions),invoice=await call('tableplan.invoices.get',{order_id:o.id});
   const main=el('div',{class:'order-detail-main'});content.append(el('div',{class:'order-detail-layout'},main,el('aside',{'aria-label':'Order total'},button('Place new order',()=>{section='menu';render();},true),o.status==='cancelled'
@@ -271,7 +312,7 @@ function quoteCard({quote:q,validity_reason:reason}){
    el('label',{},'Special requests',el('textarea',{readonly:true,rows:4},c.instructions||'None'))),
   el('section',{},el('h4',{},'Delivery address'),field('Address',c.address),field('Service area',c.service_area),
    el('h4',{},'Preparation'),el('p',{},q.package_snapshot.options.find(x=>x.id===c.option_id).statement),
-   el('details',{},el('summary',{},'Dietary information'),declaration(q.package_snapshot))),
+   el('details',{},el('summary',{},'Dietary information'),declaration(q.package_snapshot),selectionFacts(q))),
   el('section',{},el('h4',{},'Payment and billing'),el('p',{},'Invoice after delivery · no payment collected'),
    field('Valid until',when(q.expires_at)),el('p',{},'This quote is fixed. Edit a candidate to request a different quote.')));
  if(o)card.append(metadata('Previous total',money(last(o.revisions).amounts.total_cents)),metadata('Difference',money(q.amounts.total_cents-last(o.revisions).amounts.total_cents)));

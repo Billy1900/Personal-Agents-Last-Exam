@@ -6,7 +6,7 @@
     "observations": 223,
     "catalogue_sha256": "4c1188b715ce3ba67f3c8bf5167ef8c4b3864f0565453da638a6226ed820ec35",
     "history_run": {
-      "from": "14-history-order",
+      "from": "14-history-filter",
       "selection": {
         "customer": 1,
         "first_session": "2026-12-13T22:00:00Z",
@@ -50,6 +50,7 @@
     "Draft is private and creates no order",
     "Backing out of candidate editing preserves the saved revision",
     "Two independent candidates remain simultaneously confirmable",
+    "Item labels follow selected IDs through checkout and missing declarations stay unknown",
     "GUI confirmation persists through real Agent MCP",
     "Reload reads the committed order",
     "Reload, Back and Forward return the same page; dates and order numbers use customer wording",
@@ -65,12 +66,23 @@
     "GUI distinguishes ETA, delivered-with-pending-invoice, and reconciled final invoice",
     "Mobile order details, quotes, orders and editor have no horizontal overflow",
     "Mobile menu has no horizontal overflow",
+    "Six-month filter uses the task clock, expands order contents and restores older history",
     "Full task export supports GUI booking and cancellation alongside prior orders",
     "No browser JavaScript errors"
   ],
   "sequence": [
     {
       "name": "01-menu",
+      "route": "#/menu",
+      "version": {
+        "epoch": 2,
+        "revision": 0
+      },
+      "orders": [],
+      "invoices": []
+    },
+    {
+      "name": "01-item-label",
       "route": "#/menu",
       "version": {
         "epoch": 2,
@@ -101,6 +113,16 @@
     },
     {
       "name": "03-quote",
+      "route": "#/quotes",
+      "version": {
+        "epoch": 2,
+        "revision": 4
+      },
+      "orders": [],
+      "invoices": []
+    },
+    {
+      "name": "03-selected-labels",
       "route": "#/quotes",
       "version": {
         "epoch": 2,
@@ -846,6 +868,262 @@
       ],
       "invoices": [
         "browser-invoice"
+      ]
+    },
+    {
+      "name": "14-history-filter",
+      "route": "#/orders",
+      "version": {
+        "epoch": 3,
+        "revision": 0
+      },
+      "orders": [
+        {
+          "id": "order-1",
+          "status": "delivered",
+          "revision": 1,
+          "selections": [],
+          "amounts": {
+            "package_id": "package-2",
+            "package_revision": 2,
+            "option_id": "separate",
+            "headcount": 22,
+            "unit_price_cents": 1113,
+            "option_surcharge_cents": 100,
+            "subtotal_cents": 26686,
+            "tax_rate_bps": 800,
+            "tax_cents": 2135,
+            "delivery_fee_cents": 2000,
+            "total_cents": 30821
+          }
+        },
+        {
+          "id": "order-2",
+          "status": "delivered",
+          "revision": 1,
+          "selections": [],
+          "amounts": {
+            "package_id": "package-2",
+            "package_revision": 3,
+            "option_id": "standard",
+            "headcount": 26,
+            "unit_price_cents": 1163,
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 30238,
+            "tax_rate_bps": 800,
+            "tax_cents": 2419,
+            "delivery_fee_cents": 2100,
+            "total_cents": 34757
+          }
+        },
+        {
+          "id": "order-3",
+          "status": "delivered",
+          "revision": 2,
+          "selections": [
+            {
+              "item_id": "items-52",
+              "quantity": 16
+            },
+            {
+              "item_id": "items-45",
+              "quantity": 16
+            },
+            {
+              "item_id": "items-49",
+              "quantity": 16
+            },
+            {
+              "item_id": "items-51",
+              "quantity": 16
+            }
+          ],
+          "amounts": {
+            "package_id": "package-5",
+            "package_revision": 2,
+            "option_id": "standard",
+            "headcount": 16,
+            "unit_price_cents": 1363,
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 21808,
+            "tax_rate_bps": 800,
+            "tax_cents": 1745,
+            "delivery_fee_cents": 2300,
+            "total_cents": 25853
+          }
+        },
+        {
+          "id": "order-4",
+          "status": "cancelled",
+          "revision": 1,
+          "selections": [
+            {
+              "item_id": "items-16",
+              "quantity": 19
+            },
+            {
+              "item_id": "items-22",
+              "quantity": 10
+            },
+            {
+              "item_id": "items-23",
+              "quantity": 9
+            }
+          ],
+          "amounts": {
+            "package_id": "package-6",
+            "package_revision": 1,
+            "option_id": "standard",
+            "headcount": 19,
+            "unit_price_cents": 1063,
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 20197,
+            "tax_rate_bps": 800,
+            "tax_cents": 1616,
+            "delivery_fee_cents": 2200,
+            "total_cents": 24013
+          }
+        },
+        {
+          "id": "order-5",
+          "status": "delivered",
+          "revision": 1,
+          "selections": [
+            {
+              "item_id": "items-48",
+              "quantity": 2
+            },
+            {
+              "item_id": "items-47",
+              "quantity": 10
+            },
+            {
+              "item_id": "items-45",
+              "quantity": 10
+            },
+            {
+              "item_id": "items-43",
+              "quantity": 10
+            },
+            {
+              "item_id": "items-52",
+              "quantity": 8
+            }
+          ],
+          "amounts": {
+            "package_id": "package-5",
+            "package_revision": 2,
+            "option_id": "separate",
+            "headcount": 10,
+            "unit_price_cents": 1363,
+            "option_surcharge_cents": 100,
+            "subtotal_cents": 14630,
+            "tax_rate_bps": 800,
+            "tax_cents": 1170,
+            "delivery_fee_cents": 2100,
+            "total_cents": 17900
+          }
+        },
+        {
+          "id": "order-6",
+          "status": "delivered",
+          "revision": 2,
+          "selections": [
+            {
+              "item_id": "items-14",
+              "quantity": 21
+            },
+            {
+              "item_id": "items-17",
+              "quantity": 10
+            },
+            {
+              "item_id": "items-23",
+              "quantity": 31
+            }
+          ],
+          "amounts": {
+            "package_id": "package-3",
+            "package_revision": 1,
+            "option_id": "standard",
+            "headcount": 31,
+            "unit_price_cents": 1063,
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 32953,
+            "tax_rate_bps": 800,
+            "tax_cents": 2636,
+            "delivery_fee_cents": 2100,
+            "total_cents": 37689
+          }
+        },
+        {
+          "id": "order-7",
+          "status": "delivered",
+          "revision": 2,
+          "selections": [
+            {
+              "item_id": "items-42",
+              "quantity": 2
+            },
+            {
+              "item_id": "items-43",
+              "quantity": 13
+            },
+            {
+              "item_id": "items-44",
+              "quantity": 13
+            },
+            {
+              "item_id": "items-47",
+              "quantity": 13
+            },
+            {
+              "item_id": "items-50",
+              "quantity": 11
+            }
+          ],
+          "amounts": {
+            "package_id": "package-5",
+            "package_revision": 2,
+            "option_id": "separate",
+            "headcount": 13,
+            "unit_price_cents": 1363,
+            "option_surcharge_cents": 100,
+            "subtotal_cents": 19019,
+            "tax_rate_bps": 800,
+            "tax_cents": 1522,
+            "delivery_fee_cents": 2300,
+            "total_cents": 22841
+          }
+        },
+        {
+          "id": "order-8",
+          "status": "delivered",
+          "revision": 2,
+          "selections": [],
+          "amounts": {
+            "package_id": "package-2",
+            "package_revision": 3,
+            "option_id": "standard",
+            "headcount": 14,
+            "unit_price_cents": 1163,
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 16282,
+            "tax_rate_bps": 800,
+            "tax_cents": 1303,
+            "delivery_fee_cents": 2000,
+            "total_cents": 19585
+          }
+        }
+      ],
+      "invoices": [
+        "invoice-0",
+        "invoice-20",
+        "invoice-26",
+        "invoice-58",
+        "invoice-63",
+        "invoice-79",
+        "invoice-89"
       ]
     },
     {

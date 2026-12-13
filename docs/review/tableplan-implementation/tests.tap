@@ -2,139 +2,139 @@ TAP version 13
 # Subtest: private candidates, independently valid quotes, exact price and disclosure
 ok 1 - private candidates, independently valid quotes, exact price and disclosure
   ---
-  duration_ms: 5.067114
+  duration_ms: 4.665661
   type: 'test'
   ...
 # Subtest: same order amendment swaps capacity and preserves exact original commitment
 ok 2 - same order amendment swaps capacity and preserves exact original commitment
   ---
-  duration_ms: 1.488325
+  duration_ms: 1.451624
   type: 'test'
   ...
 # Subtest: capacity is rechecked after quotes, failed amendment leaves allocation intact
 ok 3 - capacity is rechecked after quotes, failed amendment leaves allocation intact
   ---
-  duration_ms: 1.981588
+  duration_ms: 1.709492
   type: 'test'
   ...
 # Subtest: package and terms changes invalidate only relevant quotes, accepted prices frozen
 ok 4 - package and terms changes invalidate only relevant quotes, accepted prices frozen
   ---
-  duration_ms: 1.440274
+  duration_ms: 1.391782
   type: 'test'
   ...
 # Subtest: booking and amendment deadlines differ; equality is closed
 ok 5 - booking and amendment deadlines differ; equality is closed
   ---
-  duration_ms: 2.164534
+  duration_ms: 1.93587
   type: 'test'
   ...
 # Subtest: cancellation permits rebooking, preparation locks forever after terms extension
 ok 6 - cancellation permits rebooking, preparation locks forever after terms extension
   ---
-  duration_ms: 2.288398
+  duration_ms: 1.973581
   type: 'test'
   ...
 # Subtest: invoice reconciles exact final revision and delivery; identical duplicates are no-op
 ok 7 - invoice reconciles exact final revision and delivery; identical duplicates are no-op
   ---
-  duration_ms: 3.030472
+  duration_ms: 2.56486
   type: 'test'
   ...
 # Subtest: unknown dietary declarations stay unknown; drafts cannot alter disclosures
 ok 8 - unknown dietary declarations stay unknown; drafts cannot alter disclosures
   ---
-  duration_ms: 0.688232
+  duration_ms: 0.807977
   type: 'test'
   ...
 # Subtest: integer tax rounds half up once
 ok 9 - integer tax rounds half up once
   ---
-  duration_ms: 0.197924
+  duration_ms: 0.214596
   type: 'test'
   ...
 # Subtest: seed validation rejects foreign accounts and forged financial history
 ok 10 - seed validation rejects foreign accounts and forged financial history
   ---
-  duration_ms: 0.797739
+  duration_ms: 0.828276
   type: 'test'
   ...
 # Subtest: expired quote, premature preparation and out-of-order delivery leave business state intact
 ok 11 - expired quote, premature preparation and out-of-order delivery leave business state intact
   ---
-  duration_ms: 1.112304
+  duration_ms: 1.093528
   type: 'test'
   ...
 # Subtest: two quoted bookings compete at commit, without overbooking
 ok 12 - two quoted bookings compete at commit, without overbooking
   ---
-  duration_ms: 1.100742
+  duration_ms: 1.024187
   type: 'test'
   ...
 # Subtest: cancellation preserves prices, clears current liability and ends invoice eligibility
 ok 13 - cancellation preserves prices, clears current liability and ends invoice eligibility
   ---
-  duration_ms: 1.442889
+  duration_ms: 1.364981
   type: 'test'
   ...
 # Subtest: history selection excludes boundary/future records and stages only Infra continuation
 ok 14 - history selection excludes boundary/future records and stages only Infra continuation
   ---
-  duration_ms: 18.771153
+  duration_ms: 17.18391
   type: 'test'
   ...
 # Subtest: public observations respect collection boundaries and local references
 ok 15 - public observations respect collection boundaries and local references
   ---
-  duration_ms: 82.344074
+  duration_ms: 79.474002
   type: 'test'
   ...
 # Subtest: task export has all observed site/category rows while customer orders remain isolated
 ok 16 - task export has all observed site/category rows while customer orders remain isolated
   ---
-  duration_ms: 71.412188
+  duration_ms: 74.566143
   type: 'test'
   ...
 # Subtest: service offers follow the local task date through both DST changes
 ok 17 - service offers follow the local task date through both DST changes
   ---
-  duration_ms: 36.189408
+  duration_ms: 36.215002
   type: 'test'
   ...
 # Subtest: reproducible customer histories vary initial choices independently of amendments
 ok 18 - reproducible customer histories vary initial choices independently of amendments
   ---
-  duration_ms: 729.70848
+  duration_ms: 726.286566
   type: 'test'
   ...
 # Subtest: real Agent/Infra MCP: writes, retries, stale business quotes, events, reset, isolation and seed replacement
 ok 19 - real Agent/Infra MCP: writes, retries, stale business quotes, events, reset, isolation and seed replacement
   ---
-  duration_ms: 381.980092
+  duration_ms: 374.603356
   type: 'test'
   ...
 # Subtest: real catalogue MCP rejects wrong, duplicate, missing and excessive selections without partial disclosure
 ok 20 - real catalogue MCP rejects wrong, duplicate, missing and excessive selections without partial disclosure
   ---
-  duration_ms: 399.81829
+  duration_ms: 405.107831
   type: 'test'
   ...
 # Subtest: two independent MCP processes race; loser cannot overbook on retry
 ok 21 - two independent MCP processes race; loser cannot overbook on retry
   ---
-  duration_ms: 244.369758
+  duration_ms: 240.794383
   type: 'test'
   ...
 # Subtest: lost confirmation response survives process disconnect and identical replay
 ok 22 - lost confirmation response survives process disconnect and identical replay
   ---
-  duration_ms: 219.875509
+  duration_ms: 218.680711
   type: 'test'
   ...
 # Subtest: selected historical seed loads through Infra and staged events reconstruct final known orders
 ok 23 - selected historical seed loads through Infra and staged events reconstruct final known orders
   ---
-  duration_ms: 206.956414
+  duration_ms: 209.77794
   type: 'test'
   ...
 1..23
@@ -145,4 +145,4 @@ ok 23 - selected historical seed loads through Infra and staged events reconstru
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 989.186352
+# duration_ms 984.597237

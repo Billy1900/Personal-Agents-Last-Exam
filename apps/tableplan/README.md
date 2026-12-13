@@ -20,7 +20,9 @@ node runtime/web/server.cjs --app tableplan --registry apps/tableplan/tableplan.
 
 Open the local access link printed by the Host. The catalogue preview opens after collection on December 13 and uses a December 15 window. A new persistent smoke run starts at December 2, 2026; the sample delivery window is December 10. Both example profiles explicitly permit the 13 customer operations. Only Infra can load/reset state, move the clock or apply merchant events. Existing runs retain their state and policies.
 
-The GUI reads and writes through the public Agent MCP bridge. It does not store authoritative business data in the browser. Forms retain the observed version and reuse an identical request after a transport failure. Known denials require rereading and opening a fresh form. Refresh retrieves independently changed backend state.
+The GUI reads and writes through the public Agent MCP bridge. It does not store authoritative business data in the browser. Forms retain the observed version and reuse an identical request after a transport failure. Known denials require rereading and opening a fresh form. Reload retrieves independently changed backend state.
+
+The menu and editor expand available item labels. The quote shows current catalogue information only for selected choices. Missing declarations stay unknown. In Orders, Last 6 months uses the first commitment date and the virtual New York calendar. Show Details expands the latest committed menu and quantities without changing the order.
 
 ## Contracts and implementation
 

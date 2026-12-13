@@ -9,7 +9,7 @@ The [data report](../../../apps/tableplan/evidence/data/record-kinds.md) covers 
 | [tests.tap](tests.tap) | 23 tests including observation boundaries and foreign keys, domain, real MCP, six history-selection boundaries, concurrency, dropped acknowledgement and staged replay |
 | [public-verifier.json](public-verifier.json) | Public package digest, lifecycle, schema, events, isolation and portable checks |
 | [scenarios.json](scenarios.json) | Eight scenarios, 68 checked steps |
-| [browser.json](browser.json) | Twenty-four browser checks with a per-screenshot state log including reload and Back/Forward on page addresses, independent alternatives, rebooking, ETA, delivery and invoice |
+| [browser.json](browser.json) | Twenty-six browser checks with a per-screenshot state log including reload and Back/Forward on page addresses, independent alternatives, rebooking, ETA, delivery and invoice |
 | [booking.json](booking.json) | Twelve accounts at three clocks, capacity and invoice checks, initial order diversity |
 | [history.json](history.json) | Twelve separate seed loads and API readback, hashes, request sizes, dates, types and source partitions |
 | [catalogue-trials.json](catalogue-trials.json) | Four structured catalogue trials at low and medium reasoning, including failed attempts. Exact checks pass 2/4. |
@@ -21,7 +21,7 @@ The [data report](../../../apps/tableplan/evidence/data/record-kinds.md) covers 
 
 Validation environment: Node 22.16.0, runtime 1.6.0, Core 1.2.0, Playwright 1.56.1, Chromium 141.0.7390.37 on Linux. The catalogue trials use ChatGPT-authenticated Codex CLI 0.177.4 with native tools disabled and the real Agent MCP tool surface. Total recorded input/output usage: 472,149 tokens for recorded steps; no API credential or estimated dollar cost. Four trials are limited smoke evidence.
 
-[Active Spoonfed evidence](../../../apps/tableplan/evidence/layout/spoonfed/README.md) compares all seven states against the captured live DOM. The catalogue run averages 0.72 at a 0.50 pass mark. See [ordered evidence](../../../apps/tableplan/evidence/workflows/README.md) for outcomes and limitations.
+[Active Spoonfed evidence](../../../apps/tableplan/evidence/layout/spoonfed/README.md) compares all seven states against the captured live DOM. Inspect the [side-by-side screenshots](../../../apps/tableplan/evidence/layout/spoonfed/compare.html) and the action taken on each page. See [ordered evidence](../../../apps/tableplan/evidence/workflows/README.md) for outcomes and limitations.
 
 Historical ezCater [layout evidence](../../../apps/tableplan/evidence/layout/README.md) retains all seven requested pairs: candidate measurements and screenshots exist; Firefox subsequently captured three original states (menu 0.40, draft 0.39, provisional cart pricing 0.11). The scored-subset average is 0.30. Four order-related states remain missing, so the overall result is incomplete, with no final-acceptance claim. The accessible help article is not used as a workflow layout reference. This historical result is superseded by the complete Spoonfed capture above; independent review remains required.
 

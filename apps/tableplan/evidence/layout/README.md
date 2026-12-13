@@ -1,6 +1,6 @@
 # TablePlan layout evidence
 
-**Active reference: [Spoonfed](spoonfed/README.md), switched by owner authorization on 2026-12-02. Current Spoonfed result: 7/7 measured pairs, average 0.72 — PASS against 0.50.** The files and report in this parent directory are retained historical ezCater evidence; their scores do not apply to Spoonfed.
+[Review all seven Spoonfed pairs](spoonfed/compare.html) with the [state mapping and differences](spoonfed/README.md). The ezCater files below cover the earlier exploration only.
 
 ## Historical ezCater comparison
 

@@ -5,6 +5,7 @@ Run `node apps/tableplan/tests/browser.cjs` from the repository root with Node 2
 | Action | Expected and observed |
 | --- | --- |
 | [Open Lunch](01-menu.png), browse Drinks and return | Six categories. Three bowls per guest require 45 units for 15 guests. Choosing 11:00 carries through to the editor. The observed £2.05 drink is visible. Missing choices disable Add to Order. |
+| Expand [a sandwich declaration](01-item-label.png) and inspect [selected items on the quote](03-selected-labels.png) | The ham sandwich lists gluten, milk and mustard. Mineral water has no declaration. The current catalogue supplies these labels. The package declaration and cross-contact remain unknown. |
 | [Set ten meals](02-draft.png), ten ham sandwiches and ten mineral waters | Both groups reach 10/10. Add to Order then Back creates no occasion. |
 | Repeat with twelve and [enter delivery details](02-delivery.png) | Item IDs and quantities persist separately from the notes. Switching menus retains the address and notes. Save creates a private candidate with no order. Back from editing preserves the revision. |
 | Quote Lunch, add and quote an alternative, then select [the lunch quote](03-quote.png) | Two valid quotes coexist. [Review](03-confirm-dialog.png) still shows no order in the state log. Confirm creates [order 1](04-confirmed.png) for $157.76. |
@@ -18,4 +19,4 @@ Run `node apps/tableplan/tests/browser.cjs` from the repository root with Node 2
 
 ## Full history export
 
-After the preview run, the browser loads customer 1 through the task exporter at 2026-12-13 22:00 UTC. The [new order](14-history-order.png) uses a simulated future window alongside prior bookings. [Cancellation](15-history-cancelled.png) leaves the receipt in history with zero due. These two local screenshots are additional workflow evidence outside the seven reference pairs.
+After the preview run, the browser loads customer 1 through the task exporter at 2026-12-13 22:00 UTC. The [six-month filter](14-history-filter.png) shows two recent orders with expandable contents. All dates restores earlier orders. The [new order](14-history-order.png) uses a simulated future window alongside prior bookings. [Cancellation](15-history-cancelled.png) leaves the receipt in history with zero due. These two local screenshots are additional workflow evidence outside the seven reference pairs.
