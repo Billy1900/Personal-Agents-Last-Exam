@@ -24,6 +24,25 @@
       }
     },
     {
+      "source_id": "history-generator",
+      "kind": "synthetic",
+      "description": "Simulated account histories and service rules with reconstructed USD offers.",
+      "uri": null,
+      "license": "MIT",
+      "usage": "permitted",
+      "collection": null,
+      "generation": {
+        "method": "deterministic",
+        "tool": "scripts/generate-history.cjs",
+        "tool_version": "1.0.0",
+        "seed": null,
+        "parameters": {
+          "customers": 12,
+          "occasions": 96
+        }
+      }
+    },
+    {
       "source_id": "spoonfed-demo-lunch-menu-20261202",
       "kind": "collected",
       "description": "Three paraphrased menu facts from the public Lunch menu of the Spoonfed Catering Demo Site: one package price, its selections and its inclusions. Read without login. Page HTML/MHTML and photography are not redistributed. First observed December 2, 2026; not claimed to have been collected in November.",
@@ -33,6 +52,97 @@
       "collection": {
         "method": "Public Chromium page inspection without login; visible-text SHA-256 and capture metadata in evidence/sources/capture.json and data/public-facts.json.",
         "collected_at": "2026-12-02T06:44:32.983Z"
+      },
+      "generation": null
+    },
+    {
+      "source_id": "menu-921a0a8dc7",
+      "kind": "collected",
+      "uri": "https://api.getspoonfed.com/1329/chco-demo-site/menus/?c=10681",
+      "description": "Public demo menu or scheduling controls, anonymous browser session.",
+      "license": "Spoonfed retains original content. Factual fields and anonymised names only.",
+      "usage": "review_required",
+      "collection": {
+        "method": "Rendered Chromium DOM, public demo controls",
+        "collected_at": "2026-12-13T21:01:04.915Z"
+      },
+      "generation": null
+    },
+    {
+      "source_id": "menu-72b615fcb3",
+      "kind": "collected",
+      "uri": "https://api.getspoonfed.com/1329/chco-demo-site/menus/?c=10682",
+      "description": "Public demo menu or scheduling controls, anonymous browser session.",
+      "license": "Spoonfed retains original content. Factual fields and anonymised names only.",
+      "usage": "review_required",
+      "collection": {
+        "method": "Rendered Chromium DOM, public demo controls",
+        "collected_at": "2026-12-13T21:01:08.635Z"
+      },
+      "generation": null
+    },
+    {
+      "source_id": "menu-f50e0b9c2a",
+      "kind": "collected",
+      "uri": "https://api.getspoonfed.com/1329/chco-demo-site/menus/?c=10683",
+      "description": "Public demo menu or scheduling controls, anonymous browser session.",
+      "license": "Spoonfed retains original content. Factual fields and anonymised names only.",
+      "usage": "review_required",
+      "collection": {
+        "method": "Rendered Chromium DOM, public demo controls",
+        "collected_at": "2026-12-13T21:01:12.259Z"
+      },
+      "generation": null
+    },
+    {
+      "source_id": "menu-3bc77955b9",
+      "kind": "collected",
+      "uri": "https://api.getspoonfed.com/1329/chco-demo-site/menus/?c=10684",
+      "description": "Public demo menu or scheduling controls, anonymous browser session.",
+      "license": "Spoonfed retains original content. Factual fields and anonymised names only.",
+      "usage": "review_required",
+      "collection": {
+        "method": "Rendered Chromium DOM, public demo controls",
+        "collected_at": "2026-12-13T21:01:15.882Z"
+      },
+      "generation": null
+    },
+    {
+      "source_id": "menu-bcedec4de7",
+      "kind": "collected",
+      "uri": "https://api.getspoonfed.com/1329/chco-demo-site/menus/?c=10685",
+      "description": "Public demo menu or scheduling controls, anonymous browser session.",
+      "license": "Spoonfed retains original content. Factual fields and anonymised names only.",
+      "usage": "review_required",
+      "collection": {
+        "method": "Rendered Chromium DOM, public demo controls",
+        "collected_at": "2026-12-13T21:01:19.484Z"
+      },
+      "generation": null
+    },
+    {
+      "source_id": "menu-35264bcff2",
+      "kind": "collected",
+      "uri": "https://api.getspoonfed.com/1329/chco-demo-site/menus/?c=10686",
+      "description": "Public demo menu or scheduling controls, anonymous browser session.",
+      "license": "Spoonfed retains original content. Factual fields and anonymised names only.",
+      "usage": "review_required",
+      "collection": {
+        "method": "Rendered Chromium DOM, public demo controls",
+        "collected_at": "2026-12-13T21:01:23.027Z"
+      },
+      "generation": null
+    },
+    {
+      "source_id": "menu-4d5dce1aee",
+      "kind": "collected",
+      "uri": "https://api.getspoonfed.com/1329/chco-demo-site/",
+      "description": "Public demo menu or scheduling controls, anonymous browser session.",
+      "license": "Spoonfed retains original content. Factual fields and anonymised names only.",
+      "usage": "review_required",
+      "collection": {
+        "method": "Rendered Chromium DOM, public demo controls",
+        "collected_at": "2026-12-13T21:00:55.022Z"
       },
       "generation": null
     }

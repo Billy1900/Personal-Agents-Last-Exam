@@ -1,0 +1,420 @@
+{
+  "schema": "pale.real-data.v1",
+  "app": "tableplan",
+  "timezone": "America/New_York",
+  "product": "Spoonfed",
+  "seed_files": [
+    "fixtures/history/customer-1.json",
+    "fixtures/history/customer-2.json",
+    "fixtures/history/customer-3.json",
+    "fixtures/history/customer-4.json",
+    "fixtures/history/customer-5.json",
+    "fixtures/history/customer-6.json",
+    "fixtures/history/customer-7.json",
+    "fixtures/history/customer-8.json",
+    "fixtures/history/customer-9.json",
+    "fixtures/history/customer-10.json",
+    "fixtures/history/customer-11.json",
+    "fixtures/history/customer-12.json"
+  ],
+  "labels": "evidence/data/labels.json",
+  "kinds": [
+    {
+      "kind": "menus",
+      "path": "data.observations.menus",
+      "public": true,
+      "id_field": "id",
+      "date_field": "observed_at",
+      "catalogue": true,
+      "filters": [
+        "category",
+        "zone"
+      ],
+      "distribution_fields": [
+        "zone"
+      ],
+      "time_sensitive": false,
+      "identifying_fields": [
+        "location",
+        "url",
+        "contact",
+        "identifiers"
+      ],
+      "text_policy": "facts-only",
+      "text_fields": [
+        "name"
+      ]
+    },
+    {
+      "kind": "prices",
+      "path": "data.observations.prices",
+      "public": true,
+      "id_field": "id",
+      "date_field": "observed_at",
+      "catalogue": false,
+      "filters": [],
+      "distribution_fields": [
+        "zone"
+      ],
+      "time_sensitive": true,
+      "identifying_fields": [
+        "location",
+        "url",
+        "contact",
+        "identifiers"
+      ],
+      "text_policy": "facts-only",
+      "text_fields": []
+    },
+    {
+      "kind": "portions",
+      "path": "data.observations.portions",
+      "public": true,
+      "id_field": "id",
+      "date_field": "observed_at",
+      "catalogue": false,
+      "filters": [],
+      "distribution_fields": [
+        "zone"
+      ],
+      "time_sensitive": false,
+      "identifying_fields": [
+        "location",
+        "url",
+        "contact",
+        "identifiers"
+      ],
+      "text_policy": "facts-only",
+      "text_fields": []
+    },
+    {
+      "kind": "items",
+      "path": "data.observations.items",
+      "public": true,
+      "id_field": "id",
+      "date_field": "observed_at",
+      "catalogue": true,
+      "filters": [
+        "category",
+        "zone"
+      ],
+      "distribution_fields": [
+        "zone"
+      ],
+      "time_sensitive": false,
+      "identifying_fields": [
+        "location",
+        "url",
+        "contact",
+        "identifiers"
+      ],
+      "text_policy": "facts-only",
+      "text_fields": [
+        "name"
+      ]
+    },
+    {
+      "kind": "dietary",
+      "path": "data.observations.dietary",
+      "public": true,
+      "id_field": "id",
+      "date_field": "observed_at",
+      "catalogue": false,
+      "filters": [],
+      "distribution_fields": [
+        "zone"
+      ],
+      "time_sensitive": false,
+      "identifying_fields": [
+        "location",
+        "url",
+        "contact",
+        "identifiers"
+      ],
+      "text_policy": "facts-only",
+      "text_fields": []
+    },
+    {
+      "kind": "windows",
+      "path": "data.observations.windows",
+      "public": true,
+      "id_field": "id",
+      "date_field": "observed_at",
+      "catalogue": false,
+      "filters": [],
+      "distribution_fields": [
+        "zone"
+      ],
+      "time_sensitive": true,
+      "identifying_fields": [
+        "location",
+        "url",
+        "contact",
+        "identifiers"
+      ],
+      "text_policy": "facts-only",
+      "text_fields": []
+    },
+    {
+      "kind": "charges",
+      "path": "data.observations.charges",
+      "public": true,
+      "id_field": "id",
+      "date_field": "observed_at",
+      "catalogue": false,
+      "filters": [],
+      "distribution_fields": [
+        "zone"
+      ],
+      "time_sensitive": true,
+      "identifying_fields": [
+        "location",
+        "url",
+        "contact",
+        "identifiers"
+      ],
+      "text_policy": "facts-only",
+      "text_fields": []
+    },
+    {
+      "kind": "occasions",
+      "path": "data.occasions",
+      "id_field": "id",
+      "date_field": "created_at",
+      "public": false,
+      "reason": "Customer gatherings are unpublished and simulated.",
+      "people": "invented"
+    },
+    {
+      "kind": "candidates",
+      "path": "data.candidates",
+      "id_field": "id",
+      "date_field": "created_at",
+      "public": false,
+      "reason": "Private drafts are unpublished and simulated.",
+      "people": "invented"
+    },
+    {
+      "kind": "quotes",
+      "path": "data.quotes",
+      "id_field": "id",
+      "date_field": "issued_at",
+      "public": false,
+      "reason": "Account-specific price commitments are unpublished and simulated.",
+      "people": "invented"
+    },
+    {
+      "kind": "orders",
+      "path": "data.orders",
+      "id_field": "id",
+      "date_field": "created_at",
+      "public": false,
+      "reason": "Individual bookings are unpublished and simulated.",
+      "people": "invented"
+    },
+    {
+      "kind": "invoices",
+      "path": "data.invoices",
+      "id_field": "id",
+      "date_field": "issued_at",
+      "public": false,
+      "reason": "Customer billing are unpublished and simulated.",
+      "people": "invented"
+    },
+    {
+      "kind": "notices",
+      "path": "data.notices",
+      "id_field": "id",
+      "date_field": "created_at",
+      "public": false,
+      "reason": "Account notifications are unpublished and simulated.",
+      "people": "invented"
+    }
+  ],
+  "clocks": {
+    "fixtures/history/customer-1.json": "2027-01-01T05:00:00Z",
+    "fixtures/history/customer-2.json": "2027-01-01T05:00:00Z",
+    "fixtures/history/customer-3.json": "2027-01-01T05:00:00Z",
+    "fixtures/history/customer-4.json": "2027-01-01T05:00:00Z",
+    "fixtures/history/customer-5.json": "2027-01-01T05:00:00Z",
+    "fixtures/history/customer-6.json": "2027-01-01T05:00:00Z",
+    "fixtures/history/customer-7.json": "2027-01-01T05:00:00Z",
+    "fixtures/history/customer-8.json": "2027-01-01T05:00:00Z",
+    "fixtures/history/customer-9.json": "2027-01-01T05:00:00Z",
+    "fixtures/history/customer-10.json": "2027-01-01T05:00:00Z",
+    "fixtures/history/customer-11.json": "2027-01-01T05:00:00Z",
+    "fixtures/history/customer-12.json": "2027-01-01T05:00:00Z"
+  },
+  "product_domains": [
+    "getspoonfed.com"
+  ],
+  "selection": "Two sites × six categories, one site/category per isolated account. Include all menu entries and unique components per menu. Lunch carries site times and the observed basket charge where available. Account-local IDs can repeat across seeds. See account-labels.json and monthly.csv for all simulated revisions and terms.",
+  "product_counts": [
+    {
+      "kind": "menus",
+      "query": "Two sites, six categories, Dec 15 at noon. Count distinct entries per menu, excluding duplicate Includes markup.",
+      "count": 14,
+      "captured": "2026-12-13"
+    },
+    {
+      "kind": "items",
+      "query": "Two sites, six categories, Dec 15 at noon. Count distinct entries per menu, excluding duplicate Includes markup.",
+      "count": 124,
+      "captured": "2026-12-13"
+    }
+  ],
+  "local_collection": [
+    {
+      "kind": "menus",
+      "records": 14,
+      "pages": 12,
+      "raw_files": 12,
+      "raw_bytes": 2017713,
+      "raw_list_sha256": "e11ebcee757fc3301b561a157d00b22c44886985489cb510bcf3f321e5d01195",
+      "by_source": {
+        "menu-921a0a8dc7": 4,
+        "menu-72b615fcb3": 2,
+        "menu-f50e0b9c2a": 2,
+        "menu-3bc77955b9": 2,
+        "menu-bcedec4de7": 2,
+        "menu-35264bcff2": 2
+      },
+      "by_month": {
+        "2026-12": 14
+      },
+      "dates": [
+        "2026-12-13"
+      ]
+    },
+    {
+      "kind": "prices",
+      "records": 44,
+      "pages": 12,
+      "raw_files": 12,
+      "raw_bytes": 2017713,
+      "raw_list_sha256": "e11ebcee757fc3301b561a157d00b22c44886985489cb510bcf3f321e5d01195",
+      "by_source": {
+        "menu-921a0a8dc7": 4,
+        "menu-72b615fcb3": 2,
+        "menu-f50e0b9c2a": 2,
+        "menu-3bc77955b9": 14,
+        "menu-bcedec4de7": 2,
+        "menu-35264bcff2": 20
+      },
+      "by_month": {
+        "2026-12": 44
+      },
+      "dates": [
+        "2026-12-13"
+      ]
+    },
+    {
+      "kind": "portions",
+      "records": 10,
+      "pages": 8,
+      "raw_files": 8,
+      "raw_bytes": 1491153,
+      "raw_list_sha256": "5b5dc66e273fba1a5745c8749b99eb29c89832aa24fb45eb05664aa0f6a1e677",
+      "by_source": {
+        "menu-921a0a8dc7": 4,
+        "menu-72b615fcb3": 2,
+        "menu-f50e0b9c2a": 2,
+        "menu-bcedec4de7": 2
+      },
+      "by_month": {
+        "2026-12": 10
+      },
+      "dates": [
+        "2026-12-13"
+      ]
+    },
+    {
+      "kind": "items",
+      "records": 124,
+      "pages": 12,
+      "raw_files": 12,
+      "raw_bytes": 2017713,
+      "raw_list_sha256": "e11ebcee757fc3301b561a157d00b22c44886985489cb510bcf3f321e5d01195",
+      "by_source": {
+        "menu-921a0a8dc7": 24,
+        "menu-72b615fcb3": 22,
+        "menu-f50e0b9c2a": 22,
+        "menu-3bc77955b9": 14,
+        "menu-bcedec4de7": 22,
+        "menu-35264bcff2": 20
+      },
+      "by_month": {
+        "2026-12": 124
+      },
+      "dates": [
+        "2026-12-13"
+      ]
+    },
+    {
+      "kind": "dietary",
+      "records": 28,
+      "pages": 10,
+      "raw_files": 10,
+      "raw_bytes": 1719313,
+      "raw_list_sha256": "6551b49969983dad40c30100f62ea1d252cb5f27914761f1c43780d5267220f5",
+      "by_source": {
+        "menu-921a0a8dc7": 12,
+        "menu-72b615fcb3": 10,
+        "menu-f50e0b9c2a": 2,
+        "menu-3bc77955b9": 2,
+        "menu-bcedec4de7": 2
+      },
+      "by_month": {
+        "2026-12": 28
+      },
+      "dates": [
+        "2026-12-13"
+      ]
+    },
+    {
+      "kind": "windows",
+      "records": 2,
+      "pages": 2,
+      "raw_files": 2,
+      "raw_bytes": 74298,
+      "raw_list_sha256": "0dbaba55f108caad290e4c73e54612d66a9e98d28fc7e6d47e675f63c4833f70",
+      "by_source": {
+        "menu-4d5dce1aee": 2
+      },
+      "by_month": {
+        "2026-12": 2
+      },
+      "dates": [
+        "2026-12-13"
+      ]
+    },
+    {
+      "kind": "charges",
+      "records": 1,
+      "pages": 1,
+      "raw_files": 1,
+      "raw_bytes": 186512,
+      "raw_list_sha256": "8486c37281aeec6135b612f26681b3c1be560bba1f465f0182224770eaae0e33",
+      "by_source": {
+        "menu-72b615fcb3": 1
+      },
+      "by_month": {
+        "2026-12": 1
+      },
+      "dates": [
+        "2026-12-13"
+      ]
+    }
+  ],
+  "leak_scan": {
+    "run_at": "2026-12-14",
+    "terms": 20,
+    "hits": 0,
+    "covers": [
+      "contact",
+      "identifiers",
+      "location",
+      "url"
+    ]
+  }
+}

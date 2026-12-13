@@ -1474,6 +1474,331 @@
         ],
         "additionalProperties": false
       }
+    },
+    "observations": {
+      "type": "object",
+      "properties": {
+        "menus": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              "observed_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "zone": {
+                "type": "string",
+                "maxLength": 10000
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 10000
+              },
+              "category": {
+                "type": "string",
+                "maxLength": 10000
+              },
+              "pricing": {
+                "type": "string",
+                "maxLength": 10000
+              }
+            },
+            "required": [
+              "id",
+              "observed_at",
+              "zone",
+              "name",
+              "category",
+              "pricing"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              "observed_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "zone": {
+                "type": "string",
+                "maxLength": 10000
+              },
+              "menu": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 10000
+              },
+              "group": {
+                "type": "string",
+                "maxLength": 10000
+              },
+              "category": {
+                "type": "string",
+                "maxLength": 10000
+              }
+            },
+            "required": [
+              "id",
+              "observed_at",
+              "zone",
+              "menu",
+              "name",
+              "group",
+              "category"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "prices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              "observed_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "zone": {
+                "type": "string",
+                "maxLength": 10000
+              },
+              "subject": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              "gbp_pence": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000000
+              }
+            },
+            "required": [
+              "id",
+              "observed_at",
+              "zone",
+              "subject",
+              "gbp_pence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "portions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              "observed_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "zone": {
+                "type": "string",
+                "maxLength": 10000
+              },
+              "subject": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              "minimum_guests": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000000
+              },
+              "choices": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "observed_at",
+              "zone",
+              "subject",
+              "minimum_guests",
+              "choices"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "dietary": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              "observed_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "zone": {
+                "type": "string",
+                "maxLength": 10000
+              },
+              "subject": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 10000
+                }
+              },
+              "allergens": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 10000
+                }
+              }
+            },
+            "required": [
+              "id",
+              "observed_at",
+              "zone",
+              "subject",
+              "tags",
+              "allergens"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "windows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              "observed_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "zone": {
+                "type": "string",
+                "maxLength": 10000
+              },
+              "service_date": {
+                "type": "string",
+                "maxLength": 10000
+              },
+              "local_times": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 10000
+                }
+              }
+            },
+            "required": [
+              "id",
+              "observed_at",
+              "zone",
+              "service_date",
+              "local_times"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "charges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+              },
+              "observed_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "zone": {
+                "type": "string",
+                "maxLength": 10000
+              },
+              "guests": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000000
+              },
+              "subtotal_gbp_pence": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000000
+              },
+              "charge_gbp_pence": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000000
+              },
+              "tax_gbp_pence": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000000
+              }
+            },
+            "required": [
+              "id",
+              "observed_at",
+              "zone",
+              "guests",
+              "subtotal_gbp_pence",
+              "charge_gbp_pence",
+              "tax_gbp_pence"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "menus",
+        "items",
+        "prices",
+        "portions",
+        "dietary",
+        "windows",
+        "charges"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

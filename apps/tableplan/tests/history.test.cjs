@@ -11,3 +11,12 @@ test('history selection excludes boundary/future records and stages only Infra c
   assert.deepEqual(replay,expected_after_events);
  }
 });
+test('public observations respect collection boundaries and local references',()=>{
+ const stamp=require('../data/catalogue.json').menus[0].observed_at;
+ assert.equal(generate(1,stamp).data.observations.menus.length,0);
+ const {data,binding,virtual_now}=generate(1,new Date(Date.parse(stamp)+1).toISOString());
+ assert.equal(data.observations.menus.length,2);
+ const item=data.observations.items[0];
+ item.menu='missing';
+ assert.throws(()=>plugin.validateSeed({binding,virtual_now},data),/Unknown menu/);
+});

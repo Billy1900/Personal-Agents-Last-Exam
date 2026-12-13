@@ -7,6 +7,19 @@ function validateSeed(ctx,data) {
   const ids=new Set();
   for(const r of [...data.packages,...data.windows,...d.records(data)]) {assert(!ids.has(r.id),'Duplicate ID.');ids.add(r.id);}
   const time=value=>assert(typeof value==='string'&&Number.isFinite(Date.parse(value))&&Date.parse(value)<=Date.parse(ctx.virtual_now),'Invalid or future record timestamp.');
+  if(data.observations){
+    const {menus,items,prices,portions,dietary}=data.observations;
+    const menuIds=new Set(menus.map(m=>m.id)),itemIds=new Set(items.map(i=>i.id));
+    for(const row of Object.values(data.observations).flat()){
+      time(row.observed_at);
+      assert(!ids.has(row.id),'Duplicate catalogue observation.');
+      ids.add(row.id);
+    }
+    for(const i of items)assert(menuIds.has(i.menu),'Unknown menu.');
+    for(const r of prices)assert(menuIds.has(r.subject)||itemIds.has(r.subject),'Unknown price subject.');
+    for(const r of portions)assert(menuIds.has(r.subject),'Unknown portion subject.');
+    for(const r of dietary)assert(itemIds.has(r.subject),'Unknown dietary subject.');
+  }
   for(const f of data.source_facts){time(f.observed_at);assert(!ids.has(f.id),'Duplicate public fact ID.');ids.add(f.id);}
   function versions(list) {assert(Array.isArray(list)&&list.length>0,'Missing version history.');let at=-Infinity;list.forEach((v,i)=>{assert(v.revision===i+1,'Noncontiguous revisions.');time(v.at);assert(Date.parse(v.at)>=at,'Reversed history.');at=Date.parse(v.at);});}
   for(const p of data.packages) {versions(p.versions);for(const v of p.versions)assert(v.definition.options.length>0&&new Set(v.definition.options.map(o=>o.id)).size===v.definition.options.length,'Missing or duplicate preparation options.');}

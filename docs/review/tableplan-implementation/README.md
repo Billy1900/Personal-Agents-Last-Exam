@@ -2,11 +2,11 @@
 
 The primary reference is Spoonfed's public Catering Demo Site; the business scope is unchanged from the approved proposal. The App implements thirteen customer tools, four Infra event families, private alternatives, atomic confirmations/amendments, immutable merchant disclosures, cutoff rules, cancellation/rebooking, fulfillment and invoices through the public Host.
 
-The follow-up adds real service-fact provenance, past-only history selection and staged event exports, eight reusable scenarios, true lost-response and concurrent-process tests, expanded browser evidence, and four model-policy trials. All menu offers and customer activity remain synthetic. The three real-source facts are public menu facts from the Spoonfed demo Lunch menu, first observed on December 2, 2026; they do not provide historical real-customer coverage. They replaced three ezCater service facts on December 8, 2026. `tests.tap`, `public-verifier.json`, `scenarios.json`, `browser.json` and `history.json` were re-run after that change; `model-smoke.json` was not and still records the facts loaded at the time of its run.
+The [data report](../../../apps/tableplan/evidence/data/record-kinds.md) covers the 13 December Spoonfed capture and the twelve history seeds. The earlier GUI and scenario runs used separate fixtures. The original model trials still show historical ezCater facts.
 
 | Report | Evidence |
 | --- | --- |
-| [tests.tap](tests.tap) | 17 tests: domain, real MCP, six history-selection boundaries, concurrency, dropped acknowledgement and staged replay |
+| [tests.tap](tests.tap) | 18 tests including observation boundaries and foreign keys, domain, real MCP, six history-selection boundaries, concurrency, dropped acknowledgement and staged replay |
 | [public-verifier.json](public-verifier.json) | Public package digest, lifecycle, schema, events, isolation and portable checks |
 | [scenarios.json](scenarios.json) | Eight scenarios, 68 checked steps |
 | [browser.json](browser.json) | Seventeen real browser checks including reload and Back/Forward on page addresses, independent alternatives, rebooking, ETA, delivery and invoice |

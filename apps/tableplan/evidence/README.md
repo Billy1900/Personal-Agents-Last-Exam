@@ -8,7 +8,7 @@ Status: functional follow-up implemented; Spoonfed GUI adaptation and seven-pair
 | Atomicity and retry | Two real Agent processes race for capacity; transport proxy drops a committed confirmation response; identical retry preserves one order/disclosure |
 | Lifecycle and isolation | Eight reusable scenario fixtures, 68 checked steps: confirmation, amendment, shortened cutoff, stale capacity, privacy/dietary, cancel/rebook, delivery/invoice, multiple accounts |
 | History | Twelve seeds, 96 histories; real MCP readback; timestamp/type/provenance counts; six selection boundaries and staged-event replay |
-| Real-source partition | Three public menu facts from the Spoonfed demo Lunch menu, with observation time, hash and field mappings; TablePlan menus and customer histories remain explicitly synthetic |
+| Real-source partition | [Coverage and limits](data/record-kinds.md), [HTML report](data/real-data-report.html), [monthly ledger](data/monthly.csv) and [checker output](data/real-data-report.md) for 223 observed records across two sites |
 | GUI workflows | Seventeen browser checks, ordered screenshots, reload and Back/Forward on page addresses, delivery/pending invoice/final invoice and mobile layout |
 | Model usability | Four gpt-6-astra trials across low/medium reasoning and ordinary/changed-cutoff tasks; all passed; failed tool attempts retained |
 | Original-product layout | Spoonfed: 7/7 measured pairs, average 0.78 (PASS at 0.50; lowest pair draft 0.61); live test-order creation, same-order amendment and cancellation verified. Prior ezCater 3/7 results are historical only |

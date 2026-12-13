@@ -57,11 +57,11 @@ node apps/tableplan/scripts/verify-history.cjs
 node apps/tableplan/scripts/run-scenarios.cjs
 ```
 
-Browser screenshots and reports are generated under `.artifacts/tableplan/`. Core/MCP checks use temporary isolated state and remove it on completion. Tests retain synthetic data only.
+Browser screenshots and reports are generated under `.artifacts/tableplan/`. Core/MCP checks use temporary isolated state and remove it on completion. Customer activity is simulated.
 
 ## Historical dataset
 
-`fixtures/history/manifest.json` indexes 12 compact, independent customer seeds containing 96 occasion/order histories. The deterministic generator varies dates, quantities, packages, amendments, cancellation, delayed delivery and price revisions. Every customer record and menu offer is synthetic. Three separately labelled public menu facts from the Spoonfed Catering Demo Site's public Lunch menu are exposed through `catalog.get`; source URL, observation time, content hash and field mappings are retained. They are the only real-source records. TablePlan's own package names, prices and declarations are fictional and are not derived from them, and the facts do not establish historical customer activity.
+The [history manifest](fixtures/history/manifest.json) indexes 12 isolated seeds with 96 simulated occasions. [Coverage and limitations](evidence/data/record-kinds.md) describe the 223 public Spoonfed observations exposed via `catalog.get`, the six adapted USD packages and reconstructed history. The separate minimal fixture retains three Lunch facts.
 
 Each history file contains `{data, binding, virtual_now}` for a separate `env.load_seed`; it is not a concatenatable fragment. Load with the supplied policies and an observed Core version. Whole-load replacement is intentional. The verifier checks the complete serialized request against a 512 KiB budget, loads one fresh run per seed, reads records through Agent tools and checks them against the hashed source before aggregating dates.
 

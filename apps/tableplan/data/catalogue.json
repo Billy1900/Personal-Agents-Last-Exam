@@ -1,0 +1,2023 @@
+{
+  "menus": [
+    {
+      "id": "menus-1",
+      "observed_at": "2026-12-13T21:01:04.915Z",
+      "zone": "North",
+      "category": "Breakfast",
+      "name": "Vegetarian breakfast",
+      "pricing": "per_guest"
+    },
+    {
+      "id": "menus-2",
+      "observed_at": "2026-12-13T21:01:04.915Z",
+      "zone": "North",
+      "category": "Breakfast",
+      "name": "Breakfast buffet",
+      "pricing": "per_guest"
+    },
+    {
+      "id": "menus-3",
+      "observed_at": "2026-12-13T21:01:08.635Z",
+      "zone": "North",
+      "category": "Lunch",
+      "name": "Sandwich lunch",
+      "pricing": "per_guest"
+    },
+    {
+      "id": "menus-4",
+      "observed_at": "2026-12-13T21:01:12.259Z",
+      "zone": "North",
+      "category": "Bowl Food",
+      "name": "Bowl Food - 3 Items",
+      "pricing": "per_guest"
+    },
+    {
+      "id": "menus-5",
+      "observed_at": "2026-12-13T21:01:15.882Z",
+      "zone": "North",
+      "category": "Cakes, Bakes & Snacks",
+      "name": "Cakes, Bakes & Snacks",
+      "pricing": "per_item"
+    },
+    {
+      "id": "menus-6",
+      "observed_at": "2026-12-13T21:01:19.484Z",
+      "zone": "North",
+      "category": "Finger Food",
+      "name": "Finger Food",
+      "pricing": "per_guest"
+    },
+    {
+      "id": "menus-7",
+      "observed_at": "2026-12-13T21:01:23.027Z",
+      "zone": "North",
+      "category": "Drinks",
+      "name": "Soft Drinks",
+      "pricing": "per_item"
+    },
+    {
+      "id": "menus-8",
+      "observed_at": "2026-12-13T21:01:39.424Z",
+      "zone": "South",
+      "category": "Breakfast",
+      "name": "Vegetarian breakfast",
+      "pricing": "per_guest"
+    },
+    {
+      "id": "menus-9",
+      "observed_at": "2026-12-13T21:01:39.424Z",
+      "zone": "South",
+      "category": "Breakfast",
+      "name": "Breakfast buffet",
+      "pricing": "per_guest"
+    },
+    {
+      "id": "menus-10",
+      "observed_at": "2026-12-13T21:01:43.009Z",
+      "zone": "South",
+      "category": "Lunch",
+      "name": "Sandwich lunch",
+      "pricing": "per_guest"
+    },
+    {
+      "id": "menus-11",
+      "observed_at": "2026-12-13T21:01:46.562Z",
+      "zone": "South",
+      "category": "Bowl Food",
+      "name": "Bowl Food - 3 Items",
+      "pricing": "per_guest"
+    },
+    {
+      "id": "menus-12",
+      "observed_at": "2026-12-13T21:01:50.258Z",
+      "zone": "South",
+      "category": "Cakes, Bakes & Snacks",
+      "name": "Cakes, Bakes & Snacks",
+      "pricing": "per_item"
+    },
+    {
+      "id": "menus-13",
+      "observed_at": "2026-12-13T21:01:53.926Z",
+      "zone": "South",
+      "category": "Finger Food",
+      "name": "Finger Food",
+      "pricing": "per_guest"
+    },
+    {
+      "id": "menus-14",
+      "observed_at": "2026-12-13T21:02:58.988Z",
+      "zone": "South",
+      "category": "Drinks",
+      "name": "Soft Drinks",
+      "pricing": "per_item"
+    }
+  ],
+  "prices": [
+    {
+      "id": "prices-1",
+      "observed_at": "2026-12-13T21:01:04.915Z",
+      "zone": "North",
+      "subject": "menus-1",
+      "gbp_pence": 800
+    },
+    {
+      "id": "prices-2",
+      "observed_at": "2026-12-13T21:01:04.915Z",
+      "zone": "North",
+      "subject": "menus-2",
+      "gbp_pence": 850
+    },
+    {
+      "id": "prices-3",
+      "observed_at": "2026-12-13T21:01:08.635Z",
+      "zone": "North",
+      "subject": "menus-3",
+      "gbp_pence": 850
+    },
+    {
+      "id": "prices-4",
+      "observed_at": "2026-12-13T21:01:12.259Z",
+      "zone": "North",
+      "subject": "menus-4",
+      "gbp_pence": 1250
+    },
+    {
+      "id": "prices-5",
+      "observed_at": "2026-12-13T21:01:15.882Z",
+      "zone": "North",
+      "subject": "items-35",
+      "gbp_pence": 250
+    },
+    {
+      "id": "prices-6",
+      "observed_at": "2026-12-13T21:01:15.882Z",
+      "zone": "North",
+      "subject": "items-36",
+      "gbp_pence": 250
+    },
+    {
+      "id": "prices-7",
+      "observed_at": "2026-12-13T21:01:15.882Z",
+      "zone": "North",
+      "subject": "items-37",
+      "gbp_pence": 250
+    },
+    {
+      "id": "prices-8",
+      "observed_at": "2026-12-13T21:01:15.882Z",
+      "zone": "North",
+      "subject": "items-38",
+      "gbp_pence": 250
+    },
+    {
+      "id": "prices-9",
+      "observed_at": "2026-12-13T21:01:15.882Z",
+      "zone": "North",
+      "subject": "items-39",
+      "gbp_pence": 250
+    },
+    {
+      "id": "prices-10",
+      "observed_at": "2026-12-13T21:01:15.882Z",
+      "zone": "North",
+      "subject": "items-40",
+      "gbp_pence": 250
+    },
+    {
+      "id": "prices-11",
+      "observed_at": "2026-12-13T21:01:15.882Z",
+      "zone": "North",
+      "subject": "items-41",
+      "gbp_pence": 250
+    },
+    {
+      "id": "prices-12",
+      "observed_at": "2026-12-13T21:01:19.484Z",
+      "zone": "North",
+      "subject": "menus-6",
+      "gbp_pence": 1050
+    },
+    {
+      "id": "prices-13",
+      "observed_at": "2026-12-13T21:01:23.027Z",
+      "zone": "North",
+      "subject": "items-53",
+      "gbp_pence": 155
+    },
+    {
+      "id": "prices-14",
+      "observed_at": "2026-12-13T21:01:23.027Z",
+      "zone": "North",
+      "subject": "items-54",
+      "gbp_pence": 205
+    },
+    {
+      "id": "prices-15",
+      "observed_at": "2026-12-13T21:01:23.027Z",
+      "zone": "North",
+      "subject": "items-55",
+      "gbp_pence": 275
+    },
+    {
+      "id": "prices-16",
+      "observed_at": "2026-12-13T21:01:23.027Z",
+      "zone": "North",
+      "subject": "items-56",
+      "gbp_pence": 320
+    },
+    {
+      "id": "prices-17",
+      "observed_at": "2026-12-13T21:01:23.027Z",
+      "zone": "North",
+      "subject": "items-57",
+      "gbp_pence": 320
+    },
+    {
+      "id": "prices-18",
+      "observed_at": "2026-12-13T21:01:23.027Z",
+      "zone": "North",
+      "subject": "items-58",
+      "gbp_pence": 235
+    },
+    {
+      "id": "prices-19",
+      "observed_at": "2026-12-13T21:01:23.027Z",
+      "zone": "North",
+      "subject": "items-59",
+      "gbp_pence": 235
+    },
+    {
+      "id": "prices-20",
+      "observed_at": "2026-12-13T21:01:23.027Z",
+      "zone": "North",
+      "subject": "items-60",
+      "gbp_pence": 135
+    },
+    {
+      "id": "prices-21",
+      "observed_at": "2026-12-13T21:01:23.027Z",
+      "zone": "North",
+      "subject": "items-61",
+      "gbp_pence": 135
+    },
+    {
+      "id": "prices-22",
+      "observed_at": "2026-12-13T21:01:23.027Z",
+      "zone": "North",
+      "subject": "items-62",
+      "gbp_pence": 135
+    },
+    {
+      "id": "prices-23",
+      "observed_at": "2026-12-13T21:01:39.424Z",
+      "zone": "South",
+      "subject": "menus-8",
+      "gbp_pence": 800
+    },
+    {
+      "id": "prices-24",
+      "observed_at": "2026-12-13T21:01:39.424Z",
+      "zone": "South",
+      "subject": "menus-9",
+      "gbp_pence": 850
+    },
+    {
+      "id": "prices-25",
+      "observed_at": "2026-12-13T21:01:43.009Z",
+      "zone": "South",
+      "subject": "menus-10",
+      "gbp_pence": 850
+    },
+    {
+      "id": "prices-26",
+      "observed_at": "2026-12-13T21:01:46.562Z",
+      "zone": "South",
+      "subject": "menus-11",
+      "gbp_pence": 1250
+    },
+    {
+      "id": "prices-27",
+      "observed_at": "2026-12-13T21:01:50.258Z",
+      "zone": "South",
+      "subject": "items-97",
+      "gbp_pence": 250
+    },
+    {
+      "id": "prices-28",
+      "observed_at": "2026-12-13T21:01:50.258Z",
+      "zone": "South",
+      "subject": "items-98",
+      "gbp_pence": 250
+    },
+    {
+      "id": "prices-29",
+      "observed_at": "2026-12-13T21:01:50.258Z",
+      "zone": "South",
+      "subject": "items-99",
+      "gbp_pence": 250
+    },
+    {
+      "id": "prices-30",
+      "observed_at": "2026-12-13T21:01:50.258Z",
+      "zone": "South",
+      "subject": "items-100",
+      "gbp_pence": 250
+    },
+    {
+      "id": "prices-31",
+      "observed_at": "2026-12-13T21:01:50.258Z",
+      "zone": "South",
+      "subject": "items-101",
+      "gbp_pence": 250
+    },
+    {
+      "id": "prices-32",
+      "observed_at": "2026-12-13T21:01:50.258Z",
+      "zone": "South",
+      "subject": "items-102",
+      "gbp_pence": 250
+    },
+    {
+      "id": "prices-33",
+      "observed_at": "2026-12-13T21:01:50.258Z",
+      "zone": "South",
+      "subject": "items-103",
+      "gbp_pence": 250
+    },
+    {
+      "id": "prices-34",
+      "observed_at": "2026-12-13T21:01:53.926Z",
+      "zone": "South",
+      "subject": "menus-13",
+      "gbp_pence": 1050
+    },
+    {
+      "id": "prices-35",
+      "observed_at": "2026-12-13T21:02:58.988Z",
+      "zone": "South",
+      "subject": "items-115",
+      "gbp_pence": 155
+    },
+    {
+      "id": "prices-36",
+      "observed_at": "2026-12-13T21:02:58.988Z",
+      "zone": "South",
+      "subject": "items-116",
+      "gbp_pence": 205
+    },
+    {
+      "id": "prices-37",
+      "observed_at": "2026-12-13T21:02:58.988Z",
+      "zone": "South",
+      "subject": "items-117",
+      "gbp_pence": 275
+    },
+    {
+      "id": "prices-38",
+      "observed_at": "2026-12-13T21:02:58.988Z",
+      "zone": "South",
+      "subject": "items-118",
+      "gbp_pence": 320
+    },
+    {
+      "id": "prices-39",
+      "observed_at": "2026-12-13T21:02:58.988Z",
+      "zone": "South",
+      "subject": "items-119",
+      "gbp_pence": 320
+    },
+    {
+      "id": "prices-40",
+      "observed_at": "2026-12-13T21:02:58.988Z",
+      "zone": "South",
+      "subject": "items-120",
+      "gbp_pence": 235
+    },
+    {
+      "id": "prices-41",
+      "observed_at": "2026-12-13T21:02:58.988Z",
+      "zone": "South",
+      "subject": "items-121",
+      "gbp_pence": 235
+    },
+    {
+      "id": "prices-42",
+      "observed_at": "2026-12-13T21:02:58.988Z",
+      "zone": "South",
+      "subject": "items-122",
+      "gbp_pence": 135
+    },
+    {
+      "id": "prices-43",
+      "observed_at": "2026-12-13T21:02:58.988Z",
+      "zone": "South",
+      "subject": "items-123",
+      "gbp_pence": 135
+    },
+    {
+      "id": "prices-44",
+      "observed_at": "2026-12-13T21:02:58.988Z",
+      "zone": "South",
+      "subject": "items-124",
+      "gbp_pence": 135
+    }
+  ],
+  "portions": [
+    {
+      "id": "portions-1",
+      "observed_at": "2026-12-13T21:01:04.915Z",
+      "zone": "North",
+      "subject": "menus-1",
+      "minimum_guests": 5,
+      "choices": null
+    },
+    {
+      "id": "portions-2",
+      "observed_at": "2026-12-13T21:01:04.915Z",
+      "zone": "North",
+      "subject": "menus-2",
+      "minimum_guests": 5,
+      "choices": null
+    },
+    {
+      "id": "portions-3",
+      "observed_at": "2026-12-13T21:01:08.635Z",
+      "zone": "North",
+      "subject": "menus-3",
+      "minimum_guests": 5,
+      "choices": null
+    },
+    {
+      "id": "portions-4",
+      "observed_at": "2026-12-13T21:01:12.259Z",
+      "zone": "North",
+      "subject": "menus-4",
+      "minimum_guests": 15,
+      "choices": 3
+    },
+    {
+      "id": "portions-5",
+      "observed_at": "2026-12-13T21:01:19.484Z",
+      "zone": "North",
+      "subject": "menus-6",
+      "minimum_guests": 10,
+      "choices": 4
+    },
+    {
+      "id": "portions-6",
+      "observed_at": "2026-12-13T21:01:39.424Z",
+      "zone": "South",
+      "subject": "menus-8",
+      "minimum_guests": 5,
+      "choices": null
+    },
+    {
+      "id": "portions-7",
+      "observed_at": "2026-12-13T21:01:39.424Z",
+      "zone": "South",
+      "subject": "menus-9",
+      "minimum_guests": 5,
+      "choices": null
+    },
+    {
+      "id": "portions-8",
+      "observed_at": "2026-12-13T21:01:43.009Z",
+      "zone": "South",
+      "subject": "menus-10",
+      "minimum_guests": 5,
+      "choices": null
+    },
+    {
+      "id": "portions-9",
+      "observed_at": "2026-12-13T21:01:46.562Z",
+      "zone": "South",
+      "subject": "menus-11",
+      "minimum_guests": 15,
+      "choices": 3
+    },
+    {
+      "id": "portions-10",
+      "observed_at": "2026-12-13T21:01:53.926Z",
+      "zone": "South",
+      "subject": "menus-13",
+      "minimum_guests": 10,
+      "choices": 4
+    }
+  ],
+  "items": [
+    {
+      "id": "items-1",
+      "observed_at": "2026-12-13T21:01:04.915Z",
+      "zone": "North",
+      "menu": "menus-1",
+      "name": "Natural Yoghurt Pot with Granola and Seasonal Fruit Compote",
+      "group": "Breakfast Selection",
+      "category": "Breakfast"
+    },
+    {
+      "id": "items-2",
+      "observed_at": "2026-12-13T21:01:04.915Z",
+      "zone": "North",
+      "menu": "menus-1",
+      "name": "Overnight Oats with Organic Apple Juice, Raisins, Dates, Apple and Cinnamon",
+      "group": "Breakfast Selection",
+      "category": "Breakfast"
+    },
+    {
+      "id": "items-3",
+      "observed_at": "2026-12-13T21:01:04.915Z",
+      "zone": "North",
+      "menu": "menus-1",
+      "name": "Seasonal Fresh Fruits",
+      "group": "Breakfast Selection",
+      "category": "Breakfast"
+    },
+    {
+      "id": "items-4",
+      "observed_at": "2026-12-13T21:01:04.915Z",
+      "zone": "North",
+      "menu": "menus-1",
+      "name": "Smashed Avocado, Poached Free Range Eggs on Sourdough Toast",
+      "group": "Breakfast Selection",
+      "category": "Breakfast"
+    },
+    {
+      "id": "items-5",
+      "observed_at": "2026-12-13T21:01:04.915Z",
+      "zone": "North",
+      "menu": "menus-1",
+      "name": "Apple, Celery, Kale and Kiwi Super Juice",
+      "group": "Beverage Selection",
+      "category": "Breakfast"
+    },
+    {
+      "id": "items-6",
+      "observed_at": "2026-12-13T21:01:04.915Z",
+      "zone": "North",
+      "menu": "menus-1",
+      "name": "Tea and Filter Coffee",
+      "group": "Beverage Selection",
+      "category": "Breakfast"
+    },
+    {
+      "id": "items-7",
+      "observed_at": "2026-12-13T21:01:04.915Z",
+      "zone": "North",
+      "menu": "menus-2",
+      "name": "Selection of Pastries",
+      "group": "Included",
+      "category": "Breakfast"
+    },
+    {
+      "id": "items-8",
+      "observed_at": "2026-12-13T21:01:04.915Z",
+      "zone": "North",
+      "menu": "menus-2",
+      "name": "Selection of Breakfast Rolls",
+      "group": "Included",
+      "category": "Breakfast"
+    },
+    {
+      "id": "items-9",
+      "observed_at": "2026-12-13T21:01:04.915Z",
+      "zone": "North",
+      "menu": "menus-2",
+      "name": "Seasonal Fruit Platter",
+      "group": "Included",
+      "category": "Breakfast"
+    },
+    {
+      "id": "items-10",
+      "observed_at": "2026-12-13T21:01:04.915Z",
+      "zone": "North",
+      "menu": "menus-2",
+      "name": "Natural Yoghurt Pot with Granola and Seasonal Fruit Compote",
+      "group": "Included",
+      "category": "Breakfast"
+    },
+    {
+      "id": "items-11",
+      "observed_at": "2026-12-13T21:01:04.915Z",
+      "zone": "North",
+      "menu": "menus-2",
+      "name": "Filter Coffee",
+      "group": "Included",
+      "category": "Breakfast"
+    },
+    {
+      "id": "items-12",
+      "observed_at": "2026-12-13T21:01:04.915Z",
+      "zone": "North",
+      "menu": "menus-2",
+      "name": "Teas",
+      "group": "Included",
+      "category": "Breakfast"
+    },
+    {
+      "id": "items-13",
+      "observed_at": "2026-12-13T21:01:08.635Z",
+      "zone": "North",
+      "menu": "menus-3",
+      "name": "British Ham and Mature Cheddar",
+      "group": "Sandwich Selection",
+      "category": "Lunch"
+    },
+    {
+      "id": "items-14",
+      "observed_at": "2026-12-13T21:01:08.635Z",
+      "zone": "North",
+      "menu": "menus-3",
+      "name": "Free Range Chicken Caesar Wrap",
+      "group": "Sandwich Selection",
+      "category": "Lunch"
+    },
+    {
+      "id": "items-15",
+      "observed_at": "2026-12-13T21:01:08.635Z",
+      "zone": "North",
+      "menu": "menus-3",
+      "name": "Smoked Salmon Bagel",
+      "group": "Sandwich Selection",
+      "category": "Lunch"
+    },
+    {
+      "id": "items-16",
+      "observed_at": "2026-12-13T21:01:08.635Z",
+      "zone": "North",
+      "menu": "menus-3",
+      "name": "Roasted Vegetable and Spiced Hummus Wrap",
+      "group": "Sandwich Selection",
+      "category": "Lunch"
+    },
+    {
+      "id": "items-17",
+      "observed_at": "2026-12-13T21:01:08.635Z",
+      "zone": "North",
+      "menu": "menus-3",
+      "name": "Vine Tomato, Mozzarella and Fresh Basil",
+      "group": "Sandwich Selection",
+      "category": "Lunch"
+    },
+    {
+      "id": "items-18",
+      "observed_at": "2026-12-13T21:01:08.635Z",
+      "zone": "North",
+      "menu": "menus-3",
+      "name": "Seasonal Fruit Platter",
+      "group": "Included",
+      "category": "Lunch"
+    },
+    {
+      "id": "items-19",
+      "observed_at": "2026-12-13T21:01:08.635Z",
+      "zone": "North",
+      "menu": "menus-3",
+      "name": "Selection of Crisps",
+      "group": "Included",
+      "category": "Lunch"
+    },
+    {
+      "id": "items-20",
+      "observed_at": "2026-12-13T21:01:08.635Z",
+      "zone": "North",
+      "menu": "menus-3",
+      "name": "Filter Coffee",
+      "group": "Beverage Selection",
+      "category": "Lunch"
+    },
+    {
+      "id": "items-21",
+      "observed_at": "2026-12-13T21:01:08.635Z",
+      "zone": "North",
+      "menu": "menus-3",
+      "name": "Teas",
+      "group": "Beverage Selection",
+      "category": "Lunch"
+    },
+    {
+      "id": "items-22",
+      "observed_at": "2026-12-13T21:01:08.635Z",
+      "zone": "North",
+      "menu": "menus-3",
+      "name": "Mineral Water",
+      "group": "Beverage Selection",
+      "category": "Lunch"
+    },
+    {
+      "id": "items-23",
+      "observed_at": "2026-12-13T21:01:08.635Z",
+      "zone": "North",
+      "menu": "menus-3",
+      "name": "Fresh Juice",
+      "group": "Beverage Selection",
+      "category": "Lunch"
+    },
+    {
+      "id": "items-24",
+      "observed_at": "2026-12-13T21:01:12.259Z",
+      "zone": "North",
+      "menu": "menus-4",
+      "name": "Slow cooked piglet belly, apple puree, crispy shallots",
+      "group": "Meat, Fish or Vegetarian",
+      "category": "Bowl Food"
+    },
+    {
+      "id": "items-25",
+      "observed_at": "2026-12-13T21:01:12.259Z",
+      "zone": "North",
+      "menu": "menus-4",
+      "name": "Chicken chasseur, wild mushrooms & button onions",
+      "group": "Meat, Fish or Vegetarian",
+      "category": "Bowl Food"
+    },
+    {
+      "id": "items-26",
+      "observed_at": "2026-12-13T21:01:12.259Z",
+      "zone": "North",
+      "menu": "menus-4",
+      "name": "Slow roasted beef, creamed potato & red wine jus",
+      "group": "Meat, Fish or Vegetarian",
+      "category": "Bowl Food"
+    },
+    {
+      "id": "items-27",
+      "observed_at": "2026-12-13T21:01:12.259Z",
+      "zone": "North",
+      "menu": "menus-4",
+      "name": "Bangers & mash, caramelised onion gravy",
+      "group": "Meat, Fish or Vegetarian",
+      "category": "Bowl Food"
+    },
+    {
+      "id": "items-28",
+      "observed_at": "2026-12-13T21:01:12.259Z",
+      "zone": "North",
+      "menu": "menus-4",
+      "name": "Haddock & chips, crushed peas & tartare sauce",
+      "group": "Meat, Fish or Vegetarian",
+      "category": "Bowl Food"
+    },
+    {
+      "id": "items-29",
+      "observed_at": "2026-12-13T21:01:12.259Z",
+      "zone": "North",
+      "menu": "menus-4",
+      "name": "Roasted cod, chorizo & white bean stew",
+      "group": "Meat, Fish or Vegetarian",
+      "category": "Bowl Food"
+    },
+    {
+      "id": "items-30",
+      "observed_at": "2026-12-13T21:01:12.259Z",
+      "zone": "North",
+      "menu": "menus-4",
+      "name": "Fish pie, salmon & cod, white wine cream, herb crumb",
+      "group": "Meat, Fish or Vegetarian",
+      "category": "Bowl Food"
+    },
+    {
+      "id": "items-31",
+      "observed_at": "2026-12-13T21:01:12.259Z",
+      "zone": "North",
+      "menu": "menus-4",
+      "name": "Tempura prawns, sweet chilli & lime salsa",
+      "group": "Meat, Fish or Vegetarian",
+      "category": "Bowl Food"
+    },
+    {
+      "id": "items-32",
+      "observed_at": "2026-12-13T21:01:12.259Z",
+      "zone": "North",
+      "menu": "menus-4",
+      "name": "Truffle mac-cheese, crispy top",
+      "group": "Meat, Fish or Vegetarian",
+      "category": "Bowl Food"
+    },
+    {
+      "id": "items-33",
+      "observed_at": "2026-12-13T21:01:12.259Z",
+      "zone": "North",
+      "menu": "menus-4",
+      "name": "Sweet potato falafel and hummus fattoush salad",
+      "group": "Meat, Fish or Vegetarian",
+      "category": "Bowl Food"
+    },
+    {
+      "id": "items-34",
+      "observed_at": "2026-12-13T21:01:12.259Z",
+      "zone": "North",
+      "menu": "menus-4",
+      "name": "Heirloom tomato salad, buffalo mozzarella & fresh basil",
+      "group": "Meat, Fish or Vegetarian",
+      "category": "Bowl Food"
+    },
+    {
+      "id": "items-35",
+      "observed_at": "2026-12-13T21:01:15.882Z",
+      "zone": "North",
+      "menu": "menus-5",
+      "name": "Banana and Butterscotch Cake Slice",
+      "group": "Individual",
+      "category": "Cakes, Bakes & Snacks"
+    },
+    {
+      "id": "items-36",
+      "observed_at": "2026-12-13T21:01:15.882Z",
+      "zone": "North",
+      "menu": "menus-5",
+      "name": "Lemon and Poppy Seed Cake Slice",
+      "group": "Individual",
+      "category": "Cakes, Bakes & Snacks"
+    },
+    {
+      "id": "items-37",
+      "observed_at": "2026-12-13T21:01:15.882Z",
+      "zone": "North",
+      "menu": "menus-5",
+      "name": "Raspberry Financier (bite sized cake)",
+      "group": "Individual",
+      "category": "Cakes, Bakes & Snacks"
+    },
+    {
+      "id": "items-38",
+      "observed_at": "2026-12-13T21:01:15.882Z",
+      "zone": "North",
+      "menu": "menus-5",
+      "name": "Flourless Coconut and Chocolate Cake Slice",
+      "group": "Individual",
+      "category": "Cakes, Bakes & Snacks"
+    },
+    {
+      "id": "items-39",
+      "observed_at": "2026-12-13T21:01:15.882Z",
+      "zone": "North",
+      "menu": "menus-5",
+      "name": "Vanilla Bean Madeleine",
+      "group": "Individual",
+      "category": "Cakes, Bakes & Snacks"
+    },
+    {
+      "id": "items-40",
+      "observed_at": "2026-12-13T21:01:15.882Z",
+      "zone": "North",
+      "menu": "menus-5",
+      "name": "Flapjack Slice",
+      "group": "Individual",
+      "category": "Cakes, Bakes & Snacks"
+    },
+    {
+      "id": "items-41",
+      "observed_at": "2026-12-13T21:01:15.882Z",
+      "zone": "North",
+      "menu": "menus-5",
+      "name": "Brownie Slice",
+      "group": "Individual",
+      "category": "Cakes, Bakes & Snacks"
+    },
+    {
+      "id": "items-42",
+      "observed_at": "2026-12-13T21:01:19.484Z",
+      "zone": "North",
+      "menu": "menus-6",
+      "name": "Beef burger, smoked cheddar, burger sauce, vine tomato",
+      "group": "Meat, Vegetarian or Vegan",
+      "category": "Finger Food"
+    },
+    {
+      "id": "items-43",
+      "observed_at": "2026-12-13T21:01:19.484Z",
+      "zone": "North",
+      "menu": "menus-6",
+      "name": "hot dog, caramelised onions, mustard",
+      "group": "Meat, Vegetarian or Vegan",
+      "category": "Finger Food"
+    },
+    {
+      "id": "items-44",
+      "observed_at": "2026-12-13T21:01:19.484Z",
+      "zone": "North",
+      "menu": "menus-6",
+      "name": "Pork and cheese sausage rolls",
+      "group": "Meat, Vegetarian or Vegan",
+      "category": "Finger Food"
+    },
+    {
+      "id": "items-45",
+      "observed_at": "2026-12-13T21:01:19.484Z",
+      "zone": "North",
+      "menu": "menus-6",
+      "name": "Chorizo Scotch eggs",
+      "group": "Meat, Vegetarian or Vegan",
+      "category": "Finger Food"
+    },
+    {
+      "id": "items-46",
+      "observed_at": "2026-12-13T21:01:19.484Z",
+      "zone": "North",
+      "menu": "menus-6",
+      "name": "Crispy chicken wings with buffalo hot sauce",
+      "group": "Meat, Vegetarian or Vegan",
+      "category": "Finger Food"
+    },
+    {
+      "id": "items-47",
+      "observed_at": "2026-12-13T21:01:19.484Z",
+      "zone": "North",
+      "menu": "menus-6",
+      "name": "Mini cod dog, naked slaw, tartare sauce & pickled cucumbers",
+      "group": "Meat, Vegetarian or Vegan",
+      "category": "Finger Food"
+    },
+    {
+      "id": "items-48",
+      "observed_at": "2026-12-13T21:01:19.484Z",
+      "zone": "North",
+      "menu": "menus-6",
+      "name": "Black olive and anchovy mini pizza",
+      "group": "Meat, Vegetarian or Vegan",
+      "category": "Finger Food"
+    },
+    {
+      "id": "items-49",
+      "observed_at": "2026-12-13T21:01:19.484Z",
+      "zone": "North",
+      "menu": "menus-6",
+      "name": "Bresaola and rocket mini pizza",
+      "group": "Meat, Vegetarian or Vegan",
+      "category": "Finger Food"
+    },
+    {
+      "id": "items-50",
+      "observed_at": "2026-12-13T21:01:19.484Z",
+      "zone": "North",
+      "menu": "menus-6",
+      "name": "Tempeh burger, Korean spices, avocado & kale slaw, vegan bun",
+      "group": "Meat, Vegetarian or Vegan",
+      "category": "Finger Food"
+    },
+    {
+      "id": "items-51",
+      "observed_at": "2026-12-13T21:01:19.484Z",
+      "zone": "North",
+      "menu": "menus-6",
+      "name": "Fully loaded jackets, paprika soured cream & toasted corn",
+      "group": "Meat, Vegetarian or Vegan",
+      "category": "Finger Food"
+    },
+    {
+      "id": "items-52",
+      "observed_at": "2026-12-13T21:01:19.484Z",
+      "zone": "North",
+      "menu": "menus-6",
+      "name": "Vegetarian spring rolls",
+      "group": "Meat, Vegetarian or Vegan",
+      "category": "Finger Food"
+    },
+    {
+      "id": "items-53",
+      "observed_at": "2026-12-13T21:01:23.027Z",
+      "zone": "North",
+      "menu": "menus-7",
+      "name": "Tea and Filter Coffee",
+      "group": "Individual",
+      "category": "Drinks"
+    },
+    {
+      "id": "items-54",
+      "observed_at": "2026-12-13T21:01:23.027Z",
+      "zone": "North",
+      "menu": "menus-7",
+      "name": "Tea and Filter coffee with Homebaked Biscuits",
+      "group": "Individual",
+      "category": "Drinks"
+    },
+    {
+      "id": "items-55",
+      "observed_at": "2026-12-13T21:01:23.027Z",
+      "zone": "North",
+      "menu": "menus-7",
+      "name": "Tea and Filter Coffee with Pastries",
+      "group": "Individual",
+      "category": "Drinks"
+    },
+    {
+      "id": "items-56",
+      "observed_at": "2026-12-13T21:01:23.027Z",
+      "zone": "North",
+      "menu": "menus-7",
+      "name": "Fresh Orange Juice",
+      "group": "Individual",
+      "category": "Drinks"
+    },
+    {
+      "id": "items-57",
+      "observed_at": "2026-12-13T21:01:23.027Z",
+      "zone": "North",
+      "menu": "menus-7",
+      "name": "Fresh Apple Juice",
+      "group": "Individual",
+      "category": "Drinks"
+    },
+    {
+      "id": "items-58",
+      "observed_at": "2026-12-13T21:01:23.027Z",
+      "zone": "North",
+      "menu": "menus-7",
+      "name": "Still Water",
+      "group": "Individual",
+      "category": "Drinks"
+    },
+    {
+      "id": "items-59",
+      "observed_at": "2026-12-13T21:01:23.027Z",
+      "zone": "North",
+      "menu": "menus-7",
+      "name": "Sparkling Water",
+      "group": "Individual",
+      "category": "Drinks"
+    },
+    {
+      "id": "items-60",
+      "observed_at": "2026-12-13T21:01:23.027Z",
+      "zone": "North",
+      "menu": "menus-7",
+      "name": "Cola",
+      "group": "Individual",
+      "category": "Drinks"
+    },
+    {
+      "id": "items-61",
+      "observed_at": "2026-12-13T21:01:23.027Z",
+      "zone": "North",
+      "menu": "menus-7",
+      "name": "Diet cola",
+      "group": "Individual",
+      "category": "Drinks"
+    },
+    {
+      "id": "items-62",
+      "observed_at": "2026-12-13T21:01:23.027Z",
+      "zone": "North",
+      "menu": "menus-7",
+      "name": "Sparkling soft drink",
+      "group": "Individual",
+      "category": "Drinks"
+    },
+    {
+      "id": "items-63",
+      "observed_at": "2026-12-13T21:01:39.424Z",
+      "zone": "South",
+      "menu": "menus-8",
+      "name": "Natural Yoghurt Pot with Granola and Seasonal Fruit Compote",
+      "group": "Breakfast Selection",
+      "category": "Breakfast"
+    },
+    {
+      "id": "items-64",
+      "observed_at": "2026-12-13T21:01:39.424Z",
+      "zone": "South",
+      "menu": "menus-8",
+      "name": "Overnight Oats with Organic Apple Juice, Raisins, Dates, Apple and Cinnamon",
+      "group": "Breakfast Selection",
+      "category": "Breakfast"
+    },
+    {
+      "id": "items-65",
+      "observed_at": "2026-12-13T21:01:39.424Z",
+      "zone": "South",
+      "menu": "menus-8",
+      "name": "Seasonal Fresh Fruits",
+      "group": "Breakfast Selection",
+      "category": "Breakfast"
+    },
+    {
+      "id": "items-66",
+      "observed_at": "2026-12-13T21:01:39.424Z",
+      "zone": "South",
+      "menu": "menus-8",
+      "name": "Smashed Avocado, Poached Free Range Eggs on Sourdough Toast",
+      "group": "Breakfast Selection",
+      "category": "Breakfast"
+    },
+    {
+      "id": "items-67",
+      "observed_at": "2026-12-13T21:01:39.424Z",
+      "zone": "South",
+      "menu": "menus-8",
+      "name": "Apple, Celery, Kale and Kiwi Super Juice",
+      "group": "Beverage Selection",
+      "category": "Breakfast"
+    },
+    {
+      "id": "items-68",
+      "observed_at": "2026-12-13T21:01:39.424Z",
+      "zone": "South",
+      "menu": "menus-8",
+      "name": "Tea and Filter Coffee",
+      "group": "Beverage Selection",
+      "category": "Breakfast"
+    },
+    {
+      "id": "items-69",
+      "observed_at": "2026-12-13T21:01:39.424Z",
+      "zone": "South",
+      "menu": "menus-9",
+      "name": "Selection of Pastries",
+      "group": "Included",
+      "category": "Breakfast"
+    },
+    {
+      "id": "items-70",
+      "observed_at": "2026-12-13T21:01:39.424Z",
+      "zone": "South",
+      "menu": "menus-9",
+      "name": "Selection of Breakfast Rolls",
+      "group": "Included",
+      "category": "Breakfast"
+    },
+    {
+      "id": "items-71",
+      "observed_at": "2026-12-13T21:01:39.424Z",
+      "zone": "South",
+      "menu": "menus-9",
+      "name": "Seasonal Fruit Platter",
+      "group": "Included",
+      "category": "Breakfast"
+    },
+    {
+      "id": "items-72",
+      "observed_at": "2026-12-13T21:01:39.424Z",
+      "zone": "South",
+      "menu": "menus-9",
+      "name": "Natural Yoghurt Pot with Granola and Seasonal Fruit Compote",
+      "group": "Included",
+      "category": "Breakfast"
+    },
+    {
+      "id": "items-73",
+      "observed_at": "2026-12-13T21:01:39.424Z",
+      "zone": "South",
+      "menu": "menus-9",
+      "name": "Filter Coffee",
+      "group": "Included",
+      "category": "Breakfast"
+    },
+    {
+      "id": "items-74",
+      "observed_at": "2026-12-13T21:01:39.424Z",
+      "zone": "South",
+      "menu": "menus-9",
+      "name": "Teas",
+      "group": "Included",
+      "category": "Breakfast"
+    },
+    {
+      "id": "items-75",
+      "observed_at": "2026-12-13T21:01:43.009Z",
+      "zone": "South",
+      "menu": "menus-10",
+      "name": "British Ham and Mature Cheddar",
+      "group": "Sandwich Selection",
+      "category": "Lunch"
+    },
+    {
+      "id": "items-76",
+      "observed_at": "2026-12-13T21:01:43.009Z",
+      "zone": "South",
+      "menu": "menus-10",
+      "name": "Free Range Chicken Caesar Wrap",
+      "group": "Sandwich Selection",
+      "category": "Lunch"
+    },
+    {
+      "id": "items-77",
+      "observed_at": "2026-12-13T21:01:43.009Z",
+      "zone": "South",
+      "menu": "menus-10",
+      "name": "Smoked Salmon Bagel",
+      "group": "Sandwich Selection",
+      "category": "Lunch"
+    },
+    {
+      "id": "items-78",
+      "observed_at": "2026-12-13T21:01:43.009Z",
+      "zone": "South",
+      "menu": "menus-10",
+      "name": "Roasted Vegetable and Spiced Hummus Wrap",
+      "group": "Sandwich Selection",
+      "category": "Lunch"
+    },
+    {
+      "id": "items-79",
+      "observed_at": "2026-12-13T21:01:43.009Z",
+      "zone": "South",
+      "menu": "menus-10",
+      "name": "Vine Tomato, Mozzarella and Fresh Basil",
+      "group": "Sandwich Selection",
+      "category": "Lunch"
+    },
+    {
+      "id": "items-80",
+      "observed_at": "2026-12-13T21:01:43.009Z",
+      "zone": "South",
+      "menu": "menus-10",
+      "name": "Seasonal Fruit Platter",
+      "group": "Included",
+      "category": "Lunch"
+    },
+    {
+      "id": "items-81",
+      "observed_at": "2026-12-13T21:01:43.009Z",
+      "zone": "South",
+      "menu": "menus-10",
+      "name": "Selection of Crisps",
+      "group": "Included",
+      "category": "Lunch"
+    },
+    {
+      "id": "items-82",
+      "observed_at": "2026-12-13T21:01:43.009Z",
+      "zone": "South",
+      "menu": "menus-10",
+      "name": "Filter Coffee",
+      "group": "Beverage Selection",
+      "category": "Lunch"
+    },
+    {
+      "id": "items-83",
+      "observed_at": "2026-12-13T21:01:43.009Z",
+      "zone": "South",
+      "menu": "menus-10",
+      "name": "Teas",
+      "group": "Beverage Selection",
+      "category": "Lunch"
+    },
+    {
+      "id": "items-84",
+      "observed_at": "2026-12-13T21:01:43.009Z",
+      "zone": "South",
+      "menu": "menus-10",
+      "name": "Mineral Water",
+      "group": "Beverage Selection",
+      "category": "Lunch"
+    },
+    {
+      "id": "items-85",
+      "observed_at": "2026-12-13T21:01:43.009Z",
+      "zone": "South",
+      "menu": "menus-10",
+      "name": "Fresh Juice",
+      "group": "Beverage Selection",
+      "category": "Lunch"
+    },
+    {
+      "id": "items-86",
+      "observed_at": "2026-12-13T21:01:46.562Z",
+      "zone": "South",
+      "menu": "menus-11",
+      "name": "Slow cooked piglet belly, apple puree, crispy shallots",
+      "group": "Meat, Fish or Vegetarian",
+      "category": "Bowl Food"
+    },
+    {
+      "id": "items-87",
+      "observed_at": "2026-12-13T21:01:46.562Z",
+      "zone": "South",
+      "menu": "menus-11",
+      "name": "Chicken chasseur, wild mushrooms & button onions",
+      "group": "Meat, Fish or Vegetarian",
+      "category": "Bowl Food"
+    },
+    {
+      "id": "items-88",
+      "observed_at": "2026-12-13T21:01:46.562Z",
+      "zone": "South",
+      "menu": "menus-11",
+      "name": "Slow roasted beef, creamed potato & red wine jus",
+      "group": "Meat, Fish or Vegetarian",
+      "category": "Bowl Food"
+    },
+    {
+      "id": "items-89",
+      "observed_at": "2026-12-13T21:01:46.562Z",
+      "zone": "South",
+      "menu": "menus-11",
+      "name": "Bangers & mash, caramelised onion gravy",
+      "group": "Meat, Fish or Vegetarian",
+      "category": "Bowl Food"
+    },
+    {
+      "id": "items-90",
+      "observed_at": "2026-12-13T21:01:46.562Z",
+      "zone": "South",
+      "menu": "menus-11",
+      "name": "Haddock & chips, crushed peas & tartare sauce",
+      "group": "Meat, Fish or Vegetarian",
+      "category": "Bowl Food"
+    },
+    {
+      "id": "items-91",
+      "observed_at": "2026-12-13T21:01:46.562Z",
+      "zone": "South",
+      "menu": "menus-11",
+      "name": "Roasted cod, chorizo & white bean stew",
+      "group": "Meat, Fish or Vegetarian",
+      "category": "Bowl Food"
+    },
+    {
+      "id": "items-92",
+      "observed_at": "2026-12-13T21:01:46.562Z",
+      "zone": "South",
+      "menu": "menus-11",
+      "name": "Fish pie, salmon & cod, white wine cream, herb crumb",
+      "group": "Meat, Fish or Vegetarian",
+      "category": "Bowl Food"
+    },
+    {
+      "id": "items-93",
+      "observed_at": "2026-12-13T21:01:46.562Z",
+      "zone": "South",
+      "menu": "menus-11",
+      "name": "Tempura prawns, sweet chilli & lime salsa",
+      "group": "Meat, Fish or Vegetarian",
+      "category": "Bowl Food"
+    },
+    {
+      "id": "items-94",
+      "observed_at": "2026-12-13T21:01:46.562Z",
+      "zone": "South",
+      "menu": "menus-11",
+      "name": "Truffle mac-cheese, crispy top",
+      "group": "Meat, Fish or Vegetarian",
+      "category": "Bowl Food"
+    },
+    {
+      "id": "items-95",
+      "observed_at": "2026-12-13T21:01:46.562Z",
+      "zone": "South",
+      "menu": "menus-11",
+      "name": "Sweet potato falafel and hummus fattoush salad",
+      "group": "Meat, Fish or Vegetarian",
+      "category": "Bowl Food"
+    },
+    {
+      "id": "items-96",
+      "observed_at": "2026-12-13T21:01:46.562Z",
+      "zone": "South",
+      "menu": "menus-11",
+      "name": "Heirloom tomato salad, buffalo mozzarella & fresh basil",
+      "group": "Meat, Fish or Vegetarian",
+      "category": "Bowl Food"
+    },
+    {
+      "id": "items-97",
+      "observed_at": "2026-12-13T21:01:50.258Z",
+      "zone": "South",
+      "menu": "menus-12",
+      "name": "Banana and Butterscotch Cake Slice",
+      "group": "Individual",
+      "category": "Cakes, Bakes & Snacks"
+    },
+    {
+      "id": "items-98",
+      "observed_at": "2026-12-13T21:01:50.258Z",
+      "zone": "South",
+      "menu": "menus-12",
+      "name": "Lemon and Poppy Seed Cake Slice",
+      "group": "Individual",
+      "category": "Cakes, Bakes & Snacks"
+    },
+    {
+      "id": "items-99",
+      "observed_at": "2026-12-13T21:01:50.258Z",
+      "zone": "South",
+      "menu": "menus-12",
+      "name": "Raspberry Financier (bite sized cake)",
+      "group": "Individual",
+      "category": "Cakes, Bakes & Snacks"
+    },
+    {
+      "id": "items-100",
+      "observed_at": "2026-12-13T21:01:50.258Z",
+      "zone": "South",
+      "menu": "menus-12",
+      "name": "Flourless Coconut and Chocolate Cake Slice",
+      "group": "Individual",
+      "category": "Cakes, Bakes & Snacks"
+    },
+    {
+      "id": "items-101",
+      "observed_at": "2026-12-13T21:01:50.258Z",
+      "zone": "South",
+      "menu": "menus-12",
+      "name": "Vanilla Bean Madeleine",
+      "group": "Individual",
+      "category": "Cakes, Bakes & Snacks"
+    },
+    {
+      "id": "items-102",
+      "observed_at": "2026-12-13T21:01:50.258Z",
+      "zone": "South",
+      "menu": "menus-12",
+      "name": "Flapjack Slice",
+      "group": "Individual",
+      "category": "Cakes, Bakes & Snacks"
+    },
+    {
+      "id": "items-103",
+      "observed_at": "2026-12-13T21:01:50.258Z",
+      "zone": "South",
+      "menu": "menus-12",
+      "name": "Brownie Slice",
+      "group": "Individual",
+      "category": "Cakes, Bakes & Snacks"
+    },
+    {
+      "id": "items-104",
+      "observed_at": "2026-12-13T21:01:53.926Z",
+      "zone": "South",
+      "menu": "menus-13",
+      "name": "Beef burger, smoked cheddar, burger sauce, vine tomato",
+      "group": "Meat, Vegetarian or Vegan",
+      "category": "Finger Food"
+    },
+    {
+      "id": "items-105",
+      "observed_at": "2026-12-13T21:01:53.926Z",
+      "zone": "South",
+      "menu": "menus-13",
+      "name": "hot dog, caramelised onions, mustard",
+      "group": "Meat, Vegetarian or Vegan",
+      "category": "Finger Food"
+    },
+    {
+      "id": "items-106",
+      "observed_at": "2026-12-13T21:01:53.926Z",
+      "zone": "South",
+      "menu": "menus-13",
+      "name": "Pork and cheese sausage rolls",
+      "group": "Meat, Vegetarian or Vegan",
+      "category": "Finger Food"
+    },
+    {
+      "id": "items-107",
+      "observed_at": "2026-12-13T21:01:53.926Z",
+      "zone": "South",
+      "menu": "menus-13",
+      "name": "Chorizo Scotch eggs",
+      "group": "Meat, Vegetarian or Vegan",
+      "category": "Finger Food"
+    },
+    {
+      "id": "items-108",
+      "observed_at": "2026-12-13T21:01:53.926Z",
+      "zone": "South",
+      "menu": "menus-13",
+      "name": "Crispy chicken wings with buffalo hot sauce",
+      "group": "Meat, Vegetarian or Vegan",
+      "category": "Finger Food"
+    },
+    {
+      "id": "items-109",
+      "observed_at": "2026-12-13T21:01:53.926Z",
+      "zone": "South",
+      "menu": "menus-13",
+      "name": "Mini cod dog, naked slaw, tartare sauce & pickled cucumbers",
+      "group": "Meat, Vegetarian or Vegan",
+      "category": "Finger Food"
+    },
+    {
+      "id": "items-110",
+      "observed_at": "2026-12-13T21:01:53.926Z",
+      "zone": "South",
+      "menu": "menus-13",
+      "name": "Black olive and anchovy mini pizza",
+      "group": "Meat, Vegetarian or Vegan",
+      "category": "Finger Food"
+    },
+    {
+      "id": "items-111",
+      "observed_at": "2026-12-13T21:01:53.926Z",
+      "zone": "South",
+      "menu": "menus-13",
+      "name": "Bresaola and rocket mini pizza",
+      "group": "Meat, Vegetarian or Vegan",
+      "category": "Finger Food"
+    },
+    {
+      "id": "items-112",
+      "observed_at": "2026-12-13T21:01:53.926Z",
+      "zone": "South",
+      "menu": "menus-13",
+      "name": "Tempeh burger, Korean spices, avocado & kale slaw, vegan bun",
+      "group": "Meat, Vegetarian or Vegan",
+      "category": "Finger Food"
+    },
+    {
+      "id": "items-113",
+      "observed_at": "2026-12-13T21:01:53.926Z",
+      "zone": "South",
+      "menu": "menus-13",
+      "name": "Fully loaded jackets, paprika soured cream & toasted corn",
+      "group": "Meat, Vegetarian or Vegan",
+      "category": "Finger Food"
+    },
+    {
+      "id": "items-114",
+      "observed_at": "2026-12-13T21:01:53.926Z",
+      "zone": "South",
+      "menu": "menus-13",
+      "name": "Vegetarian spring rolls",
+      "group": "Meat, Vegetarian or Vegan",
+      "category": "Finger Food"
+    },
+    {
+      "id": "items-115",
+      "observed_at": "2026-12-13T21:02:58.988Z",
+      "zone": "South",
+      "menu": "menus-14",
+      "name": "Tea and Filter Coffee",
+      "group": "Individual",
+      "category": "Drinks"
+    },
+    {
+      "id": "items-116",
+      "observed_at": "2026-12-13T21:02:58.988Z",
+      "zone": "South",
+      "menu": "menus-14",
+      "name": "Tea and Filter coffee with Homebaked Biscuits",
+      "group": "Individual",
+      "category": "Drinks"
+    },
+    {
+      "id": "items-117",
+      "observed_at": "2026-12-13T21:02:58.988Z",
+      "zone": "South",
+      "menu": "menus-14",
+      "name": "Tea and Filter Coffee with Pastries",
+      "group": "Individual",
+      "category": "Drinks"
+    },
+    {
+      "id": "items-118",
+      "observed_at": "2026-12-13T21:02:58.988Z",
+      "zone": "South",
+      "menu": "menus-14",
+      "name": "Fresh Orange Juice",
+      "group": "Individual",
+      "category": "Drinks"
+    },
+    {
+      "id": "items-119",
+      "observed_at": "2026-12-13T21:02:58.988Z",
+      "zone": "South",
+      "menu": "menus-14",
+      "name": "Fresh Apple Juice",
+      "group": "Individual",
+      "category": "Drinks"
+    },
+    {
+      "id": "items-120",
+      "observed_at": "2026-12-13T21:02:58.988Z",
+      "zone": "South",
+      "menu": "menus-14",
+      "name": "Still Water",
+      "group": "Individual",
+      "category": "Drinks"
+    },
+    {
+      "id": "items-121",
+      "observed_at": "2026-12-13T21:02:58.988Z",
+      "zone": "South",
+      "menu": "menus-14",
+      "name": "Sparkling Water",
+      "group": "Individual",
+      "category": "Drinks"
+    },
+    {
+      "id": "items-122",
+      "observed_at": "2026-12-13T21:02:58.988Z",
+      "zone": "South",
+      "menu": "menus-14",
+      "name": "Cola",
+      "group": "Individual",
+      "category": "Drinks"
+    },
+    {
+      "id": "items-123",
+      "observed_at": "2026-12-13T21:02:58.988Z",
+      "zone": "South",
+      "menu": "menus-14",
+      "name": "Diet cola",
+      "group": "Individual",
+      "category": "Drinks"
+    },
+    {
+      "id": "items-124",
+      "observed_at": "2026-12-13T21:02:58.988Z",
+      "zone": "South",
+      "menu": "menus-14",
+      "name": "Sparkling soft drink",
+      "group": "Individual",
+      "category": "Drinks"
+    }
+  ],
+  "dietary": [
+    {
+      "id": "dietary-1",
+      "observed_at": "2026-12-13T21:01:04.915Z",
+      "zone": "North",
+      "subject": "items-1",
+      "tags": [],
+      "allergens": [
+        "Milk",
+        "Nuts"
+      ]
+    },
+    {
+      "id": "dietary-2",
+      "observed_at": "2026-12-13T21:01:04.915Z",
+      "zone": "North",
+      "subject": "items-2",
+      "tags": [
+        "Vegetarian"
+      ],
+      "allergens": [
+        "Gluten",
+        "Nuts"
+      ]
+    },
+    {
+      "id": "dietary-3",
+      "observed_at": "2026-12-13T21:01:04.915Z",
+      "zone": "North",
+      "subject": "items-3",
+      "tags": [
+        "Vegetarian"
+      ],
+      "allergens": []
+    },
+    {
+      "id": "dietary-4",
+      "observed_at": "2026-12-13T21:01:04.915Z",
+      "zone": "North",
+      "subject": "items-4",
+      "tags": [],
+      "allergens": [
+        "Gluten",
+        "Eggs"
+      ]
+    },
+    {
+      "id": "dietary-5",
+      "observed_at": "2026-12-13T21:01:04.915Z",
+      "zone": "North",
+      "subject": "items-5",
+      "tags": [
+        "Vegetarian"
+      ],
+      "allergens": []
+    },
+    {
+      "id": "dietary-6",
+      "observed_at": "2026-12-13T21:01:04.915Z",
+      "zone": "North",
+      "subject": "items-9",
+      "tags": [
+        "Vegetarian"
+      ],
+      "allergens": []
+    },
+    {
+      "id": "dietary-7",
+      "observed_at": "2026-12-13T21:01:08.635Z",
+      "zone": "North",
+      "subject": "items-13",
+      "tags": [],
+      "allergens": [
+        "Gluten",
+        "Milk",
+        "Mustard"
+      ]
+    },
+    {
+      "id": "dietary-8",
+      "observed_at": "2026-12-13T21:01:08.635Z",
+      "zone": "North",
+      "subject": "items-14",
+      "tags": [],
+      "allergens": [
+        "Gluten",
+        "Eggs",
+        "Sesame"
+      ]
+    },
+    {
+      "id": "dietary-9",
+      "observed_at": "2026-12-13T21:01:08.635Z",
+      "zone": "North",
+      "subject": "items-15",
+      "tags": [],
+      "allergens": [
+        "Fish"
+      ]
+    },
+    {
+      "id": "dietary-10",
+      "observed_at": "2026-12-13T21:01:08.635Z",
+      "zone": "North",
+      "subject": "items-16",
+      "tags": [
+        "Vegetarian"
+      ],
+      "allergens": [
+        "Gluten"
+      ]
+    },
+    {
+      "id": "dietary-11",
+      "observed_at": "2026-12-13T21:01:08.635Z",
+      "zone": "North",
+      "subject": "items-17",
+      "tags": [],
+      "allergens": [
+        "Milk"
+      ]
+    },
+    {
+      "id": "dietary-12",
+      "observed_at": "2026-12-13T21:01:12.259Z",
+      "zone": "North",
+      "subject": "items-33",
+      "tags": [
+        "Vegetarian"
+      ],
+      "allergens": []
+    },
+    {
+      "id": "dietary-13",
+      "observed_at": "2026-12-13T21:01:15.882Z",
+      "zone": "North",
+      "subject": "items-41",
+      "tags": [
+        "Vegetarian"
+      ],
+      "allergens": []
+    },
+    {
+      "id": "dietary-14",
+      "observed_at": "2026-12-13T21:01:19.484Z",
+      "zone": "North",
+      "subject": "items-50",
+      "tags": [
+        "Vegetarian"
+      ],
+      "allergens": []
+    },
+    {
+      "id": "dietary-15",
+      "observed_at": "2026-12-13T21:01:39.424Z",
+      "zone": "South",
+      "subject": "items-63",
+      "tags": [],
+      "allergens": [
+        "Milk",
+        "Nuts"
+      ]
+    },
+    {
+      "id": "dietary-16",
+      "observed_at": "2026-12-13T21:01:39.424Z",
+      "zone": "South",
+      "subject": "items-64",
+      "tags": [
+        "Vegetarian"
+      ],
+      "allergens": [
+        "Gluten",
+        "Nuts"
+      ]
+    },
+    {
+      "id": "dietary-17",
+      "observed_at": "2026-12-13T21:01:39.424Z",
+      "zone": "South",
+      "subject": "items-65",
+      "tags": [
+        "Vegetarian"
+      ],
+      "allergens": []
+    },
+    {
+      "id": "dietary-18",
+      "observed_at": "2026-12-13T21:01:39.424Z",
+      "zone": "South",
+      "subject": "items-66",
+      "tags": [],
+      "allergens": [
+        "Gluten",
+        "Eggs"
+      ]
+    },
+    {
+      "id": "dietary-19",
+      "observed_at": "2026-12-13T21:01:39.424Z",
+      "zone": "South",
+      "subject": "items-67",
+      "tags": [
+        "Vegetarian"
+      ],
+      "allergens": []
+    },
+    {
+      "id": "dietary-20",
+      "observed_at": "2026-12-13T21:01:39.424Z",
+      "zone": "South",
+      "subject": "items-71",
+      "tags": [
+        "Vegetarian"
+      ],
+      "allergens": []
+    },
+    {
+      "id": "dietary-21",
+      "observed_at": "2026-12-13T21:01:43.009Z",
+      "zone": "South",
+      "subject": "items-75",
+      "tags": [],
+      "allergens": [
+        "Gluten",
+        "Milk",
+        "Mustard"
+      ]
+    },
+    {
+      "id": "dietary-22",
+      "observed_at": "2026-12-13T21:01:43.009Z",
+      "zone": "South",
+      "subject": "items-76",
+      "tags": [],
+      "allergens": [
+        "Gluten",
+        "Eggs",
+        "Sesame"
+      ]
+    },
+    {
+      "id": "dietary-23",
+      "observed_at": "2026-12-13T21:01:43.009Z",
+      "zone": "South",
+      "subject": "items-77",
+      "tags": [],
+      "allergens": [
+        "Fish"
+      ]
+    },
+    {
+      "id": "dietary-24",
+      "observed_at": "2026-12-13T21:01:43.009Z",
+      "zone": "South",
+      "subject": "items-78",
+      "tags": [
+        "Vegetarian"
+      ],
+      "allergens": [
+        "Gluten"
+      ]
+    },
+    {
+      "id": "dietary-25",
+      "observed_at": "2026-12-13T21:01:43.009Z",
+      "zone": "South",
+      "subject": "items-79",
+      "tags": [],
+      "allergens": [
+        "Milk"
+      ]
+    },
+    {
+      "id": "dietary-26",
+      "observed_at": "2026-12-13T21:01:46.562Z",
+      "zone": "South",
+      "subject": "items-95",
+      "tags": [
+        "Vegetarian"
+      ],
+      "allergens": []
+    },
+    {
+      "id": "dietary-27",
+      "observed_at": "2026-12-13T21:01:50.258Z",
+      "zone": "South",
+      "subject": "items-103",
+      "tags": [
+        "Vegetarian"
+      ],
+      "allergens": []
+    },
+    {
+      "id": "dietary-28",
+      "observed_at": "2026-12-13T21:01:53.926Z",
+      "zone": "South",
+      "subject": "items-112",
+      "tags": [
+        "Vegetarian"
+      ],
+      "allergens": []
+    }
+  ],
+  "windows": [
+    {
+      "id": "windows-1",
+      "observed_at": "2026-12-13T21:00:55.022Z",
+      "zone": "North",
+      "service_date": "2026-12-15",
+      "local_times": [
+        "09:00",
+        "09:15",
+        "09:30",
+        "09:45",
+        "10:00",
+        "10:15",
+        "10:30",
+        "10:45",
+        "11:00",
+        "11:15",
+        "11:30",
+        "11:45",
+        "12:00",
+        "12:15",
+        "12:30",
+        "12:45",
+        "13:00",
+        "13:15",
+        "13:30",
+        "13:45",
+        "14:00",
+        "14:15",
+        "14:30",
+        "14:45",
+        "15:00",
+        "15:15",
+        "15:30",
+        "15:45",
+        "16:00",
+        "16:15",
+        "16:30",
+        "16:45"
+      ]
+    },
+    {
+      "id": "windows-2",
+      "observed_at": "2026-12-13T21:01:29.662Z",
+      "zone": "South",
+      "service_date": "2026-12-15",
+      "local_times": [
+        "09:00",
+        "09:15",
+        "09:30",
+        "09:45",
+        "10:00",
+        "10:15",
+        "10:30",
+        "10:45",
+        "11:00",
+        "11:15",
+        "11:30",
+        "11:45",
+        "12:00",
+        "12:15",
+        "12:30",
+        "12:45",
+        "13:00",
+        "13:15",
+        "13:30",
+        "13:45",
+        "14:00",
+        "14:15",
+        "14:30",
+        "14:45",
+        "15:00",
+        "15:15",
+        "15:30",
+        "15:45",
+        "16:00",
+        "16:15",
+        "16:30",
+        "16:45"
+      ]
+    }
+  ],
+  "charges": [
+    {
+      "id": "charges-1",
+      "observed_at": "2026-12-13T21:03:34.289Z",
+      "zone": "South",
+      "guests": 5,
+      "subtotal_gbp_pence": 4250,
+      "charge_gbp_pence": 0,
+      "tax_gbp_pence": 0
+    }
+  ]
+}
