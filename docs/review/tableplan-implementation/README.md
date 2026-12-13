@@ -1,21 +1,24 @@
 # TablePlan implementation and follow-up verification
 
-The primary reference is Spoonfed's public Catering Demo Site; the business scope is unchanged from the approved proposal. The App implements thirteen customer tools, four Infra event families, private alternatives, atomic confirmations/amendments, immutable merchant disclosures, cutoff rules, cancellation/rebooking, fulfillment and invoices through the public Host.
+The primary reference is the Spoonfed Catering Demo Site. Renewed plan approval is pending. The App implements thirteen customer tools, four Infra event families, private alternatives, atomic confirmations/amendments, immutable merchant disclosures, cutoff rules, cancellation/rebooking, fulfillment and invoices through the public Host.
 
 The [data report](../../../apps/tableplan/evidence/data/record-kinds.md) covers the 13 December Spoonfed capture and the twelve history seeds. The GUI run loads all 223 observations in a fresh account. The eight regression scenarios use separate fixtures. The original model trials still show historical ezCater facts.
 
 | Report | Evidence |
 | --- | --- |
-| [tests.tap](tests.tap) | 18 tests including observation boundaries and foreign keys, domain, real MCP, six history-selection boundaries, concurrency, dropped acknowledgement and staged replay |
+| [tests.tap](tests.tap) | 20 tests including observation boundaries and foreign keys, domain, real MCP, six history-selection boundaries, concurrency, dropped acknowledgement and staged replay |
 | [public-verifier.json](public-verifier.json) | Public package digest, lifecycle, schema, events, isolation and portable checks |
 | [scenarios.json](scenarios.json) | Eight scenarios, 68 checked steps |
-| [browser.json](browser.json) | Nineteen browser checks with a per-screenshot state log including reload and Back/Forward on page addresses, independent alternatives, rebooking, ETA, delivery and invoice |
+| [browser.json](browser.json) | Twenty-two browser checks with a per-screenshot state log including reload and Back/Forward on page addresses, independent alternatives, rebooking, ETA, delivery and invoice |
 | [history.json](history.json) | Twelve separate seed loads and API readback, hashes, request sizes, dates, types and source partitions |
-| [model-smoke.json](model-smoke.json) | Four successful gpt-6-astra low/medium ordinary/changed-cutoff trials; complete tool traces, failed attempts and token usage |
+| [catalogue-trials.json](catalogue-trials.json) | Four structured catalogue trials at low and medium reasoning, including failed attempts. Exact checks pass 2/4. |
+| [catalogue-trial-review.json](catalogue-trial-review.json) | Offline readback review passes 4/4 with a precisely scoped address equivalence. |
+| [delivery-review.md](delivery-review.md) | Verification matrix, reproduction steps and pending judgments |
+| [model-smoke.json](model-smoke.json) | Historical trials on the old smoke data only |
 | [runtime-tests.txt](runtime-tests.txt) | Prior shared runtime regression suite; Core unchanged by this follow-up |
 | [web-host-tests.tap](web-host-tests.tap) | Prior updated Host regression suite; Host unchanged by this follow-up |
 
-Validation environment: Node 22.16.0, runtime 1.6.0, Core 1.2.0, Playwright 1.56.1, Chromium 141.0.7390.37 on Linux. Model trials use ChatGPT-authenticated Codex CLI 0.163.0 with native tools disabled and the real Agent MCP tool surface. Total recorded input/output usage: 497,786 tokens; no API credential or estimated dollar cost. Four trials are limited smoke evidence.
+Validation environment: Node 22.16.0, runtime 1.6.0, Core 1.2.0, Playwright 1.56.1, Chromium 141.0.7390.37 on Linux. The catalogue trials use ChatGPT-authenticated Codex CLI 0.177.4 with native tools disabled and the real Agent MCP tool surface. Total recorded input/output usage: 472,149 tokens for recorded steps; no API credential or estimated dollar cost. Four trials are limited smoke evidence.
 
 [Active Spoonfed evidence](../../../apps/tableplan/evidence/layout/spoonfed/README.md) compares all seven states against the captured live DOM. The catalogue run averages 0.72 at a 0.50 pass mark. See [ordered evidence](../../../apps/tableplan/evidence/workflows/README.md) for outcomes and limitations.
 

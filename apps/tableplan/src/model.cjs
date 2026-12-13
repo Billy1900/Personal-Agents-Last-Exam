@@ -22,7 +22,7 @@ function validateSeed(ctx,data) {
   }
   for(const f of data.source_facts){time(f.observed_at);assert(!ids.has(f.id),'Duplicate public fact ID.');ids.add(f.id);}
   function versions(list) {assert(Array.isArray(list)&&list.length>0,'Missing version history.');let at=-Infinity;list.forEach((v,i)=>{assert(v.revision===i+1,'Noncontiguous revisions.');time(v.at);assert(Date.parse(v.at)>=at,'Reversed history.');at=Date.parse(v.at);});}
-  for(const p of data.packages) {versions(p.versions);for(const v of p.versions)assert(v.definition.options.length>0&&new Set(v.definition.options.map(o=>o.id)).size===v.definition.options.length,'Missing or duplicate preparation options.');}
+  for(const p of data.packages) {versions(p.versions);for(const v of p.versions){d.checkGroups(v.definition);assert(v.definition.options.length>0&&new Set(v.definition.options.map(o=>o.id)).size===v.definition.options.length,'Missing or duplicate preparation options.');}}
   for(const w of data.windows) {
     assert(Date.parse(w.start)<Date.parse(w.end),'Invalid window.');versions(w.terms);
     for(const t of w.terms)assert(Date.parse(t.definition.booking_cutoff)<=Date.parse(t.definition.change_cutoff)&&Date.parse(t.definition.change_cutoff)<Date.parse(w.start),'Invalid cutoff order.');
@@ -39,13 +39,22 @@ function validateSeed(ctx,data) {
     d.find(data,'packages',c.package_id);d.find(data,'windows',c.window_id);
     assert(c.service_area===data.service_area&&typeof c.address==='string'&&c.address.trim()&&typeof c.instructions==='string','Invalid delivery configuration.');
   }
-  for(const c of data.candidates) {d.find(data,'occasions',c.occasion_id);versions(c.revisions);c.revisions.forEach(r=>configuration(r.configuration));}
+  for(const c of data.candidates) {d.find(data,'occasions',c.occasion_id);versions(c.revisions);c.revisions.forEach(r=>{
+    configuration(r.configuration);
+    const versions=d.find(data,'packages',r.configuration.package_id).versions;
+    const published=versions.filter(v=>Date.parse(v.at)<=Date.parse(r.at));
+    assert(published.length,'Candidate predates package.');
+    const version=r.package_revision?published.find(v=>v.revision===r.package_revision):d.last(published);
+    assert(version,'Missing candidate menu revision.');
+    d.checkSelections(version.definition,r.configuration);
+  });}
   for(const q of data.quotes) {
     const c=d.find(data,'candidates',q.candidate_id),cr=c.revisions.find(r=>r.revision===q.candidate_revision);
     assert(c.occasion_id===q.occasion_id&&cr&&equal(cr.configuration,q.configuration),'Quote candidate mismatch.');
     const p=d.find(data,'packages',q.configuration.package_id).versions.find(v=>v.revision===q.package_revision);
     const t=d.find(data,'windows',q.configuration.window_id).terms.find(v=>v.revision===q.terms_revision);
     assert(p&&t&&equal(p.definition,q.package_snapshot)&&equal(t.definition,q.terms_snapshot),'Quote snapshot mismatch.');
+    d.checkSelections(p.definition,q.configuration);
     assert(equal(d.amounts(q.configuration,p,t),q.amounts),'Quote pricing mismatch.');
     assert(p.definition.available&&q.configuration.headcount>=p.definition.minimum_headcount,'Invalid quoted package.');
     time(q.issued_at);assert(Date.parse(q.issued_at)===Date.parse(q.created_at),'Quote creation time mismatch.');

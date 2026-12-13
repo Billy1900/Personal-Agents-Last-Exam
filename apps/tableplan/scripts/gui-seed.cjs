@@ -10,6 +10,15 @@ module.exports=function guiSeed(){
  w.id='lunch-15';
  w.start='2026-12-15T17:00:00Z';w.end='2026-12-15T18:00:00Z';
  t.booking_cutoff='2026-12-14T15:00:00Z';t.change_cutoff='2026-12-14T17:00:00Z';
+ // Whole hours avoid overlapping simulated one-hour capacity buckets.
+ const site=data.observations.windows[0];
+ const slots=site.local_times.filter(time=>time.endsWith(':00'));
+ if(!slots.includes('12:00'))throw Error('Lunch slot missing from observations');
+ data.windows=['12:00',...slots.filter(time=>time!=='12:00')].map(time=>{
+  const start=Date.parse(site.service_date+'T'+time+':00-05:00');
+  return {...structuredClone(w),id:time==='12:00'?w.id:'slot-'+time.slice(0,2),
+   start:new Date(start).toISOString(),end:new Date(start+3600000).toISOString()};
+ });
  return {data,binding:require('../fixtures/binding.json'),virtual_now:'2026-12-13T22:00:00Z',policies:require('../fixtures/policies.json')};
 };
 

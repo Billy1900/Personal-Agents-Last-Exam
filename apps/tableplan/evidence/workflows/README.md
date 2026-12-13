@@ -4,12 +4,12 @@ Run `node apps/tableplan/tests/browser.cjs` from the repository root with Node 2
 
 | Action | Expected and observed |
 | --- | --- |
-| [Open Lunch](01-menu.png), browse Drinks and return | Six categories. The observed £2.05 drink is visible. Missing choices disable Add to Order. |
+| [Open Lunch](01-menu.png), browse Drinks and return | Six categories. Three bowls per guest require 45 units for 15 guests. Choosing 11:00 carries through to the editor. The observed £2.05 drink is visible. Missing choices disable Add to Order. |
 | [Set ten meals](02-draft.png), ten ham sandwiches and ten mineral waters | Both groups reach 10/10. Add to Order then Back creates no occasion. |
-| Repeat with twelve and [enter delivery details](02-delivery.png) | Counts become editable instructions. Switching menus retains the address and notes. Save creates a private candidate with no order. Back from editing preserves the revision. |
+| Repeat with twelve and [enter delivery details](02-delivery.png) | Item IDs and quantities persist separately from the notes. Switching menus retains the address and notes. Save creates a private candidate with no order. Back from editing preserves the revision. |
 | Quote Lunch, add and quote an alternative, then select [the lunch quote](03-quote.png) | Two valid quotes coexist. [Review](03-confirm-dialog.png) still shows no order in the state log. Confirm creates [order 1](04-confirmed.png) for $157.76. |
 | Reload, open [Single Orders](09-orders.png), view the order and use browser Back and Forward | Order number and route persist. No second booking occurs. |
-| Change the headcount and both note quantities to 13, save, quote and [review the change](05-amend-quote.png) | The [confirmation dialog](05-change-dialog.png) precedes the write. [Order 1](06-amended.png) reaches revision 2 with two disclosures and a $169.25 total. |
+| Change the headcount to 13, verify [Save is blocked](05-mismatch.png), update both selection counts to 13, save, quote and [review the change](05-amend-quote.png) | The [confirmation dialog](05-change-dialog.png) precedes the write. [Order 1](06-amended.png) retains the original 12-guest revision and reaches revision 2 with two disclosures and a $169.25 total. |
 | Filter the list, preview Reorder and back out. Open the overflow menu and choose Cancel order | No retains the commitment. [Yes](07-cancel-dialog.png) produces [Cancelled](07-cancelled.png) and restores all 60 meals. |
 | Apply a cutoff event, reload and mark the notice read. Advance the clock with an open draft and try to save | The new notice is readable. The [stale form](08-stale.png) returns stale_version without creating another occasion. |
 | Rebook the cancelled gathering using a new quote. Apply preparation, dispatch and ETA events | [Order 2 prepares](10-preparing.png). A [late ETA](11-delayed.png) leaves delivery unset. |

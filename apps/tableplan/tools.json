@@ -565,6 +565,50 @@
                       ],
                       "additionalProperties": false
                     }
+                  },
+                  "choice_groups": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "maxLength": 10000
+                        },
+                        "per_guest": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 40
+                        },
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                              },
+                              "name": {
+                                "type": "string",
+                                "maxLength": 10000
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "per_guest",
+                        "items"
+                      ],
+                      "additionalProperties": false
+                    }
                   }
                 },
                 "required": [
@@ -873,6 +917,30 @@
                               "instructions": {
                                 "type": "string",
                                 "maxLength": 10000
+                              },
+                              "selections": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "item_id": {
+                                      "type": "string",
+                                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                                    },
+                                    "quantity": {
+                                      "type": "integer",
+                                      "minimum": 1,
+                                      "maximum": 40
+                                    }
+                                  },
+                                  "required": [
+                                    "item_id",
+                                    "quantity"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "maxItems": 100,
+                                "description": "For every package choice_group, allocate headcount × per_guest units using its item IDs. Each item appears once at most and cannot exceed headcount. Omit for fixed menus."
                               }
                             },
                             "required": [
@@ -885,6 +953,10 @@
                               "instructions"
                             ],
                             "additionalProperties": false
+                          },
+                          "package_revision": {
+                            "type": "integer",
+                            "minimum": 1
                           }
                         },
                         "required": [
@@ -1089,6 +1161,30 @@
                 "instructions": {
                   "type": "string",
                   "maxLength": 10000
+                },
+                "selections": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "item_id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                      },
+                      "quantity": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 40
+                      }
+                    },
+                    "required": [
+                      "item_id",
+                      "quantity"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 100,
+                  "description": "For every package choice_group, allocate headcount × per_guest units using its item IDs. Each item appears once at most and cannot exceed headcount. Omit for fixed menus."
                 }
               },
               "required": [
@@ -1184,6 +1280,50 @@
                       "id",
                       "surcharge_cents",
                       "statement"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "choice_groups": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 10000
+                      },
+                      "per_guest": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 40
+                      },
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                            },
+                            "name": {
+                              "type": "string",
+                              "maxLength": 10000
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "per_guest",
+                      "items"
                     ],
                     "additionalProperties": false
                   }
@@ -1486,6 +1626,30 @@
                         "instructions": {
                           "type": "string",
                           "maxLength": 10000
+                        },
+                        "selections": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "item_id": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                              },
+                              "quantity": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 40
+                              }
+                            },
+                            "required": [
+                              "item_id",
+                              "quantity"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 100,
+                          "description": "For every package choice_group, allocate headcount × per_guest units using its item IDs. Each item appears once at most and cannot exceed headcount. Omit for fixed menus."
                         }
                       },
                       "required": [
@@ -1573,6 +1737,50 @@
                               "id",
                               "surcharge_cents",
                               "statement"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "choice_groups": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "maxLength": 10000
+                              },
+                              "per_guest": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 40
+                              },
+                              "items": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                                    },
+                                    "name": {
+                                      "type": "string",
+                                      "maxLength": 10000
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "per_guest",
+                              "items"
                             ],
                             "additionalProperties": false
                           }
@@ -1778,6 +1986,30 @@
                         "instructions": {
                           "type": "string",
                           "maxLength": 10000
+                        },
+                        "selections": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "item_id": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                              },
+                              "quantity": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 40
+                              }
+                            },
+                            "required": [
+                              "item_id",
+                              "quantity"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 100,
+                          "description": "For every package choice_group, allocate headcount × per_guest units using its item IDs. Each item appears once at most and cannot exceed headcount. Omit for fixed menus."
                         }
                       },
                       "required": [
@@ -2092,6 +2324,30 @@
                       "instructions": {
                         "type": "string",
                         "maxLength": 10000
+                      },
+                      "selections": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "item_id": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                            },
+                            "quantity": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 40
+                            }
+                          },
+                          "required": [
+                            "item_id",
+                            "quantity"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "maxItems": 100,
+                        "description": "For every package choice_group, allocate headcount × per_guest units using its item IDs. Each item appears once at most and cannot exceed headcount. Omit for fixed menus."
                       }
                     },
                     "required": [
@@ -2179,6 +2435,50 @@
                             "id",
                             "surcharge_cents",
                             "statement"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "choice_groups": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "maxLength": 10000
+                            },
+                            "per_guest": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 40
+                            },
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                                  },
+                                  "name": {
+                                    "type": "string",
+                                    "maxLength": 10000
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "per_guest",
+                            "items"
                           ],
                           "additionalProperties": false
                         }
@@ -2384,6 +2684,30 @@
                       "instructions": {
                         "type": "string",
                         "maxLength": 10000
+                      },
+                      "selections": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "item_id": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                            },
+                            "quantity": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 40
+                            }
+                          },
+                          "required": [
+                            "item_id",
+                            "quantity"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "maxItems": 100,
+                        "description": "For every package choice_group, allocate headcount × per_guest units using its item IDs. Each item appears once at most and cannot exceed headcount. Omit for fixed menus."
                       }
                     },
                     "required": [
@@ -2933,6 +3257,30 @@
             "instructions": {
               "type": "string",
               "maxLength": 10000
+            },
+            "selections": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "item_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 40
+                  }
+                },
+                "required": [
+                  "item_id",
+                  "quantity"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 100,
+              "description": "For every package choice_group, allocate headcount × per_guest units using its item IDs. Each item appears once at most and cannot exceed headcount. Omit for fixed menus."
             }
           },
           "required": [
@@ -3197,6 +3545,30 @@
                 "instructions": {
                   "type": "string",
                   "maxLength": 10000
+                },
+                "selections": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "item_id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                      },
+                      "quantity": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 40
+                      }
+                    },
+                    "required": [
+                      "item_id",
+                      "quantity"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 100,
+                  "description": "For every package choice_group, allocate headcount × per_guest units using its item IDs. Each item appears once at most and cannot exceed headcount. Omit for fixed menus."
                 }
               },
               "required": [
@@ -3292,6 +3664,50 @@
                       "id",
                       "surcharge_cents",
                       "statement"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "choice_groups": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 10000
+                      },
+                      "per_guest": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 40
+                      },
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
+                            },
+                            "name": {
+                              "type": "string",
+                              "maxLength": 10000
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "per_guest",
+                      "items"
                     ],
                     "additionalProperties": false
                   }

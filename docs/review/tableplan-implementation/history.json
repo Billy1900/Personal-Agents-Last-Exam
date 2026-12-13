@@ -6,133 +6,193 @@
   "seeds": [
     {
       "file": "customer-1.json",
-      "sha256": "a9004479fb06045f06afa75c9a0328388ca141c2134d6c5060a0c2d7aad06108",
-      "file_bytes": 66006,
-      "request_bytes": 66909,
+      "sha256": "78611478653a8cc16b9699e47249ea42d6fd83a3b20e427203b5e0104dbdb2b3",
+      "file_bytes": 85714,
+      "request_bytes": 86617,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
+      "task_export": {
+        "request_bytes": 118761,
+        "observations": 223,
+        "readback": "passed"
+      },
       "represented_records": 116,
       "distinct_dates": 20
     },
     {
       "file": "customer-2.json",
-      "sha256": "f083809435f31378209fa4d9f2a8916ce4b8aa91fbac1de251bc7d72feb7823a",
-      "file_bytes": 83865,
-      "request_bytes": 84768,
+      "sha256": "5ee54ad555aadb4edf0734be8a26307bf9c683c96e7724b92431a70eb8e9285e",
+      "file_bytes": 89053,
+      "request_bytes": 89956,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
+      "task_export": {
+        "request_bytes": 122577,
+        "observations": 223,
+        "readback": "passed"
+      },
       "represented_records": 129,
       "distinct_dates": 23
     },
     {
       "file": "customer-3.json",
-      "sha256": "41676a88ee33c28388c575cc37c1c563e4264bd45af08b194ef9cfe779ba4293",
-      "file_bytes": 56239,
-      "request_bytes": 57142,
+      "sha256": "729ee0a587d642f7b1b52339f9bf6804c0f56bf7908978501796a787467feabd",
+      "file_bytes": 71707,
+      "request_bytes": 72610,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
+      "task_export": {
+        "request_bytes": 105765,
+        "observations": 223,
+        "readback": "passed"
+      },
       "represented_records": 98,
       "distinct_dates": 21
     },
     {
       "file": "customer-4.json",
-      "sha256": "19e8b51f2ae3cdef0bad1b4c2428a90f3d932ff2d75e5d061d8af7db1f61d1e7",
-      "file_bytes": 68604,
-      "request_bytes": 69507,
+      "sha256": "7dfa0a8e97c7955fe26960ea838ca8dab35cb636ce6abdee8b446e0c538a29c2",
+      "file_bytes": 97192,
+      "request_bytes": 98095,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
+      "task_export": {
+        "request_bytes": 131649,
+        "observations": 223,
+        "readback": "passed"
+      },
       "represented_records": 114,
       "distinct_dates": 21
     },
     {
       "file": "customer-5.json",
-      "sha256": "275ed297f4c40c33407ed16f647822fef0539cf3ac088e8d02e03e7e8f709a04",
-      "file_bytes": 95611,
-      "request_bytes": 96514,
+      "sha256": "f74b1504757b120d75c95c99445b99fc1b7833faed1f2b9601d90072cae29b97",
+      "file_bytes": 136191,
+      "request_bytes": 137094,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
+      "task_export": {
+        "request_bytes": 170273,
+        "observations": 223,
+        "readback": "passed"
+      },
       "represented_records": 129,
       "distinct_dates": 23
     },
     {
       "file": "customer-6.json",
-      "sha256": "e06c621045781aee493b19e6063f0bfd3ca687df5f5b09632fb07e41cef0af0c",
-      "file_bytes": 52911,
-      "request_bytes": 53814,
+      "sha256": "d0ac984abf159569e013264343a31a095159ac9a48f803b15a24ae3ed86405b2",
+      "file_bytes": 64699,
+      "request_bytes": 65602,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
+      "task_export": {
+        "request_bytes": 98650,
+        "observations": 223,
+        "readback": "passed"
+      },
       "represented_records": 96,
       "distinct_dates": 21
     },
     {
       "file": "customer-7.json",
-      "sha256": "6dbb4e9f9e3649ec00fb0808f51ad441c18df1cdf59e9e0f3d8c2c76f5d2539d",
-      "file_bytes": 66936,
-      "request_bytes": 67839,
+      "sha256": "82b7824cf5722023177893d3743aec401d060ba44a7f6d22726c497631c39d6f",
+      "file_bytes": 86644,
+      "request_bytes": 87547,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
+      "task_export": {
+        "request_bytes": 119668,
+        "observations": 223,
+        "readback": "passed"
+      },
       "represented_records": 119,
       "distinct_dates": 23
     },
     {
       "file": "customer-8.json",
-      "sha256": "f31f2af0e02b658097165f9a25bbf0195d0398fee883fb4381c51ffdb4d4fe0f",
-      "file_bytes": 82274,
-      "request_bytes": 83177,
+      "sha256": "5af6b29f39ebf0315f4c49e09b8b959ea5438bb0a8a31cb0b6bb461dad09d906",
+      "file_bytes": 87462,
+      "request_bytes": 88365,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
+      "task_export": {
+        "request_bytes": 120818,
+        "observations": 223,
+        "readback": "passed"
+      },
       "represented_records": 122,
       "distinct_dates": 21
     },
     {
       "file": "customer-9.json",
-      "sha256": "6ea4f82ef1c80a1a168e5d94f0e7ad985fd16c1a5bf54204c97806de9dc5a350",
-      "file_bytes": 56254,
-      "request_bytes": 57157,
+      "sha256": "3f090ef7d3853c6255c5eeff5083718dac1c217ec84698bbddff254046694c86",
+      "file_bytes": 71722,
+      "request_bytes": 72625,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
+      "task_export": {
+        "request_bytes": 105765,
+        "observations": 223,
+        "readback": "passed"
+      },
       "represented_records": 98,
       "distinct_dates": 21
     },
     {
       "file": "customer-10.json",
-      "sha256": "72cb1acc14bb55946a14f725bc9932d2a212711b110410de7737a0d8703bdea3",
-      "file_bytes": 70480,
-      "request_bytes": 71383,
+      "sha256": "64134fc3e288bd2ac1878517fe1a8e5f671819c732f9ed4ab7d891d828cd15d1",
+      "file_bytes": 99068,
+      "request_bytes": 99971,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
+      "task_export": {
+        "request_bytes": 133503,
+        "observations": 223,
+        "readback": "passed"
+      },
       "represented_records": 121,
       "distinct_dates": 23
     },
     {
       "file": "customer-11.json",
-      "sha256": "2ae839f9a364260d4f6cfd96b1d30b1d027a599781a2a5ca59cf21ad549bb22c",
-      "file_bytes": 93987,
-      "request_bytes": 94890,
+      "sha256": "2cec8f3d4db44ed2d8122eb38b59014c8e079f26de3589b001fdd47811b6850a",
+      "file_bytes": 134567,
+      "request_bytes": 135470,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
+      "task_export": {
+        "request_bytes": 168622,
+        "observations": 223,
+        "readback": "passed"
+      },
       "represented_records": 122,
       "distinct_dates": 21
     },
     {
       "file": "customer-12.json",
-      "sha256": "0fe1f05d7546e5a1914d67b84dd22e96fce3f073c013558f9f4bbe5a630a820e",
-      "file_bytes": 55229,
-      "request_bytes": 56132,
+      "sha256": "ff15040fcdacc419218b05c14c174eecf28ff4e21ed4e00d49c1ce297858c4a5",
+      "file_bytes": 67017,
+      "request_bytes": 67920,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
+      "task_export": {
+        "request_bytes": 100937,
+        "observations": 223,
+        "readback": "passed"
+      },
       "represented_records": 105,
       "distinct_dates": 23
     }

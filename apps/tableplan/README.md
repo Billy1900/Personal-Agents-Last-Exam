@@ -1,6 +1,6 @@
 # TablePlan
 
-A synthetic single-caterer customer portal for advance group ordering. One order feeds 4–40 people with one package and one preparation option. It supports independent private candidates, immutable quotes, meal-capacity windows, separate booking/change cutoffs, same-order amendments, exact merchant-disclosure history, delivery updates and final invoice reconciliation.
+A single-caterer customer portal with an observed menu and simulated transactions for advance group ordering. One order feeds 4–40 people with one package and one preparation option. It supports independent private candidates, immutable quotes, meal-capacity windows, separate booking/change cutoffs, same-order amendments, exact merchant-disclosure history, delivery updates and final invoice reconciliation.
 
 The primary interaction and layout reference is now [Spoonfed’s catering demo](https://api.getspoonfed.com/1329/chco-demo-site/). See the [seven-pair catalogue run](evidence/layout/spoonfed/README.md).
 
@@ -12,7 +12,7 @@ Node 18+ is required (verified with Node 22.16.0). From the repository root:
 
 ```sh
 # Interactive review with all 223 observations in a disposable account
-node apps/tableplan/scripts/gui-seed.cjs
+npm --prefix apps/tableplan start
 
 # Separate persistent smoke run
 node runtime/web/server.cjs --app tableplan --registry apps/tableplan/tableplan.registry.json --run tableplan-demo --profile scenario
@@ -30,6 +30,8 @@ The GUI reads and writes through the public Agent MCP bridge. It does not store 
 - `src/events.cjs`: four Infra event families; see `schemas/events.schema.json`.
 - `src/model.cjs`: relational, financial and history consistency checks.
 - `scripts/build-business-schemas.cjs`: generated business record/result schemas. Run it after changing these definitions; run `node runtime/build-contracts.cjs` for shared contract copies.
+
+For packages with `definition.choice_groups`, send `configuration.selections` as an array of `{item_id, quantity}` pairs. Use each item at most once and allocate exactly `headcount × per_guest` units per group. No item may exceed headcount. These are aggregate counts within one package. Notes are independent. Fixed packages accept an empty list. The quote and each commitment snapshot the package and selections, while the invoice references the exact order revision and bills the package once.
 
 Omitting `occasion_id` in `draft.save` creates a gathering and its first candidate. An unknown supplied ID rejects. Occasion states are derived: open, active order, complete, or rebookable after cancellation. Rebooking requires a new quote. A delivered occasion is complete.
 
@@ -67,10 +69,10 @@ Browser screenshots and reports are generated under `.artifacts/tableplan/`. Cor
 
 The [history manifest](fixtures/history/manifest.json) indexes 12 isolated seeds with 96 simulated occasions. [Coverage and limitations](evidence/data/record-kinds.md) describe the 223 public Spoonfed observations exposed via `catalog.get`, the six adapted USD packages and reconstructed history. The separate minimal fixture retains three Lunch facts.
 
-Each history file contains `{data, binding, virtual_now}` for a separate `env.load_seed`; it is not a concatenatable fragment. Load with the supplied policies and an observed Core version. Whole-load replacement is intentional. The verifier checks the complete serialized request against a 512 KiB budget, loads one fresh run per seed, reads records through Agent tools and checks them against the hashed source before aggregating dates.
+For tasks use the exporter below. It includes all observations available to the customer at the session clock. The compact history files partition the public catalogue for deduplicated reporting. Each history file contains `{data, binding, virtual_now}` for a separate `env.load_seed`; it is not a concatenatable fragment. Load with the supplied policies and an observed Core version. Whole-load replacement is intentional. The verifier checks the complete serialized request against a 512 KiB budget, loads one fresh run per seed, reads records through Agent tools and checks them against the hashed source before aggregating dates.
 
 Full history uses a virtual time of January 1, 2027, after the coverage window. **Do not load the full history into an earlier Task session.** Use `node apps/tableplan/scripts/select-history.cjs 1 2026-06-01T09:00:00Z /tmp/tableplan-selected` to export past-only history and staged Infra events for already-known orders. Future customer actions are omitted. Coverage is measured in America/New_York using actual record timestamps; no daily-activity claim is made.
 
 ## Limits
 
-Single merchant, one service-area label, no geocoding or address verification; the supplied address must be represented as in-area. No mixed menus, per-guest choices, vendor rejection/substitution, real payments/refunds, invoice correction or cross-App integrations. Commercial policies and menu declarations are fictional. Seven candidate workflow captures are supplied. The catalogue run covers 7/7 Spoonfed pairs and averages 0.72 against a pass mark of 0.50. Human review remains pending. Previous ezCater captures (3/7, subset average 0.30) are historical evidence only. Four model-policy trials (gpt-6-astra, low and medium reasoning, ordinary booking and changed cutoff) passed; this small smoke sample does not establish general reliability.
+Single merchant, one service-area label, no geocoding or address verification; the supplied address must be represented as in-area. No mixed menus, per-guest choices, vendor rejection/substitution, real payments/refunds, invoice correction or cross-App integrations. Commercial policies and menu declarations are fictional. Seven candidate workflow captures are supplied. The catalogue run covers 7/7 Spoonfed pairs and averages 0.72 against a pass mark of 0.50. Human review remains pending. Previous ezCater captures (3/7, subset average 0.30) are historical evidence only. The new [trial report](../../docs/review/tableplan-implementation/catalogue-trials.json) passed 2/4 exact address checks. The [trace review](../../docs/review/tableplan-implementation/catalogue-trial-review.json) passed 4/4 when accepting the exact Manhattan suffix on a new booking.

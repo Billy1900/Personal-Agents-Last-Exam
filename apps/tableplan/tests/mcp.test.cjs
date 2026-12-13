@@ -40,3 +40,35 @@ test('real Agent/Infra MCP: writes, retries, stale business quotes, events, rese
   assert.deepEqual((await snapshot()).data,data);
  }finally{await Promise.all(clients.map(c=>c.close()));fs.rmSync(stateDir,{recursive:true,force:true});}
 });
+test('real catalogue MCP rejects wrong, duplicate, missing and excessive selections without partial disclosure',async()=>{
+ const stateDir=fs.mkdtempSync(path.join(os.tmpdir(),'tableplan-choices-'));
+ const agent=new Client('tableplan','agent','allocations',stateDir,'test',{registry});
+ const infra=new Client('tableplan','infra','allocations',stateDir,'test',{registry});
+ try{
+  await infra.initialize();await agent.initialize();
+  const seed=require('../scripts/gui-seed.cjs')();
+  const snapshot=async()=>(await infra.call('env.snapshot')).snapshot;
+  assert.equal((await infra.call('env.load_seed',{...seed,expected_version:(await infra.call('env.snapshot')).version,request_id:'load'})).status,'ready');
+  const start=await snapshot();
+  const cfg={headcount:10,package_id:'package-3',option_id:'standard',address:'100 Broadway',service_area:'Manhattan',instructions:'Label trays.',window_id:'lunch-15'};
+  const item=(id,quantity)=>({item_id:'items-'+id,quantity});
+  let seq=0;
+  const call=async(name,args)=>agent.call('tableplan.'+name,{...args,expected_version:(await infra.call('env.snapshot')).version,request_id:'selection-'+(++seq)});
+  const save=selections=>call('draft.save',{title:'Test',configuration:{...cfg,selections}});
+  const drink=item(22,10);
+  for(const bad of [[],[drink],[item(13,10),item(1,10)],[item(13,4),item(13,6),drink],[item(13,11),drink],[item(13,9),drink]]){
+   assert.equal((await save(bad)).status,'invalid_selection');
+   assert.deepEqual((await snapshot()).data,start.data);
+  }
+  const split=[item(13,6),item(16,4),drink];
+  const draft=await save(split);
+  assert.equal(draft.status,'committed');
+  const {quote}=await call('quotes.create',{candidate_id:draft.candidate_id,candidate_revision:1});
+  assert.deepEqual(quote.configuration.selections,split);
+  assert.equal(quote.amounts.total_cents,13480);
+  assert.equal((await snapshot()).data.orders.length,0);
+  const confirmed=await call('orders.confirm',{quote_id:quote.id});
+  const {order}=await agent.call('tableplan.orders.get',{order_id:confirmed.order_id});
+  assert.deepEqual(order.disclosures[0].fields,{...cfg,selections:split});
+ }finally{await infra.close();await agent.close();fs.rmSync(stateDir,{recursive:true,force:true});}
+});

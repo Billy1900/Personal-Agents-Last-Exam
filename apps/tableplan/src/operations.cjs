@@ -30,7 +30,7 @@ function handleTool(ctx,data,name,args) {
       let candidate=args.candidate_id?d.find(data,'candidates',args.candidate_id):null;
       if(!candidate) { candidate=d.record(ctx,data,'candidate',{occasion_id:occasion.id,revisions:[]}); data.candidates.push(candidate); }
       d.check(candidate.occasion_id===occasion.id,'invalid_candidate','Candidate belongs to another gathering.');
-      candidate.revisions.push({revision:candidate.revisions.length+1,at:ctx.virtual_now,configuration:d.copy(args.configuration)});
+      candidate.revisions.push({revision:candidate.revisions.length+1,at:ctx.virtual_now,package_revision:d.last(d.find(data,'packages',args.configuration.package_id).versions).revision,configuration:d.copy(args.configuration)});
       result={occasion_id:occasion.id,candidate_id:candidate.id,candidate_revision:candidate.revisions.length}; break;
     }
     case 'tableplan.quotes.create': {

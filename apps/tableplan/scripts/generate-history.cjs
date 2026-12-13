@@ -5,7 +5,8 @@ const out=path.resolve(process.argv[2]||path.join(__dirname,'../fixtures/history
 const catalogue=require('../data/catalogue.json');
 // One source page per account, with related records kept together. Across the
 // twelve independent loads each site/category observation is counted once.
-function observations(customer,cutoff){
+function observations(customer,cutoff,partition){
+ if(!partition)return Object.fromEntries(Object.entries(catalogue).map(([kind,rows])=>[kind,structuredClone(rows.filter(r=>Date.parse(r.observed_at)<Date.parse(cutoff)))]));
  const zone=customer<=6?'North':'South';
  const category=['Breakfast','Lunch','Bowl Food','Cakes, Bakes & Snacks','Finger Food','Drinks'][(customer-1)%6];
  const visible=r=>r.zone===zone&&Date.parse(r.observed_at)<Date.parse(cutoff);
@@ -18,7 +19,7 @@ function observations(customer,cutoff){
 }
 const initialTime='2027-01-01T05:00:00Z';
 const sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
-function generate(customer, cutoff=initialTime){
+function generate(customer, cutoff=initialTime, {partition=false}={}){
  if(!Number.isFinite(Date.parse(cutoff))||Date.parse(cutoff)<=Date.parse("2025-01-01T05:00:00Z"))throw Error("Cutoff must follow the initial catalog publication.");
  const staged=[];let selected;
  const data0=structuredClone(base);data0.account_id='tableplan-customer-'+customer;data0.owner_person_id='customer-'+customer;data0.windows=[];data0.source_facts=[];
@@ -33,7 +34,13 @@ function generate(customer, cutoff=initialTime){
   const v=p.versions[0];v.at='2025-01-01T05:00:00Z';
   const names=items.map(x=>x.name);
   if(i===5)names.splice(0,5,names[3]);
-  v.definition={...v.definition,name:menu.name+(i===5?' — vegetable wrap':''),unit_price_cents:Math.round(price.gbp_pence*1.25),
+  const groups=new Map();
+  for(const item of items){
+   if(item.group==='Included'||!names.includes(item.name))continue;
+   if(!groups.has(item.group))groups.set(item.group,{name:item.group,per_guest:portion.choices||1,items:[]});
+   groups.get(item.group).items.push({id:item.id,name:item.name});
+  }
+  v.definition={choice_groups:[...groups.values()],...v.definition,name:menu.name+(i===5?' — vegetable wrap':''),unit_price_cents:Math.round(price.gbp_pence*1.25),
    minimum_headcount:portion.minimum_guests,ingredients:names,contains:[],may_contain:[],declaration_status:'unknown',
    options:[{id:'standard',statement:'Standard service. Check individual items for dietary information.',surcharge_cents:0},
     {id:'separate',statement:'Separate trays requested. Cross-contact is unknown.',surcharge_cents:100}]};
@@ -53,10 +60,13 @@ function generate(customer, cutoff=initialTime){
   const packageId='package-'+(i%6+1),pkg=data.packages.find(p=>p.id===packageId);
   if(i%3===0){const definition=structuredClone(pkg.versions.at(-1).definition);definition.unit_price_cents+=50;event('catalog_changed',{kind:'package_replace',package_id:packageId,expected_package_revision:pkg.versions.at(-1).revision,package:definition},booked);}
   const configuration={headcount:Math.max(pkg.versions[0].definition.minimum_headcount,10+(i*7)%25),package_id:packageId,option_id:i%2?'standard':pkg.versions.at(-1).definition.options[1].id,window_id:window.id,address:(100+customer*10)+' Example Avenue',service_area:'Manhattan',instructions:i%2?'Label all trays.':'Please keep preparation statements with the delivery.'};
+  const selections=count=>pkg.versions.at(-1).definition.choice_groups.flatMap(group=>
+   Array.from({length:group.per_guest},(_,k)=>({item_id:group.items[(i+slot+k)%group.items.length].id,quantity:count})));
+  configuration.selections=selections(configuration.headcount);
   const c=call('draft.save',{title:occasions[Math.floor(i/12)]+' '+(month+1)+'/'+year,configuration},booked);
   const q=call('quotes.create',{candidate_id:c.candidate_id,candidate_revision:1},booked).quote;
   const order=call('orders.confirm',{quote_id:q.id},booked);
-  if(i%3===1){const next=call('draft.save',{occasion_id:c.occasion_id,configuration:{...configuration,headcount:configuration.headcount+2}},booked);const quote=call('quotes.create',{candidate_id:next.candidate_id,candidate_revision:1,order_id:order.order_id},booked).quote;call('orders.amend',{order_id:order.order_id,quote_id:quote.id},booked);}
+  if(i%3===1){const next=call('draft.save',{occasion_id:c.occasion_id,configuration:{...configuration,headcount:configuration.headcount+2,selections:selections(configuration.headcount+2)}},booked);const quote=call('quotes.create',{candidate_id:next.candidate_id,candidate_revision:1,order_id:order.order_id},booked).quote;call('orders.amend',{order_id:order.order_id,quote_id:quote.id},booked);}
   if(i%5===2){call('orders.cancel',{order_id:order.order_id},booked);continue;}
   const current=data.orders.find(o=>o.id===order.order_id),orderRevision=current.revisions.length;
   event('fulfillment_changed',{order_id:order.order_id,expected_order_revision:orderRevision,expected_fulfillment_revision:0,kind:'status',status:'preparing'},window.terms[0].definition.change_cutoff);
@@ -67,12 +77,12 @@ function generate(customer, cutoff=initialTime){
   event('fulfillment_changed',{order_id:order.order_id,expected_order_revision:orderRevision,expected_fulfillment_revision:fulfillmentRevision,kind:'status',status:'delivered',delivery_id:'delivery-'+i},deliveredAt);
   event('invoice_issued',{invoice_id:'invoice-'+i,order_id:order.order_id,order_revision:orderRevision,delivery_id:'delivery-'+i,...current.revisions.at(-1).amounts},new Date(Date.parse(deliveredAt)+1800000).toISOString());
  }
- selected.observations=observations(customer,cutoff);data.observations=structuredClone(selected.observations);ctx.virtual_now=cutoff;plugin.validateSeed(ctx,selected);return {data:selected,binding,virtual_now:cutoff,staged_events:staged.sort((a,b)=>Date.parse(a.at)-Date.parse(b.at)),expected_after_events:data};
+ selected.observations=observations(customer,cutoff,partition);data.observations=structuredClone(selected.observations);ctx.virtual_now=cutoff;plugin.validateSeed(ctx,selected);return {data:selected,binding,virtual_now:cutoff,staged_events:staged.sort((a,b)=>Date.parse(a.at)-Date.parse(b.at)),expected_after_events:data};
 }
 function main(){
 fs.mkdirSync(out,{recursive:true});const manifest={schema_version:1,provenance:'mixed',generator:'scripts/generate-history.cjs',timezone:'America/New_York',initial_virtual_now:initialTime,coverage:['2025-01-01','2026-12-31'],real_source_partition:'data/catalogue.json; site/category partitions selected by observation time',seeds:[]};
 for(let customer=1;customer<=12;customer++){
- const {staged_events,expected_after_events,...seed}=generate(customer),file='customer-'+customer+'.json',bytes=JSON.stringify(seed)+'\n';
+ const {staged_events,expected_after_events,...seed}=generate(customer,initialTime,{partition:true}),file='customer-'+customer+'.json',bytes=JSON.stringify(seed)+'\n';
  const request={jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'env.load_seed',arguments:{...seed,policies:require('../fixtures/policies.json'),expected_version:{epoch:1,revision:0},request_id:'coverage-load'}}};
  const requestBytes=Buffer.byteLength(JSON.stringify(request));if(requestBytes>512*1024)throw Error('Oversize load request');
  fs.writeFileSync(path.join(out,file),bytes);manifest.seeds.push({file,sha256:sha(bytes),file_bytes:Buffer.byteLength(bytes),request_bytes:requestBytes,occasions:seed.data.occasions.length,orders:seed.data.orders.length});

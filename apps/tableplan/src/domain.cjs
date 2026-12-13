@@ -19,12 +19,37 @@ function amounts(configuration, packageVersion, termsVersion) {
   const tax=Number((BigInt(subtotal)*BigInt(t.tax_rate_bps)+5000n)/10000n);
   return {package_id:configuration.package_id,package_revision:packageVersion.revision,option_id:option.id,headcount:configuration.headcount,unit_price_cents:p.unit_price_cents,option_surcharge_cents:option.surcharge_cents,subtotal_cents:subtotal,tax_rate_bps:t.tax_rate_bps,tax_cents:tax,delivery_fee_cents:t.delivery_fee_cents,total_cents:subtotal+tax+t.delivery_fee_cents};
 }
+function checkGroups(definition) {
+  const groups=definition.choice_groups||[], ids=new Set();
+  for(const group of groups) {
+    check(group.items.length>=group.per_guest,'invalid_selection','Not enough menu choices.');
+    for(const item of group.items) {
+      check(!ids.has(item.id)&&definition.ingredients.includes(item.name),'invalid_selection','Ambiguous or unknown menu item.');
+      ids.add(item.id);
+    }
+  }
+  return ids;
+}
+function checkSelections(definition,configuration) {
+  const ids=checkGroups(definition),remaining=new Map();
+  for(const {item_id,quantity} of configuration.selections||[]) {
+    check(ids.has(item_id)&&!remaining.has(item_id),'invalid_selection','Unknown or repeated menu item.');
+    check(Number.isInteger(quantity)&&quantity>0&&quantity<=configuration.headcount,'invalid_selection','Each item is limited to one portion per guest.');
+    remaining.set(item_id,quantity);
+  }
+  for(const group of definition.choice_groups||[]) {
+    const required=configuration.headcount*group.per_guest;
+    check(group.items.reduce((n,item)=>n+(remaining.get(item.id)||0),0)===required,
+      'invalid_selection',group.name+' requires '+required+' portions.');
+  }
+}
 function checkConfiguration(data, c) {
   check(Number.isInteger(c.headcount)&&c.headcount>=4&&c.headcount<=40,'invalid_quantity','Headcount must be 4–40.');
   check(c.service_area===data.service_area,'unsupported_area','Address must be in the configured service area.');
   check(typeof c.address==='string'&&c.address.trim().length>0,'invalid_address','Delivery address is required.');
   const p=last(find(data,'packages',c.package_id).versions);
   find(data,'windows',c.window_id);
+  checkSelections(p.definition,c);
   check(p.definition.available,'unavailable','Package is unavailable.');
   check(c.headcount>=p.definition.minimum_headcount,'invalid_quantity','Package minimum headcount is not met.');
   check(p.definition.options.some(o=>o.id===c.option_id),'invalid_option','Unsupported preparation option.');
@@ -58,4 +83,4 @@ function quoteReason(ctx,data,q) {
 }
 function page(items,args) { const offset=args.offset||0,limit=args.limit||50; return {items:copy(items.slice(offset,offset+limit)),next_offset:offset+limit<items.length?offset+limit:null,total:items.length}; }
 function notice(ctx,data,kind,subject_id,message) { data.notices.push(record(ctx,data,'notice',{kind,subject_id,message,read:false})); }
-module.exports={copy,fail,check,last,find,collections,records,nextId,record,active,meals,occasionStatus,amounts,checkConfiguration,editable,checkLocation,quoteReason,page,notice};
+module.exports={copy,fail,check,last,find,collections,records,nextId,record,active,meals,occasionStatus,amounts,checkGroups,checkSelections,checkConfiguration,editable,checkLocation,quoteReason,page,notice};

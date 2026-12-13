@@ -8,6 +8,12 @@ const arr=items=>({type:'array',items});const str={type:'string',maxLength:10000
 const nullable=x=>({anyOf:[x,{type:'null'}]});
 const configuration=tools.find(t=>t.name==='tableplan.draft.save').inputSchema.properties.configuration;
 const packageDefinition=seed.properties.packages.items.properties.versions.items.properties.definition;
+const events=read('schemas/events.schema.json');
+const groups=arr(obj({name:str,per_guest:{type:'integer',minimum:1,maximum:40},items:arr(obj({id,name:str}))}));
+packageDefinition.properties.choice_groups=groups;
+events.oneOf[0].properties.payload.properties.package.properties.choice_groups=groups;
+configuration.properties.selections={...arr(obj({item_id:id,quantity:{type:'integer',minimum:1,maximum:40}})),maxItems:100,
+ description:'For every package choice_group, allocate headcount × per_guest units using its item IDs. Each item appears once at most and cannot exceed headcount. Omit for fixed menus.'};
 const terms=seed.properties.windows.items.properties.terms.items.properties.definition;
 const version=tools.find(t=>!t.read_only).inputSchema.properties.expected_version;
 const amount=obj({package_id:id,package_revision:rev,option_id:id,headcount:{type:'integer',minimum:4,maximum:40},...Object.fromEntries(['unit_price_cents','option_surcharge_cents','subtotal_cents','tax_rate_bps','tax_cents','delivery_fee_cents','total_cents'].map(k=>[k,num]))});
@@ -27,7 +33,7 @@ const catalogue=obj({
 seed.properties.observations=catalogue;
 const base={id,account_id:id,created_at:time};
 const occasion=obj({...base,title:{type:'string',minLength:1,maxLength:200}});
-const candidate=obj({...base,occasion_id:id,revisions:arr(obj({revision:rev,at:time,configuration}))});
+const candidate=obj({...base,occasion_id:id,revisions:arr(obj({revision:rev,at:time,configuration,package_revision:rev},['revision','at','configuration']))});
 const quote=obj({...base,occasion_id:id,candidate_id:id,candidate_revision:rev,order_id:nullable(id),order_revision:nullable(rev),booking_generation:num,configuration,package_revision:rev,terms_revision:rev,package_snapshot:packageDefinition,terms_snapshot:terms,amounts:amount,issued_at:time,expires_at:time});
 const commitment=obj({revision:rev,at:time,quote_id:id,configuration,package_snapshot:packageDefinition,terms_snapshot:terms,amounts:amount});
 const disclosure=obj({order_revision:rev,merchant_id:id,at:time,request_id:id,core_version:version,fields:configuration});
@@ -46,6 +52,6 @@ const fields={
  'occasions.list':page(occasionView),'orders.list':page(orderView),'orders.get':{order:orderView},'quotes.get':{quote,validity_reason:nullable(str)},'quotes.create':{quote,validity_reason:nullable(str)},'draft.save':{occasion_id:id,candidate_id:id,candidate_revision:rev},'orders.confirm':{order_id:id,order_revision:rev,total_cents:num},'orders.amend':{order_id:id,order_revision:rev,total_cents:num},'orders.cancel':{order_id:id,remaining_obligation_cents:num},'invoices.get':{invoice_status:{enum:['pending','issued']},invoice:nullable(invoice)},'notices.list':page(notice),'notices.read':{notice_id:id}
 };
 for(const t of tools)t.outputSchema=obj({status:{const:t.read_only?'ok':'committed'},app_id:{const:'tableplan'},version,...fields[t.name.slice('tableplan.'.length)]});
-for(const [file,value] of [['schemas/seed.schema.json',seed],['tools.json',tools]]){
+for(const [file,value] of [['schemas/seed.schema.json',seed],['tools.json',tools],['schemas/events.schema.json',events]]){
  const text=JSON.stringify(value,null,2)+'\n';if(process.argv.includes('--check')){if(fs.readFileSync(path.join(root,file),'utf8')!==text)throw Error('Business schema drift: '+file);}else fs.writeFileSync(path.join(root,file),text);
 }

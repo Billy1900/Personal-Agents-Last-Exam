@@ -783,6 +783,22 @@
     "label": "synthetic",
     "reason": "Simulated New York service, capacity, deadlines, tax and USD fee"
   },
+  "tableplan-customer-1/order-1/selection/1/items-1": {
+    "kind": "selection_lines",
+    "month": "2025-01",
+    "label": "synthetic",
+    "based_on": "items-1",
+    "quantity": 10,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-1/order-1/selection/1/items-5": {
+    "kind": "selection_lines",
+    "month": "2025-01",
+    "label": "synthetic",
+    "based_on": "items-5",
+    "quantity": 10,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-1/order-1/revisions/0": {
     "kind": "revisions",
     "month": "2025-01",
@@ -819,6 +835,22 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-1/order-2/selection/1/items-1": {
+    "kind": "selection_lines",
+    "month": "2025-04",
+    "label": "synthetic",
+    "based_on": "items-1",
+    "quantity": 19,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-1/order-2/selection/1/items-5": {
+    "kind": "selection_lines",
+    "month": "2025-04",
+    "label": "synthetic",
+    "based_on": "items-5",
+    "quantity": 19,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-1/order-2/revisions/0": {
     "kind": "revisions",
     "month": "2025-04",
@@ -836,6 +868,22 @@
     "month": "2025-04",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-1/order-3/selection/1/items-1": {
+    "kind": "selection_lines",
+    "month": "2025-07",
+    "label": "synthetic",
+    "based_on": "items-1",
+    "quantity": 28,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-1/order-3/selection/1/items-5": {
+    "kind": "selection_lines",
+    "month": "2025-07",
+    "label": "synthetic",
+    "based_on": "items-5",
+    "quantity": 28,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-1/order-3/revisions/0": {
     "kind": "revisions",
@@ -867,6 +915,22 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-1/order-4/selection/1/items-1": {
+    "kind": "selection_lines",
+    "month": "2025-10",
+    "label": "synthetic",
+    "based_on": "items-1",
+    "quantity": 12,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-1/order-4/selection/1/items-5": {
+    "kind": "selection_lines",
+    "month": "2025-10",
+    "label": "synthetic",
+    "based_on": "items-5",
+    "quantity": 12,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-1/order-4/revisions/0": {
     "kind": "revisions",
     "month": "2025-10",
@@ -896,6 +960,22 @@
     "month": "2025-10",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-1/order-5/selection/1/items-1": {
+    "kind": "selection_lines",
+    "month": "2026-01",
+    "label": "synthetic",
+    "based_on": "items-1",
+    "quantity": 21,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-1/order-5/selection/1/items-5": {
+    "kind": "selection_lines",
+    "month": "2026-01",
+    "label": "synthetic",
+    "based_on": "items-5",
+    "quantity": 21,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-1/order-5/revisions/0": {
     "kind": "revisions",
@@ -927,6 +1007,22 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-1/order-6/selection/1/items-1": {
+    "kind": "selection_lines",
+    "month": "2026-04",
+    "label": "synthetic",
+    "based_on": "items-1",
+    "quantity": 30,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-1/order-6/selection/1/items-5": {
+    "kind": "selection_lines",
+    "month": "2026-04",
+    "label": "synthetic",
+    "based_on": "items-5",
+    "quantity": 30,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-1/order-6/revisions/0": {
     "kind": "revisions",
     "month": "2026-04",
@@ -957,6 +1053,22 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-1/order-7/selection/1/items-1": {
+    "kind": "selection_lines",
+    "month": "2026-07",
+    "label": "synthetic",
+    "based_on": "items-1",
+    "quantity": 14,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-1/order-7/selection/1/items-5": {
+    "kind": "selection_lines",
+    "month": "2026-07",
+    "label": "synthetic",
+    "based_on": "items-5",
+    "quantity": 14,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-1/order-7/revisions/0": {
     "kind": "revisions",
     "month": "2026-07",
@@ -974,6 +1086,22 @@
     "month": "2026-07",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-1/order-8/selection/1/items-1": {
+    "kind": "selection_lines",
+    "month": "2026-10",
+    "label": "synthetic",
+    "based_on": "items-1",
+    "quantity": 23,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-1/order-8/selection/1/items-5": {
+    "kind": "selection_lines",
+    "month": "2026-10",
+    "label": "synthetic",
+    "based_on": "items-5",
+    "quantity": 23,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-1/order-8/revisions/0": {
     "kind": "revisions",
@@ -2839,6 +2967,22 @@
     "label": "synthetic",
     "reason": "Simulated New York service, capacity, deadlines, tax and USD fee"
   },
+  "tableplan-customer-3/order-1/selection/1/items-17": {
+    "kind": "selection_lines",
+    "month": "2025-01",
+    "label": "synthetic",
+    "based_on": "items-17",
+    "quantity": 24,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-3/order-1/selection/1/items-20": {
+    "kind": "selection_lines",
+    "month": "2025-01",
+    "label": "synthetic",
+    "based_on": "items-20",
+    "quantity": 24,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-3/order-1/revisions/0": {
     "kind": "revisions",
     "month": "2025-01",
@@ -2856,6 +3000,22 @@
     "month": "2025-01",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-3/order-2/selection/1/items-14": {
+    "kind": "selection_lines",
+    "month": "2025-04",
+    "label": "synthetic",
+    "based_on": "items-14",
+    "quantity": 33,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-3/order-2/selection/1/items-20": {
+    "kind": "selection_lines",
+    "month": "2025-04",
+    "label": "synthetic",
+    "based_on": "items-20",
+    "quantity": 33,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-3/order-2/revisions/0": {
     "kind": "revisions",
@@ -2893,6 +3053,22 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-3/order-3/selection/1/items-16": {
+    "kind": "selection_lines",
+    "month": "2025-07",
+    "label": "synthetic",
+    "based_on": "items-16",
+    "quantity": 17,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-3/order-3/selection/1/items-20": {
+    "kind": "selection_lines",
+    "month": "2025-07",
+    "label": "synthetic",
+    "based_on": "items-20",
+    "quantity": 17,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-3/order-3/revisions/0": {
     "kind": "revisions",
     "month": "2025-07",
@@ -2922,6 +3098,22 @@
     "month": "2025-07",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-3/order-4/selection/1/items-13": {
+    "kind": "selection_lines",
+    "month": "2025-10",
+    "label": "synthetic",
+    "based_on": "items-13",
+    "quantity": 26,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-3/order-4/selection/1/items-20": {
+    "kind": "selection_lines",
+    "month": "2025-10",
+    "label": "synthetic",
+    "based_on": "items-20",
+    "quantity": 26,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-3/order-4/revisions/0": {
     "kind": "revisions",
@@ -2953,6 +3145,22 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-3/order-5/selection/1/items-15": {
+    "kind": "selection_lines",
+    "month": "2026-01",
+    "label": "synthetic",
+    "based_on": "items-15",
+    "quantity": 10,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-3/order-5/selection/1/items-20": {
+    "kind": "selection_lines",
+    "month": "2026-01",
+    "label": "synthetic",
+    "based_on": "items-20",
+    "quantity": 10,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-3/order-5/revisions/0": {
     "kind": "revisions",
     "month": "2026-01",
@@ -2983,6 +3191,22 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-3/order-6/selection/1/items-17": {
+    "kind": "selection_lines",
+    "month": "2026-04",
+    "label": "synthetic",
+    "based_on": "items-17",
+    "quantity": 19,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-3/order-6/selection/1/items-20": {
+    "kind": "selection_lines",
+    "month": "2026-04",
+    "label": "synthetic",
+    "based_on": "items-20",
+    "quantity": 19,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-3/order-6/revisions/0": {
     "kind": "revisions",
     "month": "2026-04",
@@ -3000,6 +3224,22 @@
     "month": "2026-04",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-3/order-7/selection/1/items-14": {
+    "kind": "selection_lines",
+    "month": "2026-07",
+    "label": "synthetic",
+    "based_on": "items-14",
+    "quantity": 28,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-3/order-7/selection/1/items-20": {
+    "kind": "selection_lines",
+    "month": "2026-07",
+    "label": "synthetic",
+    "based_on": "items-20",
+    "quantity": 28,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-3/order-7/revisions/0": {
     "kind": "revisions",
@@ -3030,6 +3270,22 @@
     "month": "2026-07",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-3/order-8/selection/1/items-16": {
+    "kind": "selection_lines",
+    "month": "2026-10",
+    "label": "synthetic",
+    "based_on": "items-16",
+    "quantity": 12,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-3/order-8/selection/1/items-20": {
+    "kind": "selection_lines",
+    "month": "2026-10",
+    "label": "synthetic",
+    "based_on": "items-20",
+    "quantity": 12,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-3/order-8/revisions/0": {
     "kind": "revisions",
@@ -3823,6 +4079,30 @@
     "label": "synthetic",
     "reason": "Simulated New York service, capacity, deadlines, tax and USD fee"
   },
+  "tableplan-customer-4/order-1/selection/1/items-30": {
+    "kind": "selection_lines",
+    "month": "2025-01",
+    "label": "synthetic",
+    "based_on": "items-30",
+    "quantity": 31,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-4/order-1/selection/1/items-31": {
+    "kind": "selection_lines",
+    "month": "2025-01",
+    "label": "synthetic",
+    "based_on": "items-31",
+    "quantity": 31,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-4/order-1/selection/1/items-32": {
+    "kind": "selection_lines",
+    "month": "2025-01",
+    "label": "synthetic",
+    "based_on": "items-32",
+    "quantity": 31,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-4/order-1/revisions/0": {
     "kind": "revisions",
     "month": "2025-01",
@@ -3852,6 +4132,30 @@
     "month": "2025-01",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-4/order-2/selection/1/items-31": {
+    "kind": "selection_lines",
+    "month": "2025-04",
+    "label": "synthetic",
+    "based_on": "items-31",
+    "quantity": 15,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-4/order-2/selection/1/items-32": {
+    "kind": "selection_lines",
+    "month": "2025-04",
+    "label": "synthetic",
+    "based_on": "items-32",
+    "quantity": 15,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-4/order-2/selection/1/items-33": {
+    "kind": "selection_lines",
+    "month": "2025-04",
+    "label": "synthetic",
+    "based_on": "items-33",
+    "quantity": 15,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-4/order-2/revisions/0": {
     "kind": "revisions",
@@ -3883,6 +4187,30 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-4/order-3/selection/1/items-32": {
+    "kind": "selection_lines",
+    "month": "2025-07",
+    "label": "synthetic",
+    "based_on": "items-32",
+    "quantity": 24,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-4/order-3/selection/1/items-33": {
+    "kind": "selection_lines",
+    "month": "2025-07",
+    "label": "synthetic",
+    "based_on": "items-33",
+    "quantity": 24,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-4/order-3/selection/1/items-34": {
+    "kind": "selection_lines",
+    "month": "2025-07",
+    "label": "synthetic",
+    "based_on": "items-34",
+    "quantity": 24,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-4/order-3/revisions/0": {
     "kind": "revisions",
     "month": "2025-07",
@@ -3900,6 +4228,30 @@
     "month": "2025-07",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-4/order-4/selection/1/items-33": {
+    "kind": "selection_lines",
+    "month": "2025-10",
+    "label": "synthetic",
+    "based_on": "items-33",
+    "quantity": 33,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-4/order-4/selection/1/items-34": {
+    "kind": "selection_lines",
+    "month": "2025-10",
+    "label": "synthetic",
+    "based_on": "items-34",
+    "quantity": 33,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-4/order-4/selection/1/items-24": {
+    "kind": "selection_lines",
+    "month": "2025-10",
+    "label": "synthetic",
+    "based_on": "items-24",
+    "quantity": 33,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-4/order-4/revisions/0": {
     "kind": "revisions",
@@ -3931,6 +4283,30 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-4/order-5/selection/1/items-34": {
+    "kind": "selection_lines",
+    "month": "2026-01",
+    "label": "synthetic",
+    "based_on": "items-34",
+    "quantity": 17,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-4/order-5/selection/1/items-24": {
+    "kind": "selection_lines",
+    "month": "2026-01",
+    "label": "synthetic",
+    "based_on": "items-24",
+    "quantity": 17,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-4/order-5/selection/1/items-25": {
+    "kind": "selection_lines",
+    "month": "2026-01",
+    "label": "synthetic",
+    "based_on": "items-25",
+    "quantity": 17,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-4/order-5/revisions/0": {
     "kind": "revisions",
     "month": "2026-01",
@@ -3960,6 +4336,30 @@
     "month": "2026-01",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-4/order-6/selection/1/items-24": {
+    "kind": "selection_lines",
+    "month": "2026-04",
+    "label": "synthetic",
+    "based_on": "items-24",
+    "quantity": 26,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-4/order-6/selection/1/items-25": {
+    "kind": "selection_lines",
+    "month": "2026-04",
+    "label": "synthetic",
+    "based_on": "items-25",
+    "quantity": 26,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-4/order-6/selection/1/items-26": {
+    "kind": "selection_lines",
+    "month": "2026-04",
+    "label": "synthetic",
+    "based_on": "items-26",
+    "quantity": 26,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-4/order-6/revisions/0": {
     "kind": "revisions",
@@ -3997,6 +4397,30 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-4/order-7/selection/1/items-25": {
+    "kind": "selection_lines",
+    "month": "2026-07",
+    "label": "synthetic",
+    "based_on": "items-25",
+    "quantity": 15,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-4/order-7/selection/1/items-26": {
+    "kind": "selection_lines",
+    "month": "2026-07",
+    "label": "synthetic",
+    "based_on": "items-26",
+    "quantity": 15,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-4/order-7/selection/1/items-27": {
+    "kind": "selection_lines",
+    "month": "2026-07",
+    "label": "synthetic",
+    "based_on": "items-27",
+    "quantity": 15,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-4/order-7/revisions/0": {
     "kind": "revisions",
     "month": "2026-07",
@@ -4026,6 +4450,30 @@
     "month": "2026-07",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-4/order-8/selection/1/items-26": {
+    "kind": "selection_lines",
+    "month": "2026-10",
+    "label": "synthetic",
+    "based_on": "items-26",
+    "quantity": 19,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-4/order-8/selection/1/items-27": {
+    "kind": "selection_lines",
+    "month": "2026-10",
+    "label": "synthetic",
+    "based_on": "items-27",
+    "quantity": 19,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-4/order-8/selection/1/items-28": {
+    "kind": "selection_lines",
+    "month": "2026-10",
+    "label": "synthetic",
+    "based_on": "items-28",
+    "quantity": 19,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-4/order-8/revisions/0": {
     "kind": "revisions",
@@ -4813,6 +5261,70 @@
     "label": "synthetic",
     "reason": "Simulated New York service, capacity, deadlines, tax and USD fee"
   },
+  "tableplan-customer-5/order-1/selection/1/items-46": {
+    "kind": "selection_lines",
+    "month": "2025-02",
+    "label": "synthetic",
+    "based_on": "items-46",
+    "quantity": 13,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-1/selection/1/items-47": {
+    "kind": "selection_lines",
+    "month": "2025-02",
+    "label": "synthetic",
+    "based_on": "items-47",
+    "quantity": 13,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-1/selection/1/items-48": {
+    "kind": "selection_lines",
+    "month": "2025-02",
+    "label": "synthetic",
+    "based_on": "items-48",
+    "quantity": 13,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-1/selection/1/items-49": {
+    "kind": "selection_lines",
+    "month": "2025-02",
+    "label": "synthetic",
+    "based_on": "items-49",
+    "quantity": 13,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-1/selection/2/items-46": {
+    "kind": "selection_lines",
+    "month": "2025-02",
+    "label": "synthetic",
+    "based_on": "items-46",
+    "quantity": 15,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-1/selection/2/items-47": {
+    "kind": "selection_lines",
+    "month": "2025-02",
+    "label": "synthetic",
+    "based_on": "items-47",
+    "quantity": 15,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-1/selection/2/items-48": {
+    "kind": "selection_lines",
+    "month": "2025-02",
+    "label": "synthetic",
+    "based_on": "items-48",
+    "quantity": 15,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-1/selection/2/items-49": {
+    "kind": "selection_lines",
+    "month": "2025-02",
+    "label": "synthetic",
+    "based_on": "items-49",
+    "quantity": 15,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-5/order-1/revisions/0": {
     "kind": "revisions",
     "month": "2025-02",
@@ -4855,6 +5367,70 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-5/order-2/selection/1/items-47": {
+    "kind": "selection_lines",
+    "month": "2025-05",
+    "label": "synthetic",
+    "based_on": "items-47",
+    "quantity": 22,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-2/selection/1/items-48": {
+    "kind": "selection_lines",
+    "month": "2025-05",
+    "label": "synthetic",
+    "based_on": "items-48",
+    "quantity": 22,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-2/selection/1/items-49": {
+    "kind": "selection_lines",
+    "month": "2025-05",
+    "label": "synthetic",
+    "based_on": "items-49",
+    "quantity": 22,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-2/selection/1/items-50": {
+    "kind": "selection_lines",
+    "month": "2025-05",
+    "label": "synthetic",
+    "based_on": "items-50",
+    "quantity": 22,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-2/selection/2/items-47": {
+    "kind": "selection_lines",
+    "month": "2025-05",
+    "label": "synthetic",
+    "based_on": "items-47",
+    "quantity": 24,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-2/selection/2/items-48": {
+    "kind": "selection_lines",
+    "month": "2025-05",
+    "label": "synthetic",
+    "based_on": "items-48",
+    "quantity": 24,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-2/selection/2/items-49": {
+    "kind": "selection_lines",
+    "month": "2025-05",
+    "label": "synthetic",
+    "based_on": "items-49",
+    "quantity": 24,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-2/selection/2/items-50": {
+    "kind": "selection_lines",
+    "month": "2025-05",
+    "label": "synthetic",
+    "based_on": "items-50",
+    "quantity": 24,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-5/order-2/revisions/0": {
     "kind": "revisions",
     "month": "2025-05",
@@ -4896,6 +5472,70 @@
     "month": "2025-05",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-5/order-3/selection/1/items-48": {
+    "kind": "selection_lines",
+    "month": "2025-08",
+    "label": "synthetic",
+    "based_on": "items-48",
+    "quantity": 31,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-3/selection/1/items-49": {
+    "kind": "selection_lines",
+    "month": "2025-08",
+    "label": "synthetic",
+    "based_on": "items-49",
+    "quantity": 31,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-3/selection/1/items-50": {
+    "kind": "selection_lines",
+    "month": "2025-08",
+    "label": "synthetic",
+    "based_on": "items-50",
+    "quantity": 31,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-3/selection/1/items-51": {
+    "kind": "selection_lines",
+    "month": "2025-08",
+    "label": "synthetic",
+    "based_on": "items-51",
+    "quantity": 31,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-3/selection/2/items-48": {
+    "kind": "selection_lines",
+    "month": "2025-08",
+    "label": "synthetic",
+    "based_on": "items-48",
+    "quantity": 33,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-3/selection/2/items-49": {
+    "kind": "selection_lines",
+    "month": "2025-08",
+    "label": "synthetic",
+    "based_on": "items-49",
+    "quantity": 33,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-3/selection/2/items-50": {
+    "kind": "selection_lines",
+    "month": "2025-08",
+    "label": "synthetic",
+    "based_on": "items-50",
+    "quantity": 33,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-3/selection/2/items-51": {
+    "kind": "selection_lines",
+    "month": "2025-08",
+    "label": "synthetic",
+    "based_on": "items-51",
+    "quantity": 33,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-5/order-3/revisions/0": {
     "kind": "revisions",
@@ -4945,6 +5585,70 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-5/order-4/selection/1/items-49": {
+    "kind": "selection_lines",
+    "month": "2025-11",
+    "label": "synthetic",
+    "based_on": "items-49",
+    "quantity": 15,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-4/selection/1/items-50": {
+    "kind": "selection_lines",
+    "month": "2025-11",
+    "label": "synthetic",
+    "based_on": "items-50",
+    "quantity": 15,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-4/selection/1/items-51": {
+    "kind": "selection_lines",
+    "month": "2025-11",
+    "label": "synthetic",
+    "based_on": "items-51",
+    "quantity": 15,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-4/selection/1/items-52": {
+    "kind": "selection_lines",
+    "month": "2025-11",
+    "label": "synthetic",
+    "based_on": "items-52",
+    "quantity": 15,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-4/selection/2/items-49": {
+    "kind": "selection_lines",
+    "month": "2025-11",
+    "label": "synthetic",
+    "based_on": "items-49",
+    "quantity": 17,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-4/selection/2/items-50": {
+    "kind": "selection_lines",
+    "month": "2025-11",
+    "label": "synthetic",
+    "based_on": "items-50",
+    "quantity": 17,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-4/selection/2/items-51": {
+    "kind": "selection_lines",
+    "month": "2025-11",
+    "label": "synthetic",
+    "based_on": "items-51",
+    "quantity": 17,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-4/selection/2/items-52": {
+    "kind": "selection_lines",
+    "month": "2025-11",
+    "label": "synthetic",
+    "based_on": "items-52",
+    "quantity": 17,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-5/order-4/revisions/0": {
     "kind": "revisions",
     "month": "2025-11",
@@ -4987,6 +5691,70 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-5/order-5/selection/1/items-50": {
+    "kind": "selection_lines",
+    "month": "2026-02",
+    "label": "synthetic",
+    "based_on": "items-50",
+    "quantity": 24,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-5/selection/1/items-51": {
+    "kind": "selection_lines",
+    "month": "2026-02",
+    "label": "synthetic",
+    "based_on": "items-51",
+    "quantity": 24,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-5/selection/1/items-52": {
+    "kind": "selection_lines",
+    "month": "2026-02",
+    "label": "synthetic",
+    "based_on": "items-52",
+    "quantity": 24,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-5/selection/1/items-42": {
+    "kind": "selection_lines",
+    "month": "2026-02",
+    "label": "synthetic",
+    "based_on": "items-42",
+    "quantity": 24,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-5/selection/2/items-50": {
+    "kind": "selection_lines",
+    "month": "2026-02",
+    "label": "synthetic",
+    "based_on": "items-50",
+    "quantity": 26,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-5/selection/2/items-51": {
+    "kind": "selection_lines",
+    "month": "2026-02",
+    "label": "synthetic",
+    "based_on": "items-51",
+    "quantity": 26,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-5/selection/2/items-52": {
+    "kind": "selection_lines",
+    "month": "2026-02",
+    "label": "synthetic",
+    "based_on": "items-52",
+    "quantity": 26,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-5/selection/2/items-42": {
+    "kind": "selection_lines",
+    "month": "2026-02",
+    "label": "synthetic",
+    "based_on": "items-42",
+    "quantity": 26,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-5/order-5/revisions/0": {
     "kind": "revisions",
     "month": "2026-02",
@@ -5016,6 +5784,70 @@
     "month": "2026-02",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-5/order-6/selection/1/items-51": {
+    "kind": "selection_lines",
+    "month": "2026-05",
+    "label": "synthetic",
+    "based_on": "items-51",
+    "quantity": 33,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-6/selection/1/items-52": {
+    "kind": "selection_lines",
+    "month": "2026-05",
+    "label": "synthetic",
+    "based_on": "items-52",
+    "quantity": 33,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-6/selection/1/items-42": {
+    "kind": "selection_lines",
+    "month": "2026-05",
+    "label": "synthetic",
+    "based_on": "items-42",
+    "quantity": 33,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-6/selection/1/items-43": {
+    "kind": "selection_lines",
+    "month": "2026-05",
+    "label": "synthetic",
+    "based_on": "items-43",
+    "quantity": 33,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-6/selection/2/items-51": {
+    "kind": "selection_lines",
+    "month": "2026-05",
+    "label": "synthetic",
+    "based_on": "items-51",
+    "quantity": 35,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-6/selection/2/items-52": {
+    "kind": "selection_lines",
+    "month": "2026-05",
+    "label": "synthetic",
+    "based_on": "items-52",
+    "quantity": 35,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-6/selection/2/items-42": {
+    "kind": "selection_lines",
+    "month": "2026-05",
+    "label": "synthetic",
+    "based_on": "items-42",
+    "quantity": 35,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-6/selection/2/items-43": {
+    "kind": "selection_lines",
+    "month": "2026-05",
+    "label": "synthetic",
+    "based_on": "items-43",
+    "quantity": 35,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-5/order-6/revisions/0": {
     "kind": "revisions",
@@ -5059,6 +5891,70 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-5/order-7/selection/1/items-52": {
+    "kind": "selection_lines",
+    "month": "2026-08",
+    "label": "synthetic",
+    "based_on": "items-52",
+    "quantity": 17,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-7/selection/1/items-42": {
+    "kind": "selection_lines",
+    "month": "2026-08",
+    "label": "synthetic",
+    "based_on": "items-42",
+    "quantity": 17,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-7/selection/1/items-43": {
+    "kind": "selection_lines",
+    "month": "2026-08",
+    "label": "synthetic",
+    "based_on": "items-43",
+    "quantity": 17,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-7/selection/1/items-44": {
+    "kind": "selection_lines",
+    "month": "2026-08",
+    "label": "synthetic",
+    "based_on": "items-44",
+    "quantity": 17,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-7/selection/2/items-52": {
+    "kind": "selection_lines",
+    "month": "2026-08",
+    "label": "synthetic",
+    "based_on": "items-52",
+    "quantity": 19,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-7/selection/2/items-42": {
+    "kind": "selection_lines",
+    "month": "2026-08",
+    "label": "synthetic",
+    "based_on": "items-42",
+    "quantity": 19,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-7/selection/2/items-43": {
+    "kind": "selection_lines",
+    "month": "2026-08",
+    "label": "synthetic",
+    "based_on": "items-43",
+    "quantity": 19,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-7/selection/2/items-44": {
+    "kind": "selection_lines",
+    "month": "2026-08",
+    "label": "synthetic",
+    "based_on": "items-44",
+    "quantity": 19,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-5/order-7/revisions/0": {
     "kind": "revisions",
     "month": "2026-08",
@@ -5100,6 +5996,70 @@
     "month": "2026-08",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-5/order-8/selection/1/items-42": {
+    "kind": "selection_lines",
+    "month": "2026-11",
+    "label": "synthetic",
+    "based_on": "items-42",
+    "quantity": 26,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-8/selection/1/items-43": {
+    "kind": "selection_lines",
+    "month": "2026-11",
+    "label": "synthetic",
+    "based_on": "items-43",
+    "quantity": 26,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-8/selection/1/items-44": {
+    "kind": "selection_lines",
+    "month": "2026-11",
+    "label": "synthetic",
+    "based_on": "items-44",
+    "quantity": 26,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-8/selection/1/items-45": {
+    "kind": "selection_lines",
+    "month": "2026-11",
+    "label": "synthetic",
+    "based_on": "items-45",
+    "quantity": 26,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-8/selection/2/items-42": {
+    "kind": "selection_lines",
+    "month": "2026-11",
+    "label": "synthetic",
+    "based_on": "items-42",
+    "quantity": 28,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-8/selection/2/items-43": {
+    "kind": "selection_lines",
+    "month": "2026-11",
+    "label": "synthetic",
+    "based_on": "items-43",
+    "quantity": 28,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-8/selection/2/items-44": {
+    "kind": "selection_lines",
+    "month": "2026-11",
+    "label": "synthetic",
+    "based_on": "items-44",
+    "quantity": 28,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-5/order-8/selection/2/items-45": {
+    "kind": "selection_lines",
+    "month": "2026-11",
+    "label": "synthetic",
+    "based_on": "items-45",
+    "quantity": 28,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-5/order-8/revisions/0": {
     "kind": "revisions",
@@ -5875,6 +6835,22 @@
     "label": "synthetic",
     "reason": "Simulated New York service, capacity, deadlines, tax and USD fee"
   },
+  "tableplan-customer-6/order-1/selection/1/items-16": {
+    "kind": "selection_lines",
+    "month": "2025-02",
+    "label": "synthetic",
+    "based_on": "items-16",
+    "quantity": 20,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-6/order-1/selection/1/items-22": {
+    "kind": "selection_lines",
+    "month": "2025-02",
+    "label": "synthetic",
+    "based_on": "items-22",
+    "quantity": 20,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-6/order-1/revisions/0": {
     "kind": "revisions",
     "month": "2025-02",
@@ -5905,6 +6881,22 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-6/order-2/selection/1/items-16": {
+    "kind": "selection_lines",
+    "month": "2025-05",
+    "label": "synthetic",
+    "based_on": "items-16",
+    "quantity": 29,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-6/order-2/selection/1/items-22": {
+    "kind": "selection_lines",
+    "month": "2025-05",
+    "label": "synthetic",
+    "based_on": "items-22",
+    "quantity": 29,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-6/order-2/revisions/0": {
     "kind": "revisions",
     "month": "2025-05",
@@ -5922,6 +6914,22 @@
     "month": "2025-05",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-6/order-3/selection/1/items-16": {
+    "kind": "selection_lines",
+    "month": "2025-08",
+    "label": "synthetic",
+    "based_on": "items-16",
+    "quantity": 13,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-6/order-3/selection/1/items-22": {
+    "kind": "selection_lines",
+    "month": "2025-08",
+    "label": "synthetic",
+    "based_on": "items-22",
+    "quantity": 13,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-6/order-3/revisions/0": {
     "kind": "revisions",
@@ -5953,6 +6961,22 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-6/order-4/selection/1/items-16": {
+    "kind": "selection_lines",
+    "month": "2025-11",
+    "label": "synthetic",
+    "based_on": "items-16",
+    "quantity": 22,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-6/order-4/selection/1/items-22": {
+    "kind": "selection_lines",
+    "month": "2025-11",
+    "label": "synthetic",
+    "based_on": "items-22",
+    "quantity": 22,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-6/order-4/revisions/0": {
     "kind": "revisions",
     "month": "2025-11",
@@ -5982,6 +7006,22 @@
     "month": "2025-11",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-6/order-5/selection/1/items-16": {
+    "kind": "selection_lines",
+    "month": "2026-02",
+    "label": "synthetic",
+    "based_on": "items-16",
+    "quantity": 31,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-6/order-5/selection/1/items-22": {
+    "kind": "selection_lines",
+    "month": "2026-02",
+    "label": "synthetic",
+    "based_on": "items-22",
+    "quantity": 31,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-6/order-5/revisions/0": {
     "kind": "revisions",
@@ -6013,6 +7053,22 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-6/order-6/selection/1/items-16": {
+    "kind": "selection_lines",
+    "month": "2026-05",
+    "label": "synthetic",
+    "based_on": "items-16",
+    "quantity": 15,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-6/order-6/selection/1/items-22": {
+    "kind": "selection_lines",
+    "month": "2026-05",
+    "label": "synthetic",
+    "based_on": "items-22",
+    "quantity": 15,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-6/order-6/revisions/0": {
     "kind": "revisions",
     "month": "2026-05",
@@ -6043,6 +7099,22 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-6/order-7/selection/1/items-16": {
+    "kind": "selection_lines",
+    "month": "2026-08",
+    "label": "synthetic",
+    "based_on": "items-16",
+    "quantity": 24,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-6/order-7/selection/1/items-22": {
+    "kind": "selection_lines",
+    "month": "2026-08",
+    "label": "synthetic",
+    "based_on": "items-22",
+    "quantity": 24,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-6/order-7/revisions/0": {
     "kind": "revisions",
     "month": "2026-08",
@@ -6060,6 +7132,22 @@
     "month": "2026-08",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-6/order-8/selection/1/items-16": {
+    "kind": "selection_lines",
+    "month": "2026-11",
+    "label": "synthetic",
+    "based_on": "items-16",
+    "quantity": 33,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-6/order-8/selection/1/items-22": {
+    "kind": "selection_lines",
+    "month": "2026-11",
+    "label": "synthetic",
+    "based_on": "items-22",
+    "quantity": 33,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-6/order-8/revisions/0": {
     "kind": "revisions",
@@ -6941,6 +8029,22 @@
     "label": "synthetic",
     "reason": "Simulated New York service, capacity, deadlines, tax and USD fee"
   },
+  "tableplan-customer-7/order-1/selection/1/items-1": {
+    "kind": "selection_lines",
+    "month": "2025-02",
+    "label": "synthetic",
+    "based_on": "items-1",
+    "quantity": 27,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-7/order-1/selection/1/items-5": {
+    "kind": "selection_lines",
+    "month": "2025-02",
+    "label": "synthetic",
+    "based_on": "items-5",
+    "quantity": 27,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-7/order-1/revisions/0": {
     "kind": "revisions",
     "month": "2025-02",
@@ -6970,6 +8074,22 @@
     "month": "2025-02",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-7/order-2/selection/1/items-1": {
+    "kind": "selection_lines",
+    "month": "2025-05",
+    "label": "synthetic",
+    "based_on": "items-1",
+    "quantity": 11,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-7/order-2/selection/1/items-5": {
+    "kind": "selection_lines",
+    "month": "2025-05",
+    "label": "synthetic",
+    "based_on": "items-5",
+    "quantity": 11,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-7/order-2/revisions/0": {
     "kind": "revisions",
@@ -7001,6 +8121,22 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-7/order-3/selection/1/items-1": {
+    "kind": "selection_lines",
+    "month": "2025-08",
+    "label": "synthetic",
+    "based_on": "items-1",
+    "quantity": 20,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-7/order-3/selection/1/items-5": {
+    "kind": "selection_lines",
+    "month": "2025-08",
+    "label": "synthetic",
+    "based_on": "items-5",
+    "quantity": 20,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-7/order-3/revisions/0": {
     "kind": "revisions",
     "month": "2025-08",
@@ -7031,6 +8167,22 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-7/order-4/selection/1/items-1": {
+    "kind": "selection_lines",
+    "month": "2025-11",
+    "label": "synthetic",
+    "based_on": "items-1",
+    "quantity": 29,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-7/order-4/selection/1/items-5": {
+    "kind": "selection_lines",
+    "month": "2025-11",
+    "label": "synthetic",
+    "based_on": "items-5",
+    "quantity": 29,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-7/order-4/revisions/0": {
     "kind": "revisions",
     "month": "2025-11",
@@ -7048,6 +8200,22 @@
     "month": "2025-11",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-7/order-5/selection/1/items-1": {
+    "kind": "selection_lines",
+    "month": "2026-02",
+    "label": "synthetic",
+    "based_on": "items-1",
+    "quantity": 13,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-7/order-5/selection/1/items-5": {
+    "kind": "selection_lines",
+    "month": "2026-02",
+    "label": "synthetic",
+    "based_on": "items-5",
+    "quantity": 13,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-7/order-5/revisions/0": {
     "kind": "revisions",
@@ -7079,6 +8247,22 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-7/order-6/selection/1/items-1": {
+    "kind": "selection_lines",
+    "month": "2026-05",
+    "label": "synthetic",
+    "based_on": "items-1",
+    "quantity": 22,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-7/order-6/selection/1/items-5": {
+    "kind": "selection_lines",
+    "month": "2026-05",
+    "label": "synthetic",
+    "based_on": "items-5",
+    "quantity": 22,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-7/order-6/revisions/0": {
     "kind": "revisions",
     "month": "2026-05",
@@ -7109,6 +8293,22 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-7/order-7/selection/1/items-1": {
+    "kind": "selection_lines",
+    "month": "2026-08",
+    "label": "synthetic",
+    "based_on": "items-1",
+    "quantity": 31,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-7/order-7/selection/1/items-5": {
+    "kind": "selection_lines",
+    "month": "2026-08",
+    "label": "synthetic",
+    "based_on": "items-5",
+    "quantity": 31,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-7/order-7/revisions/0": {
     "kind": "revisions",
     "month": "2026-08",
@@ -7138,6 +8338,22 @@
     "month": "2026-08",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-7/order-8/selection/1/items-1": {
+    "kind": "selection_lines",
+    "month": "2026-11",
+    "label": "synthetic",
+    "based_on": "items-1",
+    "quantity": 15,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-7/order-8/selection/1/items-5": {
+    "kind": "selection_lines",
+    "month": "2026-11",
+    "label": "synthetic",
+    "based_on": "items-5",
+    "quantity": 15,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-7/order-8/revisions/0": {
     "kind": "revisions",
@@ -8963,6 +10179,22 @@
     "label": "synthetic",
     "reason": "Simulated New York service, capacity, deadlines, tax and USD fee"
   },
+  "tableplan-customer-9/order-1/selection/1/items-16": {
+    "kind": "selection_lines",
+    "month": "2025-03",
+    "label": "synthetic",
+    "based_on": "items-16",
+    "quantity": 16,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-9/order-1/selection/1/items-20": {
+    "kind": "selection_lines",
+    "month": "2025-03",
+    "label": "synthetic",
+    "based_on": "items-20",
+    "quantity": 16,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-9/order-1/revisions/0": {
     "kind": "revisions",
     "month": "2025-03",
@@ -8992,6 +10224,22 @@
     "month": "2025-03",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-9/order-2/selection/1/items-13": {
+    "kind": "selection_lines",
+    "month": "2025-06",
+    "label": "synthetic",
+    "based_on": "items-13",
+    "quantity": 25,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-9/order-2/selection/1/items-20": {
+    "kind": "selection_lines",
+    "month": "2025-06",
+    "label": "synthetic",
+    "based_on": "items-20",
+    "quantity": 25,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-9/order-2/revisions/0": {
     "kind": "revisions",
@@ -9023,6 +10271,22 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-9/order-3/selection/1/items-15": {
+    "kind": "selection_lines",
+    "month": "2025-09",
+    "label": "synthetic",
+    "based_on": "items-15",
+    "quantity": 34,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-9/order-3/selection/1/items-20": {
+    "kind": "selection_lines",
+    "month": "2025-09",
+    "label": "synthetic",
+    "based_on": "items-20",
+    "quantity": 34,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-9/order-3/revisions/0": {
     "kind": "revisions",
     "month": "2025-09",
@@ -9040,6 +10304,22 @@
     "month": "2025-09",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-9/order-4/selection/1/items-17": {
+    "kind": "selection_lines",
+    "month": "2025-12",
+    "label": "synthetic",
+    "based_on": "items-17",
+    "quantity": 18,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-9/order-4/selection/1/items-20": {
+    "kind": "selection_lines",
+    "month": "2025-12",
+    "label": "synthetic",
+    "based_on": "items-20",
+    "quantity": 18,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-9/order-4/revisions/0": {
     "kind": "revisions",
@@ -9070,6 +10350,22 @@
     "month": "2025-12",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-9/order-5/selection/1/items-14": {
+    "kind": "selection_lines",
+    "month": "2026-03",
+    "label": "synthetic",
+    "based_on": "items-14",
+    "quantity": 27,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-9/order-5/selection/1/items-20": {
+    "kind": "selection_lines",
+    "month": "2026-03",
+    "label": "synthetic",
+    "based_on": "items-20",
+    "quantity": 27,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-9/order-5/revisions/0": {
     "kind": "revisions",
@@ -9107,6 +10403,22 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-9/order-6/selection/1/items-16": {
+    "kind": "selection_lines",
+    "month": "2026-06",
+    "label": "synthetic",
+    "based_on": "items-16",
+    "quantity": 11,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-9/order-6/selection/1/items-20": {
+    "kind": "selection_lines",
+    "month": "2026-06",
+    "label": "synthetic",
+    "based_on": "items-20",
+    "quantity": 11,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-9/order-6/revisions/0": {
     "kind": "revisions",
     "month": "2026-06",
@@ -9137,6 +10449,22 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-9/order-7/selection/1/items-13": {
+    "kind": "selection_lines",
+    "month": "2026-09",
+    "label": "synthetic",
+    "based_on": "items-13",
+    "quantity": 20,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-9/order-7/selection/1/items-20": {
+    "kind": "selection_lines",
+    "month": "2026-09",
+    "label": "synthetic",
+    "based_on": "items-20",
+    "quantity": 20,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-9/order-7/revisions/0": {
     "kind": "revisions",
     "month": "2026-09",
@@ -9166,6 +10494,22 @@
     "month": "2026-09",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-9/order-8/selection/1/items-15": {
+    "kind": "selection_lines",
+    "month": "2026-12",
+    "label": "synthetic",
+    "based_on": "items-15",
+    "quantity": 29,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-9/order-8/selection/1/items-20": {
+    "kind": "selection_lines",
+    "month": "2026-12",
+    "label": "synthetic",
+    "based_on": "items-20",
+    "quantity": 29,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-9/order-8/revisions/0": {
     "kind": "revisions",
@@ -9977,6 +11321,30 @@
     "label": "synthetic",
     "reason": "Simulated New York service, capacity, deadlines, tax and USD fee"
   },
+  "tableplan-customer-10/order-1/selection/1/items-34": {
+    "kind": "selection_lines",
+    "month": "2025-03",
+    "label": "synthetic",
+    "based_on": "items-34",
+    "quantity": 23,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-10/order-1/selection/1/items-24": {
+    "kind": "selection_lines",
+    "month": "2025-03",
+    "label": "synthetic",
+    "based_on": "items-24",
+    "quantity": 23,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-10/order-1/selection/1/items-25": {
+    "kind": "selection_lines",
+    "month": "2025-03",
+    "label": "synthetic",
+    "based_on": "items-25",
+    "quantity": 23,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-10/order-1/revisions/0": {
     "kind": "revisions",
     "month": "2025-03",
@@ -10006,6 +11374,30 @@
     "month": "2025-03",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-10/order-2/selection/1/items-24": {
+    "kind": "selection_lines",
+    "month": "2025-06",
+    "label": "synthetic",
+    "based_on": "items-24",
+    "quantity": 32,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-10/order-2/selection/1/items-25": {
+    "kind": "selection_lines",
+    "month": "2025-06",
+    "label": "synthetic",
+    "based_on": "items-25",
+    "quantity": 32,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-10/order-2/selection/1/items-26": {
+    "kind": "selection_lines",
+    "month": "2025-06",
+    "label": "synthetic",
+    "based_on": "items-26",
+    "quantity": 32,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-10/order-2/revisions/0": {
     "kind": "revisions",
@@ -10043,6 +11435,30 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-10/order-3/selection/1/items-25": {
+    "kind": "selection_lines",
+    "month": "2025-09",
+    "label": "synthetic",
+    "based_on": "items-25",
+    "quantity": 16,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-10/order-3/selection/1/items-26": {
+    "kind": "selection_lines",
+    "month": "2025-09",
+    "label": "synthetic",
+    "based_on": "items-26",
+    "quantity": 16,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-10/order-3/selection/1/items-27": {
+    "kind": "selection_lines",
+    "month": "2025-09",
+    "label": "synthetic",
+    "based_on": "items-27",
+    "quantity": 16,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-10/order-3/revisions/0": {
     "kind": "revisions",
     "month": "2025-09",
@@ -10072,6 +11488,30 @@
     "month": "2025-09",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-10/order-4/selection/1/items-26": {
+    "kind": "selection_lines",
+    "month": "2025-12",
+    "label": "synthetic",
+    "based_on": "items-26",
+    "quantity": 25,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-10/order-4/selection/1/items-27": {
+    "kind": "selection_lines",
+    "month": "2025-12",
+    "label": "synthetic",
+    "based_on": "items-27",
+    "quantity": 25,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-10/order-4/selection/1/items-28": {
+    "kind": "selection_lines",
+    "month": "2025-12",
+    "label": "synthetic",
+    "based_on": "items-28",
+    "quantity": 25,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-10/order-4/revisions/0": {
     "kind": "revisions",
@@ -10103,6 +11543,30 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-10/order-5/selection/1/items-27": {
+    "kind": "selection_lines",
+    "month": "2026-03",
+    "label": "synthetic",
+    "based_on": "items-27",
+    "quantity": 34,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-10/order-5/selection/1/items-28": {
+    "kind": "selection_lines",
+    "month": "2026-03",
+    "label": "synthetic",
+    "based_on": "items-28",
+    "quantity": 34,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-10/order-5/selection/1/items-29": {
+    "kind": "selection_lines",
+    "month": "2026-03",
+    "label": "synthetic",
+    "based_on": "items-29",
+    "quantity": 34,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-10/order-5/revisions/0": {
     "kind": "revisions",
     "month": "2026-03",
@@ -10120,6 +11584,30 @@
     "month": "2026-03",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-10/order-6/selection/1/items-28": {
+    "kind": "selection_lines",
+    "month": "2026-06",
+    "label": "synthetic",
+    "based_on": "items-28",
+    "quantity": 18,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-10/order-6/selection/1/items-29": {
+    "kind": "selection_lines",
+    "month": "2026-06",
+    "label": "synthetic",
+    "based_on": "items-29",
+    "quantity": 18,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-10/order-6/selection/1/items-30": {
+    "kind": "selection_lines",
+    "month": "2026-06",
+    "label": "synthetic",
+    "based_on": "items-30",
+    "quantity": 18,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-10/order-6/revisions/0": {
     "kind": "revisions",
@@ -10151,6 +11639,30 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-10/order-7/selection/1/items-29": {
+    "kind": "selection_lines",
+    "month": "2026-09",
+    "label": "synthetic",
+    "based_on": "items-29",
+    "quantity": 27,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-10/order-7/selection/1/items-30": {
+    "kind": "selection_lines",
+    "month": "2026-09",
+    "label": "synthetic",
+    "based_on": "items-30",
+    "quantity": 27,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-10/order-7/selection/1/items-31": {
+    "kind": "selection_lines",
+    "month": "2026-09",
+    "label": "synthetic",
+    "based_on": "items-31",
+    "quantity": 27,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-10/order-7/revisions/0": {
     "kind": "revisions",
     "month": "2026-09",
@@ -10180,6 +11692,30 @@
     "month": "2026-09",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-10/order-8/selection/1/items-30": {
+    "kind": "selection_lines",
+    "month": "2026-12",
+    "label": "synthetic",
+    "based_on": "items-30",
+    "quantity": 15,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-10/order-8/selection/1/items-31": {
+    "kind": "selection_lines",
+    "month": "2026-12",
+    "label": "synthetic",
+    "based_on": "items-31",
+    "quantity": 15,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-10/order-8/selection/1/items-32": {
+    "kind": "selection_lines",
+    "month": "2026-12",
+    "label": "synthetic",
+    "based_on": "items-32",
+    "quantity": 15,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-10/order-8/revisions/0": {
     "kind": "revisions",
@@ -10949,6 +12485,70 @@
     "label": "synthetic",
     "reason": "Simulated New York service, capacity, deadlines, tax and USD fee"
   },
+  "tableplan-customer-11/order-1/selection/1/items-43": {
+    "kind": "selection_lines",
+    "month": "2025-03",
+    "label": "synthetic",
+    "based_on": "items-43",
+    "quantity": 30,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-1/selection/1/items-44": {
+    "kind": "selection_lines",
+    "month": "2025-03",
+    "label": "synthetic",
+    "based_on": "items-44",
+    "quantity": 30,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-1/selection/1/items-45": {
+    "kind": "selection_lines",
+    "month": "2025-03",
+    "label": "synthetic",
+    "based_on": "items-45",
+    "quantity": 30,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-1/selection/1/items-46": {
+    "kind": "selection_lines",
+    "month": "2025-03",
+    "label": "synthetic",
+    "based_on": "items-46",
+    "quantity": 30,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-1/selection/2/items-43": {
+    "kind": "selection_lines",
+    "month": "2025-03",
+    "label": "synthetic",
+    "based_on": "items-43",
+    "quantity": 32,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-1/selection/2/items-44": {
+    "kind": "selection_lines",
+    "month": "2025-03",
+    "label": "synthetic",
+    "based_on": "items-44",
+    "quantity": 32,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-1/selection/2/items-45": {
+    "kind": "selection_lines",
+    "month": "2025-03",
+    "label": "synthetic",
+    "based_on": "items-45",
+    "quantity": 32,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-1/selection/2/items-46": {
+    "kind": "selection_lines",
+    "month": "2025-03",
+    "label": "synthetic",
+    "based_on": "items-46",
+    "quantity": 32,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-11/order-1/revisions/0": {
     "kind": "revisions",
     "month": "2025-03",
@@ -10991,6 +12591,70 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-11/order-2/selection/1/items-44": {
+    "kind": "selection_lines",
+    "month": "2025-06",
+    "label": "synthetic",
+    "based_on": "items-44",
+    "quantity": 14,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-2/selection/1/items-45": {
+    "kind": "selection_lines",
+    "month": "2025-06",
+    "label": "synthetic",
+    "based_on": "items-45",
+    "quantity": 14,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-2/selection/1/items-46": {
+    "kind": "selection_lines",
+    "month": "2025-06",
+    "label": "synthetic",
+    "based_on": "items-46",
+    "quantity": 14,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-2/selection/1/items-47": {
+    "kind": "selection_lines",
+    "month": "2025-06",
+    "label": "synthetic",
+    "based_on": "items-47",
+    "quantity": 14,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-2/selection/2/items-44": {
+    "kind": "selection_lines",
+    "month": "2025-06",
+    "label": "synthetic",
+    "based_on": "items-44",
+    "quantity": 16,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-2/selection/2/items-45": {
+    "kind": "selection_lines",
+    "month": "2025-06",
+    "label": "synthetic",
+    "based_on": "items-45",
+    "quantity": 16,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-2/selection/2/items-46": {
+    "kind": "selection_lines",
+    "month": "2025-06",
+    "label": "synthetic",
+    "based_on": "items-46",
+    "quantity": 16,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-2/selection/2/items-47": {
+    "kind": "selection_lines",
+    "month": "2025-06",
+    "label": "synthetic",
+    "based_on": "items-47",
+    "quantity": 16,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-11/order-2/revisions/0": {
     "kind": "revisions",
     "month": "2025-06",
@@ -11020,6 +12684,70 @@
     "month": "2025-06",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-11/order-3/selection/1/items-45": {
+    "kind": "selection_lines",
+    "month": "2025-09",
+    "label": "synthetic",
+    "based_on": "items-45",
+    "quantity": 23,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-3/selection/1/items-46": {
+    "kind": "selection_lines",
+    "month": "2025-09",
+    "label": "synthetic",
+    "based_on": "items-46",
+    "quantity": 23,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-3/selection/1/items-47": {
+    "kind": "selection_lines",
+    "month": "2025-09",
+    "label": "synthetic",
+    "based_on": "items-47",
+    "quantity": 23,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-3/selection/1/items-48": {
+    "kind": "selection_lines",
+    "month": "2025-09",
+    "label": "synthetic",
+    "based_on": "items-48",
+    "quantity": 23,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-3/selection/2/items-45": {
+    "kind": "selection_lines",
+    "month": "2025-09",
+    "label": "synthetic",
+    "based_on": "items-45",
+    "quantity": 25,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-3/selection/2/items-46": {
+    "kind": "selection_lines",
+    "month": "2025-09",
+    "label": "synthetic",
+    "based_on": "items-46",
+    "quantity": 25,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-3/selection/2/items-47": {
+    "kind": "selection_lines",
+    "month": "2025-09",
+    "label": "synthetic",
+    "based_on": "items-47",
+    "quantity": 25,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-3/selection/2/items-48": {
+    "kind": "selection_lines",
+    "month": "2025-09",
+    "label": "synthetic",
+    "based_on": "items-48",
+    "quantity": 25,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-11/order-3/revisions/0": {
     "kind": "revisions",
@@ -11063,6 +12791,70 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-11/order-4/selection/1/items-46": {
+    "kind": "selection_lines",
+    "month": "2025-12",
+    "label": "synthetic",
+    "based_on": "items-46",
+    "quantity": 32,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-4/selection/1/items-47": {
+    "kind": "selection_lines",
+    "month": "2025-12",
+    "label": "synthetic",
+    "based_on": "items-47",
+    "quantity": 32,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-4/selection/1/items-48": {
+    "kind": "selection_lines",
+    "month": "2025-12",
+    "label": "synthetic",
+    "based_on": "items-48",
+    "quantity": 32,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-4/selection/1/items-49": {
+    "kind": "selection_lines",
+    "month": "2025-12",
+    "label": "synthetic",
+    "based_on": "items-49",
+    "quantity": 32,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-4/selection/2/items-46": {
+    "kind": "selection_lines",
+    "month": "2025-12",
+    "label": "synthetic",
+    "based_on": "items-46",
+    "quantity": 34,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-4/selection/2/items-47": {
+    "kind": "selection_lines",
+    "month": "2025-12",
+    "label": "synthetic",
+    "based_on": "items-47",
+    "quantity": 34,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-4/selection/2/items-48": {
+    "kind": "selection_lines",
+    "month": "2025-12",
+    "label": "synthetic",
+    "based_on": "items-48",
+    "quantity": 34,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-4/selection/2/items-49": {
+    "kind": "selection_lines",
+    "month": "2025-12",
+    "label": "synthetic",
+    "based_on": "items-49",
+    "quantity": 34,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-11/order-4/revisions/0": {
     "kind": "revisions",
     "month": "2025-12",
@@ -11105,6 +12897,70 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-11/order-5/selection/1/items-47": {
+    "kind": "selection_lines",
+    "month": "2026-03",
+    "label": "synthetic",
+    "based_on": "items-47",
+    "quantity": 16,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-5/selection/1/items-48": {
+    "kind": "selection_lines",
+    "month": "2026-03",
+    "label": "synthetic",
+    "based_on": "items-48",
+    "quantity": 16,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-5/selection/1/items-49": {
+    "kind": "selection_lines",
+    "month": "2026-03",
+    "label": "synthetic",
+    "based_on": "items-49",
+    "quantity": 16,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-5/selection/1/items-50": {
+    "kind": "selection_lines",
+    "month": "2026-03",
+    "label": "synthetic",
+    "based_on": "items-50",
+    "quantity": 16,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-5/selection/2/items-47": {
+    "kind": "selection_lines",
+    "month": "2026-03",
+    "label": "synthetic",
+    "based_on": "items-47",
+    "quantity": 18,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-5/selection/2/items-48": {
+    "kind": "selection_lines",
+    "month": "2026-03",
+    "label": "synthetic",
+    "based_on": "items-48",
+    "quantity": 18,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-5/selection/2/items-49": {
+    "kind": "selection_lines",
+    "month": "2026-03",
+    "label": "synthetic",
+    "based_on": "items-49",
+    "quantity": 18,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-5/selection/2/items-50": {
+    "kind": "selection_lines",
+    "month": "2026-03",
+    "label": "synthetic",
+    "based_on": "items-50",
+    "quantity": 18,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-11/order-5/revisions/0": {
     "kind": "revisions",
     "month": "2026-03",
@@ -11146,6 +13002,70 @@
     "month": "2026-03",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-11/order-6/selection/1/items-48": {
+    "kind": "selection_lines",
+    "month": "2026-06",
+    "label": "synthetic",
+    "based_on": "items-48",
+    "quantity": 25,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-6/selection/1/items-49": {
+    "kind": "selection_lines",
+    "month": "2026-06",
+    "label": "synthetic",
+    "based_on": "items-49",
+    "quantity": 25,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-6/selection/1/items-50": {
+    "kind": "selection_lines",
+    "month": "2026-06",
+    "label": "synthetic",
+    "based_on": "items-50",
+    "quantity": 25,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-6/selection/1/items-51": {
+    "kind": "selection_lines",
+    "month": "2026-06",
+    "label": "synthetic",
+    "based_on": "items-51",
+    "quantity": 25,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-6/selection/2/items-48": {
+    "kind": "selection_lines",
+    "month": "2026-06",
+    "label": "synthetic",
+    "based_on": "items-48",
+    "quantity": 27,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-6/selection/2/items-49": {
+    "kind": "selection_lines",
+    "month": "2026-06",
+    "label": "synthetic",
+    "based_on": "items-49",
+    "quantity": 27,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-6/selection/2/items-50": {
+    "kind": "selection_lines",
+    "month": "2026-06",
+    "label": "synthetic",
+    "based_on": "items-50",
+    "quantity": 27,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-6/selection/2/items-51": {
+    "kind": "selection_lines",
+    "month": "2026-06",
+    "label": "synthetic",
+    "based_on": "items-51",
+    "quantity": 27,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-11/order-6/revisions/0": {
     "kind": "revisions",
@@ -11195,6 +13115,70 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-11/order-7/selection/1/items-49": {
+    "kind": "selection_lines",
+    "month": "2026-09",
+    "label": "synthetic",
+    "based_on": "items-49",
+    "quantity": 34,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-7/selection/1/items-50": {
+    "kind": "selection_lines",
+    "month": "2026-09",
+    "label": "synthetic",
+    "based_on": "items-50",
+    "quantity": 34,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-7/selection/1/items-51": {
+    "kind": "selection_lines",
+    "month": "2026-09",
+    "label": "synthetic",
+    "based_on": "items-51",
+    "quantity": 34,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-7/selection/1/items-52": {
+    "kind": "selection_lines",
+    "month": "2026-09",
+    "label": "synthetic",
+    "based_on": "items-52",
+    "quantity": 34,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-7/selection/2/items-49": {
+    "kind": "selection_lines",
+    "month": "2026-09",
+    "label": "synthetic",
+    "based_on": "items-49",
+    "quantity": 36,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-7/selection/2/items-50": {
+    "kind": "selection_lines",
+    "month": "2026-09",
+    "label": "synthetic",
+    "based_on": "items-50",
+    "quantity": 36,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-7/selection/2/items-51": {
+    "kind": "selection_lines",
+    "month": "2026-09",
+    "label": "synthetic",
+    "based_on": "items-51",
+    "quantity": 36,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-7/selection/2/items-52": {
+    "kind": "selection_lines",
+    "month": "2026-09",
+    "label": "synthetic",
+    "based_on": "items-52",
+    "quantity": 36,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-11/order-7/revisions/0": {
     "kind": "revisions",
     "month": "2026-09",
@@ -11224,6 +13208,70 @@
     "month": "2026-09",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-11/order-8/selection/1/items-50": {
+    "kind": "selection_lines",
+    "month": "2026-12",
+    "label": "synthetic",
+    "based_on": "items-50",
+    "quantity": 18,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-8/selection/1/items-51": {
+    "kind": "selection_lines",
+    "month": "2026-12",
+    "label": "synthetic",
+    "based_on": "items-51",
+    "quantity": 18,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-8/selection/1/items-52": {
+    "kind": "selection_lines",
+    "month": "2026-12",
+    "label": "synthetic",
+    "based_on": "items-52",
+    "quantity": 18,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-8/selection/1/items-42": {
+    "kind": "selection_lines",
+    "month": "2026-12",
+    "label": "synthetic",
+    "based_on": "items-42",
+    "quantity": 18,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-8/selection/2/items-50": {
+    "kind": "selection_lines",
+    "month": "2026-12",
+    "label": "synthetic",
+    "based_on": "items-50",
+    "quantity": 20,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-8/selection/2/items-51": {
+    "kind": "selection_lines",
+    "month": "2026-12",
+    "label": "synthetic",
+    "based_on": "items-51",
+    "quantity": 20,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-8/selection/2/items-52": {
+    "kind": "selection_lines",
+    "month": "2026-12",
+    "label": "synthetic",
+    "based_on": "items-52",
+    "quantity": 20,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-11/order-8/selection/2/items-42": {
+    "kind": "selection_lines",
+    "month": "2026-12",
+    "label": "synthetic",
+    "based_on": "items-42",
+    "quantity": 20,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-11/order-8/revisions/0": {
     "kind": "revisions",
@@ -12035,6 +14083,22 @@
     "label": "synthetic",
     "reason": "Simulated New York service, capacity, deadlines, tax and USD fee"
   },
+  "tableplan-customer-12/order-1/selection/1/items-16": {
+    "kind": "selection_lines",
+    "month": "2025-03",
+    "label": "synthetic",
+    "based_on": "items-16",
+    "quantity": 12,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-12/order-1/selection/1/items-22": {
+    "kind": "selection_lines",
+    "month": "2025-03",
+    "label": "synthetic",
+    "based_on": "items-22",
+    "quantity": 12,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-12/order-1/revisions/0": {
     "kind": "revisions",
     "month": "2025-03",
@@ -12065,6 +14129,22 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-12/order-2/selection/1/items-16": {
+    "kind": "selection_lines",
+    "month": "2025-06",
+    "label": "synthetic",
+    "based_on": "items-16",
+    "quantity": 21,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-12/order-2/selection/1/items-22": {
+    "kind": "selection_lines",
+    "month": "2025-06",
+    "label": "synthetic",
+    "based_on": "items-22",
+    "quantity": 21,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-12/order-2/revisions/0": {
     "kind": "revisions",
     "month": "2025-06",
@@ -12094,6 +14174,22 @@
     "month": "2025-06",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-12/order-3/selection/1/items-16": {
+    "kind": "selection_lines",
+    "month": "2025-09",
+    "label": "synthetic",
+    "based_on": "items-16",
+    "quantity": 30,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-12/order-3/selection/1/items-22": {
+    "kind": "selection_lines",
+    "month": "2025-09",
+    "label": "synthetic",
+    "based_on": "items-22",
+    "quantity": 30,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-12/order-3/revisions/0": {
     "kind": "revisions",
@@ -12131,6 +14227,22 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-12/order-4/selection/1/items-16": {
+    "kind": "selection_lines",
+    "month": "2025-12",
+    "label": "synthetic",
+    "based_on": "items-16",
+    "quantity": 14,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-12/order-4/selection/1/items-22": {
+    "kind": "selection_lines",
+    "month": "2025-12",
+    "label": "synthetic",
+    "based_on": "items-22",
+    "quantity": 14,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-12/order-4/revisions/0": {
     "kind": "revisions",
     "month": "2025-12",
@@ -12148,6 +14260,22 @@
     "month": "2025-12",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-12/order-5/selection/1/items-16": {
+    "kind": "selection_lines",
+    "month": "2026-03",
+    "label": "synthetic",
+    "based_on": "items-16",
+    "quantity": 23,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-12/order-5/selection/1/items-22": {
+    "kind": "selection_lines",
+    "month": "2026-03",
+    "label": "synthetic",
+    "based_on": "items-22",
+    "quantity": 23,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-12/order-5/revisions/0": {
     "kind": "revisions",
@@ -12179,6 +14307,22 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-12/order-6/selection/1/items-16": {
+    "kind": "selection_lines",
+    "month": "2026-06",
+    "label": "synthetic",
+    "based_on": "items-16",
+    "quantity": 32,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-12/order-6/selection/1/items-22": {
+    "kind": "selection_lines",
+    "month": "2026-06",
+    "label": "synthetic",
+    "based_on": "items-22",
+    "quantity": 32,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-12/order-6/revisions/0": {
     "kind": "revisions",
     "month": "2026-06",
@@ -12209,6 +14353,22 @@
     "label": "synthetic",
     "reason": "Private simulation"
   },
+  "tableplan-customer-12/order-7/selection/1/items-16": {
+    "kind": "selection_lines",
+    "month": "2026-09",
+    "label": "synthetic",
+    "based_on": "items-16",
+    "quantity": 16,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-12/order-7/selection/1/items-22": {
+    "kind": "selection_lines",
+    "month": "2026-09",
+    "label": "synthetic",
+    "based_on": "items-22",
+    "quantity": 16,
+    "reason": "Simulated customer allocation"
+  },
   "tableplan-customer-12/order-7/revisions/0": {
     "kind": "revisions",
     "month": "2026-09",
@@ -12238,6 +14398,22 @@
     "month": "2026-09",
     "label": "synthetic",
     "reason": "Private simulation"
+  },
+  "tableplan-customer-12/order-8/selection/1/items-16": {
+    "kind": "selection_lines",
+    "month": "2026-12",
+    "label": "synthetic",
+    "based_on": "items-16",
+    "quantity": 25,
+    "reason": "Simulated customer allocation"
+  },
+  "tableplan-customer-12/order-8/selection/1/items-22": {
+    "kind": "selection_lines",
+    "month": "2026-12",
+    "label": "synthetic",
+    "based_on": "items-22",
+    "quantity": 25,
+    "reason": "Simulated customer allocation"
   },
   "tableplan-customer-12/order-8/revisions/0": {
     "kind": "revisions",

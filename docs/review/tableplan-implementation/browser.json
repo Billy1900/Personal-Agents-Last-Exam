@@ -13,6 +13,8 @@
     "height": 900
   },
   "checks": [
+    "Observed three-dish bowl rule requires 45 units for 15 guests",
+    "Eight observed whole hours, selected window reaches the editor",
     "Full observed catalogue, category navigation, collapse, incomplete selections and Back create no order",
     "Package switching preserves input and updates minimum guests",
     "Draft is private and creates no order",
@@ -22,6 +24,7 @@
     "Reload reads the committed order",
     "Reload, Back and Forward return the same page; dates and order numbers use customer wording",
     "Quote and amendment show itemized two-column checkout",
+    "Structured portions are independent of notes and prior revisions survive amendments",
     "GUI amendment retains order ID and appends commitment/disclosure",
     "List filter, Reorder preview and Back preserve the existing commitment",
     "GUI cancellation persists and releases allocation",
@@ -96,6 +99,16 @@
           "id": "order-1",
           "status": "confirmed",
           "revision": 1,
+          "selections": [
+            {
+              "item_id": "items-13",
+              "quantity": 12
+            },
+            {
+              "item_id": "items-22",
+              "quantity": 12
+            }
+          ],
           "amounts": {
             "package_id": "package-3",
             "package_revision": 1,
@@ -125,6 +138,55 @@
           "id": "order-1",
           "status": "confirmed",
           "revision": 1,
+          "selections": [
+            {
+              "item_id": "items-13",
+              "quantity": 12
+            },
+            {
+              "item_id": "items-22",
+              "quantity": 12
+            }
+          ],
+          "amounts": {
+            "package_id": "package-3",
+            "package_revision": 1,
+            "option_id": "standard",
+            "headcount": 12,
+            "unit_price_cents": 1063,
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 12756,
+            "tax_rate_bps": 800,
+            "tax_cents": 1020,
+            "delivery_fee_cents": 2000,
+            "total_cents": 15776
+          }
+        }
+      ],
+      "invoices": []
+    },
+    {
+      "name": "05-mismatch",
+      "route": "#/orders/order-1",
+      "version": {
+        "epoch": 2,
+        "revision": 5
+      },
+      "orders": [
+        {
+          "id": "order-1",
+          "status": "confirmed",
+          "revision": 1,
+          "selections": [
+            {
+              "item_id": "items-13",
+              "quantity": 12
+            },
+            {
+              "item_id": "items-22",
+              "quantity": 12
+            }
+          ],
           "amounts": {
             "package_id": "package-3",
             "package_revision": 1,
@@ -154,6 +216,16 @@
           "id": "order-1",
           "status": "confirmed",
           "revision": 1,
+          "selections": [
+            {
+              "item_id": "items-13",
+              "quantity": 12
+            },
+            {
+              "item_id": "items-22",
+              "quantity": 12
+            }
+          ],
           "amounts": {
             "package_id": "package-3",
             "package_revision": 1,
@@ -183,6 +255,16 @@
           "id": "order-1",
           "status": "confirmed",
           "revision": 1,
+          "selections": [
+            {
+              "item_id": "items-13",
+              "quantity": 12
+            },
+            {
+              "item_id": "items-22",
+              "quantity": 12
+            }
+          ],
           "amounts": {
             "package_id": "package-3",
             "package_revision": 1,
@@ -212,6 +294,16 @@
           "id": "order-1",
           "status": "confirmed",
           "revision": 2,
+          "selections": [
+            {
+              "item_id": "items-13",
+              "quantity": 13
+            },
+            {
+              "item_id": "items-22",
+              "quantity": 13
+            }
+          ],
           "amounts": {
             "package_id": "package-3",
             "package_revision": 1,
@@ -241,6 +333,16 @@
           "id": "order-1",
           "status": "confirmed",
           "revision": 2,
+          "selections": [
+            {
+              "item_id": "items-13",
+              "quantity": 13
+            },
+            {
+              "item_id": "items-22",
+              "quantity": 13
+            }
+          ],
           "amounts": {
             "package_id": "package-3",
             "package_revision": 1,
@@ -270,6 +372,16 @@
           "id": "order-1",
           "status": "cancelled",
           "revision": 2,
+          "selections": [
+            {
+              "item_id": "items-13",
+              "quantity": 13
+            },
+            {
+              "item_id": "items-22",
+              "quantity": 13
+            }
+          ],
           "amounts": {
             "package_id": "package-3",
             "package_revision": 1,
@@ -299,6 +411,16 @@
           "id": "order-1",
           "status": "cancelled",
           "revision": 2,
+          "selections": [
+            {
+              "item_id": "items-13",
+              "quantity": 13
+            },
+            {
+              "item_id": "items-22",
+              "quantity": 13
+            }
+          ],
           "amounts": {
             "package_id": "package-3",
             "package_revision": 1,
@@ -328,6 +450,16 @@
           "id": "order-1",
           "status": "cancelled",
           "revision": 2,
+          "selections": [
+            {
+              "item_id": "items-13",
+              "quantity": 13
+            },
+            {
+              "item_id": "items-22",
+              "quantity": 13
+            }
+          ],
           "amounts": {
             "package_id": "package-3",
             "package_revision": 1,
@@ -346,6 +478,16 @@
           "id": "order-2",
           "status": "preparing",
           "revision": 1,
+          "selections": [
+            {
+              "item_id": "items-13",
+              "quantity": 13
+            },
+            {
+              "item_id": "items-22",
+              "quantity": 13
+            }
+          ],
           "amounts": {
             "package_id": "package-3",
             "package_revision": 1,
@@ -375,6 +517,16 @@
           "id": "order-1",
           "status": "cancelled",
           "revision": 2,
+          "selections": [
+            {
+              "item_id": "items-13",
+              "quantity": 13
+            },
+            {
+              "item_id": "items-22",
+              "quantity": 13
+            }
+          ],
           "amounts": {
             "package_id": "package-3",
             "package_revision": 1,
@@ -393,6 +545,16 @@
           "id": "order-2",
           "status": "dispatched",
           "revision": 1,
+          "selections": [
+            {
+              "item_id": "items-13",
+              "quantity": 13
+            },
+            {
+              "item_id": "items-22",
+              "quantity": 13
+            }
+          ],
           "amounts": {
             "package_id": "package-3",
             "package_revision": 1,
@@ -422,6 +584,16 @@
           "id": "order-1",
           "status": "cancelled",
           "revision": 2,
+          "selections": [
+            {
+              "item_id": "items-13",
+              "quantity": 13
+            },
+            {
+              "item_id": "items-22",
+              "quantity": 13
+            }
+          ],
           "amounts": {
             "package_id": "package-3",
             "package_revision": 1,
@@ -440,6 +612,16 @@
           "id": "order-2",
           "status": "delivered",
           "revision": 1,
+          "selections": [
+            {
+              "item_id": "items-13",
+              "quantity": 13
+            },
+            {
+              "item_id": "items-22",
+              "quantity": 13
+            }
+          ],
           "amounts": {
             "package_id": "package-3",
             "package_revision": 1,
@@ -469,6 +651,16 @@
           "id": "order-1",
           "status": "cancelled",
           "revision": 2,
+          "selections": [
+            {
+              "item_id": "items-13",
+              "quantity": 13
+            },
+            {
+              "item_id": "items-22",
+              "quantity": 13
+            }
+          ],
           "amounts": {
             "package_id": "package-3",
             "package_revision": 1,
@@ -487,6 +679,16 @@
           "id": "order-2",
           "status": "delivered",
           "revision": 1,
+          "selections": [
+            {
+              "item_id": "items-13",
+              "quantity": 13
+            },
+            {
+              "item_id": "items-22",
+              "quantity": 13
+            }
+          ],
           "amounts": {
             "package_id": "package-3",
             "package_revision": 1,
@@ -518,6 +720,16 @@
           "id": "order-1",
           "status": "cancelled",
           "revision": 2,
+          "selections": [
+            {
+              "item_id": "items-13",
+              "quantity": 13
+            },
+            {
+              "item_id": "items-22",
+              "quantity": 13
+            }
+          ],
           "amounts": {
             "package_id": "package-3",
             "package_revision": 1,
@@ -536,6 +748,16 @@
           "id": "order-2",
           "status": "delivered",
           "revision": 1,
+          "selections": [
+            {
+              "item_id": "items-13",
+              "quantity": 13
+            },
+            {
+              "item_id": "items-22",
+              "quantity": 13
+            }
+          ],
           "amounts": {
             "package_id": "package-3",
             "package_revision": 1,

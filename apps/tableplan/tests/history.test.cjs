@@ -20,3 +20,12 @@ test('public observations respect collection boundaries and local references',()
  item.menu='missing';
  assert.throws(()=>plugin.validateSeed({binding,virtual_now},data),/Unknown menu/);
 });
+test('task export has all observed site/category rows while customer orders remain isolated',()=>{
+ const catalogue=require('../data/catalogue.json');
+ for(const account of [1,12]){
+  const {data}=generate(account);
+  assert.deepEqual(data.observations,catalogue);
+  assert(data.orders.every(o=>o.account_id==='tableplan-customer-'+account));
+  assert.equal(data.orders.length,8);
+ }
+});

@@ -28,6 +28,12 @@ for k,reason in private.items():
 files={}
 counts=defaultdict(Counter)
 ledger={}
+matched={}
+recipes={}
+commitments=Counter()
+item_lookup={i['id']:i for i in catalogue['items']}
+public={x['id']:x for rows in catalogue.values() for x in rows}
+
 def record(key,kind,stamp,lab):
     month=datetime.fromisoformat(stamp.replace('Z','+00:00')).astimezone(tz).strftime('%Y-%m')
     assert key not in ledger
@@ -43,6 +49,9 @@ for entry in manifest['seeds']:
         name=kind['kind']
         for row in (d['observations'] if kind['public'] else d)[name]:
             rid=row['id']
+            if kind['public']:
+                assert rid not in matched and public[rid]==row
+                matched[rid]=row
             lab=labels.setdefault(rid,dict(label='synthetic',reason='Simulated private history'))
             assert (lab['label']=='real')==kind['public']
             record(d['account_id']+'/'+rid,name,row[kind['date_field']],lab)
@@ -52,7 +61,22 @@ for entry in manifest['seeds']:
                  'fields':['name','unit_price_cents','ingredients','options','declaration_status','contains','may_contain'],
                  'reason':'USD scenario rate and price revisions, simplified selections and simulated preparation rules'}
         assert labels.setdefault(pkg['id'],adapted)==adapted
+        price=next(p['gbp_pence'] for p in catalogue['prices'] if p['subject']==basis)
+        portion=next(p for p in catalogue['portions'] if p['subject']==basis)
         for v in pkg['versions']:
+            definition=v['definition']
+            assert definition['unit_price_cents']==(price*5+2)//4+50*(v['revision']-1)
+            assert definition['minimum_headcount']==portion['minimum_guests']
+            recipe=dict(menu=basis,price=next(p['id'] for p in catalogue['prices'] if p['subject']==basis),
+                        portion=portion['id'],group_rules=[dict(name=g['name'],per_guest=g['per_guest'],
+                        basis='published choice count' if portion['choices'] else 'modeled allocation per group',
+                        item_ids=[i['id'] for i in g['items']]) for g in definition['choice_groups']])
+            assert recipes.setdefault(pkg['id'],recipe)==recipe
+            for group in definition['choice_groups']:
+                assert group['per_guest']==(portion['choices'] or 1)
+                for item in group['items']:
+                    source=item_lookup[item['id']]
+                    assert (source['menu'],source['name'],source['group'])==(basis,item['name'],group['name'])
             record(d['account_id']+'/'+pkg['id']+'/'+str(v['revision']),'scenario_offers',v['at'],
                    adapted if v['at']>=adapted['collected_at'] else dict(label='filled',based_on=basis,adaptation=pkg['id'],reason='Reconstructed earlier revision of the USD adaptation'))
     for w in d['windows']:
@@ -61,6 +85,23 @@ for entry in manifest['seeds']:
             record(d['account_id']+'/'+w['id']+'/'+str(t['revision']),'scenario_terms',t['at'],
                    dict(label='synthetic',reason='Simulated New York service, capacity, deadlines, tax and USD fee'))
     for o in d['orders']:
+        for r,dis in zip(o['revisions'],o['disclosures'],strict=True):
+            cfg=r['configuration']
+            assert cfg==dis['fields']
+            commitments['versions']+=1
+            selected=cfg['selections']
+            allocations={x['item_id']:x['quantity'] for x in selected}
+            assert len(allocations)==len(selected)
+            assert all(0<n<=cfg['headcount'] for n in allocations.values())
+            for g in r['package_snapshot']['choice_groups']:
+                assert sum(allocations.pop(x['id'],0) for x in g['items'])==g['per_guest']*cfg['headcount']
+            assert not allocations
+            commitments['with_choices' if selected else 'fixed']+=1
+            for row in selected:
+                key=f"{d['account_id']}/{o['id']}/selection/{r['revision']}/{row['item_id']}"
+                record(key,'selection_lines',r['at'],dict(label='synthetic',based_on=row['item_id'],quantity=row['quantity'],reason='Simulated customer allocation'))
+                commitments['lines']+=1
+                commitments['units']+=row['quantity']
         for key in ('revisions','disclosures','fulfillment'):
             for i,row in enumerate(o[key]):
                 record(d['account_id']+'/'+o['id']+'/'+key+'/'+str(i),key,row['at'],dict(label='synthetic',reason='Private simulation'))
@@ -68,6 +109,10 @@ for entry in manifest['seeds']:
     for c in d['candidates']:
         for v in c['revisions']:
             record(d['account_id']+'/'+c['id']+'/'+str(v['revision']),'draft_revisions',v['at'],dict(label='synthetic',reason='Private simulation'))
+assert matched==public
+write('business-coverage.json',dict(distinct_observations=len(matched),commitments=commitments,package_basis=recipes,
+    public_observations_by_kind={k:len(rows) for k,rows in catalogue.items()},
+    simulation_by_kind={k:dict(sum((c for (kind,m),c in counts.items() if kind==k),Counter())) for k in sorted(set(k for k,m in counts)-set(catalogue))}))
 write('labels.json',labels)
 write('account-labels.json',ledger)
 with (out/'monthly.csv').open('w') as f:

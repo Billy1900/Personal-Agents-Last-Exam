@@ -44,7 +44,17 @@ function dates(data){
    for(const p of seed.data.packages)for(const v of p.versions)assert.deepEqual((await agent.call('tableplan.catalog.get',{package_id:p.id,package_revision:v.revision})).packages[0],{id:p.id,...v});
    for(const w of seed.data.windows)for(const t of w.terms)assert.deepEqual((await agent.call('tableplan.catalog.get',{window_id:w.id,terms_revision:t.revision})).windows[0].terms,t);
    const records=dates(seed.data);for(const record of records){allDates.add(record.day);syntheticDates.add(record.day);const month=record.day.slice(0,7);report.monthly[month]=(report.monthly[month]||0)+1;report.synthetic.records++;report.synthetic.monthly[month]=(report.synthetic.monthly[month]||0)+1;report.synthetic.by_type[record.type]=(report.synthetic.by_type[record.type]||0)+1;}
-   report.seeds.push({...entry,readback:'passed',represented_records:records.length,distinct_dates:new Set(records.map(r=>r.day)).size});
+   // Independently load the task export with all public rows visible at its clock.
+   const customer=Number(entry.file.match(/customer-(\d+)/)[1]);
+   const {staged_events,expected_after_events,...full}=require('./generate-history.cjs').generate(customer,seed.virtual_now);
+   assert.deepEqual(full.data,{...seed.data,observations:require('../data/catalogue.json')});
+   const fullArgs={...args,...full,expected_version:(await infra.call('env.snapshot')).version,request_id:'full-task-load'};
+   const fullBytes=Buffer.byteLength(JSON.stringify({jsonrpc:'2.0',id:2,method:'tools/call',params:{name:'env.load_seed',arguments:fullArgs}}));
+   assert(fullBytes<512*1024);
+   assert.equal((await infra.call('env.load_seed',fullArgs)).status,'ready');
+   assert.deepEqual((await agent.call('tableplan.catalog.get')).observations,full.data.observations);
+   assert.deepEqual((await infra.call('env.snapshot')).snapshot.data,full.data);
+   report.seeds.push({...entry,readback:'passed',task_export:{request_bytes:fullBytes,observations:Object.values(full.data.observations).flat().length,readback:'passed'},represented_records:records.length,distinct_dates:new Set(records.map(r=>r.day)).size});
   }finally{await infra.close();await agent.close();}
  }
  const expected=require('../data/catalogue.json'),labels=require('../evidence/data/public-labels.json');

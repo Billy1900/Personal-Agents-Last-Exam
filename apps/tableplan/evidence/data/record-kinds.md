@@ -25,6 +25,7 @@ Counts use America/New_York from 2025-01-01 through 2026-12-31. Columns R, M, F 
 | quotes | no | — | — | 128 | 0 | 0 | 0 | 128 | Customer-specific pricing |
 | orders | no | — | — | 96 | 0 | 0 | 0 | 96 | Private bookings |
 | revisions | no | — | — | 128 | 0 | 0 | 0 | 128 | Booking commitments |
+| selection_lines | no | — | — | 272 | 0 | 0 | 0 | 272 | Simulated quantities per committed revision |
 | disclosures | no | — | — | 128 | 0 | 0 | 0 | 128 | Merchant communications |
 | fulfillment | no | — | — | 242 | 0 | 0 | 0 | 242 | Order status changes |
 | cancellations | no | — | — | 19 | 0 | 0 | 0 | 19 | Customer cancellations |
@@ -39,9 +40,17 @@ The skill report counts the seven observation arrays and six top-level private a
 
 The six category URLs end in `menus/?c=10681` through `10686` in breakfast, lunch, bowls, snacks, finger food and drinks order. Each site had five per-person menus and two individually priced groups. Counting page headings and distinct product names within each menu independently of the parser gives [14 groups and 124 entries](product-counts.json). Repeated Includes markup counts once. The two site catalogues match, with 57 distinct normalized item names overall. Each category has only two or four groups across the sites, below the advisory five. No extra menus were generated to increase these counts.
 
-Each of the twelve [history seeds](../../fixtures/history/manifest.json) carries one site/category under `data.observations`, available through `catalog.get`. Lunch also carries the site's time selector and, for the second site, the basket result. The combined set covers the query once. No individual account carries the full observed catalogue. The December 2 Lunch facts in the separate minimal smoke fixture and historical ezCater material contribute zero rows. The full seed clock is 2027-01-01 05:00 UTC. Earlier exports withhold observations at or after the cutoff.
+Each of the twelve [history seeds](../../fixtures/history/manifest.json) carries one site/category under `data.observations`, available through `catalog.get`. Lunch also carries the site's time selector and, for the second site, the basket result. The combined set covers the query once. These files partition the observations for counting. For an actual task, `scripts/select-history.cjs` joins every observation strictly before the first-session clock to one account's private records. The 12 full-window exports each return all 223 observations. [Readback evidence](../../../../docs/review/tableplan-implementation/history.json) records the two loads separately per customer. Maximum request sizes were 137,094 bytes for a partition and 170,273 bytes for the full export. The repeat copies contribute no additional public records. The December 2 Lunch facts in the separate minimal smoke fixture and historical ezCater material contribute zero rows. The full seed clock is 2027-01-01 05:00 UTC. Earlier exports withhold observations at or after the cutoff.
 
 [Labels](labels.json) identify the six mixed package templates by ID. They use menus 1, 2, 3, 4, 6 and 3 respectively, with a separate vegetable wrap configuration because the demo published five per-person menus. The simulation uses rounded USD cents at an illustrative 1.25 USD per GBP, occasional 50-cent increases and simulated tray options. Item lists simplify choices. No historical FX rates or dietary guarantees are implied. [Account labels](account-labels.json) disambiguate reused IDs and date each revision. All 104 versions precede capture and are filled from those templates. Neither the six templates nor their copies add to the observed count.
+
+## Executable coverage
+
+[Business audit](business-coverage.json) links each USD template to a menu, price, portion and item IDs. The script checks every version against the published minimum and price plus the simulated exchange rate and revisions. It checks each committed choice against the package snapshot and each disclosure against its corresponding commitment. The first site supplies the package definitions because the second site's menu matches. The two lunch variants share a basis.
+
+Of 128 commitment versions, 96 have item selections and 32 use a fixed menu. The 272 choice lines represent 6,290 simulated portions across versions, including amended or cancelled commitments. Neither figure counts distinct meals delivered. Only item identity and the published group or choice count come from the site. The rule of one unit per guest for each breakfast or sandwich group and the allocation of quantities to individual dishes are simulated. The published three- and four-item rules apply to bowls and finger food. A fixed dish never receives a fabricated selection line.
+
+All 104 historical offer revisions are filled, all 96 historical service terms are synthetic, and neither kind has any observed historical revisions. The separate interactive run uses eight whole-hour start times from the observed picker. Windows are mapped to New York time with simulated duration and capacity. No general delivery rate or cutoff was inferred from the provisional basket.
 
 ## Limits and sample interpretation
 
