@@ -10,7 +10,11 @@ function observations(customer,cutoff,partition){
  const zone=customer<=6?'North':'South';
  const category=['Breakfast','Lunch','Bowl Food','Cakes, Bakes & Snacks','Finger Food','Drinks'][(customer-1)%6];
  const visible=r=>r.zone===zone&&Date.parse(r.observed_at)<Date.parse(cutoff);
- const menus=catalogue.menus.filter(r=>visible(r)&&r.category===category);
+ // Distribute each live category intact across the first seven reporting partitions.
+ const live=[...new Set(catalogue.menus.filter(m=>m.zone==='Catering').map(m=>m.category))];
+ const menus=catalogue.menus.filter(r=>r.zone==='Catering'
+   ?r.category===live[customer-1]&&Date.parse(r.observed_at)<Date.parse(cutoff)
+   :visible(r)&&r.category===category);
  const items=catalogue.items.filter(r=>menus.some(m=>m.id===r.menu));
  const related=r=>[...menus,...items].some(x=>x.id===r.subject);
  return {menus,items,prices:catalogue.prices.filter(related),portions:catalogue.portions.filter(related),
@@ -53,7 +57,7 @@ function upcoming(data,cutoff){
    const id='service-'+day+'-'+hour;
    windows.push({id,start:iso(start),end:iso(start+hourMs),capacity_meals:48+draw(id,5)*8,capacity_revision:1,
     terms:[{revision:1,at:published,definition:{booking_cutoff:iso(start-24*hourMs),change_cutoff:iso(start-12*hourMs),
-     tax_rate_bps:800,delivery_fee_cents:hour===12?2000:1800}}]});
+     tax_rate_bps:0,delivery_fee_cents:0}}]});
   }
  }
  return windows;
@@ -74,27 +78,27 @@ function generate(customer, cutoff=initialTime, {partition=false}={}){
  if(!Number.isFinite(Date.parse(cutoff))||Date.parse(cutoff)<=Date.parse("2025-01-01T05:00:00Z"))throw Error("Cutoff must follow the initial catalog publication.");
  const staged=[];let selected;
  const data0=structuredClone(base);data0.account_id='tableplan-customer-'+customer;data0.owner_person_id='customer-'+customer;data0.windows=[];data0.source_facts=[];
- // Historic simulations use the five per-person offerings plus a second
+ // Historic simulations use the five per-person offerings plus a merchant
  // sandwich configuration. A scenario rate of 1.25 USD/GBP is not FX data.
- const bases=['menus-1','menus-2','menus-3','menus-4','menus-6','menus-3'];
+ const bases=['menus-1','menus-2','menus-3','menus-4','menus-6','items-187'];
  for(const [i,p] of data0.packages.entries()){
-  const menu=catalogue.menus.find(m=>m.id===bases[i]);
+  const menu=[...catalogue.menus,...catalogue.items].find(m=>m.id===bases[i]);
   const items=catalogue.items.filter(x=>x.menu===menu.id);
   const price=catalogue.prices.find(x=>x.subject===menu.id);
-  const portion=catalogue.portions.find(x=>x.subject===menu.id);
+  const portion=i===5?{minimum_guests:4}:catalogue.portions.find(x=>x.subject===menu.id);
   const v=p.versions[0];v.at='2025-01-01T05:00:00Z';
   const names=items.map(x=>x.name);
-  if(i===5)names.splice(0,5,names[3]);
+  if(i===5)names.push(menu.name);
   const groups=new Map();
   for(const item of items){
    if(item.group==='Included'||!names.includes(item.name))continue;
    if(!groups.has(item.group))groups.set(item.group,{name:item.group,per_guest:portion.choices||1,items:[]});
    groups.get(item.group).items.push({id:item.id,name:item.name});
   }
-  v.definition={choice_groups:[...groups.values()],...v.definition,name:menu.name+(i===5?' — vegetable wrap':''),unit_price_cents:Math.round(price.gbp_pence*1.25),
+  v.definition={choice_groups:[...groups.values()],...v.definition,name:menu.name,unit_price_cents:Math.round(price.gbp_pence*1.25),
    minimum_headcount:portion.minimum_guests,ingredients:names,contains:[],may_contain:[],declaration_status:'unknown',
    options:[{id:'standard',statement:'Standard service. Check individual items for dietary information.',surcharge_cents:0},
-    {id:'separate',statement:'Separate trays requested. Cross-contact is unknown.',surcharge_cents:100}]};
+    {id:'separate',statement:'Separate trays requested. Cross-contact is unknown.',surcharge_cents:0}]};
  }
  const binding=structuredClone(bindingBase);binding.people=[{person_id:data0.owner_person_id,name:'Synthetic customer '+customer}];binding.accounts=[{app_id:'tableplan',account_id:data0.account_id,owner_person_id:data0.owner_person_id}];
  let data=data0,revision=0;selected=structuredClone(data0);const ctx={binding,virtual_now:'2025-01-01T05:00:00Z'};
@@ -118,7 +122,7 @@ function generate(customer, cutoff=initialTime, {partition=false}={}){
   const serviceDay=i===95?31:day+(i===0?3:3+draw('lead/'+i,2));
   const hour=i===0?13:(visits[visit]<=2?9:11)+draw('hour/'+i,visits[visit]<=2?2:5);
   const delivery=iso(serviceTime(at(year,month,serviceDay).slice(0,10),hour));
-  const window={id:'window-'+i,start:delivery,end:iso(Date.parse(delivery)+hourMs),capacity_meals:80,capacity_revision:1,terms:[{revision:1,at:booked,definition:{booking_cutoff:at(year,month,day+1),change_cutoff:at(year,month,day+2),tax_rate_bps:800,delivery_fee_cents:1800+draw('fee/'+i,6)*100}}]};
+  const window={id:'window-'+i,start:delivery,end:iso(Date.parse(delivery)+hourMs),capacity_meals:80,capacity_revision:1,terms:[{revision:1,at:booked,definition:{booking_cutoff:at(year,month,day+1),change_cutoff:at(year,month,day+2),tax_rate_bps:0,delivery_fee_cents:0}}]};
   data.windows.push(window);
   if(draw('price/'+i,3)===0){
    const definition=structuredClone(pkg.versions.at(-1).definition);

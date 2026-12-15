@@ -1,3 +1,4 @@
+import {credits} from '/credits.js';
 import {el,tag,metadata,textBlock} from '/shared/client.js';
 const sheet=new CSSStyleSheet();sheet.replaceSync(`
 :root{--accent:#171b19;--soft:#f2f3f2;--line:#e0e3e1;--muted:#69716c;background:#fff;color:#252a27;font-size:16px}
@@ -48,6 +49,16 @@ dialog.cancel{margin:28px auto auto;padding:0 0 16px;width:min(500px,95vw)}dialo
 .item-facts p,.selection-facts p,.order-breakdown p{font-size:14px;line-height:1.45;margin:6px 0}
 .order-breakdown{margin:12px 0 0;white-space:pre-line}
 .order-breakdown summary{cursor:pointer;font-size:14px}
+.category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1220px;margin:12px auto 28px}
+.category-grid button{padding:0;margin:0;text-align:left;background:white;border:1px solid #dedede;overflow:hidden;border-radius:9px;font-weight:600;font-size:18px}
+.category-grid img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}
+.category-grid span{display:block;padding:15px 18px}
+.category-grid button:hover{box-shadow:0 3px 14px #0002;border-color:#888}
+.menu-actions-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.menu-actions-row button{font-size:14px;margin:0}
+.merchant{max-width:960px;margin:auto}.merchant details{margin:12px 0;border:1px solid #dedede;border-radius:6px;padding:16px}.merchant summary{cursor:pointer;font-weight:600}.merchant p{margin:8px 0 16px}
+.credits{max-width:560px;overflow-wrap:anywhere}.credits a{color:white}.credits p{margin:10px 0}
+@media(max-width:800px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category-grid span{font-size:15px;padding:12px}.category-grid img{aspect-ratio:4/3}footer{flex-wrap:wrap}}
 `);document.adoptedStyleSheets=[...document.adoptedStyleSheets,sheet];
 const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n/100);
 const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -74,7 +85,8 @@ document.addEventListener('click',event=>{
 });
 root.append(el('div',{class:'app-shell'},el('aside',{class:'sidebar'},button('Plan a gathering',()=>editor(),true),nav),
  el('main',{class:'app-main'},el('div',{class:'toolbar'},heading),status,content)));
-root.append(el('footer',{},el('strong',{},'TablePlan'),el('div',{},el('details',{},el('summary',{},'Terms & Conditions'),el('p',{},'Group orders are simulated. Changes and cancellations close at the stated deadline.')), 'Copyright © 2026')));
+root.append(el('footer',{},el('strong',{},'TablePlan'),el('details',{class:'credits'},el('summary',{},'Photo credits'),
+ ...credits.map(c=>el('p',{},el('a',{href:c.source,target:'_blank',rel:'noopener noreferrer'},c.title),' · '+c.author+' · ',el('a',{href:c.licenseUrl,target:'_blank',rel:'noopener noreferrer'},c.license)))), el('div',{},el('details',{},el('summary',{},'Terms & Conditions'),el('p',{},'Group orders are simulated. Changes and cancellations close at the stated deadline.')), 'Copyright © 2026')));
 // The menu and editor share one allocation control. Never parse customer notes.
 function allocation(definition,headcount,initial,onChange){
  const groups=definition.choice_groups||[],counts=new Map(initial.map(x=>[x.item_id,x.quantity]));
@@ -115,7 +127,10 @@ function itemFacts(item){
 }
 function selectionFacts(q){
  const items=(q.package_snapshot.choice_groups||[]).flatMap(g=>g.items);
- if(!q.configuration.selections?.length)return '';
+ if(!q.configuration.selections?.length){
+  const feature=catalog.observations?.items.find(i=>i.id==='items-187'&&i.name===q.package_snapshot.name);
+  return feature?el('p',{},itemFacts(feature)||'No item declaration available'):'';
+ }
  return el('section',{class:'selection-facts'},el('h4',{},'Selected items · current catalogue'),
   ...q.configuration.selections.map(({item_id})=>{
    const item=items.find(i=>i.id===item_id);
@@ -140,16 +155,20 @@ function itemLines(configuration,definition){
  const groups=definition.choice_groups||[];
  const items=groups.flatMap(g=>g.items);
  const selected=(configuration.selections||[]).map(({item_id,quantity})=>quantity+' × '+(items.find(i=>i.id===item_id)?.name||'Retired choice'));
- const included=definition.choice_groups?definition.ingredients.filter(name=>!items.some(i=>i.name===name)):[];
+ const included=definition.choice_groups?.length?definition.ingredients.filter(name=>!items.some(i=>i.name===name)):[];
  return [...selected,...included.map(name=>configuration.headcount+' × '+name)].join('\n');
 }
-let selectedCategory='Lunch',selectedWindow=null;
+let selectedCategory=null,selectedWindow=null;
 function bookable(){return catalog.windows.filter(w=>w.booking_open);}
 function catalogueMenu(){
  const data=catalog.observations;
  const categories=['Breakfast','Lunch','Bowl Food','Finger Food','Cakes, Bakes & Snacks','Drinks'];
- const menus=data.menus.filter(m=>m.zone===data.menus[0].zone);
- if(!menus.some(m=>m.category===selectedCategory))selectedCategory=menus[0].category;
+ const menus=data.menus.filter(m=>m.zone===data.menus[0].zone&&m.zone!=='Catering');
+ const live=data.menus.filter(m=>m.zone==='Catering');
+ const select=category=>{selectedCategory=category;return render();};
+ const merchant=selectedCategory==='merchant'||!menus.length;
+ if(!merchant&&selectedCategory&&!menus.some(m=>m.category===selectedCategory))selectedCategory=null;
+
  const tabs=el('nav',{'aria-label':'Meal categories'});
  for(const category of categories.filter(c=>menus.some(m=>m.category===c))){
   const tab=button(category,()=>{if(category===selectedCategory)return;selectedCategory=category;return render();});
@@ -159,14 +178,55 @@ function catalogueMenu(){
  const sameDate=new Set(slots.map(w=>when(w.start).slice(0,-5))).size===1;
  const time=el('select',{'aria-label':'Delivery time',onchange:e=>selectedWindow=e.target.value},
   slots.map(w=>el('option',{value:w.id,selected:selectedWindow===w.id},sameDate?when(w.start).slice(-5):when(w.start))));
- status.before(el('div',{class:'menu-controls'},tabs,slots.length?el('label',{},'Selection for ',time):el('p',{},'No delivery times are open for new orders.')));
+ const controls=el('div',{class:'menu-actions-row'},slots.length?el('label',{},'Selection for ',time):el('p',{},'No delivery times are open for new orders.'));
+ if(selectedCategory&&menus.length)controls.append(button('All categories',()=>select(null)));
+ if(live.length&&!merchant)controls.append(button('Catering menu',()=>select('merchant')));
+ status.before(el('div',{class:'menu-controls'},tabs,controls));
+ if(merchant){
+  const section=el('div',{class:'merchant'},el('h2',{},'TablePlan catering menu'),
+   el('p',{},'Published prices in pounds. Group ordering is available for the featured sandwich in US dollars.'));
+  content.append(section);
+  const feature=catalog.packages.find(pkg=>pkg.id==='package-6');
+  const source=data.items.find(i=>i.id==='items-187'&&i.name===feature?.definition.name);
+  if(source){
+   const add=button('Choose sandwich',()=>editor(null,null,null,feature.id,{window_id:time.value}),true);
+   add.disabled=!slots.length||!feature.definition.available;
+   section.append(el('div',{class:'context-head'},picture(feature.id,source.name,'package-picture'),
+    el('div',{},el('h3',{},source.name),el('p',{},money(feature.definition.unit_price_cents)+' per guest · Minimum 4'),
+    el('p',{},itemFacts(source)||'No declaration available'),add)));
+  }
+  const price=id=>{const row=data.prices.find(x=>x.subject===id);return row?'£'+(row.gbp_pence/100).toFixed(2):'';};
+  for(const category of new Set(live.map(m=>m.category))){
+   const group=el('details',{},el('summary',{},category));
+   for(const m of live.filter(m=>m.category===category)){
+    group.append(el('h3',{},m.name+' '+price(m.id)));
+    for(const i of data.items.filter(i=>i.menu===m.id)){
+     group.append(metadata(i.name,price(i.id)));
+     if(itemFacts(i))group.append(el('p',{},itemFacts(i)));
+    }
+   }
+   section.append(group);
+  }
+  return;
+ }
+ if(!selectedCategory){
+  const grid=el('div',{class:'category-grid'});
+  const photos={Breakfast:'package-2',Lunch:'package-3','Bowl Food':'package-4','Finger Food':'package-5','Cakes, Bakes & Snacks':'snacks',Drinks:'drinks'};
+  categories.forEach(category=>{
+   if(!menus.some(m=>m.category===category))return;
+   const card=button('',()=>select(category));
+   card.append(el('img',{alt:'',src:'/img/'+photos[category]+'.jpg'}),el('span',{},category));
+   grid.append(card);
+  });
+  content.append(grid);return;
+ }
  for(const menu of menus.filter(m=>m.category===selectedCategory)){
   const pkg=catalog.packages.find(p=>p.definition.name===menu.name);
   const items=data.items.filter(i=>i.menu===menu.id);
   const price=id=>data.prices.find(p=>p.subject===id);
   const gbp=id=>price(id)?'£'+(price(id).gbp_pence/100).toFixed(2):'';
   const panel=el('details',{class:'menu-package',open:true},el('summary',{},
-   pkg?picture(pkg.id,menu.name+' illustration','package-picture'):'',
+   pkg?picture(pkg.id,menu.name+' photograph','package-picture'):'',
    el('span',{class:'package-name'},menu.name,el('small',{},[...new Set(items.map(i=>i.group))].map(g=>items.filter(i=>i.group===g).map(i=>i.name).join(g==='Beverage Selection'?', ':'\n')).join('\n'))),
    el('span',{class:'package-amount'},pkg?money(pkg.definition.unit_price_cents):'')));
   content.append(panel);
@@ -228,7 +288,7 @@ async function render(){
  if(section==='menu'){
   menuPackage=menuPackage||catalog.packages[0].id;
   const p=catalog.packages.find(p=>p.id===menuPackage).definition;
-  const panel=el('details',{class:'menu-package',open:true},el('summary',{},picture(menuPackage,p.name+' illustration','package-picture'),el('span',{class:'package-name'},p.name),el('span',{class:'package-amount'},money(p.unit_price_cents))),el('p',{class:'package-price'},'Per person · Minimum '+p.minimum_headcount+' guests'),el('p',{class:'menu-declaration'},el('strong',{},'Dietary declaration: '+words(p.declaration_status)),el('br'), 'Ingredients: '+(p.ingredients.join(', ')||'Not supplied'),el('br'),'Contains: '+(p.contains.join(', ')||'None declared — not a guarantee'),el('br'),'May contain: '+(p.may_contain.join(', ')||'Not supplied')),el('section',{},el('h3',{},'Preparation options'),...p.options.map(o=>el('p',{},o.statement))),button('Choose '+p.name,()=>editor(null,null,null,menuPackage),true));
+  const panel=el('details',{class:'menu-package',open:true},el('summary',{},picture(menuPackage,p.name+' photograph','package-picture'),el('span',{class:'package-name'},p.name),el('span',{class:'package-amount'},money(p.unit_price_cents))),el('p',{class:'package-price'},'Per person · Minimum '+p.minimum_headcount+' guests'),el('p',{class:'menu-declaration'},el('strong',{},'Dietary declaration: '+words(p.declaration_status)),el('br'), 'Ingredients: '+(p.ingredients.join(', ')||'Not supplied'),el('br'),'Contains: '+(p.contains.join(', ')||'None declared — not a guarantee'),el('br'),'May contain: '+(p.may_contain.join(', ')||'Not supplied')),el('section',{},el('h3',{},'Preparation options'),...p.options.map(o=>el('p',{},o.statement))),button('Choose '+p.name,()=>editor(null,null,null,menuPackage),true));
   content.append(el('h2',{class:'menu-intro'},'Bring everyone to the table'),el('p',{},'Choose a package, then configure a private candidate before requesting a quote.'),panel);
  }else if(section==='occasions'){
   if(!occasions.length)content.append(el('p',{},'No gatherings yet. Plan your first gathering to compare options.'));
@@ -343,7 +403,7 @@ function editor(occasion=null,candidate=null,order=null,packageId=null,selection
  if(!occasion)form.append(field('title','Gathering name',input('')));
  form.append(field('headcount','Number of guests',el('input',{type:'number',min:4,max:40,value:value.headcount,required:true})),field('package_id','Menu',select(catalog.packages.map(p=>[p.id,p.definition.name]),value.package_id)),field('option_id','Preparation',select(catalog.packages.find(p=>p.id===value.package_id).definition.options.map(o=>[o.id,o.statement]),value.option_id)),field('window_id','Delivery window',select(windows.map(w=>[w.id,when(w.start)]),value.window_id)),field('address','Delivery address',input(value.address)),field('instructions','Instructions for the caterer',el('textarea',{maxlength:10000},value.instructions)));
  const context=el('div',{class:'editor-context','aria-live':'polite'});
- const updateContext=()=>{const p=catalog.packages.find(p=>p.id===fields.package_id.value).definition,w=catalog.windows.find(w=>w.id===fields.window_id.value);fields.headcount.min=p.minimum_headcount;context.replaceChildren(el('div',{class:'context-head'},picture(fields.package_id.value,p.name+' illustration','package-picture'),el('div',{},el('h3',{},p.name),el('p',{},money(p.unit_price_cents)+' per person · Minimum '+p.minimum_headcount+' guests'))),el('div',{},el('strong',{},'Dietary information'),el('p',{},'Declaration: '+words(p.declaration_status),el('br'),'Ingredients: '+(p.ingredients.join(', ')||'Not supplied'),el('br'),'Contains: '+(p.contains.join(', ')||'None declared — not a guarantee')+'; may contain: '+(p.may_contain.join(', ')||'Not supplied')),el('p',{},p.options.find(o=>o.id===fields.option_id.value)?.statement||'')),el('div',{},el('strong',{},'Delivery availability'),el('p',{},'Available meals: '+w.remaining_meals,el('br'),'Book by '+when(w.terms.definition.booking_cutoff),el('br'),'Change by '+when(w.terms.definition.change_cutoff))));};
+ const updateContext=()=>{const p=catalog.packages.find(p=>p.id===fields.package_id.value).definition,w=catalog.windows.find(w=>w.id===fields.window_id.value);fields.headcount.min=p.minimum_headcount;context.replaceChildren(el('div',{class:'context-head'},picture(fields.package_id.value,p.name+' photograph','package-picture'),el('div',{},el('h3',{},p.name),el('p',{},money(p.unit_price_cents)+' per person · Minimum '+p.minimum_headcount+' guests'))),el('div',{},el('strong',{},'Dietary information'),el('p',{},'Declaration: '+words(p.declaration_status),el('br'),'Ingredients: '+(p.ingredients.join(', ')||'Not supplied'),el('br'),'Contains: '+(p.contains.join(', ')||'None declared — not a guarantee')+'; may contain: '+(p.may_contain.join(', ')||'Not supplied')),el('p',{},p.options.find(o=>o.id===fields.option_id.value)?.statement||'')),el('div',{},el('strong',{},'Delivery availability'),el('p',{},'Available meals: '+w.remaining_meals,el('br'),'Book by '+when(w.terms.definition.booking_cutoff),el('br'),'Change by '+when(w.terms.definition.change_cutoff))));};
  form.append(context);updateContext();fields.option_id.addEventListener('change',updateContext);fields.window_id.addEventListener('change',updateContext);
  fields.package_id.addEventListener('change',()=>{fields.option_id.replaceChildren(...catalog.packages.find(p=>p.id===fields.package_id.value).definition.options.map(o=>el('option',{value:o.id},o.statement)));updateContext();});
  if(order){fields.address.disabled=true;fields.window_id.disabled=true;}

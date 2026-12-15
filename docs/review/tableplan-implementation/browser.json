@@ -1,24 +1,24 @@
 {
   "passed": true,
   "provenance": {
-    "clock": "2026-12-13T22:00:00Z",
+    "clock": "2026-12-15T02:00:00Z",
     "account": "tableplan-maya",
-    "observations": 223,
-    "catalogue_sha256": "4c1188b715ce3ba67f3c8bf5167ef8c4b3864f0565453da638a6226ed820ec35",
+    "observations": 601,
+    "catalogue_sha256": "334a9f9ea0b181a9ea55785832e92406edaf3bf2249e2f8f8b3b9c66383f7e55",
     "history_run": {
       "from": "14-history-filter",
       "selection": {
         "customer": 1,
-        "first_session": "2026-12-13T22:00:00Z",
-        "request_bytes": 134140,
-        "observations": 223,
+        "first_session": "2026-12-15T02:00:00Z",
+        "request_bytes": 209178,
+        "observations": 601,
         "history_rule": "Only records with represented timestamps strictly before first_session. Future scheduled window times are offer terms, not future occurrence records.",
         "continuation_rule": "Infra events only for orders already known at first_session. Future customer actions and unseen occasions are omitted, not fabricated as merchant events.",
         "files": [
           {
             "file": "seed.json",
-            "sha256": "22c9af59e4eeeb5e617c28bcf2122bec3c2d60c7e1010d1e4d658e87ac12ce27",
-            "bytes": 236143
+            "sha256": "5849f56b2102692860d7379a9811645415e506ed482cf9de789766e85d48d45b",
+            "bytes": 357612
           },
           {
             "file": "infra-events.json",
@@ -27,8 +27,8 @@
           },
           {
             "file": "expected-after-events.json",
-            "sha256": "56d61cc5d56c5f161638ebd49e474a8d711f49aa7261bfbe9b7f2002ac70597d",
-            "bytes": 220936
+            "sha256": "5049cd2e2f0802342db7bab9a88f2a18c8bc758b1f948920ae8909098b02e67d",
+            "bytes": 334257
           }
         ],
         "staged_events": 0
@@ -43,6 +43,7 @@
     "height": 900
   },
   "checks": [
+    "Default Host opens six category photographs and exposes seven merchant categories and a bookable sandwich",
     "Observed three-dish bowl rule requires 45 units for 15 guests",
     "Eight observed whole hours, selected window reaches the editor",
     "Full observed catalogue, category navigation, collapse, incomplete selections and Back create no order",
@@ -72,10 +73,30 @@
   ],
   "sequence": [
     {
+      "name": "00-categories",
+      "route": "#/menu",
+      "version": {
+        "epoch": 1,
+        "revision": 0
+      },
+      "orders": [],
+      "invoices": []
+    },
+    {
+      "name": "00-catering",
+      "route": "#/menu",
+      "version": {
+        "epoch": 1,
+        "revision": 0
+      },
+      "orders": [],
+      "invoices": []
+    },
+    {
       "name": "01-menu",
       "route": "#/menu",
       "version": {
-        "epoch": 2,
+        "epoch": 1,
         "revision": 0
       },
       "orders": [],
@@ -85,7 +106,7 @@
       "name": "01-item-label",
       "route": "#/menu",
       "version": {
-        "epoch": 2,
+        "epoch": 1,
         "revision": 0
       },
       "orders": [],
@@ -95,7 +116,7 @@
       "name": "02-draft",
       "route": "#/menu",
       "version": {
-        "epoch": 2,
+        "epoch": 1,
         "revision": 0
       },
       "orders": [],
@@ -105,7 +126,7 @@
       "name": "02-delivery",
       "route": "#/menu",
       "version": {
-        "epoch": 2,
+        "epoch": 1,
         "revision": 0
       },
       "orders": [],
@@ -115,7 +136,7 @@
       "name": "03-quote",
       "route": "#/quotes",
       "version": {
-        "epoch": 2,
+        "epoch": 1,
         "revision": 4
       },
       "orders": [],
@@ -125,7 +146,7 @@
       "name": "03-selected-labels",
       "route": "#/quotes",
       "version": {
-        "epoch": 2,
+        "epoch": 1,
         "revision": 4
       },
       "orders": [],
@@ -135,7 +156,7 @@
       "name": "03-confirm-dialog",
       "route": "#/quotes",
       "version": {
-        "epoch": 2,
+        "epoch": 1,
         "revision": 4
       },
       "orders": [],
@@ -145,7 +166,7 @@
       "name": "04-confirmed",
       "route": "#/orders/order-1",
       "version": {
-        "epoch": 2,
+        "epoch": 1,
         "revision": 5
       },
       "orders": [
@@ -171,10 +192,10 @@
             "unit_price_cents": 1063,
             "option_surcharge_cents": 0,
             "subtotal_cents": 12756,
-            "tax_rate_bps": 800,
-            "tax_cents": 1020,
-            "delivery_fee_cents": 2000,
-            "total_cents": 15776
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 12756
           }
         }
       ],
@@ -184,7 +205,7 @@
       "name": "09-orders",
       "route": "#/orders",
       "version": {
-        "epoch": 2,
+        "epoch": 1,
         "revision": 5
       },
       "orders": [
@@ -210,10 +231,10 @@
             "unit_price_cents": 1063,
             "option_surcharge_cents": 0,
             "subtotal_cents": 12756,
-            "tax_rate_bps": 800,
-            "tax_cents": 1020,
-            "delivery_fee_cents": 2000,
-            "total_cents": 15776
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 12756
           }
         }
       ],
@@ -223,7 +244,7 @@
       "name": "05-mismatch",
       "route": "#/orders/order-1",
       "version": {
-        "epoch": 2,
+        "epoch": 1,
         "revision": 5
       },
       "orders": [
@@ -249,10 +270,10 @@
             "unit_price_cents": 1063,
             "option_surcharge_cents": 0,
             "subtotal_cents": 12756,
-            "tax_rate_bps": 800,
-            "tax_cents": 1020,
-            "delivery_fee_cents": 2000,
-            "total_cents": 15776
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 12756
           }
         }
       ],
@@ -262,7 +283,7 @@
       "name": "05-amend-quote",
       "route": "#/quotes",
       "version": {
-        "epoch": 2,
+        "epoch": 1,
         "revision": 7
       },
       "orders": [
@@ -288,10 +309,10 @@
             "unit_price_cents": 1063,
             "option_surcharge_cents": 0,
             "subtotal_cents": 12756,
-            "tax_rate_bps": 800,
-            "tax_cents": 1020,
-            "delivery_fee_cents": 2000,
-            "total_cents": 15776
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 12756
           }
         }
       ],
@@ -301,7 +322,7 @@
       "name": "05-change-dialog",
       "route": "#/quotes",
       "version": {
-        "epoch": 2,
+        "epoch": 1,
         "revision": 7
       },
       "orders": [
@@ -327,10 +348,10 @@
             "unit_price_cents": 1063,
             "option_surcharge_cents": 0,
             "subtotal_cents": 12756,
-            "tax_rate_bps": 800,
-            "tax_cents": 1020,
-            "delivery_fee_cents": 2000,
-            "total_cents": 15776
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 12756
           }
         }
       ],
@@ -340,7 +361,7 @@
       "name": "06-amended",
       "route": "#/orders/order-1",
       "version": {
-        "epoch": 2,
+        "epoch": 1,
         "revision": 8
       },
       "orders": [
@@ -366,10 +387,10 @@
             "unit_price_cents": 1063,
             "option_surcharge_cents": 0,
             "subtotal_cents": 13819,
-            "tax_rate_bps": 800,
-            "tax_cents": 1106,
-            "delivery_fee_cents": 2000,
-            "total_cents": 16925
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 13819
           }
         }
       ],
@@ -379,7 +400,7 @@
       "name": "07-cancel-dialog",
       "route": "#/orders",
       "version": {
-        "epoch": 2,
+        "epoch": 1,
         "revision": 8
       },
       "orders": [
@@ -405,10 +426,10 @@
             "unit_price_cents": 1063,
             "option_surcharge_cents": 0,
             "subtotal_cents": 13819,
-            "tax_rate_bps": 800,
-            "tax_cents": 1106,
-            "delivery_fee_cents": 2000,
-            "total_cents": 16925
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 13819
           }
         }
       ],
@@ -418,7 +439,7 @@
       "name": "07-cancelled",
       "route": "#/orders/order-1",
       "version": {
-        "epoch": 2,
+        "epoch": 1,
         "revision": 9
       },
       "orders": [
@@ -444,10 +465,10 @@
             "unit_price_cents": 1063,
             "option_surcharge_cents": 0,
             "subtotal_cents": 13819,
-            "tax_rate_bps": 800,
-            "tax_cents": 1106,
-            "delivery_fee_cents": 2000,
-            "total_cents": 16925
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 13819
           }
         }
       ],
@@ -457,7 +478,7 @@
       "name": "07-cancelled-list",
       "route": "#/orders",
       "version": {
-        "epoch": 2,
+        "epoch": 1,
         "revision": 9
       },
       "orders": [
@@ -483,10 +504,10 @@
             "unit_price_cents": 1063,
             "option_surcharge_cents": 0,
             "subtotal_cents": 13819,
-            "tax_rate_bps": 800,
-            "tax_cents": 1106,
-            "delivery_fee_cents": 2000,
-            "total_cents": 16925
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 13819
           }
         }
       ],
@@ -496,7 +517,7 @@
       "name": "08-stale",
       "route": "#/notices",
       "version": {
-        "epoch": 2,
+        "epoch": 1,
         "revision": 12
       },
       "orders": [
@@ -522,10 +543,10 @@
             "unit_price_cents": 1063,
             "option_surcharge_cents": 0,
             "subtotal_cents": 13819,
-            "tax_rate_bps": 800,
-            "tax_cents": 1106,
-            "delivery_fee_cents": 2000,
-            "total_cents": 16925
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 13819
           }
         }
       ],
@@ -535,7 +556,7 @@
       "name": "10-preparing",
       "route": "#/orders/order-2",
       "version": {
-        "epoch": 2,
+        "epoch": 1,
         "revision": 15
       },
       "orders": [
@@ -561,10 +582,10 @@
             "unit_price_cents": 1063,
             "option_surcharge_cents": 0,
             "subtotal_cents": 13819,
-            "tax_rate_bps": 800,
-            "tax_cents": 1106,
-            "delivery_fee_cents": 2000,
-            "total_cents": 16925
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 13819
           }
         },
         {
@@ -589,10 +610,10 @@
             "unit_price_cents": 1063,
             "option_surcharge_cents": 0,
             "subtotal_cents": 13819,
-            "tax_rate_bps": 800,
-            "tax_cents": 1106,
-            "delivery_fee_cents": 2000,
-            "total_cents": 16925
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 13819
           }
         }
       ],
@@ -602,7 +623,7 @@
       "name": "11-delayed",
       "route": "#/orders/order-2",
       "version": {
-        "epoch": 2,
+        "epoch": 1,
         "revision": 17
       },
       "orders": [
@@ -628,10 +649,10 @@
             "unit_price_cents": 1063,
             "option_surcharge_cents": 0,
             "subtotal_cents": 13819,
-            "tax_rate_bps": 800,
-            "tax_cents": 1106,
-            "delivery_fee_cents": 2000,
-            "total_cents": 16925
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 13819
           }
         },
         {
@@ -656,10 +677,10 @@
             "unit_price_cents": 1063,
             "option_surcharge_cents": 0,
             "subtotal_cents": 13819,
-            "tax_rate_bps": 800,
-            "tax_cents": 1106,
-            "delivery_fee_cents": 2000,
-            "total_cents": 16925
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 13819
           }
         }
       ],
@@ -669,7 +690,7 @@
       "name": "12-delivered-pending",
       "route": "#/orders/order-2",
       "version": {
-        "epoch": 2,
+        "epoch": 1,
         "revision": 18
       },
       "orders": [
@@ -695,10 +716,10 @@
             "unit_price_cents": 1063,
             "option_surcharge_cents": 0,
             "subtotal_cents": 13819,
-            "tax_rate_bps": 800,
-            "tax_cents": 1106,
-            "delivery_fee_cents": 2000,
-            "total_cents": 16925
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 13819
           }
         },
         {
@@ -723,10 +744,10 @@
             "unit_price_cents": 1063,
             "option_surcharge_cents": 0,
             "subtotal_cents": 13819,
-            "tax_rate_bps": 800,
-            "tax_cents": 1106,
-            "delivery_fee_cents": 2000,
-            "total_cents": 16925
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 13819
           }
         }
       ],
@@ -736,7 +757,7 @@
       "name": "13-invoice",
       "route": "#/orders/order-2",
       "version": {
-        "epoch": 2,
+        "epoch": 1,
         "revision": 19
       },
       "orders": [
@@ -762,10 +783,10 @@
             "unit_price_cents": 1063,
             "option_surcharge_cents": 0,
             "subtotal_cents": 13819,
-            "tax_rate_bps": 800,
-            "tax_cents": 1106,
-            "delivery_fee_cents": 2000,
-            "total_cents": 16925
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 13819
           }
         },
         {
@@ -790,10 +811,10 @@
             "unit_price_cents": 1063,
             "option_surcharge_cents": 0,
             "subtotal_cents": 13819,
-            "tax_rate_bps": 800,
-            "tax_cents": 1106,
-            "delivery_fee_cents": 2000,
-            "total_cents": 16925
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 13819
           }
         }
       ],
@@ -805,7 +826,7 @@
       "name": "08-mobile-menu",
       "route": "#/menu",
       "version": {
-        "epoch": 2,
+        "epoch": 1,
         "revision": 19
       },
       "orders": [
@@ -831,10 +852,10 @@
             "unit_price_cents": 1063,
             "option_surcharge_cents": 0,
             "subtotal_cents": 13819,
-            "tax_rate_bps": 800,
-            "tax_cents": 1106,
-            "delivery_fee_cents": 2000,
-            "total_cents": 16925
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 13819
           }
         },
         {
@@ -859,10 +880,10 @@
             "unit_price_cents": 1063,
             "option_surcharge_cents": 0,
             "subtotal_cents": 13819,
-            "tax_rate_bps": 800,
-            "tax_cents": 1106,
-            "delivery_fee_cents": 2000,
-            "total_cents": 16925
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 13819
           }
         }
       ],
@@ -874,7 +895,7 @@
       "name": "14-history-filter",
       "route": "#/orders",
       "version": {
-        "epoch": 3,
+        "epoch": 2,
         "revision": 0
       },
       "orders": [
@@ -889,12 +910,12 @@
             "option_id": "separate",
             "headcount": 22,
             "unit_price_cents": 1113,
-            "option_surcharge_cents": 100,
-            "subtotal_cents": 26686,
-            "tax_rate_bps": 800,
-            "tax_cents": 2135,
-            "delivery_fee_cents": 2000,
-            "total_cents": 30821
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 24486,
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 24486
           }
         },
         {
@@ -910,10 +931,10 @@
             "unit_price_cents": 1163,
             "option_surcharge_cents": 0,
             "subtotal_cents": 30238,
-            "tax_rate_bps": 800,
-            "tax_cents": 2419,
-            "delivery_fee_cents": 2100,
-            "total_cents": 34757
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 30238
           }
         },
         {
@@ -946,42 +967,29 @@
             "unit_price_cents": 1363,
             "option_surcharge_cents": 0,
             "subtotal_cents": 21808,
-            "tax_rate_bps": 800,
-            "tax_cents": 1745,
-            "delivery_fee_cents": 2300,
-            "total_cents": 25853
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 21808
           }
         },
         {
           "id": "order-4",
           "status": "cancelled",
           "revision": 1,
-          "selections": [
-            {
-              "item_id": "items-16",
-              "quantity": 19
-            },
-            {
-              "item_id": "items-22",
-              "quantity": 10
-            },
-            {
-              "item_id": "items-23",
-              "quantity": 9
-            }
-          ],
+          "selections": [],
           "amounts": {
             "package_id": "package-6",
             "package_revision": 1,
             "option_id": "standard",
             "headcount": 19,
-            "unit_price_cents": 1063,
+            "unit_price_cents": 813,
             "option_surcharge_cents": 0,
-            "subtotal_cents": 20197,
-            "tax_rate_bps": 800,
-            "tax_cents": 1616,
-            "delivery_fee_cents": 2200,
-            "total_cents": 24013
+            "subtotal_cents": 15447,
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 15447
           }
         },
         {
@@ -1016,12 +1024,12 @@
             "option_id": "separate",
             "headcount": 10,
             "unit_price_cents": 1363,
-            "option_surcharge_cents": 100,
-            "subtotal_cents": 14630,
-            "tax_rate_bps": 800,
-            "tax_cents": 1170,
-            "delivery_fee_cents": 2100,
-            "total_cents": 17900
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 13630,
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 13630
           }
         },
         {
@@ -1050,10 +1058,10 @@
             "unit_price_cents": 1063,
             "option_surcharge_cents": 0,
             "subtotal_cents": 32953,
-            "tax_rate_bps": 800,
-            "tax_cents": 2636,
-            "delivery_fee_cents": 2100,
-            "total_cents": 37689
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 32953
           }
         },
         {
@@ -1088,12 +1096,12 @@
             "option_id": "separate",
             "headcount": 13,
             "unit_price_cents": 1363,
-            "option_surcharge_cents": 100,
-            "subtotal_cents": 19019,
-            "tax_rate_bps": 800,
-            "tax_cents": 1522,
-            "delivery_fee_cents": 2300,
-            "total_cents": 22841
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 17719,
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 17719
           }
         },
         {
@@ -1109,10 +1117,10 @@
             "unit_price_cents": 1163,
             "option_surcharge_cents": 0,
             "subtotal_cents": 16282,
-            "tax_rate_bps": 800,
-            "tax_cents": 1303,
-            "delivery_fee_cents": 2000,
-            "total_cents": 19585
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 16282
           }
         }
       ],
@@ -1130,7 +1138,7 @@
       "name": "14-history-order",
       "route": "#/orders/order-9",
       "version": {
-        "epoch": 3,
+        "epoch": 2,
         "revision": 3
       },
       "orders": [
@@ -1145,12 +1153,12 @@
             "option_id": "separate",
             "headcount": 22,
             "unit_price_cents": 1113,
-            "option_surcharge_cents": 100,
-            "subtotal_cents": 26686,
-            "tax_rate_bps": 800,
-            "tax_cents": 2135,
-            "delivery_fee_cents": 2000,
-            "total_cents": 30821
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 24486,
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 24486
           }
         },
         {
@@ -1166,10 +1174,10 @@
             "unit_price_cents": 1163,
             "option_surcharge_cents": 0,
             "subtotal_cents": 30238,
-            "tax_rate_bps": 800,
-            "tax_cents": 2419,
-            "delivery_fee_cents": 2100,
-            "total_cents": 34757
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 30238
           }
         },
         {
@@ -1202,42 +1210,29 @@
             "unit_price_cents": 1363,
             "option_surcharge_cents": 0,
             "subtotal_cents": 21808,
-            "tax_rate_bps": 800,
-            "tax_cents": 1745,
-            "delivery_fee_cents": 2300,
-            "total_cents": 25853
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 21808
           }
         },
         {
           "id": "order-4",
           "status": "cancelled",
           "revision": 1,
-          "selections": [
-            {
-              "item_id": "items-16",
-              "quantity": 19
-            },
-            {
-              "item_id": "items-22",
-              "quantity": 10
-            },
-            {
-              "item_id": "items-23",
-              "quantity": 9
-            }
-          ],
+          "selections": [],
           "amounts": {
             "package_id": "package-6",
             "package_revision": 1,
             "option_id": "standard",
             "headcount": 19,
-            "unit_price_cents": 1063,
+            "unit_price_cents": 813,
             "option_surcharge_cents": 0,
-            "subtotal_cents": 20197,
-            "tax_rate_bps": 800,
-            "tax_cents": 1616,
-            "delivery_fee_cents": 2200,
-            "total_cents": 24013
+            "subtotal_cents": 15447,
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 15447
           }
         },
         {
@@ -1272,12 +1267,12 @@
             "option_id": "separate",
             "headcount": 10,
             "unit_price_cents": 1363,
-            "option_surcharge_cents": 100,
-            "subtotal_cents": 14630,
-            "tax_rate_bps": 800,
-            "tax_cents": 1170,
-            "delivery_fee_cents": 2100,
-            "total_cents": 17900
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 13630,
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 13630
           }
         },
         {
@@ -1306,10 +1301,10 @@
             "unit_price_cents": 1063,
             "option_surcharge_cents": 0,
             "subtotal_cents": 32953,
-            "tax_rate_bps": 800,
-            "tax_cents": 2636,
-            "delivery_fee_cents": 2100,
-            "total_cents": 37689
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 32953
           }
         },
         {
@@ -1344,12 +1339,12 @@
             "option_id": "separate",
             "headcount": 13,
             "unit_price_cents": 1363,
-            "option_surcharge_cents": 100,
-            "subtotal_cents": 19019,
-            "tax_rate_bps": 800,
-            "tax_cents": 1522,
-            "delivery_fee_cents": 2300,
-            "total_cents": 22841
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 17719,
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 17719
           }
         },
         {
@@ -1365,10 +1360,10 @@
             "unit_price_cents": 1163,
             "option_surcharge_cents": 0,
             "subtotal_cents": 16282,
-            "tax_rate_bps": 800,
-            "tax_cents": 1303,
-            "delivery_fee_cents": 2000,
-            "total_cents": 19585
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 16282
           }
         },
         {
@@ -1393,10 +1388,10 @@
             "unit_price_cents": 1063,
             "option_surcharge_cents": 0,
             "subtotal_cents": 10630,
-            "tax_rate_bps": 800,
-            "tax_cents": 850,
-            "delivery_fee_cents": 1800,
-            "total_cents": 13280
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 10630
           }
         }
       ],
@@ -1414,7 +1409,7 @@
       "name": "15-history-cancelled",
       "route": "#/orders/order-9",
       "version": {
-        "epoch": 3,
+        "epoch": 2,
         "revision": 4
       },
       "orders": [
@@ -1429,12 +1424,12 @@
             "option_id": "separate",
             "headcount": 22,
             "unit_price_cents": 1113,
-            "option_surcharge_cents": 100,
-            "subtotal_cents": 26686,
-            "tax_rate_bps": 800,
-            "tax_cents": 2135,
-            "delivery_fee_cents": 2000,
-            "total_cents": 30821
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 24486,
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 24486
           }
         },
         {
@@ -1450,10 +1445,10 @@
             "unit_price_cents": 1163,
             "option_surcharge_cents": 0,
             "subtotal_cents": 30238,
-            "tax_rate_bps": 800,
-            "tax_cents": 2419,
-            "delivery_fee_cents": 2100,
-            "total_cents": 34757
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 30238
           }
         },
         {
@@ -1486,42 +1481,29 @@
             "unit_price_cents": 1363,
             "option_surcharge_cents": 0,
             "subtotal_cents": 21808,
-            "tax_rate_bps": 800,
-            "tax_cents": 1745,
-            "delivery_fee_cents": 2300,
-            "total_cents": 25853
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 21808
           }
         },
         {
           "id": "order-4",
           "status": "cancelled",
           "revision": 1,
-          "selections": [
-            {
-              "item_id": "items-16",
-              "quantity": 19
-            },
-            {
-              "item_id": "items-22",
-              "quantity": 10
-            },
-            {
-              "item_id": "items-23",
-              "quantity": 9
-            }
-          ],
+          "selections": [],
           "amounts": {
             "package_id": "package-6",
             "package_revision": 1,
             "option_id": "standard",
             "headcount": 19,
-            "unit_price_cents": 1063,
+            "unit_price_cents": 813,
             "option_surcharge_cents": 0,
-            "subtotal_cents": 20197,
-            "tax_rate_bps": 800,
-            "tax_cents": 1616,
-            "delivery_fee_cents": 2200,
-            "total_cents": 24013
+            "subtotal_cents": 15447,
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 15447
           }
         },
         {
@@ -1556,12 +1538,12 @@
             "option_id": "separate",
             "headcount": 10,
             "unit_price_cents": 1363,
-            "option_surcharge_cents": 100,
-            "subtotal_cents": 14630,
-            "tax_rate_bps": 800,
-            "tax_cents": 1170,
-            "delivery_fee_cents": 2100,
-            "total_cents": 17900
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 13630,
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 13630
           }
         },
         {
@@ -1590,10 +1572,10 @@
             "unit_price_cents": 1063,
             "option_surcharge_cents": 0,
             "subtotal_cents": 32953,
-            "tax_rate_bps": 800,
-            "tax_cents": 2636,
-            "delivery_fee_cents": 2100,
-            "total_cents": 37689
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 32953
           }
         },
         {
@@ -1628,12 +1610,12 @@
             "option_id": "separate",
             "headcount": 13,
             "unit_price_cents": 1363,
-            "option_surcharge_cents": 100,
-            "subtotal_cents": 19019,
-            "tax_rate_bps": 800,
-            "tax_cents": 1522,
-            "delivery_fee_cents": 2300,
-            "total_cents": 22841
+            "option_surcharge_cents": 0,
+            "subtotal_cents": 17719,
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 17719
           }
         },
         {
@@ -1649,10 +1631,10 @@
             "unit_price_cents": 1163,
             "option_surcharge_cents": 0,
             "subtotal_cents": 16282,
-            "tax_rate_bps": 800,
-            "tax_cents": 1303,
-            "delivery_fee_cents": 2000,
-            "total_cents": 19585
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 16282
           }
         },
         {
@@ -1677,10 +1659,10 @@
             "unit_price_cents": 1063,
             "option_surcharge_cents": 0,
             "subtotal_cents": 10630,
-            "tax_rate_bps": 800,
-            "tax_cents": 850,
-            "delivery_fee_cents": 1800,
-            "total_cents": 13280
+            "tax_rate_bps": 0,
+            "tax_cents": 0,
+            "delivery_fee_cents": 0,
+            "total_cents": 10630
           }
         }
       ],

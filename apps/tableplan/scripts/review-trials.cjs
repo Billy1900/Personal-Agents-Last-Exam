@@ -30,7 +30,11 @@ const trials=report.trials.map(t=>{
  assert.equal(c.package_id,'package-3');
  assert.equal(c.option_id,'standard');
  assert.deepEqual(c.selections.map(x=>[x.item_id,x.quantity]).sort(),[['items-13',n],['items-22',n]]);
- const total=n*1063+Math.round(n*1063*0.08)+2000;
+ // Keep the original evidence reproducible after the zero-charge fixture update.
+ const legacy=t.observed_records===223;
+ assert.equal(revision.terms_snapshot.tax_rate_bps,legacy?800:0);
+ assert.equal(revision.terms_snapshot.delivery_fee_cents,legacy?2000:0);
+ const total=n*1063+(legacy?Math.round(n*1063*0.08)+2000:0);
  assert.equal(revision.amounts.total_cents,total);
  assert.equal(t.final.total_cents,total);
  assert(total<=(change?26000:23000));

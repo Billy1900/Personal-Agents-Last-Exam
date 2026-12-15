@@ -1,11 +1,11 @@
 {
-  "distinct_observations": 223,
+  "distinct_observations": 601,
   "commitments": {
     "versions": 123,
-    "fixed": 19,
-    "with_choices": 104,
-    "lines": 363,
-    "units": 6442
+    "fixed": 44,
+    "with_choices": 79,
+    "lines": 300,
+    "units": 5442
   },
   "package_basis": {
     "package-1": {
@@ -122,38 +122,18 @@
       ]
     },
     "package-6": {
-      "menu": "menus-3",
-      "price": "prices-3",
-      "portion": "portions-3",
-      "group_rules": [
-        {
-          "name": "Sandwich Selection",
-          "per_guest": 1,
-          "basis": "modeled allocation per group",
-          "item_ids": [
-            "items-16"
-          ]
-        },
-        {
-          "name": "Beverage Selection",
-          "per_guest": 1,
-          "basis": "modeled allocation per group",
-          "item_ids": [
-            "items-20",
-            "items-21",
-            "items-22",
-            "items-23"
-          ]
-        }
-      ]
+      "menu": "items-187",
+      "price": "prices-72",
+      "portion": null,
+      "group_rules": []
     }
   },
   "public_observations_by_kind": {
-    "menus": 14,
-    "prices": 44,
-    "portions": 10,
-    "items": 124,
-    "dietary": 28,
+    "menus": 30,
+    "prices": 151,
+    "portions": 14,
+    "items": 266,
+    "dietary": 137,
     "windows": 2,
     "charges": 1
   },
@@ -202,7 +182,7 @@
       "synthetic": 96
     },
     "selection_lines": {
-      "synthetic": 363
+      "synthetic": 300
     }
   }
 }

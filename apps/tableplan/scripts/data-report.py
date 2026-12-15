@@ -56,15 +56,19 @@ for entry in manifest['seeds']:
             assert (lab['label']=='real')==kind['public']
             record(d['account_id']+'/'+rid,name,row[kind['date_field']],lab)
     for pkg,base in zip(d['packages'],[1,2,3,4,6,3],strict=True):
-        basis='menus-'+str(base)
+        basis='items-187' if pkg['id']=='package-6' else 'menus-'+str(base)
         adapted={**labels[basis], 'label':'mixed','based_on':basis,
                  'fields':['name','unit_price_cents','ingredients','options','declaration_status','contains','may_contain'],
                  'reason':'USD scenario rate and price revisions, simplified selections and simulated preparation rules'}
         assert labels.setdefault(pkg['id'],adapted)==adapted
         price=next(p['gbp_pence'] for p in catalogue['prices'] if p['subject']==basis)
-        portion=next(p for p in catalogue['portions'] if p['subject']==basis)
+        portion=next((p for p in catalogue['portions'] if p['subject']==basis),None)
+        if portion is None:
+            assert basis=='items-187'
+            portion=dict(id=None,minimum_guests=4,choices=None)
         for v in pkg['versions']:
             definition=v['definition']
+            assert definition['name']==public[basis]['name']
             assert definition['unit_price_cents']==(price*5+2)//4+50*(v['revision']-1)
             assert definition['minimum_headcount']==portion['minimum_guests']
             recipe=dict(menu=basis,price=next(p['id'] for p in catalogue['prices'] if p['subject']==basis),
@@ -125,5 +129,5 @@ with (out/'monthly.csv').open('w') as f:
             writer.writerow([kind,m,*[c[k] for k in ('real','mixed','filled','synthetic')],c['real']/sum(c.values()) if c else 'N/A'])
 write('real-data.json',dict(schema='pale.real-data.v1',app='tableplan',timezone=tz.key,product='Spoonfed',seed_files=list(files),
     labels='evidence/data/labels.json',kinds=kinds,clocks=files,product_domains=['getspoonfed.com'],
-    selection='Two sites × six categories, one site/category per isolated account. Include all menu entries and unique components per menu. Lunch carries site times and the observed basket charge where available. Account-local IDs can repeat across seeds. See account-labels.json and monthly.csv for all simulated revisions and terms.',
-    product_counts=[dict(kind=k,query='Two sites, six categories, Dec 15 at noon. Count distinct entries per menu, excluding duplicate Includes markup.',count=read(out/'product-counts.json')[k],captured='2026-12-13') for k in ('menus','items')]))
+    selection='Two demo sites × six categories plus seven live merchant categories, partitioned by page. Include all menu entries and unique components per menu. Lunch carries site times and the observed basket charge where available. Account-local IDs can repeat across seeds. See account-labels.json and monthly.csv for all simulated revisions and terms.',
+    product_counts=[dict(kind=k,query='Demo sites Dec 15 and merchant Dec 16 at noon. Count distinct entries per menu, excluding duplicate Includes markup.',count=read(out/'product-counts.json')[k],captured='2026-12-15') for k in ('menus','items')]))

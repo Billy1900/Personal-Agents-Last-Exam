@@ -15,9 +15,8 @@ def money(text):
     return int(''.join(match.groups())) if match else None
 
 def clean(name):
-    for old,new in [('Live Well Vegetarian Breakfast','Vegetarian breakfast'),('Business Breakfast','Breakfast buffet'),('Gourmet Sandwich Lunch','Sandwich lunch'),('Seven and Wye',''),('Barbers',''),('Clipper Fairtrade',''),('Frenchie’s',''),('San Pellegrino','Sparkling soft drink'),('Diet Coke','Diet cola'),('Coke','Cola'),('from our Local Baker',''),('Cumberland',''),('Red Leicester','cheese')]:
-        name=name.replace(old,new)
-    return ' '.join(name.split())
+    # Retain published product names and internal punctuation.
+    return name.strip()
 
 sources={}
 rows=[]
@@ -34,7 +33,7 @@ def page(key):
     digest=hashlib.sha256(html).hexdigest()
     assert 'blocked' not in info['text'].lower()
     sid='menu-'+hashlib.sha256(info['url'].encode()).hexdigest()[:10]
-    sources.setdefault(sid,dict(source_id=sid,kind='collected',uri=info['url'],description='Public demo menu or scheduling controls, anonymous browser session.',license='Spoonfed retains original content. Factual fields and anonymised names only.',usage='review_required',collection=dict(method='Rendered Chromium DOM, public demo controls',collected_at=info['at']),generation=None))
+    sources.setdefault(sid,dict(source_id=sid,kind='collected',uri=info['url'],description='Public Spoonfed menu or scheduling controls, anonymous browser session.',license='Source retains original content. Factual values and product names only.',usage='review_required',collection=dict(method='Rendered Chromium DOM, anonymous public menu and scheduling controls',collected_at=info['at']),generation=None))
     index[key]=dict(source_id=sid,page_sha256=digest,collected_at=info['at'])
 
 def add(kind, **fields):
@@ -43,10 +42,10 @@ def add(kind, **fields):
     row=dict(id=rid,observed_at=info['at'],zone=zone,**fields)
     labels[rid]=dict(label='real',source_id=sid,collected_at=info['at'],page_sha256=digest)
     group.append(row)
-    rows.append(dict(kind=kind,source_id=sid,collected_at=info['at'],page=filename,date=info['at'],fields=dict(**fields,zone=zone,location='Campus '+str(n),identifiers=identifiers,url=info['url'],contact=[a.get_text(strip=True) for a in soup.select('a[href^="mailto:"]')])))
+    rows.append(dict(kind=kind,source_id=sid,collected_at=info['at'],page=filename,date=info['at'],fields=dict(**fields,zone=zone,location='Mark Lane' if zone=='Catering' else 'Campus '+str(n),identifiers=identifiers,url=info['url'],contact=[a.get_text(strip=True) for a in soup.select('a[href^="mailto:"]')])))
     return rid
 
-identifiers=['Seven and Wye','Barbers','Clipper Fairtrade','Frenchie’s','San Pellegrino','Coke','Cumberland','Red Leicester','chco-demo-site']
+identifiers=['chco-demo-site','Birley','Mark Lane','EC2M 7PY']
 for key in ('site1','site2'):
     text=json.loads((raw/(key+'.json')).read_text())['text']
     identifiers.extend(text.split('reach out to me here:')[-1].strip().splitlines()[:1])
@@ -67,7 +66,7 @@ for n,zone in enumerate(['North','South'],1):
                 price=money(header)
                 assert price is not None
                 add('prices',subject=parent,gbp_pence=price)
-                add('portions',subject=parent,minimum_guests=int(qty['data-minqty']),choices={10683:3,10685:4}.get(i))
+                add('portions',subject=parent,minimum_units=None,minimum_guests=int(qty['data-minqty']),choices={10683:3,10685:4}.get(i))
             seen=set()
             for item in menu.select('.mod-item'):
                 name=clean(item.select_one('.product-name').get_text(strip=True))
@@ -90,6 +89,38 @@ for n,zone in enumerate(['North','South'],1):
 page('basket')
 assert 'Charge Total\n£0.00' in info['text'] and '£42.50' in info['text'] and 'Campus 2' in info['text']
 add('charges',guests=5,subtotal_gbp_pence=4250,charge_gbp_pence=0,tax_gbp_pence=0)
+# Live merchant records are separate from the sample sites. The order of
+# categories is fixed so IDs survive a reparse of the same captures.
+zone='Catering'
+for code in (23452,19825,19826,2322,1065,19810,1046):
+    page('live-'+str(code))
+    assert 'Wed, 16 Dec 12:00' in info['text'] and 'Login' in info['text']
+    category=soup.select_one(f'a[href$="menus/?c={code}"]').get_text(strip=True)
+    menus=soup.select('.menu-item-wapper')
+    assert menus
+    product_counts['menus']+=len(soup.select('h2.m-0'))
+    for m in menus:
+        product_counts['items']+=len({e.get_text(strip=True) for e in m.select('.product-name')})
+        title=m.select_one('h2.m-0').get_text(strip=True)
+        bundle=m.select_one('.txtNumPerson')
+        parent=add('menus',category=category,name=title,pricing='per_bundle' if bundle else 'per_item')
+        if bundle:
+            value=money(m.select_one('.menu-item-basics').get_text(' ',strip=True))
+            assert value is not None
+            add('prices',subject=parent,gbp_pence=value)
+            add('portions',subject=parent,minimum_guests=None,minimum_units=int(bundle['data-minqty']),choices=None)
+        seen=set()
+        for item in m.select('.mod-item'):
+            name=item.select_one('.product-name').get_text(strip=True)
+            if name in seen: continue
+            seen.add(name)
+            child=add('items',menu=parent,name=name,group='Bundle component' if bundle else 'Individual',category=category)
+            price=money(item.get_text(' ',strip=True))
+            if price is not None: add('prices',subject=child,gbp_pence=price)
+            tags=sorted({el['aria-label'] for el in item.select('[aria-label]') if el['aria-label'] in ('Vegetarian','Vegan','Gluten Free')})
+            field=item.select_one('.allergen-list')
+            allergens=field.get_text(' ',strip=True).split(':')[-1].strip().split(', ') if field else []
+            if tags or allergens:add('dietary',subject=child,tags=tags,allergens=allergens)
 (raw/'parsed.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in rows))
 assert all(len(catalogue[k])==v for k,v in product_counts.items())
 write(out/'product-counts.json',product_counts)

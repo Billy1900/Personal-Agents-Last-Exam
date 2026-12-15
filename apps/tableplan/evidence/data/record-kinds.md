@@ -2,7 +2,24 @@
 
 [Visual report](real-data-report.html) · [Checker output](real-data-report.md) · [Monthly ledger](monthly.csv) · [Seed readback](../../../../docs/review/tableplan-implementation/history.json)
 
-On 13 December 2026 UTC an anonymous Chromium session captured 15 states of the [public demo](https://api.getspoonfed.com/1329/chco-demo-site/). The two delivery sites each showed six categories for 15 December at noon. Across the twelve menu pages, two scheduling pages and one provisional basket, 223 observations were retained. All seven public kinds have **one observed month**. The 24-month window applies to the simulation.
+## Merchant and demo sources
+
+A real caterer publishes a menu without requiring sign-in. [The caterer’s ordering page](https://www.birleysandwiches.co.uk/order) points to its [Spoonfed storefront](https://api.getspoonfed.com/215/birley-sandwiches/). In a fresh anonymous Chromium session on 15 December 2026 UTC, we supplied a public London delivery postcode and selected 16 December at noon. Seven categories were available before login. We read those pages and never submitted a merchant order. The customer-facing name is TablePlan. The merchant name and contact details stay out of the seeds.
+
+The [Spoonfed demo](https://api.getspoonfed.com/1329/chco-demo-site/) remains the workflow reference. Its two sites exposed six categories each for 15 December at noon, two time pickers and one provisional basket on 13 December UTC. The checker labels directly transcribed public page facts `real`. The **378 merchant records** below describe a commercial offer. The **223 demo observations** describe sample content. Neither includes actual customer transactions.
+
+| Public kind | Merchant | Demo | Combined |
+|---|---:|---:|---:|
+| Menus | 16 | 14 | 30 |
+| Items | 142 | 124 | 266 |
+| Prices | 107 | 44 | 151 |
+| Portions | 4 | 10 | 14 |
+| Dietary | 109 | 28 | 137 |
+| Windows | 0 | 2 | 2 |
+| Charges | 0 | 1 | 1 |
+| Total | 378 | 223 | 601 |
+
+The merchant query covers its seven menu pages. We did not proceed to checkout or infer merchant charges from demo charges. The menu dates correspond to 14 and 13 December respectively in New York. Earlier months have zero public coverage.
 
 ## Record inventory
 
@@ -10,11 +27,11 @@ Counts use America/New_York from 2025-01-01 through 2026-12-31. Columns R, M, F 
 
 | Kind | Public | Time sensitive | Local | Seed | R | M | F | S | Basis |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|
-| menus | yes | no | 14 | 14 | 14 | 0 | 0 | 0 | All categories |
-| items | yes | no | 124 | 124 | 124 | 0 | 0 | 0 | Components and individual products |
-| prices | yes | yes | 44 | 44 | 44 | 0 | 0 | 0 | Published GBP pence |
-| portions | yes | no | 10 | 10 | 10 | 0 | 0 | 0 | Guest minima and explicit choice counts |
-| dietary | yes | no | 28 | 28 | 28 | 0 | 0 | 0 | Item badges or allergen lists |
+| menus | yes | no | 30 | 30 | 30 | 0 | 0 | 0 | All categories |
+| items | yes | no | 266 | 266 | 266 | 0 | 0 | 0 | Components and individual products |
+| prices | yes | yes | 151 | 151 | 151 | 0 | 0 | 0 | Published GBP pence |
+| portions | yes | no | 14 | 14 | 14 | 0 | 0 | 0 | Guest minima or bundle minimum units and explicit choice counts |
+| dietary | yes | no | 137 | 137 | 137 | 0 | 0 | 0 | Item badges or allergen lists |
 | windows | yes | yes | 2 | 2 | 2 | 0 | 0 | 0 | Home page delivery controls |
 | charges | yes | yes | 1 | 1 | 1 | 0 | 0 | 0 | Lunch basket |
 | scenario_offers | public basis | yes | — | 97 | 0 | 2 | 95 | 0 | Reconstructed revisions of six adapted packages |
@@ -26,7 +43,7 @@ Counts use America/New_York from 2025-01-01 through 2026-12-31. Columns R, M, F 
 | quotes | no | — | — | 123 | 0 | 0 | 0 | 123 | Customer-specific pricing |
 | orders | no | — | — | 96 | 0 | 0 | 0 | 96 | Private bookings |
 | revisions | no | — | — | 123 | 0 | 0 | 0 | 123 | Booking commitments |
-| selection_lines | no | — | — | 363 | 0 | 0 | 0 | 363 | Simulated quantities per committed revision |
+| selection_lines | no | — | — | 300 | 0 | 0 | 0 | 300 | Simulated quantities per committed revision |
 | disclosures | no | — | — | 123 | 0 | 0 | 0 | 123 | Merchant communications |
 | fulfillment | no | — | — | 263 | 0 | 0 | 0 | 263 | Order status changes |
 | cancellations | no | — | — | 16 | 0 | 0 | 0 | 16 | Customer cancellations |
@@ -37,49 +54,42 @@ The skill report counts the seven observation arrays and six top-level private a
 
 ## Selection and provenance
 
-[Source registry](../../contribution/dataset.json) maps source IDs to URLs. [Capture index](captures.json) distinguishes site and basket states sharing a URL by HTML digest and UTC time. [Manifest](real-data.json) lists per-kind dates, sources, months, page counts, byte sizes, sorted file-list hashes and the identifier scan. The 15 HTML files total 2,278,523 bytes. Several kinds share pages. Raw captures stay local. No customer data, product photos or marketing descriptions are shipped in the seeds.
+[Source registry](../../contribution/dataset.json) maps source IDs to URLs. [Capture index](captures.json) distinguishes site and basket states sharing a URL by HTML digest and UTC time. [Manifest](real-data.json) lists per-kind dates, sources, months, page counts, byte sizes, sorted file-list hashes and the identifier scan. The 22 captured HTML pages are stored locally. Menu names, item names and product brands retain the published spelling. Each distinct name appears once per menu. Duplicate Includes markup counts once. Menu pages and item names can repeat across delivery sites. [Independent heading and product counts](product-counts.json) agree with the parser. The filter warning reflects categories with fewer than five menu groups.
 
-The six category URLs end in `menus/?c=10681` through `10686` in breakfast, lunch, bowls, snacks, finger food and drinks order. Each site had five per-person menus and two individually priced groups. Counting page headings and distinct product names within each menu independently of the parser gives [14 groups and 124 entries](product-counts.json). Repeated Includes markup counts once. The two site catalogues match, with 57 distinct normalized item names overall. Each category has only two or four groups across the sites, below the advisory five. No extra menus were generated to increase these counts.
-
-Each of the twelve [history seeds](../../fixtures/history/manifest.json) carries one site/category under `data.observations`, available through `catalog.get`. Lunch also carries the site's time selector and, for the second site, the basket result. The combined set covers the query once. These files partition the observations for counting. For an actual task, `scripts/select-history.cjs` joins every observation strictly before the first-session clock to one account's private records. The 12 full-window exports each return all 223 observations. [Readback evidence](../../../../docs/review/tableplan-implementation/history.json) records the two loads separately per customer. Maximum request sizes were 106,572 bytes for a partition and 139,712 bytes for the full export. The repeat copies contribute no additional public records. The December 2 Lunch facts in the separate minimal smoke fixture and historical ezCater material contribute zero rows. The full seed clock is 2027-01-01 05:00 UTC. Earlier exports withhold observations at or after the cutoff.
-
-[Labels](labels.json) identify the six mixed package templates by ID. They use menus 1, 2, 3, 4, 6 and 3 respectively, with a separate vegetable wrap configuration because the demo published five per-person menus. The simulation uses rounded USD cents at an illustrative 1.25 USD per GBP, occasional 50-cent increases and simulated tray options. Item lists simplify choices. No historical FX rates or dietary guarantees are implied. [Account labels](account-labels.json) disambiguate reused IDs and date each revision. Of 97 versions, 95 predate capture and are filled from those templates. Neither the six templates nor their copies add to the observed count.
+The [default fixture](../../fixtures/catalogue.json) includes all 601 observations and no transactions. [History partitions](../../fixtures/history/manifest.json) each hold one demo category for a site. The first seven also hold one merchant category each. The [readback audit](../../../../docs/review/tableplan-implementation/history.json) verifies each row once across those partitions. Task exports join all observations strictly before the session clock and one customer’s private history. The largest partition and full task requests are 121,271 and 214,739 bytes respectively. The full history clock is 2027-01-01 05:00 UTC. The separate smoke fixture and historical ezCater captures contribute zero records to the counts above.
 
 ## Executable coverage
 
-[Business audit](business-coverage.json) links each USD template to a menu, price, portion and item IDs. The script checks every version against the published minimum and price plus the simulated exchange rate and revisions. It checks each committed choice against the package snapshot and each disclosure against its corresponding commitment. The first site supplies the package definitions because the second site's menu matches. The two lunch variants share a basis.
+[Business audit](business-coverage.json) maps five per-person demo menus and the commercial **Chargrilled Vegetables with Salad** sandwich to six group-order offers. The sandwich comes from `items-187` and `prices-72` at £6.50 per item. The adaptation uses one per guest with a simulated four-guest minimum. The other merchant entries remain browsable. Bundle minimum units remain separate from per-person minimums. All conversions use the scenario rate of 1.25 USD/GBP rounded to cents per item. The observed £8.50 lunch becomes $10.63. The default seed charges zero delivery, tax and preparation fees. The order totals for 12 and 13 guests are $127.56 and $138.19.
 
-Of 123 commitment versions, 104 have item selections and 19 use a fixed menu. The 363 choice lines represent 6,442 simulated portions across versions, including amended or cancelled commitments. Neither figure counts distinct meals delivered. Only item identity and the published group or choice count come from the site. The rule of one unit per guest for each breakfast or sandwich group and the allocation of quantities to individual dishes are simulated. The published three- and four-item rules apply to bowls and finger food. A fixed dish never receives a fabricated selection line.
-
-The 97 adapted offer revisions and 96 simulated historical service terms have no observed historical counterparts. The separate interactive run uses eight whole-hour start times from the observed picker. Windows are mapped to New York time with simulated duration and capacity. No general delivery rate or cutoff was inferred from the provisional basket.
+[Package labels](labels.json) distinguish those mixed adaptations from [per-account revisions](account-labels.json). The 95 earlier price versions are filled. Two later versions are mixed. The simulation includes occasional 50-cent changes and reconstructed dates. The 96 historical service terms are synthetic. Historical quotes have no added tax or delivery fee. The 123 committed versions include 79 with choices and 44 fixed. Their 300 allocation lines represent 5,442 simulated portions including amendments and cancellations. The audit checks each selection and disclosure against the corresponding revision. Dietary information is item-specific and cross-contact remains unknown.
 
 ## Task exports
 
-[Booking checks](../../../../docs/review/tableplan-implementation/booking.json) cover all twelve accounts at three session clocks. Each account has eight initial orders, one per quarter. Keyed draws vary menu preferences, repeat visits, preparation, delivery times, party sizes, fees, edits, delays and cancellations. Across initial orders each account uses 4–6 packages, both preparation options and 6–8 party sizes. The fixed quarterly cadence and four bookings per month across accounts are simulation constraints. They do not estimate customer demand.
+[Booking checks](../../../../docs/review/tableplan-implementation/booking.json) cover all twelve accounts at three session clocks. Each account has eight initial orders, one per quarter. Keyed draws vary menu preferences, repeat visits, preparation, delivery times, party sizes, edits, delays and cancellations. Across initial orders each account uses 4–6 packages, both preparation options and 6–8 party sizes. The fixed quarterly cadence and four bookings per month across accounts are simulation constraints. They do not estimate customer demand.
 
 ## Limits and sample interpretation
 
-- The current checker selected [tea with pastries](examples/items-55.png), [a sparkling drink](examples/items-62.png) and [a raspberry financier](examples/items-99.png). Brand names are masked. The generic drink name comes from the normalization map. The earlier examples below remain supplementary.
-
-- Wayback availability queries for all six category URLs around 2026-01-01 returned empty snapshot maps. A wildcard index request timed out. No archived version was recovered. Earlier months, including November 2026, have no observed records. December 13 is the anchor. Later December dates were still in the future at capture.
-- Each site offered 32 displayed times from 09:00 to 16:45. The picker establishes neither capacity nor guaranteed availability. No explicit lead-time policy was found. The five-person £42.50 lunch basket showed £0 charges and £0 tax before checkout. This single observation cannot establish a general delivery fee.
-- Badges and allergen lists are transcribed where present. Missing fields are unknown. [Juice](examples/dietary-19.png) shows VE in summary text and Vegetarian on the item control. The record uses the latter. [Chicken](examples/items-25.png) is behind the sticky action bar in the screenshot. The saved DOM supplies its name. [Drinks](examples/items-54.png) masks the supplier. Each pair uses a browser crop and a text extract from the same hash-checked HTML alongside the seed.
-- No real customer orders, completed deliveries or issued invoices were collected. The [GUI validation](../layout/spoonfed/README.md) loads the combined observations in a separate disposable account. Its transactions are excluded from these counts.
+- Checker samples show [a demo drink](examples/items-122.png), [roast chicken](examples/prices-56.png) and [cheddar](examples/prices-71.png). The two price screenshots were taken on a second anonymous visit with Individual Sandwiches expanded. The original hash-checked HTML contains both name and price.
+- Wayback availability requests around 2026-01-01 for the six demo URLs and seven merchant category URLs all returned empty snapshot maps. These queries establish a retrieval gap. We recovered no earlier catalogue versions.
+- Each demo site displayed 32 times. The £42.50 provisional basket showed £0 delivery and tax. Capacity, deadlines, the simulated location and virtual transactions remain local. No live customer deliveries or invoices were collected.
+- [Photo credits](../../gui/public/credits.js) and the [dataset registry](../../contribution/dataset.json) identify the author, source and licence of each of the nine static GUI photographs. They are illustrative and excluded from the record count.
 
 ## Reproduction
 
-Use Node 22 and Python 3.10+ from the repository root. Use the upstream env-real-data scripts at `ee1be4bf7f991443a531f49180a6b27f900ba746` as SKILL. Run the following with the committed files.
+Use Node 22 and Python 3.10+ from the repository root. Set SKILL to `skills/env/skills/env-real-data`. Run the following with the committed files.
 
 ```sh
 node apps/tableplan/scripts/verify-history.cjs /tmp/tableplan-history.json
 python3 "$SKILL/scripts/check_real_data.py" --app apps/tableplan --json /tmp/tableplan-check.json --html /tmp/tableplan-report.html
 ```
 
-For local regeneration, RAW holds rendered HTML, matching PNG and JSON sidecars with at, url and text for each capture key. Use Beautiful Soup 4 and Playwright. Review crops whenever the sample or viewport changes.
+For local regeneration, RAW holds rendered HTML, matching PNG and JSON sidecars with at, url and text for each capture key. The two expanded sandwich rows use price-56.png and price-71.png. Use Beautiful Soup 4 and Playwright. Review crops whenever the sample or viewport changes.
 
 ```sh
 python3 apps/tableplan/scripts/collect-menu.py "$RAW"
 node apps/tableplan/scripts/generate-history.cjs
+node apps/tableplan/scripts/gui-seed.cjs --write
 python3 apps/tableplan/scripts/data-report.py
 python3 "$SKILL/scripts/collect_stats.py" --app apps/tableplan --raw "$RAW" --parsed "$RAW/parsed.jsonl" --write
 python3 "$SKILL/scripts/check_real_data.py" --app apps/tableplan --json /tmp/tableplan-check.json

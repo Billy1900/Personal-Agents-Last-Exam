@@ -2,19 +2,19 @@
   "passed": true,
   "timezone": "America/New_York",
   "source_partition": "mixed",
-  "real_source_partition": "Observed demo catalogue and service controls. Simulated event counts include reconstructed offer revisions.",
+  "real_source_partition": "Observed merchant catalogue and demo sample records and service controls. Simulated event counts include reconstructed offer revisions.",
   "seeds": [
     {
       "file": "customer-1.json",
-      "sha256": "bdd3b39ba53583e7f9ae6d5d36f89fc79b48b6866fb27e8c1702e11bc8997941",
-      "file_bytes": 101094,
-      "request_bytes": 101997,
+      "sha256": "84dc8199611122d9775e6365ace07e75a25da7d66a3e2d11b70d8882ed789831",
+      "file_bytes": 120368,
+      "request_bytes": 121271,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
       "task_export": {
-        "request_bytes": 134141,
-        "observations": 223,
+        "request_bytes": 209179,
+        "observations": 601,
         "readback": "passed"
       },
       "represented_records": 123,
@@ -22,15 +22,15 @@
     },
     {
       "file": "customer-2.json",
-      "sha256": "87dc2904662bbedfa036585eb833e0aa3d9d24b78f3ac36d04b38bada73a9342",
-      "file_bytes": 82509,
-      "request_bytes": 83412,
+      "sha256": "82f74b8889aaa5c77bc9af2bf77a64672ca890daf8bb2c9bb589a948e0b1f3b7",
+      "file_bytes": 90658,
+      "request_bytes": 91561,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
       "task_export": {
-        "request_bytes": 116033,
-        "observations": 223,
+        "request_bytes": 186627,
+        "observations": 601,
         "readback": "passed"
       },
       "represented_records": 109,
@@ -38,15 +38,15 @@
     },
     {
       "file": "customer-3.json",
-      "sha256": "223d537c90658c3859c7900a193eaaa0134d1f6db17bfbe639bf08cc24a510a6",
-      "file_bytes": 88608,
-      "request_bytes": 89511,
+      "sha256": "360fdcb3a7286eff9d7b81fb0fdd9a9ba05aa127168d2945e0e510a0e90014cd",
+      "file_bytes": 92397,
+      "request_bytes": 93300,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
       "task_export": {
-        "request_bytes": 122666,
-        "observations": 223,
+        "request_bytes": 196827,
+        "observations": 601,
         "readback": "passed"
       },
       "represented_records": 102,
@@ -54,15 +54,15 @@
     },
     {
       "file": "customer-4.json",
-      "sha256": "aa2f1acaabe5b014aabe6e49e4fa439f090893a00a3a26eefdc9964f3ed9a145",
-      "file_bytes": 78632,
-      "request_bytes": 79535,
+      "sha256": "5a3cce6c285bcc55237073fd0b9ab2c25f65334e34814fe32d734e79de1c0bd2",
+      "file_bytes": 84452,
+      "request_bytes": 85355,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
       "task_export": {
-        "request_bytes": 113089,
-        "observations": 223,
+        "request_bytes": 187716,
+        "observations": 601,
         "readback": "passed"
       },
       "represented_records": 118,
@@ -70,15 +70,15 @@
     },
     {
       "file": "customer-5.json",
-      "sha256": "7a14ec002d0ab0cfe3498396c4011798fccc2a9fd6065c1763c781b84d8a0aab",
-      "file_bytes": 100528,
-      "request_bytes": 101431,
+      "sha256": "1b90653556d0e31b1a74545904086336f1b0d6699e4e22f234ba7f8764c5ed08",
+      "file_bytes": 109966,
+      "request_bytes": 110869,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
       "task_export": {
-        "request_bytes": 134610,
-        "observations": 223,
+        "request_bytes": 205161,
+        "observations": 601,
         "readback": "passed"
       },
       "represented_records": 114,
@@ -86,15 +86,15 @@
     },
     {
       "file": "customer-6.json",
-      "sha256": "1aad25c46681392354a16895feab9448f3b9a90cafa3674d2b0d73863326a345",
-      "file_bytes": 80351,
-      "request_bytes": 81254,
+      "sha256": "3fd6cf12f520e034b482e69db9b3e6fb71dab2142ab1362062b9e3fa60897e69",
+      "file_bytes": 89791,
+      "request_bytes": 90694,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
       "task_export": {
-        "request_bytes": 114302,
-        "observations": 223,
+        "request_bytes": 188741,
+        "observations": 601,
         "readback": "passed"
       },
       "represented_records": 98,
@@ -102,15 +102,15 @@
     },
     {
       "file": "customer-7.json",
-      "sha256": "a1d0dda5936aaac316ebba25270952f5984b3e2db6d9c2385980e1889ce39db3",
-      "file_bytes": 92395,
-      "request_bytes": 93298,
+      "sha256": "1ddbe57e38a9d544cbbee430c3db5dd5f8c93772a78508dd01609ab155bc3a04",
+      "file_bytes": 93532,
+      "request_bytes": 94435,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
       "task_export": {
-        "request_bytes": 125419,
-        "observations": 223,
+        "request_bytes": 197111,
+        "observations": 601,
         "readback": "passed"
       },
       "represented_records": 119,
@@ -118,15 +118,15 @@
     },
     {
       "file": "customer-8.json",
-      "sha256": "0b9aafd5e0654784fe98cc031048a1fd7466eb47af24aad33a03f7e0208c9fdd",
-      "file_bytes": 91185,
-      "request_bytes": 92088,
+      "sha256": "7bd5ee3b59a1c6aa4bee7025b30571dcebf750d2423d7c9de33c2fde34a9600e",
+      "file_bytes": 87750,
+      "request_bytes": 88653,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
       "task_export": {
-        "request_bytes": 124541,
-        "observations": 223,
+        "request_bytes": 196681,
+        "observations": 601,
         "readback": "passed"
       },
       "represented_records": 122,
@@ -134,15 +134,15 @@
     },
     {
       "file": "customer-9.json",
-      "sha256": "7c5077598b48c2a8ddecafccdb3f57747fca73b77857d5d5ce11c9e2803b8600",
-      "file_bytes": 105669,
-      "request_bytes": 106572,
+      "sha256": "c92c47c440c027837ebe6a09495a656e2d6eb5aee2e90fa45e3e8c3a9c6e6e53",
+      "file_bytes": 105073,
+      "request_bytes": 105976,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
       "task_export": {
-        "request_bytes": 139712,
-        "observations": 223,
+        "request_bytes": 214739,
+        "observations": 601,
         "readback": "passed"
       },
       "represented_records": 123,
@@ -150,15 +150,15 @@
     },
     {
       "file": "customer-10.json",
-      "sha256": "1d403a01ae3bb6a20bfafa5177a8779d092372a513d7fe6af86310a514744c26",
-      "file_bytes": 95986,
-      "request_bytes": 96889,
+      "sha256": "4b774786d48202d06b9667c66ee7b98a8e3f42ee325534c01edf37724e9104a2",
+      "file_bytes": 94984,
+      "request_bytes": 95887,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
       "task_export": {
-        "request_bytes": 130421,
-        "observations": 223,
+        "request_bytes": 205063,
+        "observations": 601,
         "readback": "passed"
       },
       "represented_records": 122,
@@ -166,15 +166,15 @@
     },
     {
       "file": "customer-11.json",
-      "sha256": "536a8eeb38fddee3a676c094f43ec78fa8f2ef41e7f8a956b2050cb53a28d2a3",
-      "file_bytes": 92347,
-      "request_bytes": 93250,
+      "sha256": "6c9115f57901f27a0529770362c2946d06828797e72aa993150a55435eb2c8d5",
+      "file_bytes": 88423,
+      "request_bytes": 89326,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
       "task_export": {
-        "request_bytes": 126402,
-        "observations": 223,
+        "request_bytes": 198070,
+        "observations": 601,
         "readback": "passed"
       },
       "represented_records": 113,
@@ -182,15 +182,15 @@
     },
     {
       "file": "customer-12.json",
-      "sha256": "1d4e5430b6b551850f70900fcbacd92686caaf2f806298d240c986a267ef5b24",
-      "file_bytes": 97395,
-      "request_bytes": 98298,
+      "sha256": "412df4506cd4dbc6a30e3232fb7967add2ae054e2c08c43d8419f3ca5c88115d",
+      "file_bytes": 95338,
+      "request_bytes": 96241,
       "occasions": 8,
       "orders": 8,
       "readback": "passed",
       "task_export": {
-        "request_bytes": 131315,
-        "observations": 223,
+        "request_bytes": 204854,
+        "observations": 601,
         "readback": "passed"
       },
       "represented_records": 122,
@@ -214,7 +214,7 @@
     "2025-04": 59,
     "2026-05": 51,
     "2026-01": 45,
-    "2026-12": 274,
+    "2026-12": 652,
     "2026-09": 51,
     "2025-02": 49,
     "2025-08": 50,
@@ -223,7 +223,7 @@
     "2026-07": 53,
     "2025-03": 60
   },
-  "distinct_dates": 241,
+  "distinct_dates": 242,
   "invalid_dates": [],
   "out_of_window_records": 0,
   "synthetic": {
@@ -269,9 +269,9 @@
     "distinct_dates": 240
   },
   "real": {
-    "records": 223,
+    "records": 601,
     "monthly": {
-      "2026-12": 223
+      "2026-12": 601
     },
     "facts": [
       {
@@ -291,6 +291,42 @@
         "source_id": "menu-921a0a8dc7",
         "collected_at": "2026-12-13T21:01:04.915Z",
         "page_sha256": "aa32a20863080abbfb2ee30c01bcd9828d6e68c91a0e2e6d4b2cd66f45f65c94"
+      },
+      {
+        "id": "menus-15",
+        "kind": "menus",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "menus-16",
+        "kind": "menus",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "menus-17",
+        "kind": "menus",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "menus-18",
+        "kind": "menus",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
       },
       {
         "id": "items-1",
@@ -401,6 +437,357 @@
         "page_sha256": "aa32a20863080abbfb2ee30c01bcd9828d6e68c91a0e2e6d4b2cd66f45f65c94"
       },
       {
+        "id": "items-125",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-126",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-127",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-128",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-129",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-130",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-131",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-132",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-133",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-134",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-135",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-136",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-137",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-138",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-139",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-140",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-141",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-142",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-143",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-144",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-145",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-146",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-147",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-148",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-149",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-150",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-151",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-152",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-153",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-154",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-155",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-156",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-157",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-158",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-159",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-160",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-161",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-162",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "items-163",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
         "id": "prices-1",
         "kind": "prices",
         "date": "2026-12-13",
@@ -419,6 +806,42 @@
         "page_sha256": "aa32a20863080abbfb2ee30c01bcd9828d6e68c91a0e2e6d4b2cd66f45f65c94"
       },
       {
+        "id": "prices-45",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "prices-46",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "prices-47",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "prices-48",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
         "id": "portions-1",
         "kind": "portions",
         "date": "2026-12-13",
@@ -435,6 +858,42 @@
         "source_id": "menu-921a0a8dc7",
         "collected_at": "2026-12-13T21:01:04.915Z",
         "page_sha256": "aa32a20863080abbfb2ee30c01bcd9828d6e68c91a0e2e6d4b2cd66f45f65c94"
+      },
+      {
+        "id": "portions-11",
+        "kind": "portions",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "portions-12",
+        "kind": "portions",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "portions-13",
+        "kind": "portions",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "portions-14",
+        "kind": "portions",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
       },
       {
         "id": "dietary-1",
@@ -491,6 +950,285 @@
         "page_sha256": "aa32a20863080abbfb2ee30c01bcd9828d6e68c91a0e2e6d4b2cd66f45f65c94"
       },
       {
+        "id": "dietary-29",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-30",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-31",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-32",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-33",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-34",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-35",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-36",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-37",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-38",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-39",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-40",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-41",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-42",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-43",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-44",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-45",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-46",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-47",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-48",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-49",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-50",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-51",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-52",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-53",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-54",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-55",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-56",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-57",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-58",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
+        "id": "dietary-59",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-3f7eface72",
+        "collected_at": "2026-12-15T01:48:16.082Z",
+        "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e"
+      },
+      {
         "id": "menus-3",
         "kind": "menus",
         "date": "2026-12-13",
@@ -498,6 +1236,24 @@
         "source_id": "menu-72b615fcb3",
         "collected_at": "2026-12-13T21:01:08.635Z",
         "page_sha256": "606a36cf4098d3997a4a1fc73d007d0cafee346cf888d1390308fcfedd14ee0e"
+      },
+      {
+        "id": "menus-19",
+        "kind": "menus",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "menus-20",
+        "kind": "menus",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
       },
       {
         "id": "items-13",
@@ -599,6 +1355,222 @@
         "page_sha256": "606a36cf4098d3997a4a1fc73d007d0cafee346cf888d1390308fcfedd14ee0e"
       },
       {
+        "id": "items-164",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "items-165",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "items-166",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "items-167",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "items-168",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "items-169",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "items-170",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "items-171",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "items-172",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "items-173",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "items-174",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "items-175",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "items-176",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "items-177",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "items-178",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "items-179",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "items-180",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "items-181",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "items-182",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "items-183",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "items-184",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "items-185",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "items-186",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "items-187",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
         "id": "prices-3",
         "kind": "prices",
         "date": "2026-12-13",
@@ -606,6 +1578,222 @@
         "source_id": "menu-72b615fcb3",
         "collected_at": "2026-12-13T21:01:08.635Z",
         "page_sha256": "606a36cf4098d3997a4a1fc73d007d0cafee346cf888d1390308fcfedd14ee0e"
+      },
+      {
+        "id": "prices-49",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "prices-50",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "prices-51",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "prices-52",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "prices-53",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "prices-54",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "prices-55",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "prices-56",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "prices-57",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "prices-58",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "prices-59",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "prices-60",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "prices-61",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "prices-62",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "prices-63",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "prices-64",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "prices-65",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "prices-66",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "prices-67",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "prices-68",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "prices-69",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "prices-70",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "prices-71",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "prices-72",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
       },
       {
         "id": "portions-3",
@@ -662,6 +1850,222 @@
         "page_sha256": "606a36cf4098d3997a4a1fc73d007d0cafee346cf888d1390308fcfedd14ee0e"
       },
       {
+        "id": "dietary-60",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "dietary-61",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "dietary-62",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "dietary-63",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "dietary-64",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "dietary-65",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "dietary-66",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "dietary-67",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "dietary-68",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "dietary-69",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "dietary-70",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "dietary-71",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "dietary-72",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "dietary-73",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "dietary-74",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "dietary-75",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "dietary-76",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "dietary-77",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "dietary-78",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "dietary-79",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "dietary-80",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "dietary-81",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "dietary-82",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
+        "id": "dietary-83",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-38dfbb3c45",
+        "collected_at": "2026-12-15T01:48:21.093Z",
+        "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7"
+      },
+      {
         "id": "windows-1",
         "kind": "windows",
         "date": "2026-12-13",
@@ -678,6 +2082,15 @@
         "source_id": "menu-f50e0b9c2a",
         "collected_at": "2026-12-13T21:01:12.259Z",
         "page_sha256": "5d52bf7c749b06ec9c28013e5e8ea56a9d5abd243daea44935248344aec5ae6a"
+      },
+      {
+        "id": "menus-21",
+        "kind": "menus",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-062be5e502",
+        "collected_at": "2026-12-15T01:48:26.236Z",
+        "page_sha256": "7dc385464782e112dd8aaa0c27f47d92ce08f1a56b7de91d88602b4564369c8e"
       },
       {
         "id": "items-24",
@@ -779,6 +2192,60 @@
         "page_sha256": "5d52bf7c749b06ec9c28013e5e8ea56a9d5abd243daea44935248344aec5ae6a"
       },
       {
+        "id": "items-188",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-062be5e502",
+        "collected_at": "2026-12-15T01:48:26.236Z",
+        "page_sha256": "7dc385464782e112dd8aaa0c27f47d92ce08f1a56b7de91d88602b4564369c8e"
+      },
+      {
+        "id": "items-189",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-062be5e502",
+        "collected_at": "2026-12-15T01:48:26.236Z",
+        "page_sha256": "7dc385464782e112dd8aaa0c27f47d92ce08f1a56b7de91d88602b4564369c8e"
+      },
+      {
+        "id": "items-190",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-062be5e502",
+        "collected_at": "2026-12-15T01:48:26.236Z",
+        "page_sha256": "7dc385464782e112dd8aaa0c27f47d92ce08f1a56b7de91d88602b4564369c8e"
+      },
+      {
+        "id": "items-191",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-062be5e502",
+        "collected_at": "2026-12-15T01:48:26.236Z",
+        "page_sha256": "7dc385464782e112dd8aaa0c27f47d92ce08f1a56b7de91d88602b4564369c8e"
+      },
+      {
+        "id": "items-192",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-062be5e502",
+        "collected_at": "2026-12-15T01:48:26.236Z",
+        "page_sha256": "7dc385464782e112dd8aaa0c27f47d92ce08f1a56b7de91d88602b4564369c8e"
+      },
+      {
+        "id": "items-193",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-062be5e502",
+        "collected_at": "2026-12-15T01:48:26.236Z",
+        "page_sha256": "7dc385464782e112dd8aaa0c27f47d92ce08f1a56b7de91d88602b4564369c8e"
+      },
+      {
         "id": "prices-4",
         "kind": "prices",
         "date": "2026-12-13",
@@ -786,6 +2253,60 @@
         "source_id": "menu-f50e0b9c2a",
         "collected_at": "2026-12-13T21:01:12.259Z",
         "page_sha256": "5d52bf7c749b06ec9c28013e5e8ea56a9d5abd243daea44935248344aec5ae6a"
+      },
+      {
+        "id": "prices-73",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-062be5e502",
+        "collected_at": "2026-12-15T01:48:26.236Z",
+        "page_sha256": "7dc385464782e112dd8aaa0c27f47d92ce08f1a56b7de91d88602b4564369c8e"
+      },
+      {
+        "id": "prices-74",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-062be5e502",
+        "collected_at": "2026-12-15T01:48:26.236Z",
+        "page_sha256": "7dc385464782e112dd8aaa0c27f47d92ce08f1a56b7de91d88602b4564369c8e"
+      },
+      {
+        "id": "prices-75",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-062be5e502",
+        "collected_at": "2026-12-15T01:48:26.236Z",
+        "page_sha256": "7dc385464782e112dd8aaa0c27f47d92ce08f1a56b7de91d88602b4564369c8e"
+      },
+      {
+        "id": "prices-76",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-062be5e502",
+        "collected_at": "2026-12-15T01:48:26.236Z",
+        "page_sha256": "7dc385464782e112dd8aaa0c27f47d92ce08f1a56b7de91d88602b4564369c8e"
+      },
+      {
+        "id": "prices-77",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-062be5e502",
+        "collected_at": "2026-12-15T01:48:26.236Z",
+        "page_sha256": "7dc385464782e112dd8aaa0c27f47d92ce08f1a56b7de91d88602b4564369c8e"
+      },
+      {
+        "id": "prices-78",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-062be5e502",
+        "collected_at": "2026-12-15T01:48:26.236Z",
+        "page_sha256": "7dc385464782e112dd8aaa0c27f47d92ce08f1a56b7de91d88602b4564369c8e"
       },
       {
         "id": "portions-4",
@@ -806,6 +2327,60 @@
         "page_sha256": "5d52bf7c749b06ec9c28013e5e8ea56a9d5abd243daea44935248344aec5ae6a"
       },
       {
+        "id": "dietary-84",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-062be5e502",
+        "collected_at": "2026-12-15T01:48:26.236Z",
+        "page_sha256": "7dc385464782e112dd8aaa0c27f47d92ce08f1a56b7de91d88602b4564369c8e"
+      },
+      {
+        "id": "dietary-85",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-062be5e502",
+        "collected_at": "2026-12-15T01:48:26.236Z",
+        "page_sha256": "7dc385464782e112dd8aaa0c27f47d92ce08f1a56b7de91d88602b4564369c8e"
+      },
+      {
+        "id": "dietary-86",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-062be5e502",
+        "collected_at": "2026-12-15T01:48:26.236Z",
+        "page_sha256": "7dc385464782e112dd8aaa0c27f47d92ce08f1a56b7de91d88602b4564369c8e"
+      },
+      {
+        "id": "dietary-87",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-062be5e502",
+        "collected_at": "2026-12-15T01:48:26.236Z",
+        "page_sha256": "7dc385464782e112dd8aaa0c27f47d92ce08f1a56b7de91d88602b4564369c8e"
+      },
+      {
+        "id": "dietary-88",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-062be5e502",
+        "collected_at": "2026-12-15T01:48:26.236Z",
+        "page_sha256": "7dc385464782e112dd8aaa0c27f47d92ce08f1a56b7de91d88602b4564369c8e"
+      },
+      {
+        "id": "dietary-89",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-062be5e502",
+        "collected_at": "2026-12-15T01:48:26.236Z",
+        "page_sha256": "7dc385464782e112dd8aaa0c27f47d92ce08f1a56b7de91d88602b4564369c8e"
+      },
+      {
         "id": "menus-5",
         "kind": "menus",
         "date": "2026-12-13",
@@ -813,6 +2388,24 @@
         "source_id": "menu-3bc77955b9",
         "collected_at": "2026-12-13T21:01:15.882Z",
         "page_sha256": "5d115fc5e69e94fcd9be5e762ff17545a76fddc62885126b808f1197eb441533"
+      },
+      {
+        "id": "menus-22",
+        "kind": "menus",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "menus-23",
+        "kind": "menus",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
       },
       {
         "id": "items-35",
@@ -878,6 +2471,105 @@
         "page_sha256": "5d115fc5e69e94fcd9be5e762ff17545a76fddc62885126b808f1197eb441533"
       },
       {
+        "id": "items-194",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "items-195",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "items-196",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "items-197",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "items-198",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "items-199",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "items-200",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "items-201",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "items-202",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "items-203",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "items-204",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
         "id": "prices-5",
         "kind": "prices",
         "date": "2026-12-13",
@@ -941,6 +2633,105 @@
         "page_sha256": "5d115fc5e69e94fcd9be5e762ff17545a76fddc62885126b808f1197eb441533"
       },
       {
+        "id": "prices-79",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "prices-80",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "prices-81",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "prices-82",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "prices-83",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "prices-84",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "prices-85",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "prices-86",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "prices-87",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "prices-88",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "prices-89",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
         "id": "dietary-13",
         "kind": "dietary",
         "date": "2026-12-13",
@@ -950,6 +2741,105 @@
         "page_sha256": "5d115fc5e69e94fcd9be5e762ff17545a76fddc62885126b808f1197eb441533"
       },
       {
+        "id": "dietary-90",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "dietary-91",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "dietary-92",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "dietary-93",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "dietary-94",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "dietary-95",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "dietary-96",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "dietary-97",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "dietary-98",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "dietary-99",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
+        "id": "dietary-100",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-db62a0df9e",
+        "collected_at": "2026-12-15T01:48:31.269Z",
+        "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d"
+      },
+      {
         "id": "menus-6",
         "kind": "menus",
         "date": "2026-12-13",
@@ -957,6 +2847,33 @@
         "source_id": "menu-bcedec4de7",
         "collected_at": "2026-12-13T21:01:19.484Z",
         "page_sha256": "1913ecedbfe5c6d47005a9075d3b85119657539bda08bf177f1e1eaef1def078"
+      },
+      {
+        "id": "menus-24",
+        "kind": "menus",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "menus-25",
+        "kind": "menus",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "menus-26",
+        "kind": "menus",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
       },
       {
         "id": "items-42",
@@ -1058,6 +2975,213 @@
         "page_sha256": "1913ecedbfe5c6d47005a9075d3b85119657539bda08bf177f1e1eaef1def078"
       },
       {
+        "id": "items-205",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "items-206",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "items-207",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "items-208",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "items-209",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "items-210",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "items-211",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "items-212",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "items-213",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "items-214",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "items-215",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "items-216",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "items-217",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "items-218",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "items-219",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "items-220",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "items-221",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "items-222",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "items-223",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "items-224",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "items-225",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "items-226",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "items-227",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
         "id": "prices-12",
         "kind": "prices",
         "date": "2026-12-13",
@@ -1065,6 +3189,213 @@
         "source_id": "menu-bcedec4de7",
         "collected_at": "2026-12-13T21:01:19.484Z",
         "page_sha256": "1913ecedbfe5c6d47005a9075d3b85119657539bda08bf177f1e1eaef1def078"
+      },
+      {
+        "id": "prices-90",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "prices-91",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "prices-92",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "prices-93",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "prices-94",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "prices-95",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "prices-96",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "prices-97",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "prices-98",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "prices-99",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "prices-100",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "prices-101",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "prices-102",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "prices-103",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "prices-104",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "prices-105",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "prices-106",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "prices-107",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "prices-108",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "prices-109",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "prices-110",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "prices-111",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "prices-112",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
       },
       {
         "id": "portions-5",
@@ -1085,6 +3416,177 @@
         "page_sha256": "1913ecedbfe5c6d47005a9075d3b85119657539bda08bf177f1e1eaef1def078"
       },
       {
+        "id": "dietary-101",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "dietary-102",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "dietary-103",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "dietary-104",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "dietary-105",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "dietary-106",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "dietary-107",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "dietary-108",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "dietary-109",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "dietary-110",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "dietary-111",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "dietary-112",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "dietary-113",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "dietary-114",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "dietary-115",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "dietary-116",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "dietary-117",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "dietary-118",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
+        "id": "dietary-119",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d099ea987e",
+        "collected_at": "2026-12-15T01:48:36.212Z",
+        "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37"
+      },
+      {
         "id": "menus-7",
         "kind": "menus",
         "date": "2026-12-13",
@@ -1092,6 +3594,24 @@
         "source_id": "menu-35264bcff2",
         "collected_at": "2026-12-13T21:01:23.027Z",
         "page_sha256": "330394d39169d2cfe9d32f64e101c22c26cbb2ffc7251de4bb60a280e927516b"
+      },
+      {
+        "id": "menus-27",
+        "kind": "menus",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "menus-28",
+        "kind": "menus",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
       },
       {
         "id": "items-53",
@@ -1184,6 +3704,222 @@
         "page_sha256": "330394d39169d2cfe9d32f64e101c22c26cbb2ffc7251de4bb60a280e927516b"
       },
       {
+        "id": "items-228",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "items-229",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "items-230",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "items-231",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "items-232",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "items-233",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "items-234",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "items-235",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "items-236",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "items-237",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "items-238",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "items-239",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "items-240",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "items-241",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "items-242",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "items-243",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "items-244",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "items-245",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "items-246",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "items-247",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "items-248",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "items-249",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "items-250",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "items-251",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
         "id": "prices-13",
         "kind": "prices",
         "date": "2026-12-13",
@@ -1274,6 +4010,366 @@
         "page_sha256": "330394d39169d2cfe9d32f64e101c22c26cbb2ffc7251de4bb60a280e927516b"
       },
       {
+        "id": "prices-113",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "prices-114",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "prices-115",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "prices-116",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "prices-117",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "prices-118",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "prices-119",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "prices-120",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "prices-121",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "prices-122",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "prices-123",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "prices-124",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "prices-125",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "prices-126",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "prices-127",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "prices-128",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "prices-129",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "prices-130",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "prices-131",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "prices-132",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "prices-133",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "prices-134",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "prices-135",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "prices-136",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "dietary-120",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "dietary-121",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "dietary-122",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "dietary-123",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "dietary-124",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "dietary-125",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "dietary-126",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "dietary-127",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "dietary-128",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "dietary-129",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "dietary-130",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "dietary-131",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "dietary-132",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "dietary-133",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "dietary-134",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
+        "id": "dietary-135",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-d8d5f0aaeb",
+        "collected_at": "2026-12-15T01:48:41.133Z",
+        "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f"
+      },
+      {
         "id": "menus-8",
         "kind": "menus",
         "date": "2026-12-13",
@@ -1290,6 +4386,24 @@
         "source_id": "menu-921a0a8dc7",
         "collected_at": "2026-12-13T21:01:39.424Z",
         "page_sha256": "f8802acce270821b4be357f35a258910d980479ad248a8c3156bd2c264ed844c"
+      },
+      {
+        "id": "menus-29",
+        "kind": "menus",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "menus-30",
+        "kind": "menus",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
       },
       {
         "id": "items-63",
@@ -1400,6 +4514,141 @@
         "page_sha256": "f8802acce270821b4be357f35a258910d980479ad248a8c3156bd2c264ed844c"
       },
       {
+        "id": "items-252",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "items-253",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "items-254",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "items-255",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "items-256",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "items-257",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "items-258",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "items-259",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "items-260",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "items-261",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "items-262",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "items-263",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "items-264",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "items-265",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "items-266",
+        "kind": "items",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
         "id": "prices-23",
         "kind": "prices",
         "date": "2026-12-13",
@@ -1416,6 +4665,141 @@
         "source_id": "menu-921a0a8dc7",
         "collected_at": "2026-12-13T21:01:39.424Z",
         "page_sha256": "f8802acce270821b4be357f35a258910d980479ad248a8c3156bd2c264ed844c"
+      },
+      {
+        "id": "prices-137",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "prices-138",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "prices-139",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "prices-140",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "prices-141",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "prices-142",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "prices-143",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "prices-144",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "prices-145",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "prices-146",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "prices-147",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "prices-148",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "prices-149",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "prices-150",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "prices-151",
+        "kind": "prices",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
       },
       {
         "id": "portions-6",
@@ -1488,6 +4872,24 @@
         "source_id": "menu-921a0a8dc7",
         "collected_at": "2026-12-13T21:01:39.424Z",
         "page_sha256": "f8802acce270821b4be357f35a258910d980479ad248a8c3156bd2c264ed844c"
+      },
+      {
+        "id": "dietary-136",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
+      },
+      {
+        "id": "dietary-137",
+        "kind": "dietary",
+        "date": "2026-12-14",
+        "label": "real",
+        "source_id": "menu-df65b5a3b0",
+        "collected_at": "2026-12-15T01:48:46.861Z",
+        "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070"
       },
       {
         "id": "menus-10",
@@ -2282,16 +5684,16 @@
         "page_sha256": "7bd98e441203e903a893ac0767a7168e8737da2dd2c4e9d5c61eaeb788bf7269"
       }
     ],
-    "distinct_dates": 1
+    "distinct_dates": 2
   },
-  "total_represented_records": 1608,
-  "source_fact_file_sha256": "4c1188b715ce3ba67f3c8bf5167ef8c4b3864f0565453da638a6226ed820ec35",
+  "total_represented_records": 1986,
+  "source_fact_file_sha256": "334a9f9ea0b181a9ea55785832e92406edaf3bf2249e2f8f8b3b9c66383f7e55",
   "gaps": {
     "synthetic_empty_months": [],
     "real_fact_months": [
       "2026-12"
     ],
-    "note": "Real records were observed December 13, 2026; no real customer activity or historical menu prices are claimed. Earlier offer revisions are reconstructed from the demo. USD pricing and service rules are simulated."
+    "note": "Demo records were observed December 13 and merchant records December 15, 2026 UTC; no real customer activity or historical menu prices are claimed. Earlier offer revisions are reconstructed from both catalogues. USD pricing and service rules are simulated."
   },
   "earliest": "2025-01-01",
   "latest": "2026-12-31"

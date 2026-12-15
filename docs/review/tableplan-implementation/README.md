@@ -1,15 +1,15 @@
 # TablePlan implementation and follow-up verification
 
-The primary reference is the Spoonfed Catering Demo Site. Renewed plan approval is pending. The App implements thirteen customer tools, four Infra event families, private alternatives, atomic confirmations/amendments, immutable merchant disclosures, cutoff rules, cancellation/rebooking, fulfillment and invoices through the public Host.
+The primary reference is the Spoonfed Catering Demo Site. Plan approval and timely first submission at `67acb39` are [recorded](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/290#issuecomment-7306287796). The App implements thirteen customer tools, four Infra event families, private alternatives, atomic confirmations/amendments, immutable merchant disclosures, cutoff rules, cancellation/rebooking, fulfillment and invoices through the public Host.
 
-The [data report](../../../apps/tableplan/evidence/data/record-kinds.md) covers the 13 December Spoonfed capture and the twelve history seeds. The browser loads all 223 observations in a fresh account and then repeats booking and cancellation on a task export. Model trials predate these changes. The eight regression scenarios use separate fixtures. The original model trials still show historical ezCater facts.
+The [data report](../../../apps/tableplan/evidence/data/record-kinds.md) covers the December 13 demo and December 15 merchant captures and the twelve history seeds. The browser loads all 601 observations in a fresh account and then repeats booking and cancellation on a task export. Model trials predate these changes. The eight regression scenarios use separate fixtures. The original model trials still show historical ezCater facts.
 
 | Report | Evidence |
 | --- | --- |
-| [tests.tap](tests.tap) | 23 tests including observation boundaries and foreign keys, domain, real MCP, six history-selection boundaries, concurrency, dropped acknowledgement and staged replay |
+| [tests.tap](tests.tap) | 24 tests including observation boundaries and foreign keys, domain, real MCP, six history-selection boundaries, concurrency, dropped acknowledgement and staged replay |
 | [public-verifier.json](public-verifier.json) | Public package digest, lifecycle, schema, events, isolation and portable checks |
 | [scenarios.json](scenarios.json) | Eight scenarios, 68 checked steps |
-| [browser.json](browser.json) | Twenty-six browser checks with a per-screenshot state log including reload and Back/Forward on page addresses, independent alternatives, rebooking, ETA, delivery and invoice |
+| [browser.json](browser.json) | Twenty-seven browser checks with a per-screenshot state log including reload and Back/Forward on page addresses, independent alternatives, rebooking, ETA, delivery and invoice |
 | [booking.json](booking.json) | Twelve accounts at three clocks, capacity and invoice checks, initial order diversity |
 | [history.json](history.json) | Twelve separate seed loads and API readback, hashes, request sizes, dates, types and source partitions |
 | [catalogue-trials.json](catalogue-trials.json) | Four structured catalogue trials at low and medium reasoning, including failed attempts. Exact checks pass 2/4. |
@@ -33,8 +33,6 @@ Reproduction and limitations: [App README](../../../apps/tableplan/README.md), [
 
 [Spoonfed live exploration](spoonfed-exploration/README.md): menu, selection, basket persistence/editing, independent demo registration and authenticated checkout review verified. Order 55 was subsequently created, amended from 12 to 13 meals, and cancelled; reload verified the cancelled state and GBP 0.
 
-## Remaining GUI work closed out
+## Current review limits
 
-The follow-up replaces the six expanded menu cards with package navigation and one expandable package, and replaces the modal draft editor with inline configuration. Three additional browser assertions cover package selection/collapse without writes, retained input and updated minimum guests on package changes, and returning from candidate editing without changing its saved revision. Existing stale-form, same-order amendment, cancellation/rebooking, delivery/invoice and mobile checks still pass. No domain rules or original-reference facts were changed.
-
-Reviewer discussion was reread during this follow-up. The plan approval is recorded for `5977c2e` (not final implementation acceptance). The three clarification requests were answered in the existing PR comment: distinction from Plateway's cart/fulfillment model; `draft.save` creates an occasion when its ID is omitted; and isolated per-customer seeds are loaded/read back separately rather than as a single aggregate request. Implementation evidence remains the domain/MCP tests, history loader/report and GUI sequence linked above. Source suitability, simplified guarantees/cancellation and the final scope remain reviewer judgments; this report does not self-approve them.
+The demo supplies the visual reference. The commercial menu is public before login. [Current evidence](../../../apps/tableplan/evidence/data/record-kinds.md) separates these sources. The app uses its own licensed food photos, a single window per order and a shorter checkout. Human comparison is pending. Historical model trials retain the former checkout charges.

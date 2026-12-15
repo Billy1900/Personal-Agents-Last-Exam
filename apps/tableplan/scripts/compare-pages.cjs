@@ -24,7 +24,7 @@ figcaption{font-weight:600;padding:10px;background:#e1e9e6}img{width:100%;displa
 @media(max-width:700px){div{grid-template-columns:1fr}nav{position:static}}
 </style>
 <h1>TablePlan and Spoonfed</h1>
-<p>Compare the same step in each workflow. Open any capture at full size. Spoonfed shows a demo order in GBP. TablePlan uses simulated USD terms and locally drawn food illustrations.</p>
+<p>Compare the same step in each workflow. Open any capture at full size. Spoonfed shows a demo order in GBP. TablePlan uses simulated USD terms and independently licensed food photographs.</p>
 <nav>${rows.map(r=>'<a href="#'+r.id+'">'+r.name+'</a>').join('')}</nav>
 ${rows.map(r=>'<section id="'+r.id+'"><h2>'+r.name+'</h2><p>'+r.description+'</p><div>'+figure(r.source,'Spoonfed · '+r.caption)+figure(r.id+'.jpg','TablePlan · '+r.name)+'</div></section>').join('\n')}
 <h2>Delivery and invoicing</h2>

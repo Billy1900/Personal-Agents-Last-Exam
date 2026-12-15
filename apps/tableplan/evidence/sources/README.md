@@ -1,6 +1,8 @@
 # Public menu-fact provenance
 
-Spoonfed is the reference product, and its public demo menu is the only real-source partition in the TablePlan data.
+The default [catalogue inventory](../data/record-kinds.md) includes a commercial menu from a public Spoonfed ordering site and sample content from the demo. The commercial catalogue supplies 378 records. The demo supplies 223 observations and the visual reference. The [dataset](../../contribution/dataset.json) also records licences for the static GUI photos.
+
+## Earlier Lunch capture for smoke tests
 
 The [Lunch menu of the Spoonfed Catering Demo Site](https://api.getspoonfed.com/1329/chco-demo-site/menus/?c=10682) is a public page: it opens without login. It was first observed in Chromium on **2026-12-02 at 06:44:32 UTC** while collecting the layout reference; that observation is the `menu` entry of `../layout/spoonfed/reference.json` and the picture `../layout/spoonfed/reference-menu.png`. The visible-text SHA-256 was not recorded then. It was taken on a second read on **2026-12-08 at 00:44:25 UTC** (HTTP 200), whose text shows the same package, price, selections and inclusions as the first picture. `capture.json` records both times, the hash, URL and title. The page shows no publication date, so `published_date` is `null`.
 

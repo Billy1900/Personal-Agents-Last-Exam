@@ -207,9 +207,28 @@
                         "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
                       },
                       "minimum_guests": {
-                        "type": "integer",
-                        "minimum": 0,
-                        "maximum": 100000000
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100000000
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "minimum_units": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100000000
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
                       },
                       "choices": {
                         "anyOf": [
@@ -230,6 +249,7 @@
                       "zone",
                       "subject",
                       "minimum_guests",
+                      "minimum_units",
                       "choices"
                     ],
                     "additionalProperties": false

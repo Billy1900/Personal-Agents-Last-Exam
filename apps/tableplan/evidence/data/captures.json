@@ -73,5 +73,40 @@
     "source_id": "menu-72b615fcb3",
     "page_sha256": "52179c86aa0992a745f247702e486796ec4c3b4b4f75ca863379ded918d31df1",
     "collected_at": "2026-12-13T21:03:34.289Z"
+  },
+  "live-23452": {
+    "source_id": "menu-3f7eface72",
+    "page_sha256": "5d4b5ba93bef2383716a5195e808df7cd4f8abac578054a07fca234643ad6e8e",
+    "collected_at": "2026-12-15T01:48:16.082Z"
+  },
+  "live-19825": {
+    "source_id": "menu-38dfbb3c45",
+    "page_sha256": "390df256a0698c4e5ee749dc51c6f45b5f381bd352c9790891356938ae8201f7",
+    "collected_at": "2026-12-15T01:48:21.093Z"
+  },
+  "live-19826": {
+    "source_id": "menu-062be5e502",
+    "page_sha256": "7dc385464782e112dd8aaa0c27f47d92ce08f1a56b7de91d88602b4564369c8e",
+    "collected_at": "2026-12-15T01:48:26.236Z"
+  },
+  "live-2322": {
+    "source_id": "menu-db62a0df9e",
+    "page_sha256": "8e11279664ce7c6a7090cdd2937a2ff30988fefc2adf9e48930aa8434cab993d",
+    "collected_at": "2026-12-15T01:48:31.269Z"
+  },
+  "live-1065": {
+    "source_id": "menu-d099ea987e",
+    "page_sha256": "76e578c1e000f3b77f799fd0bccf10dab17cb6cb2560e31a4a3682855e9c3b37",
+    "collected_at": "2026-12-15T01:48:36.212Z"
+  },
+  "live-19810": {
+    "source_id": "menu-d8d5f0aaeb",
+    "page_sha256": "c555b068eba120cee030d7d65194c55a4bbade8a0da401b6d2cd8e2d173c938f",
+    "collected_at": "2026-12-15T01:48:41.133Z"
+  },
+  "live-1046": {
+    "source_id": "menu-df65b5a3b0",
+    "page_sha256": "d722920394a89b219d11e952b6741ae61bb3404cf6318fb487fbe4273ce4a070",
+    "collected_at": "2026-12-15T01:48:46.861Z"
   }
 }

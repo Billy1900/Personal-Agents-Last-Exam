@@ -25,7 +25,7 @@ const catalogue=obj({
  menus:observation({name:str,category:str,pricing:str}),
  items:observation({menu:id,name:str,group:str,category:str}),
  prices:observation({subject:id,gbp_pence:num}),
- portions:observation({subject:id,minimum_guests:num,choices:nullable(num)}),
+ portions:observation({subject:id,minimum_guests:nullable(num),minimum_units:nullable(num),choices:nullable(num)}),
  dietary:observation({subject:id,tags:arr(str),allergens:arr(str)}),
  windows:observation({service_date:str,local_times:arr(str)}),
  charges:observation({guests:num,subtotal_gbp_pence:num,charge_gbp_pence:num,tax_gbp_pence:num})

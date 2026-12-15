@@ -17,7 +17,7 @@ function dates(data){
 }
 (async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'tableplan-coverage-')),registry=path.resolve(__dirname,'../tableplan.registry.json');
- const report={passed:false,timezone:'America/New_York',source_partition:'mixed',real_source_partition:'Observed demo catalogue and service controls. Simulated event counts include reconstructed offer revisions.',seeds:[],monthly:{},distinct_dates:0,invalid_dates:[],out_of_window_records:0,synthetic:{records:0,by_type:{},monthly:{}},real:{records:0,monthly:{},facts:[]}};const allDates=new Set(),realFacts=new Map(),syntheticDates=new Set();
+ const report={passed:false,timezone:'America/New_York',source_partition:'mixed',real_source_partition:'Observed merchant catalogue and demo sample records and service controls. Simulated event counts include reconstructed offer revisions.',seeds:[],monthly:{},distinct_dates:0,invalid_dates:[],out_of_window_records:0,synthetic:{records:0,by_type:{},monthly:{}},real:{records:0,monthly:{},facts:[]}};const allDates=new Set(),realFacts=new Map(),syntheticDates=new Set();
  try{
  for(const entry of manifest.seeds){
   const bytes=fs.readFileSync(path.join(folder,entry.file));assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),entry.sha256);const seed=JSON.parse(bytes);
@@ -62,7 +62,7 @@ function dates(data){
  assert.equal(realFacts.size,Object.values(expected).flat().length);
  for(const f of realFacts.values()){const day=zone.format(new Date(f.observed_at));assert(day>='2025-01-01'&&day<='2026-12-31');allDates.add(day);const month=day.slice(0,7);report.real.monthly[month]=(report.real.monthly[month]||0)+1;report.monthly[month]=(report.monthly[month]||0)+1;report.real.facts.push({id:f.id,kind:f.kind,date:day,...labels[f.id]});}
  report.real.records=realFacts.size;report.real.distinct_dates=new Set(report.real.facts.map(f=>f.date)).size;report.synthetic.distinct_dates=syntheticDates.size;report.total_represented_records=report.synthetic.records+report.real.records;report.source_fact_file_sha256=crypto.createHash('sha256').update(fs.readFileSync(path.resolve(__dirname,'../data/catalogue.json'))).digest('hex');
- report.gaps={synthetic_empty_months:[],real_fact_months:Object.keys(report.real.monthly),note:'Real records were observed December 13, 2026; no real customer activity or historical menu prices are claimed. Earlier offer revisions are reconstructed from the demo. USD pricing and service rules are simulated.'};
+ report.gaps={synthetic_empty_months:[],real_fact_months:Object.keys(report.real.monthly),note:'Demo records were observed December 13 and merchant records December 15, 2026 UTC; no real customer activity or historical menu prices are claimed. Earlier offer revisions are reconstructed from both catalogues. USD pricing and service rules are simulated.'};
  assert.equal(Object.keys(report.monthly).length,24);assert(allDates.has('2025-01-01'));assert(allDates.has('2026-12-31'));report.distinct_dates=allDates.size;report.earliest=[...allDates].sort()[0];report.latest=[...allDates].sort().at(-1);report.passed=true;
  const output=path.resolve(process.argv[2]||'.artifacts/tableplan/history.json');fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({passed:true,seeds:report.seeds.length,months:24,distinct_dates:report.distinct_dates}));
  }finally{fs.rmSync(dir,{recursive:true,force:true});}

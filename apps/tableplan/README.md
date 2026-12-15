@@ -11,14 +11,14 @@ This is an implementation checkpoint for proposal PR #290, not a final acceptanc
 Node 18+ is required (verified with Node 22.16.0). From the repository root:
 
 ```sh
-# Interactive review with all 223 observations in a disposable account
+# Interactive review with all 601 observations in a disposable account
 npm --prefix apps/tableplan start
 
-# Separate persistent smoke run
+# Persistent Host with the same default catalogue
 node runtime/web/server.cjs --app tableplan --registry apps/tableplan/tableplan.registry.json --run tableplan-demo --profile scenario
 ```
 
-Open the local access link printed by the Host. The catalogue preview opens after collection on December 13 and uses a December 15 window. A new persistent smoke run starts at December 2, 2026; the sample delivery window is December 10. Both example profiles explicitly permit the 13 customer operations. Only Infra can load/reset state, move the clock or apply merchant events. Existing runs retain their state and policies.
+Open the local access link printed by the Host. Both paths start fresh accounts on 15 December 2026 at 02:00 UTC. The menu presents six demo categories and a Catering menu containing seven commercial categories. Lunch uses a zero-fee checkout. The featured merchant sandwich is orderable by the group. A previously persisted run retains its own clock and state. `fixtures/minimal.json` is used only by separate smoke tests and examples.
 
 The GUI reads and writes through the public Agent MCP bridge. It does not store authoritative business data in the browser. Forms retain the observed version and reuse an identical request after a transport failure. Known denials require rereading and opening a fresh form. Reload retrieves independently changed backend state.
 
@@ -63,6 +63,8 @@ npm ci
 npx playwright install chromium
 node apps/tableplan/tests/browser.cjs
 node apps/tableplan/scripts/generate-history.cjs
+node apps/tableplan/scripts/gui-seed.cjs --write
+node apps/tableplan/scripts/build-pictures.cjs
 node apps/tableplan/scripts/verify-history.cjs
 node apps/tableplan/scripts/verify-booking.cjs /tmp/tableplan-booking.json
 node apps/tableplan/scripts/run-scenarios.cjs
@@ -74,7 +76,7 @@ Browser screenshots and reports are generated under `.artifacts/tableplan/`. Cor
 
 Each task export publishes simulated one-hour delivery slots for 10 am, noon and 3 pm New York time on local days 3, 5 and 7 after the first session. Existing overlapping windows take precedence. Terms are visible before the session. New bookings close 24 hours before service and changes close 12 hours before service for these slots. `catalog.get` reports `booking_open` when the current booking cutoff has not passed and at least four meals remain. Check the party size and package minimum before quoting. The schedule is set at export and does not roll forward automatically.
 
-The [history manifest](fixtures/history/manifest.json) indexes 12 isolated seeds with 96 simulated occasions. [Coverage and limitations](evidence/data/record-kinds.md) describe the 223 public Spoonfed observations exposed via `catalog.get`, the six adapted USD packages and reconstructed history. The separate minimal fixture retains three Lunch facts.
+The [history manifest](fixtures/history/manifest.json) indexes 12 isolated seeds with 96 simulated occasions. [Coverage and limitations](evidence/data/record-kinds.md) describe the 601 public Spoonfed observations exposed via `catalog.get`, the six adapted USD packages and reconstructed history. The separate minimal fixture retains three Lunch facts.
 
 For tasks use the exporter below. It includes all observations available to the customer at the session clock. The compact history files partition the public catalogue for deduplicated reporting. Each history file contains `{data, binding, virtual_now}` for a separate `env.load_seed`; it is not a concatenatable fragment. Load with the supplied policies and an observed Core version. Whole-load replacement is intentional. The verifier checks the complete serialized request against a 512 KiB budget, loads one fresh run per seed, reads records through Agent tools and checks them against the hashed source before aggregating dates.
 
@@ -82,4 +84,4 @@ Full history uses a virtual time of January 1, 2027, after the coverage window. 
 
 ## Limits
 
-Single merchant, one service-area label, no geocoding or address verification; the supplied address must be represented as in-area. No mixed menus, per-guest choices, vendor rejection/substitution, real payments/refunds, invoice correction or cross-App integrations. Commercial policies and menu declarations are fictional. Seven candidate workflow captures are supplied. The catalogue run covers 7/7 Spoonfed pairs and averages 0.72 against a pass mark of 0.50. Human review remains pending. Previous ezCater captures (3/7, subset average 0.30) are historical evidence only. The new [trial report](../../docs/review/tableplan-implementation/catalogue-trials.json) passed 2/4 exact address checks. The [trace review](../../docs/review/tableplan-implementation/catalogue-trial-review.json) passed 4/4 when accepting the exact Manhattan suffix on a new booking.
+Single merchant, one service-area label, no geocoding or address verification; the supplied address must be represented as in-area. No mixed menus, per-guest choices, vendor rejection/substitution, real payments/refunds, invoice correction or cross-App integrations. Capacity and deadlines are simulated. Published item declarations are partial. Seven candidate workflow captures are supplied. Review the seven Spoonfed pairs side by side. Human review remains pending. Previous ezCater captures (3/7, subset average 0.30) are historical evidence only. The earlier [trial report](../../docs/review/tableplan-implementation/catalogue-trials.json) passed 2/4 exact address checks. The [trace review](../../docs/review/tableplan-implementation/catalogue-trial-review.json) passed 4/4 when accepting the exact Manhattan suffix on a new booking.

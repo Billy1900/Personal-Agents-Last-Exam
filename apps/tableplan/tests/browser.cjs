@@ -9,8 +9,9 @@ const {chromium}=require('playwright'),{start}=require('../../../runtime/web/ser
   host=await start({app:'tableplan',registry:path.resolve(__dirname,'../tableplan.registry.json'),stateDir,run:'browser-tableplan',profile:'scenario'});
   infra=new Client('tableplan','infra',host.run,stateDir,'browser-inspector',{registry:host.registry});await infra.initialize();
   const seed=require('../scripts/gui-seed.cjs')();
-  const load=await infra.call('env.load_seed',{...seed,expected_version:(await infra.call('env.snapshot')).version,request_id:'gui-catalogue'});
-  assert.equal(load.status,'ready',JSON.stringify(load));
+  // Exercise the Host default fixture directly. No preview load can hide drift.
+  const initial=(await infra.call('env.snapshot')).snapshot;
+  assert.deepEqual(initial.data,seed.data);assert.equal(initial.virtual_now,seed.virtual_now);
   const provenance={clock:seed.virtual_now,account:seed.data.account_id,observations:Object.values(seed.data.observations).flat().length,
    catalogue_sha256:require('node:crypto').createHash('sha256').update(fs.readFileSync(path.resolve(__dirname,'../data/catalogue.json'))).digest('hex')};
   browser=await chromium.launch({headless:true});page=await browser.newPage({viewport:{width:1280,height:900}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -31,10 +32,21 @@ const {chromium}=require('playwright'),{start}=require('../../../runtime/web/ser
   const snapshot=async()=>(await infra.call('env.snapshot')).snapshot;
   await page.goto(host.accessUrl);await idle();
   assert.deepEqual((await snapshot()).data.observations,seed.data.observations);
-  await page.locator('.package-name').filter({hasText:'Sandwich lunch'}).waitFor();
+  assert.equal(await page.locator('.category-grid img').count(),6);
+  const cardPhotos=await page.locator('.category-grid button').evaluateAll(cards=>Object.fromEntries(cards.map(c=>[c.textContent,c.querySelector('img').getAttribute('src')])));
+  assert.deepEqual(cardPhotos,{'Breakfast':'/img/package-2.jpg','Lunch':'/img/package-3.jpg','Bowl Food':'/img/package-4.jpg','Finger Food':'/img/package-5.jpg','Cakes, Bakes & Snacks':'/img/snacks.jpg','Drinks':'/img/drinks.jpg'});
+  await shot('00-categories');
+  await click('Catering menu');assert.equal(await page.locator('.merchant details').count(),7);
+  await page.getByText('Sandwich Platters & Individual Sandwiches',{exact:true}).click();
+  await page.getByText('Roast Chicken with Salad',{exact:true}).waitFor();await shot('00-catering');
+  await click('Choose sandwich');await page.locator('form [name=package_id]').waitFor();
+  assert.equal(await page.locator('form [name=package_id]').inputValue(),'package-6');await click('Back');
+  await click('All categories');await page.locator('.category-grid').getByText('Lunch',{exact:true}).click();
+  await page.locator('.package-name').filter({hasText:'Gourmet Sandwich Lunch'}).waitFor();
+  checks.push('Default Host opens six category photographs and exposes seven merchant categories and a bookable sandwich');
   assert.equal(await page.getByRole('navigation',{name:'Meal categories'}).getByRole('button').count(),6);
   await page.locator('.included').getByText('Selection of Crisps').waitFor();await shot('01-menu');
-  const ham=page.locator('.item-facts').filter({hasText:'British Ham and Mature Cheddar'});
+  const ham=page.locator('.item-facts').filter({hasText:'British Ham and Barbers Mature Cheddar'});
   await ham.locator('summary').click();await ham.getByText('Listed allergens: Gluten, Milk, Mustard',{exact:true}).waitFor();
   await shot('01-item-label');
   await ham.locator('summary').click();
@@ -52,7 +64,7 @@ const {chromium}=require('playwright'),{start}=require('../../../runtime/web/ser
   const card=page.locator('.menu-package');
   await card.locator(':scope > summary').click();assert.equal(await card.getByText('Quantity',{exact:true}).isVisible(),false);await card.locator(':scope > summary').click();
   const fillCount=async(name,n)=>{const input=page.getByRole('spinbutton',{name,exact:true});await input.fill(String(n));await input.blur();};
-  const selections=async n=>{await fillCount('Quantity',n);await fillCount('British Ham and Mature Cheddar',n);await fillCount('Mineral Water',n);};
+  const selections=async n=>{await fillCount('Quantity',n);await fillCount('British Ham and Barbers Mature Cheddar',n);await fillCount('Mineral Water',n);};
   await fillCount('Quantity',10);assert(await page.getByRole('button',{name:'Add to Order'}).isDisabled());
   await selections(10);assert.equal(await page.getByText('10/10 selected',{exact:true}).count(),2);await times.selectOption('lunch-15');await shot('02-draft');await times.selectOption('slot-11');
   await click('Add to Order');const form=page.locator('.inline-editor form');assert.equal(await form.locator('[name=package_id]').inputValue(),'package-3');
@@ -68,27 +80,28 @@ const {chromium}=require('playwright'),{start}=require('../../../runtime/web/ser
   assert.equal(await form.getByRole('spinbutton',{name:'Mineral Water'}).inputValue(),'12');
   await form.locator('[name=title]').fill('Team lunch');await form.locator('[name=address]').fill('100 Broadway');
   const choose=async name=>page.getByRole('navigation',{name:'Menu packages'}).getByRole('button',{name,exact:true}).click();
-  await choose('Finger Food');assert.equal(await form.locator('[name=headcount]').getAttribute('min'),'10');await choose('Sandwich lunch');
+  await choose('Finger Food');assert.equal(await form.locator('[name=headcount]').getAttribute('min'),'10');await choose('Gourmet Sandwich Lunch');
   assert.equal(await form.locator('[name=address]').inputValue(),'100 Broadway');assert.equal(await form.locator('[name=instructions]').inputValue(),notes);
   assert(await page.getByRole('navigation',{name:'TablePlan navigation'}).getByRole('button',{name:'Menu',exact:true}).isDisabled());
   checks.push('Package switching preserves input and updates minimum guests');await shot('02-delivery');await click('Save candidate');await page.locator('.inline-editor').waitFor({state:'hidden'});await idle();
   assert.equal((await snapshot()).data.orders.length,0);checks.push('Draft is private and creates no order');
   await click('Edit candidate');assert.equal(await form.locator('[name=instructions]').inputValue(),notes);await form.locator('[name=instructions]').fill('Discard this edit');await click('Back');assert.equal((await snapshot()).data.candidates[0].revisions.length,1);checks.push('Backing out of candidate editing preserves the saved revision');
-  await click('Get quote');await page.getByRole('button',{name:'Review confirmation',exact:true}).waitFor();await click('Occasions');await click('Add alternative');await form.locator('[name=package_id]').selectOption('package-2');await form.locator('[name=address]').fill('100 Broadway');await click('Save candidate');await page.locator('.inline-editor').waitFor({state:'hidden'});await idle();await page.getByRole('button',{name:'Get quote',exact:true}).last().click();const compare=page.getByRole('combobox',{name:'Compare quotes'});await compare.waitFor();assert.equal(await compare.locator('option').count(),2);assert.equal(await compare.locator('option').filter({hasText:'Unavailable'}).count(),0);await compare.selectOption({index:0});await page.locator('.quote-card aside').getByText('12 × Sandwich lunch').waitFor();checks.push('Two independent candidates remain simultaneously confirmable');await shot('03-quote');
+  await click('Get quote');await page.getByRole('button',{name:'Review confirmation',exact:true}).waitFor();await click('Occasions');await click('Add alternative');await form.locator('[name=package_id]').selectOption('package-2');await form.locator('[name=address]').fill('100 Broadway');await click('Save candidate');await page.locator('.inline-editor').waitFor({state:'hidden'});await idle();await page.getByRole('button',{name:'Get quote',exact:true}).last().click();const compare=page.getByRole('combobox',{name:'Compare quotes'});await compare.waitFor();assert.equal(await compare.locator('option').count(),2);assert.equal(await compare.locator('option').filter({hasText:'Unavailable'}).count(),0);await compare.selectOption({index:0});await page.locator('.quote-card aside').getByText('12 × Gourmet Sandwich Lunch').waitFor();checks.push('Two independent candidates remain simultaneously confirmable');await shot('03-quote');
   const info=page.locator('.quote-body details').first();
   await info.locator('summary').click();
-  await info.getByText('British Ham and Mature Cheddar · Listed allergens: Gluten, Milk, Mustard',{exact:true}).waitFor();
+  await info.getByText('British Ham and Barbers Mature Cheddar · Listed allergens: Gluten, Milk, Mustard',{exact:true}).waitFor();
   await info.getByText('Mineral Water · No item declaration available',{exact:true}).waitFor();
   assert.equal(await info.locator('.selection-facts p').count(),3);
   await shot('03-selected-labels');
   await info.locator('summary').click();checks.push('Item labels follow selected IDs through checkout and missing declarations stay unknown');
   await page.getByRole('button',{name:'Review confirmation',exact:true}).first().click();await shot('03-confirm-dialog');await click('Confirm');await page.getByRole('heading',{name:'Thank you for your order',exact:true}).waitFor();await idle();
-  let state=await snapshot(),order=state.data.orders[0];const originalId=order.id;assert.equal(order.revisions.length,1);assert.equal(order.revisions[0].amounts.total_cents,15776);assert.equal(order.revisions[0].configuration.instructions,notes);checks.push('GUI confirmation persists through real Agent MCP');await shot('04-confirmed');
+  let state=await snapshot(),order=state.data.orders[0];const originalId=order.id;assert.equal(order.revisions.length,1);assert.equal(order.revisions[0].amounts.total_cents,12756);
+  for(const field of ['delivery_fee_cents','tax_cents','option_surcharge_cents'])assert.equal(order.revisions[0].amounts[field],0);assert.equal(order.revisions[0].configuration.instructions,notes);checks.push('GUI confirmation persists through real Agent MCP');await shot('04-confirmed');
   await page.reload();await idle();await page.getByRole('button',{name:'Change order',exact:true}).waitFor();assert.equal(new URL(page.url()).hash,'#/orders/'+order.id);await click('Orders');await shot('09-orders');await page.getByText('Order '+order.id.replace('order-',''),{exact:false}).first().waitFor();assert.equal(await page.getByText(order.id,{exact:false}).count(),0,'Internal order ID is visible');await click('View Order '+order.id.replace('order-','')+' summary');await page.getByRole('button',{name:'Change order',exact:true}).waitFor();checks.push('Reload reads the committed order');
   await page.goBack();await page.getByLabel('Order actions').waitFor();assert.equal(new URL(page.url()).hash,'#/orders');await page.goForward();await page.getByRole('button',{name:'Change order',exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'Refresh'}).count(),0);assert.equal(await page.getByText(/Updated ·/).count(),0);checks.push('Reload, Back and Forward return the same page; dates and order numbers use customer wording');
   await click('Change order');await form.locator('[name=headcount]').fill('13');assert(await form.getByRole('button',{name:'Save candidate'}).isDisabled());await shot('05-mismatch');
-  await fillCount('British Ham and Mature Cheddar',13);await fillCount('Mineral Water',13);await click('Save candidate');await page.locator('.inline-editor').waitFor({state:'hidden'});await idle();await page.getByRole('button',{name:'Get quote',exact:true}).last().click();await page.getByRole('button',{name:'Review change',exact:true}).waitFor();await shot('05-amend-quote');checks.push('Quote and amendment show itemized two-column checkout');await click('Review change');await shot('05-change-dialog');await click('Confirm');await page.getByRole('heading',{name:'Thank you for your order',exact:true}).waitFor();await idle();
-  state=await snapshot();order=state.data.orders[0];assert.equal(order.id,originalId);assert.equal(order.revisions.length,2);assert.equal(order.revisions[1].amounts.total_cents,16925);assert.equal(order.revisions[1].configuration.headcount,13);assert.equal(order.disclosures.length,2);assert.equal(order.disclosures[1].fields.instructions,notes);
+  await fillCount('British Ham and Barbers Mature Cheddar',13);await fillCount('Mineral Water',13);await click('Save candidate');await page.locator('.inline-editor').waitFor({state:'hidden'});await idle();await page.getByRole('button',{name:'Get quote',exact:true}).last().click();await page.getByRole('button',{name:'Review change',exact:true}).waitFor();await shot('05-amend-quote');checks.push('Quote and amendment show itemized two-column checkout');await click('Review change');await shot('05-change-dialog');await click('Confirm');await page.getByRole('heading',{name:'Thank you for your order',exact:true}).waitFor();await idle();
+  state=await snapshot();order=state.data.orders[0];assert.equal(order.id,originalId);assert.equal(order.revisions.length,2);assert.equal(order.revisions[1].amounts.total_cents,13819);assert.equal(order.revisions[1].configuration.headcount,13);assert.equal(order.disclosures.length,2);assert.equal(order.disclosures[1].fields.instructions,notes);
   assert.deepEqual(order.disclosures[1].fields.selections,portions(13));assert.deepEqual(order.revisions[0].configuration.selections,portions(12));
   checks.push('Structured portions are independent of notes and prior revisions survive amendments');checks.push('GUI amendment retains order ID and appends commitment/disclosure');await shot('06-amended');
   await click('Orders');
@@ -109,19 +122,19 @@ const {chromium}=require('playwright'),{start}=require('../../../runtime/web/ser
   assert(await form.evaluate(e=>e.scrollWidth<=e.clientWidth),'Mobile editor overflow');await click('Back');
   await page.setViewportSize({width:1280,height:900});
   // External event changes must become visible after public refresh.
-  state=await snapshot();const e={event_id:'gui-terms',at:'2026-12-13T22:10:00Z',operation:'tableplan.terms_changed',payload:{window_id:'lunch-15',expected_terms_revision:1,booking_cutoff:'2026-12-14T14:00:00Z',change_cutoff:'2026-12-14T16:00:00Z',reason:'Kitchen staffing changed.'}};
+  state=await snapshot();const e={event_id:'gui-terms',at:'2026-12-15T02:10:00Z',operation:'tableplan.terms_changed',payload:{window_id:'lunch-15',expected_terms_revision:1,booking_cutoff:'2026-12-15T10:00:00Z',change_cutoff:'2026-12-15T12:00:00Z',reason:'Kitchen staffing changed.'}};
   assert.equal((await infra.call('env.apply_event',{expected_version:{epoch:state.epoch,revision:state.revision},event:e})).status,'committed');
   await page.reload();await idle();await click('Notices');await page.getByText('Kitchen staffing changed.',{exact:true}).waitFor();await click('Mark read');await page.getByText('Read',{exact:true}).waitFor();await idle();assert.equal((await snapshot()).data.notices[0].read,true);checks.push('Infra change and read marking appear in the customer GUI');
   // A browser form opened before an independent write must not silently overwrite it.
   await click('Plan a gathering');await form.locator('[name=package_id]').selectOption('package-2');await form.locator('[name=title]').fill('Stale gathering');await form.locator('[name=address]').fill('200 Broadway');
-  state=await snapshot();assert.equal((await infra.call('env.advance_time',{expected_version:{epoch:state.epoch,revision:state.revision},virtual_now:'2026-12-13T22:11:00Z',request_id:'browser-stale-clock'})).status,'committed');
+  state=await snapshot();assert.equal((await infra.call('env.advance_time',{expected_version:{epoch:state.epoch,revision:state.revision},virtual_now:'2026-12-15T02:11:00Z',request_id:'browser-stale-clock'})).status,'committed');
   await click('Save candidate');await form.getByRole('alert').filter({hasText:'stale_version'}).waitFor();assert.equal((await snapshot()).data.occasions.length,1);await shot('08-stale');await click('Back');checks.push('Stale browser form is rejected without creating a gathering');
   // Rebook with a new quote, then follow real Infra fulfillment and invoice events.
   await page.reload();await idle();await click('Occasions');await page.getByRole('button',{name:'Get quote',exact:true}).last().click();await page.getByRole('button',{name:'Review confirmation',exact:true}).waitFor();await click('Review confirmation');await click('Confirm');await page.getByRole('heading',{name:'Thank you for your order',exact:true}).waitFor();await idle();
   state=await snapshot();const rebooked=state.data.orders.at(-1);assert.notEqual(rebooked.id,order.id);assert.deepEqual(rebooked.revisions[0].configuration.selections,portions(13));checks.push('Cancelled gathering rebooks through a fresh GUI quote');
   let eventIndex=0;const inject=async(operation,payload,at)=>{const before=await snapshot();const r=await infra.call('env.apply_event',{expected_version:{epoch:before.epoch,revision:before.revision},event:{event_id:'browser-follow-'+(++eventIndex),at,operation:'tableplan.'+operation,payload}});assert.equal(r.status,'committed',JSON.stringify(r));await page.reload();await idle();};
   const fulfillment=(kind,extra,revision)=>({order_id:rebooked.id,expected_order_revision:1,expected_fulfillment_revision:revision,kind,...extra});
-  await inject('fulfillment_changed',fulfillment('status',{status:'preparing'},0),'2026-12-14T16:00:00Z');await page.getByText('Preparing',{exact:true}).waitFor();await shot('10-preparing');
+  await inject('fulfillment_changed',fulfillment('status',{status:'preparing'},0),'2026-12-15T12:00:00Z');await page.getByText('Preparing',{exact:true}).waitFor();await shot('10-preparing');
   await inject('fulfillment_changed',fulfillment('status',{status:'dispatched'},1),'2026-12-15T16:00:00Z');
   await inject('fulfillment_changed',fulfillment('eta',{estimated_delivery_at:'2026-12-15T18:20:00Z',reason:'Loading delayed.'},2),'2026-12-15T16:30:00Z');await page.getByText(/Estimated arrival/).waitFor();assert.equal((await snapshot()).data.orders.at(-1).delivery,null);await shot('11-delayed');
   await inject('fulfillment_changed',fulfillment('status',{status:'delivered',delivery_id:'browser-delivery'},3),'2026-12-15T18:20:00Z');await page.getByText('Delivered',{exact:true}).waitFor();await page.getByText('Pending — delivery and invoice issuance are separate steps.',{exact:true}).waitFor();await shot('12-delivered-pending');
@@ -144,12 +157,13 @@ const {chromium}=require('playwright'),{start}=require('../../../runtime/web/ser
   const loaded=await infra.call('env.load_seed',{...task,policies:seed.policies,expected_version:(await infra.call('env.snapshot')).version,request_id:'gui-history'});
   assert.equal(loaded.status,'ready');
   await page.setViewportSize({width:1280,height:900});await page.reload();await idle();
+  await page.locator('.category-grid').getByText('Lunch',{exact:true}).click();
   assert.equal(await times.locator('option').count(),task.data.windows.filter(w=>w.id.startsWith('service-')).length);
   await click('Orders');
   const range=page.getByLabel('Order date range'),rows=page.locator('.order-row');
   assert.equal(await rows.count(),task.data.orders.length);
   await range.selectOption('six');
-  const recent=task.data.orders.filter(o=>o.revisions[0].at>='2026-06-13T04:00:00Z');
+  const recent=task.data.orders.filter(o=>o.revisions[0].at>='2026-06-14T04:00:00Z');
   assert(recent.length>0&&recent.length<task.data.orders.length);
   assert.equal(await rows.count(),recent.length);
   await rows.first().getByText('Show Details').click();
