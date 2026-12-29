@@ -74,6 +74,26 @@ const app = path.resolve(__dirname, ".."),
     const shot = async (name) => {
       if (
         [
+          "01-mobile-search",
+          "01-mobile-filtered",
+          "03-mobile-hold-form",
+          "05-mobile-edit-form",
+          "09-mobile-cancel-confirmation",
+        ].includes(name)
+      ) {
+        check(
+          name + " fits the mobile viewport",
+          await page.evaluate(
+            () =>
+              document.documentElement.scrollWidth <= innerWidth &&
+              [...document.querySelectorAll("dialog[open]")].every(
+                (d) => d.scrollWidth <= d.clientWidth,
+              ),
+          ),
+        );
+      }
+      if (
+        [
           "01-search",
           "03-hold-form",
           "05-edit-form",
@@ -201,6 +221,76 @@ const app = path.resolve(__dirname, ".."),
     await shot("01-search");
     await page.setViewportSize({ width: 390, height: 844 });
     await shot("01-mobile-search");
+    const search = async () => click("Search availability");
+    const roomIds = () =>
+      page
+        .locator(".room-name")
+        .evaluateAll((nodes) => nodes.map((n) => n.dataset.recordId));
+    const beforeSearch = JSON.stringify(await snapshot());
+    await page.getByLabel("Search end").fill("2026-12-08T13:00");
+    await search();
+    check(
+      "Reversed times cannot expose an outdated booking slot",
+      (await page.locator("#status").innerText()).includes("after the start") &&
+        !(await roomIds()).length,
+    );
+    await page.getByLabel("Search end").fill("2026-12-08T15:00");
+    await click("Tomorrow");
+    check(
+      "Quick date uses the office clock and hides obsolete slots",
+      (await page.getByLabel("Search start").inputValue()) ===
+        "2026-12-09T14:00" && !(await roomIds()).length,
+    );
+    await page.locator(".room-filters summary").click();
+    await page.getByLabel("Minimum seats").fill("8");
+    await page.getByLabel("Built-in video", { exact: true }).check();
+    await page.getByLabel("Step-free access", { exact: true }).check();
+    await search();
+    check(
+      "Combined filters require known amenities",
+      (await roomIds()).join(",") === "room-cedar",
+    );
+    await shot("01-mobile-filtered");
+    await page.reload();
+    await ready();
+    check(
+      "Filter choices survive a reload",
+      (await roomIds()).join(",") === "room-cedar" &&
+        (await page.getByLabel("Built-in video", { exact: true }).isChecked()),
+    );
+    await page.getByLabel("Minimum seats").fill("20");
+    await search();
+    check(
+      "Zero results have a recovery message",
+      await page.getByText("No matching rooms").isVisible(),
+    );
+    await click("Clear filters");
+    check(
+      "Clearing filters restores all rooms",
+      (await roomIds()).length === 6,
+    );
+    await click("Today");
+    await search();
+    await page.getByRole("button", { name: /^Book Cedar at/ }).click();
+    check(
+      "Mobile time slot opens the selected room and interval",
+      (await page.getByLabel("Room", { exact: true }).inputValue()) ===
+        "room-cedar" &&
+        (await page.getByLabel("Booking start").inputValue()) ===
+          "2026-12-08T14:00",
+    );
+    await page.getByLabel("Booking end").fill("2026-12-08T15:30");
+    await page.getByLabel("Booking end").blur();
+    check(
+      "Duration follows an edited end time",
+      (await page.locator(".booking-summary").innerText()).includes("90 min"),
+    );
+    await click("Cancel changes");
+    check(
+      "Searching and dismissing a slot creates no allocation",
+      JSON.stringify(await snapshot()) === beforeSearch,
+    );
+
     await page.setViewportSize({ width: 1360, height: 900 });
     await openRecord("room-cedar");
     await ready();
@@ -541,6 +631,15 @@ const app = path.resolve(__dirname, ".."),
     );
     await page.setViewportSize({ width: 390, height: 844 });
     await click("Find a room");
+    await page.locator(".room-filters summary").click();
+    await page.getByLabel("Available only").check();
+    await search();
+    check(
+      "Available-only excludes disrupted Cedar and retains Willow",
+      !(await roomIds()).includes("room-cedar") &&
+        (await roomIds()).includes("room-willow"),
+    );
+    await click("Clear filters");
     await shot("13-mobile");
     check(
       "Mobile page has no horizontal overflow",

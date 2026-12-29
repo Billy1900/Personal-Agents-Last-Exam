@@ -3,7 +3,6 @@ import { el, metadata, textBlock } from "/shared/client.js";
 const styles = new CSSStyleSheet();
 styles.replaceSync(`
 :root { --accent:#176b62; --soft:#eaf5f2; --muted:#596779; }
-.sidebar { background:#f2f7f5; }
 .sidebar nav button[aria-current=page] { background:#deeee8; }
 .collection-head form, dialog form { display:grid; gap:14px; width:100%; }
 label { display:grid; gap:6px; font-weight:600; }
@@ -37,18 +36,11 @@ dialog .danger { background:#a33227; color:white; border-color:#a33227; }
 .back-to-list { display:none; }
 @media(min-width:761px) {
   .app-shell { display:block; }
-  .sidebar { padding:18px 28px 12px; border-right:0; border-bottom:1px solid var(--line); gap:16px; display:grid; grid-template-columns:1fr auto; }
-  .brand { padding:0; }
-  .sidebar nav { flex-direction:row; grid-column:1/-1; grid-row:2; }
-  .sidebar-foot { margin:0; align-self:center; }
-  .toolbar { height:56px; padding:8px 28px; }
-  #status { padding-left:28px; }
+
   .workspace { display:block; min-height:0; }
   .collection { border:0; padding:0 12px 24px; }
   .collection-head { padding:16px; }
   .section-title { font-size:30px; }
-  .collection-head form { grid-template-columns:1fr 1fr; padding:20px; background:white; border:1px solid var(--line); border-radius:8px; }
-  .collection-head form > small, .collection-head form > button { grid-column:1/-1; }
   #records { margin:0 16px; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
   .record { padding:10px 16px; min-height:48px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
   .record strong { font-size:16px; }
@@ -65,10 +57,8 @@ dialog .danger { background:#a33227; color:white; border-color:#a33227; }
   dialog.booking-editor form > h2 { grid-column:1; grid-row:1; font-size:28px; padding:8px 0; }
   dialog.booking-editor form > .actions { grid-column:2; grid-row:1; padding:0; border:0; }
   .booking-summary { display:flex; flex-wrap:wrap; align-items:center; gap:12px 28px; border-radius:4px; }
-  .booking-fields { padding:20px 0; border:0; border-bottom:1px solid var(--line); border-radius:0; }
-  .booking-fields legend { padding:0; font-size:16px; }
+  .booking-fields legend { font-size:16px; }
   .booking-fields:has(input[type=checkbox]) { display:flex; flex-wrap:wrap; gap:16px 32px; }
-  .booking-fields:has(input[type=checkbox]) label { padding:10px 16px; background:var(--soft); border-radius:4px; }
 }
 @media(max-width:760px) {
   body[data-detail=true] .collection { display:none; }
@@ -79,13 +69,89 @@ dialog .danger { background:#a33227; color:white; border-color:#a33227; }
   .detail article { padding:20px; }
   .detail article > button { width:100%; }
   dialog { max-height:92dvh; padding:20px; }
-  dialog.booking-editor { padding:20px 16px; }
   .booking-times { grid-template-columns:1fr; gap:16px; }
-  .booking-fields { padding:16px; }
   dialog .actions { flex-wrap:wrap; }
   dialog .actions button { flex:1; min-width:120px; }
   input,select { font-size:16px; min-width:0; max-width:100%; box-sizing:border-box; }
-  #status { height:auto; min-height:30px; }
+}
+.sidebar { display:grid; grid-template-columns:1fr auto; align-items:center; gap:8px; padding:12px 20px 0; background:transparent; border:0; }
+.sidebar .brand { padding:0; color:#185f5a; }
+.sidebar-foot { display:flex; flex-direction:row; gap:16px; align-items:center; padding:0; border:0; margin:0; }
+.sidebar-foot button { color:var(--accent); background:transparent; border:0; }
+.sidebar nav { grid-column:1/-1; grid-row:2; flex-direction:row; gap:6px; }
+.sidebar nav button { border-radius:4px 4px 0 0; color:var(--accent); }
+.sidebar nav button[aria-current=page] { border-bottom:3px solid var(--accent); }
+.app-main,.workspace { background:#f5f6f4; }
+#status { min-height:24px; height:auto; padding:3px 28px; font-size:12px; }
+body[data-section=search] .collection { background:transparent; padding:0 12px 24px; border:none; }
+body[data-section=search] .collection-head, body[data-section=search] #records {
+  background:white; border:1px solid #d3dcda; border-radius:6px; margin:0; padding:12px 16px; box-shadow:0 4px 10px #19333012;
+}
+body[data-section=search] .collection-head:first-child { justify-content:center; border-bottom:0; border-radius:6px 6px 0 0; padding-bottom:0; box-shadow:none; }
+body[data-section=search] .section-title { text-align:center; width:100%; font-weight:550; font-size:32px; letter-spacing:-.03em; }
+body[data-section=search] .collection-head:nth-child(2) { display:block; border-top:0; border-radius:0 0 6px 6px; }
+.collection-head .room-search { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 20px; border:0; border-top:1px solid var(--line); padding:12px 0 0; border-radius:0; }
+.room-search .when,.room-filters,.room-search .primary { grid-column:1/-1; }
+.when,.filter-options,.quick-dates,.results-heading,.room-info,.slot-info { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+.quick-dates { gap:4px; }
+.quick-dates button,.room-name,.time-slot,.room-search input,.room-search .primary { border-radius:5px; }
+.quick-dates button { min-height:36px; padding:6px 14px; border-color:#28746f; color:#206864; }
+.quick-dates button[aria-pressed=true] { background:#256c68; color:white; }
+.room-filters summary { cursor:pointer; color:var(--accent); font-weight:600; padding:6px 0; }
+.filter-options { gap:12px 24px; padding:10px 0; }
+.filter-options label { display:flex; align-items:center; }
+.filter-options input[type=number] { width:88px; }
+.results-heading { gap:18px; margin-top:14px; color:#4a5d60; font-size:13px; }
+body[data-section=search] #records { max-height:none; margin-top:16px; padding:0 16px; }
+.room-result { display:grid; gap:6px; padding:12px 0; border-bottom:1px solid #dfe7e6; }
+.room-result:last-child { border-bottom:0; }
+.room-info span { color:#496068; font-size:13px; }
+.room-name { min-height:36px; font-size:16px; font-weight:600; background:#236965; color:white; padding:5px 14px; border:0; border-radius:18px; }
+.room-name:hover { background:#164e4a; }
+.slot-info { font-weight:600; font-size:13px; }
+.time-slot { background:#ddf1e7; border:1px solid #94cbb5; border-radius:22px; color:#15593e; min-height:38px; }
+.time-slot:hover { background:#c6ead9; border-color:#338260; }
+.room-result[data-available=false] button { background:#eef0f2; color:#4a5663; border-color:#d6dce0; }
+dialog.booking-editor { background:#f9faf8; }
+dialog.booking-editor form { gap:12px; }
+dialog.booking-editor .actions { background:inherit; }
+.booking-editor .booking-fields { background:white; border:1px solid #dae3e0; padding:16px; border-radius:6px; gap:12px; }
+.booking-editor .booking-fields legend { padding:0 6px; color:#285451; }
+.booking-fields input:not([type=checkbox]),.booking-fields select { font-weight:400; border-radius:4px; padding:8px 10px; }
+.booking-fields label:has(input[type=checkbox]) { padding:7px 12px; border-radius:5px; background:#f1f4f4; }
+.booking-fields label:has(input:checked) { background:#d7eee6; color:#104f42; }
+.booking-summary { padding:14px; }
+.cancel-review { max-width:520px; padding:22px; }
+.cancel-review h2 { border-bottom:1px solid var(--line); padding-bottom:12px; }
+.cancel-review .booking-summary { display:grid; gap:5px; }
+dialog [role=alert]:empty { display:none; }
+@media(max-width:760px) {
+  .sidebar { padding:8px 12px 0; gap:4px; }
+  .sidebar-foot small { display:none; }
+  .sidebar nav { display:grid; grid-template-columns:repeat(4,auto); gap:0; justify-content:space-between; }
+  .sidebar nav button { white-space:normal; padding:6px; line-height:1.25; }
+  #status { padding:3px 14px; }
+  body[data-section=search] .section-title { font-size:26px; }
+  .collection-head .room-search { grid-template-columns:minmax(0,1fr); gap:8px; }
+  .room-search > label { grid-template-columns:44px minmax(0,1fr); align-items:center; }
+  .room-search input { padding:8px 6px; }
+  .when { gap:6px; }
+  .filter-options { align-items:flex-start; flex-direction:column; gap:8px; }
+  .room-result { grid-template-columns:minmax(0,1fr) auto; gap:8px; padding:7px 0; }
+  .room-name { min-height:32px; padding:4px 12px; font-size:15px; }
+  .room-info { align-items:start; flex-direction:column; gap:3px; }
+  .slot-info { flex-direction:column; align-items:end; gap:2px; font-size:12px; }
+  .time-slot { padding:7px 10px; }
+  .room-info span { line-height:1.25; font-size:12px; }
+
+  .results-heading { gap:3px; justify-content:space-between; }
+  .booking-editor .booking-fields { padding:12px; gap:8px; }
+  .booking-times { gap:8px; }
+  .booking-editor .actions { position:sticky; bottom:0; padding:10px 0; background:#f9faf8; }
+  dialog.booking-editor { padding:16px 16px 0; scroll-padding-bottom:80px; }
+  .booking-editor .booking-fields:has(input[type=checkbox]) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .booking-fields label:has(input[type=checkbox]) { padding:6px; gap:4px; font-size:13px; }
+  .booking-fields input[type=checkbox] { flex-shrink:0; }
 }
 `);
 document.adoptedStyleSheets = [...document.adoptedStyleSheets, styles];
@@ -192,6 +258,7 @@ function stateSummary(state, fallback) {
 }
 const sections = new Set(["search", "holds", "bookings", "notices"]);
 let restoringRoute = false;
+let filters = { capacity: "" };
 function routeState() {
   const raw = location.hash.slice(1) || "/search";
   const route = new URL(raw, "https://spacebook.invalid");
@@ -213,6 +280,12 @@ function routeState() {
       "This search link has invalid dates. Use Find a room to start again.",
     );
   return {
+    filters: {
+      capacity: route.searchParams.get("seats") || "",
+      video: route.searchParams.has("video"),
+      access: route.searchParams.has("stepFree"),
+      available: route.searchParams.has("available"),
+    },
     section: pieces[0],
     id: pieces[1] ? decodeURIComponent(pieces[1]) : null,
     interval: start ? { start_at: start, end_at: end } : null,
@@ -225,6 +298,10 @@ function writeRoute(id = null, replace = false) {
       new URLSearchParams({
         start: searchArgs.start_at,
         end: searchArgs.end_at,
+        ...(filters.capacity ? { seats: filters.capacity } : {}),
+        ...(filters.video ? { video: "1" } : {}),
+        ...(filters.access ? { stepFree: "1" } : {}),
+        ...(filters.available ? { available: "1" } : {}),
       })
     : "";
   const hash =
@@ -264,7 +341,7 @@ function selectRecord(id) {
   document.body.dataset.detail = "true";
   for (const row of list.querySelectorAll("[data-record-id]"))
     row.setAttribute("aria-pressed", String(row.dataset.recordId === id));
-  if (matchMedia("(max-width:760px)").matches) window.scrollTo(0, 0);
+  window.scrollTo(0, 0);
 }
 const root = document.querySelector("#app");
 root.replaceChildren(
@@ -281,17 +358,17 @@ root.replaceChildren(
         el("h1", {}, "SpaceBook"),
       ),
       nav,
-      el("div", { class: "sidebar-foot" }, clock),
+      el(
+        "div",
+        { class: "sidebar-foot" },
+        clock,
+        button("Refresh", () => refresh()),
+      ),
     ),
     el(
       "main",
       { class: "app-main" },
-      el(
-        "header",
-        { class: "toolbar" },
-        el("strong", {}, "Rooms & equipment"),
-        button("Refresh", () => refresh()),
-      ),
+
       status,
       el(
         "div",
@@ -392,7 +469,7 @@ function defaultInterval() {
 function setBusy(value) {
   busy = value;
   root.setAttribute("aria-busy", String(value));
-  for (const b of document.querySelectorAll("#app button"))
+  for (const b of document.querySelectorAll("#app button, .room-search input"))
     b.disabled = value || Boolean(b.dataset.denied);
 }
 async function refresh() {
@@ -412,6 +489,7 @@ async function refresh() {
       render();
       throw e;
     }
+    filters = route.filters;
     searchArgs = route.interval || searchArgs || defaultInterval();
     const r = await call(tools.search, searchArgs);
     resources = r.items;
@@ -445,7 +523,215 @@ function navigate(id) {
   status.textContent = "";
   delete status.dataset.error;
 }
+function searchPanel() {
+  const start = el("input", {
+    type: "datetime-local",
+    value: localInput(searchArgs.start_at),
+    required: true,
+    "aria-label": "Search start",
+  });
+  const end = el("input", {
+    type: "datetime-local",
+    value: localInput(searchArgs.end_at),
+    required: true,
+    "aria-label": "Search end",
+  });
+  const capacity = el("input", {
+    type: "number",
+    min: 1,
+    max: 999,
+    placeholder: "Any",
+    value: filters.capacity,
+  });
+  const video = el("input", { type: "checkbox", checked: filters.video });
+  const access = el("input", { type: "checkbox", checked: filters.access });
+  const available = el("input", {
+    type: "checkbox",
+    checked: filters.available,
+  });
+  const dates = el("div", { class: "quick-dates" });
+  const today = localInput(context.virtual_now).slice(0, 10);
+  const tomorrow = new Date(Date.parse(today + "T00:00Z") + 86400000)
+    .toISOString()
+    .slice(0, 10);
+  const markDate = () => {
+    for (const choice of dates.children)
+      choice.setAttribute(
+        "aria-pressed",
+        String(
+          [start, end].every(
+            (input) => input.value.slice(0, 10) === choice.dataset.date,
+          ),
+        ),
+      );
+  };
+  for (const [label, date] of [
+    ["Today", today],
+    ["Tomorrow", tomorrow],
+  ]) {
+    dates.append(
+      button(
+        label,
+        () => {
+          start.value = date + "T" + (start.value.slice(11) || "14:00");
+          end.value = date + "T" + (end.value.slice(11) || "15:00");
+          markDate();
+        },
+        { "data-date": date },
+      ),
+    );
+  }
+  markDate();
+  for (const field of [start, end]) field.addEventListener("input", markDate);
+  const active = !!(
+    filters.capacity ||
+    filters.video ||
+    filters.access ||
+    filters.available
+  );
+  const extra = el(
+    "details",
+    { class: "room-filters", open: active },
+    el("summary", {}, active ? "Room filters · Applied" : "Room filters"),
+    el(
+      "div",
+      { class: "filter-options" },
+      el("label", {}, "Minimum seats", capacity),
+      el("label", {}, video, "Built-in video"),
+      el("label", {}, access, "Step-free access"),
+      el("label", {}, available, "Available only"),
+      button("Clear filters", () => {
+        capacity.value = "";
+        video.checked = access.checked = available.checked = false;
+        form.requestSubmit();
+      }),
+    ),
+  );
+  const form = el(
+    "form",
+    { class: "room-search" },
+    el(
+      "div",
+      { class: "when" },
+      dates,
+      el("small", {}, context.office.name + " · " + context.office.timezone),
+    ),
+    el("label", {}, "From", start),
+    el("label", {}, "Until", end),
+    extra,
+    el("button", { type: "submit", class: "primary" }, "Search availability"),
+  );
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    try {
+      const interval = {
+        start_at: toInstant(start.value),
+        end_at: toInstant(end.value),
+      };
+      if (Date.parse(interval.end_at) <= Date.parse(interval.start_at))
+        throw Error("Choose an end time after the start.");
+      const previous = searchArgs;
+      const previousFilters = filters;
+      filters = {
+        capacity: capacity.value,
+        video: video.checked,
+        access: access.checked,
+        available: available.checked,
+      };
+      searchArgs = interval;
+      writeRoute();
+      try {
+        await refresh();
+      } catch (e) {
+        filters = previousFilters;
+        searchArgs = previous;
+        writeRoute(null, true);
+        throw e;
+      }
+    } catch (e) {
+      error(e);
+    }
+  };
+  const invalidate = () => {
+    list.replaceChildren();
+    filterArea.querySelector(".results-heading").textContent =
+      "Search again to see rooms for these choices.";
+  };
+  form.addEventListener("input", invalidate);
+  dates.addEventListener("click", invalidate);
+  filterArea.append(form);
+  // Keep equipment and all rooms available to the editor and linked history.
+  const rooms = resources.filter(
+    (r) =>
+      r.kind === "room" &&
+      (!filters.capacity || r.capacity >= Number(filters.capacity)) &&
+      (!filters.video || r.video === true) &&
+      (!filters.access || r.step_free === true) &&
+      (!filters.available || r.available),
+  );
+  const format = (value, options) =>
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: context.office.timezone,
+      ...options,
+    }).format(new Date(value));
+  const date = format(searchArgs.start_at, {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+  });
+  const time = [searchArgs.start_at, searchArgs.end_at]
+    .map((v) => format(v, { timeStyle: "short" }))
+    .join(" – ");
+  filterArea.append(
+    el(
+      "div",
+      { class: "results-heading" },
+      el(
+        "h3",
+        {},
+        rooms.length + " matching " + (rooms.length === 1 ? "room" : "rooms"),
+      ),
+      el("span", {}, date + " · " + time),
+    ),
+  );
+  for (const r of rooms) {
+    const features = [
+      r.capacity + " seats",
+      r.video === true ? "Built-in video" : null,
+      r.step_free === true ? "Step-free" : null,
+    ].filter(Boolean);
+    const room = button(r.name, () => showResource(r.id), {
+      class: "room-name",
+      "data-record-id": r.id,
+    });
+    const slot = r.available
+      ? can(time, tools.hold, () => bundleForm(null, r.id))
+      : button("Unavailable", () => showResource(r.id));
+    slot.className = "time-slot";
+    slot.setAttribute(
+      "aria-label",
+      r.available
+        ? "Book " + r.name + " at " + time
+        : "View conflict for " + r.name,
+    );
+    list.append(
+      el(
+        "article",
+        { class: "room-result", "data-available": String(r.available) },
+        el(
+          "div",
+          { class: "room-info" },
+          room,
+          el("span", {}, features.join(" · ")),
+        ),
+        el("div", { class: "slot-info" }, el("span", {}, date), slot),
+      ),
+    );
+  }
+}
+
 function render() {
+  document.body.dataset.section = section;
   document.body.dataset.detail = "false";
   nav.replaceChildren(
     ...[
@@ -488,49 +774,7 @@ function render() {
     ),
   );
   if (section === "search") {
-    const start = el("input", {
-        type: "datetime-local",
-        value: localInput(searchArgs.start_at),
-        required: true,
-        "aria-label": "Search start",
-      }),
-      end = el("input", {
-        type: "datetime-local",
-        value: localInput(searchArgs.end_at),
-        required: true,
-        "aria-label": "Search end",
-      });
-    const form = el(
-      "form",
-      {},
-      el("label", {}, "From", start),
-      el("label", {}, "Until", end),
-      el("small", {}, context.office.timezone),
-      el("button", { type: "submit", class: "primary" }, "Search availability"),
-    );
-    form.onsubmit = async (e) => {
-      e.preventDefault();
-      try {
-        searchArgs = {
-          start_at: toInstant(start.value),
-          end_at: toInstant(end.value),
-        };
-        writeRoute();
-        await refresh();
-      } catch (e) {
-        error(e);
-      }
-    };
-    filterArea.append(form);
-    for (const r of resources.filter((r) => r.kind === "room"))
-      list.append(
-        row(
-          r.id,
-          r.name,
-          `${r.capacity} people · ${r.available ? "Available" : "Unavailable"}`,
-          () => showResource(r.id),
-        ),
-      );
+    searchPanel();
   } else if (section === "holds") {
     for (const h of context.holds)
       list.append(
@@ -730,6 +974,7 @@ async function showBooking(id) {
         can("Change booking", tools.replace, () => bundleForm(b)),
         can("Cancel booking", tools.cancel, () =>
           formShell("Cancel booking", tools.cancel, () => ({ id }), [
+            el("strong", {}, b.title),
             bookingSummary(b),
             el(
               "p",
@@ -771,7 +1016,11 @@ function bookingSummary(b) {
     "section",
     { class: "booking-summary", "aria-label": "Reservation summary" },
     el("strong", {}, resourceName(b.room_id)),
-    el("p", {}, `${fmt(b.start_at)} – ${fmt(b.end_at)}`),
+    el(
+      "p",
+      {},
+      `${fmt(b.start_at)} – ${fmt(b.end_at)} · ${(Date.parse(b.end_at) - Date.parse(b.start_at)) / 60000} min`,
+    ),
     el("small", {}, context.office.timezone),
     el(
       "p",
@@ -782,7 +1031,11 @@ function bookingSummary(b) {
 }
 function formShell(title, name, argsBuilder, contents, onSuccess = () => {}) {
   const editor = [tools.hold, tools.replace].includes(name);
-  dialog.className = editor ? "booking-editor" : "";
+  dialog.className = editor
+    ? "booking-editor"
+    : name === tools.cancel
+      ? "cancel-review"
+      : "";
   dialog.setAttribute("aria-labelledby", "booking-form-title");
   const captured = structuredClone(version);
   let pending = null;
@@ -920,29 +1173,38 @@ function bundleForm(booking, roomId) {
       "aria-label": "Booking end",
     });
   const summary = bookingSummary(initial);
+  summary.setAttribute("aria-live", "polite");
   const updateSummary = () => {
-    if (!start.value || !end.value) return;
-    const next = bookingSummary({
-      room_id: room.value,
-      start_at: toInstant(start.value),
-      end_at: toInstant(end.value),
-      equipment_ids: equipment
-        .filter((x) => x.input.checked)
-        .map((x) => x.r.id),
-    });
-    summary.replaceChildren(...next.childNodes);
+    if (!start.value || !end.value) {
+      summary.textContent = "Enter both dates and times.";
+      return;
+    }
+    try {
+      if (start.value >= end.value)
+        throw Error("Choose an end time after the start.");
+      const next = bookingSummary({
+        room_id: room.value,
+        start_at: toInstant(start.value),
+        end_at: toInstant(end.value),
+        equipment_ids: equipment
+          .filter((x) => x.input.checked)
+          .map((x) => x.r.id),
+      });
+      summary.replaceChildren(...next.childNodes);
+    } catch (e) {
+      summary.textContent = e.message;
+    }
   };
   [room, start, end, ...equipment.map((x) => x.input)].forEach((input) =>
     input.addEventListener("change", updateSummary),
   );
   const controls = [
-    summary,
     el(
       "fieldset",
       { class: "booking-fields" },
       el("legend", {}, "Reservation details"),
       el("label", {}, "Meeting title", title),
-      el("label", {}, "Room", room),
+
       el(
         "div",
         { class: "booking-times" },
@@ -950,6 +1212,7 @@ function bundleForm(booking, roomId) {
         el("label", {}, "Ends", end),
       ),
       el("small", {}, `All times in ${context.office.timezone}`),
+      el("label", {}, "Room", room),
     ),
     el(
       "fieldset",
@@ -957,6 +1220,7 @@ function bundleForm(booking, roomId) {
       el("legend", {}, "Equipment (up to two)"),
       ...equipment.map(({ r, input }) => el("label", {}, input, r.name)),
     ),
+    summary,
     el(
       "p",
       {},
@@ -989,7 +1253,9 @@ window.addEventListener("popstate", () => {
   refresh().catch(error);
 });
 try {
-  const token = new URLSearchParams(location.hash.slice(1)).get("access");
+  const token =
+    location.hash.startsWith("#access=") &&
+    new URLSearchParams(location.hash.slice(1)).get("access");
   if (token) {
     history.replaceState(null, "", location.pathname + "#/search");
     ({ csrf } = await request("/session", "POST", { token }));
