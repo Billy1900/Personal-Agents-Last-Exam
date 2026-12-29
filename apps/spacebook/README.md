@@ -52,4 +52,10 @@ The [LibreBooking comparison](evidence/layout/librebooking/README.md) adds actua
 
 Previous refinement: [four-stage desktop/mobile comparison](evidence/layout/librebooking-refinement/README.md). LibreBooking substitutes only for availability results, booking details, editing a confirmed booking and the cancellation confirmation. Envoy employee screens remain inaccessible without an authorized account. Temporary holds, atomic replacement, disruptions and retained cancellation history are SpaceBook-only behavior evidence.
 
-Latest: [completed desktop comparison](evidence/layout/desktop-completion/README.md): desktop 0.8399 (all four stages above threshold), mobile 0.7251. [Evidence and verification](../../docs/evidence/spacebook/desktop-completion/README.md).
+Previous: [completed desktop comparison](evidence/layout/desktop-completion/README.md): desktop 0.8399 (all four stages above threshold), mobile 0.7251. [Evidence and verification](../../docs/evidence/spacebook/desktop-completion/README.md).
+
+## Current review evidence
+
+[Delivery index and ordered browser replay](../../docs/evidence/spacebook/web-review/README.md) · [Desktop and mobile pairs](evidence/layout/web-review/README.md) · [Private record classification](evidence/data/record-kinds.md) · [Provenance report](evidence/data/real-data-report.html).
+
+Choose Today or Tomorrow in office time, or set both dates manually. Room filters cover minimum seats, built-in video, step-free access and availability. Search availability applies the choices. The room name opens details and the time button opens the hold form. Unknown facilities do not meet requested requirements. The URL retains applied filters and times across reloads.

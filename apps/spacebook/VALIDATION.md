@@ -21,3 +21,7 @@ All commands below run from the repository root with Node 18+ and the pinned pub
 The model adapter follows the [official Chat Completions tool contract](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create). Use an existing `OPENAI_API_KEY` and optional HTTPS `OPENAI_BASE_URL`; the script never records credentials. A conservative local request reservation stops the batch above US$30 at the configured reservation rates; this is not an invoice or a claim about current API prices. There is no model dependency at App run time.
 
 No cross-App dependency is delivered, so destination delivery evidence is not applicable. Human realism, source/provenance, GUI usefulness and final implementation acceptance remain reviewer responsibilities.
+
+## Dataset provenance and web comparison
+
+Run `node apps/spacebook/scripts/data-evidence.cjs --check` to compare the delivered labels, classification and manifest with the full seed, or omit `--check` to regenerate them. The [delivery index](../../docs/evidence/spacebook/web-review/README.md) pins the upstream checker, shows how to regenerate both data reports and explains the eight GUI pairs.
