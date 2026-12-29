@@ -36,9 +36,9 @@ There is no reference pair for a delivered order or an issued invoice. The demo 
 
 ## Shared presentation and data
 
-The dark top bar keeps the left edge clear. My Account groups orders, occasions and notices. The quote selector allows two private alternatives without merging them into one basket. The footer links to photo authors and licences. [Credits](../../../gui/public/credits.js) cover six package photographs, two category photos and the banner. No vendor photos or logos are bundled in the GUI.
+The dark top bar keeps the left edge clear. My Account groups orders, occasions and notices. The quote selector allows two private alternatives without merging them into one basket. The footer links to photo authors and licences. [Credits](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/blob/ff715d26645591502477107c32d930dfc3e4fb47/apps/tableplan/gui/public/credits.js) cover six package photographs, two category photos and the banner. No vendor photos or logos are bundled in the GUI.
 
-The [default Host fixture](../../../fixtures/catalogue.json) loads 378 merchant facts and 223 demo observations with no orders. The [browser test](../../../tests/browser.cjs) compares the initial state to the generated fixture before any seed replacement. Delivery defaults to noon New York time on 15 December. Whole-hour slots keep one-hour capacity buckets disjoint. The merchant catalogue and the sample Lunch checkout are separate views. Read the [source split](../../data/record-kinds.md) before interpreting these examples.
+The [archived Host fixture](../../../fixtures/legacy/catalogue.json) loads 378 merchant facts and 223 demo observations with no orders. The [browser test](../../../tests/browser.cjs) compares the initial state to the generated fixture before any seed replacement. Delivery defaults to noon New York time on 15 December. Whole-hour slots keep one-hour capacity buckets disjoint. The merchant catalogue and the sample Lunch checkout are separate views. Read the [source split](../../data/record-kinds.md) before interpreting these examples.
 
 ## Provenance and reproduction
 

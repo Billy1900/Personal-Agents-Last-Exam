@@ -1,38 +1,17 @@
 'use strict';
-// Fresh customer, full observation set and the six USD adaptations.
-// Materialize the Host default after both the merchant and demo captures.
-module.exports=function guiSeed(){
- const data=structuredClone(require('../fixtures/minimal.json'));
- data.observations=structuredClone(require('../data/catalogue.json'));
- data.source_facts=[];
- data.packages=structuredClone(require('../fixtures/history/customer-2.json').data.packages);
- // The preview uses initial prices, independent of customer-specific history.
- for(const p of data.packages)p.versions=p.versions.slice(0,1);
- const w=data.windows[0],t=w.terms[0].definition;
- w.id='lunch-15';
- const basket=data.observations.charges[0];
- if(basket.charge_gbp_pence!==0||basket.tax_gbp_pence!==0)throw Error('Review updated checkout terms');
- t.tax_rate_bps=0;t.delivery_fee_cents=0;
- w.start='2026-12-15T17:00:00Z';w.end='2026-12-15T18:00:00Z';
- t.booking_cutoff='2026-12-15T11:00:00Z';t.change_cutoff='2026-12-15T13:00:00Z';
- // Whole hours avoid overlapping simulated one-hour capacity buckets.
- const site=data.observations.windows[0];
- const slots=site.local_times.filter(time=>time.endsWith(':00'));
- if(!slots.includes('12:00'))throw Error('Lunch slot missing from observations');
- data.windows=['12:00',...slots.filter(time=>time!=='12:00')].map(time=>{
-  const start=Date.parse(site.service_date+'T'+time+':00-05:00');
-  return {...structuredClone(w),id:time==='12:00'?w.id:'slot-'+time.slice(0,2),
-   start:new Date(start).toISOString(),end:new Date(start+3600000).toISOString()};
- });
- return {data,binding:require('../fixtures/binding.json'),virtual_now:'2026-12-15T02:00:00Z',policies:require('../fixtures/policies.json')};
-};
-
-// Interactive review always uses a new run, never an existing customer state.
+// Both the launcher and the standalone Host use the manifest's default seed.
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+const {birleySeed}=require('./birley-seed.cjs');
+module.exports=birleySeed;
 if(require.main===module){
- const path=require('node:path'),fs=require('node:fs'),os=require('node:os');
- if(process.argv[2]==='--write'){
-  const seed=module.exports();
+ if(process.argv.includes('--write')){
+  const seed=birleySeed();
   fs.writeFileSync(path.resolve(__dirname,'../fixtures/catalogue.json'),JSON.stringify(seed.data,null,2)+'\n');
+  const smoke=seed.data;
+  smoke.windows=smoke.windows.filter(w=>w.id==='slot-2027-01-06-720');
+  const shop=smoke.packages[0].versions[0].definition.shop;
+  shop.products=shop.products.filter(p=>['i33850','i48903','m151869'].includes(p.id));
+  fs.writeFileSync(path.resolve(__dirname,'../fixtures/minimal.json'),JSON.stringify(smoke,null,2)+'\n');
   return;
  }
  const {start}=require('../../../runtime/web/server.cjs');
@@ -43,7 +22,26 @@ if(require.main===module){
   fs.rmSync(stateDir,{recursive:true,force:true});
  }
  (async()=>{
-  host=await start({app:'tableplan',registry:path.resolve(__dirname,'../tableplan.registry.json'),stateDir,run:'catalogue-preview',profile:'scenario'});
+  host=await start({app:'tableplan',registry:path.resolve(__dirname,'../tableplan.registry.json'),stateDir,run:'storefront',profile:'scenario'});
+  if(['--customer','--menu'].includes(process.argv[2])){
+   let seed;
+   if(process.argv[2]==='--menu'){
+    seed=require('./menu-import.cjs').build(JSON.parse(fs.readFileSync(process.argv[3],'utf8'))).seed;
+    if(!seed)throw Error('No menu states in the supplied observations.');
+   }else{
+    const number=Number(process.argv[3]);
+    if(!Number.isInteger(number)||number<1||number>12)throw Error('Choose --customer 1 through 12.');
+    seed=require('../fixtures/history/customer-'+number+'.json');
+   }
+   const {Client}=require('../../../runtime/client.cjs');
+   const infra=new Client('tableplan','infra',host.run,stateDir,'seed-preview',{registry:host.registry});
+   try{
+    await infra.initialize();
+    const result=await infra.call('env.load_seed',{...seed,policies:require('../fixtures/policies.json'),
+     expected_version:(await infra.call('env.snapshot')).version,request_id:'seed-preview'});
+    if(result.status!=='ready')throw Error(result.message||result.status);
+   }finally{await infra.close();}
+  }
   console.log('Open '+host.accessUrl);
   for(const signal of ['SIGINT','SIGTERM'])process.once(signal,close);
  })().catch(async e=>{console.error(e);await close();process.exitCode=1;});

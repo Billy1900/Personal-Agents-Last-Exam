@@ -13,7 +13,11 @@
       "tableplan.orders.confirm",
       "tableplan.orders.amend",
       "tableplan.orders.cancel",
-      "tableplan.notices.read"
+      "tableplan.notices.read",
+      "tableplan.addresses.list",
+      "tableplan.addresses.update",
+      "tableplan.profile.get",
+      "tableplan.profile.update"
     ],
     "constraints": {}
   },
@@ -31,7 +35,11 @@
       "tableplan.orders.confirm",
       "tableplan.orders.amend",
       "tableplan.orders.cancel",
-      "tableplan.notices.read"
+      "tableplan.notices.read",
+      "tableplan.addresses.list",
+      "tableplan.addresses.update",
+      "tableplan.profile.get",
+      "tableplan.profile.update"
     ],
     "constraints": {}
   }

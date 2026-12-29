@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "privacy-dietary",
   "description": "Unknown declarations remain unknown and private edits do not erase disclosures",
-  "seed": "../minimal.json",
+  "seed": "../legacy/minimal.json",
   "binding": "../binding.json",
   "policies": "../policies.json",
   "initial_time": "2026-12-02T09:00:00Z",

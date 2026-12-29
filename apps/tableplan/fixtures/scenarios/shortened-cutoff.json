@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "shortened-cutoff",
   "description": "Requote after shortened terms and reject cutoff equality",
-  "seed": "../minimal.json",
+  "seed": "../legacy/minimal.json",
   "binding": "../binding.json",
   "policies": "../policies.json",
   "initial_time": "2026-12-02T09:00:00Z",

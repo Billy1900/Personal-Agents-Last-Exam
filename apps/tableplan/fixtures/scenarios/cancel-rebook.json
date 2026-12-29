@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "cancel-rebook",
   "description": "Rebooking needs a new quote; preparation stays locked after extension",
-  "seed": "../minimal.json",
+  "seed": "../legacy/minimal.json",
   "binding": "../binding.json",
   "policies": "../policies.json",
   "initial_time": "2026-12-02T09:00:00Z",

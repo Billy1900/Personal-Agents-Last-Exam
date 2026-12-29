@@ -2,6 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict');
 const {execFileSync}=require('node:child_process');
 const {Client}=require('../../../runtime/client.cjs');
+const {coverage}=require('./history-delivery.cjs');
 const registry=path.resolve(__dirname,'../tableplan.registry.json');
 const clocks=['2026-06-01T09:00:00Z','2026-12-13T22:00:00Z','2027-01-01T05:00:00Z'];
 (async()=>{
@@ -28,15 +29,19 @@ const clocks=['2026-06-01T09:00:00Z','2026-12-13T22:00:00Z','2027-01-01T05:00:00
    assert(open.length>=8);
    const slot=open.find(w=>w.id.startsWith('service-')&&w.remaining_meals>=10);
    const remaining=async()=>(await windows()).find(w=>w.id===slot.id).remaining_meals;
-   const configuration={window_id:slot.id,headcount:10,package_id:clock===clocks.at(-1)?'package-6':'package-2',option_id:'standard',selections:[],address:'100 Broadway',service_area:'Manhattan',instructions:''};
+   const {addresses:[{address}],customer,telephone}=await call('addresses.list');
+   const configuration={window_id:slot.id,headcount:10,package_id:'market',option_id:'standard',
+    basket:[{item_id:'i1407265',quantity:10}],address:address.street,
+    service_area:'London',postcode:address.postcode,instructions:'',
+    checkout:{delivery:address,billing:address,contact:customer,telephone,mobile:'',building:'',room:'',delivery_instructions:'',po_number:''}};
    const draft=await call('draft.save',{title:'Team breakfast',configuration},true);
    const {quote}=await call('quotes.create',{candidate_id:draft.candidate_id,candidate_revision:1},true);
-   const {order_id}=await call('orders.confirm',{quote_id:quote.id},true);
+   const {order_id}=await call('orders.confirm',{quote_id:quote.id,accepted_terms:true},true);
    const read=async()=>(await call('orders.get',{order_id})).order;
    const before=await read();
    assert.equal(await remaining(),slot.remaining_meals-10);
    assert(before.remaining_obligation_cents>0);
-   assert.equal(before.remaining_obligation_cents,quote.amounts.unit_price_cents*10);
+   assert.equal(quote.amounts.currency,'GBP');assert.equal(before.remaining_obligation_cents,quote.amounts.lines[0].unit_pence*10);
    assert.equal(quote.amounts.delivery_fee_cents,0);assert.equal(quote.amounts.tax_cents,0);
    assert.equal((await call('invoices.get',{order_id})).invoice_status,'pending');
    await call('orders.cancel',{order_id},true);
@@ -46,11 +51,11 @@ const clocks=['2026-06-01T09:00:00Z','2026-12-13T22:00:00Z','2027-01-01T05:00:00
    assert.deepEqual((await call('orders.list',{limit:10,offset:0})).items.find(o=>o.id===order_id),after);
    assert.equal(invoice.invoice_status,'not_applicable');assert.equal(invoice.invoice,null);
    const released=await remaining();assert.equal(released,slot.remaining_meals);
-   runs.push({clock,account,package_id:configuration.package_id,prior_orders:seed.data.orders.length,open:open.length,window:slot.id,order_id,original_cents:before.remaining_obligation_cents,due_cents:after.remaining_obligation_cents,invoice:invoice.invoice_status,restored_capacity:released});
+   runs.push({clock,account,package_id:configuration.package_id,prior_orders:seed.data.orders.length,open:open.length,window:slot.id,order_id,currency:quote.amounts.currency,original_pence:before.remaining_obligation_cents,due_pence:after.remaining_obligation_cents,invoice:invoice.invoice_status,restored_capacity:released});
    if(clock===clocks.at(-1)){
     const orders=seed.data.orders,initial=orders.map(o=>o.revisions[0]);
     const distinct=f=>new Set(initial.map(f)).size;
-    history.push({account,orders:orders.length,packages:distinct(r=>r.configuration.package_id),preparations:distinct(r=>r.configuration.option_id),party_sizes:distinct(r=>r.configuration.headcount),days_of_month:distinct(r=>r.at.slice(8,10)),amended:orders.filter(o=>o.revisions.length>1).length,cancelled:orders.filter(o=>o.status==='cancelled').length});
+    history.push({account,orders:orders.length,main_items:distinct(r=>r.configuration.basket[0].item_id),delivery:coverage(orders),party_sizes:distinct(r=>r.configuration.headcount),days_of_month:distinct(r=>r.at.slice(8,10)),amended:orders.filter(o=>o.revisions.length>1).length,cancelled:orders.filter(o=>o.status==='cancelled').length});
    }
   }
   fs.writeFileSync(process.argv[2],JSON.stringify({passed:true,runs,history},null,2)+'\n');

@@ -1,154 +1,371 @@
 TAP version 13
-# Subtest: private candidates, independently valid quotes, exact price and disclosure
-ok 1 - private candidates, independently valid quotes, exact price and disclosure
+# 170 images verified
+# Subtest: Birley menu and boundary observations reproduce the stored coverage without network
+ok 1 - Birley menu and boundary observations reproduce the stored coverage without network
   ---
-  duration_ms: 5.938453
+  duration_ms: 13.60589
+  type: 'test'
+  ...
+# Subtest: A lost delivery selection or mismatched source menu fails closed
+ok 2 - A lost delivery selection or mismatched source menu fails closed
+  ---
+  duration_ms: 4.395989
+  type: 'test'
+  ...
+# Subtest: Birley offer sets never reprice components or fill missing prices from a neighbouring SKU
+ok 3 - Birley offer sets never reprice components or fill missing prices from a neighbouring SKU
+  ---
+  duration_ms: 0.615978
+  type: 'test'
+  ...
+# Subtest: Default fixture reproduces every observed selection and price without separate component sales
+ok 4 - Default fixture reproduces every observed selection and price without separate component sales
+  ---
+  duration_ms: 25.661171
+  type: 'test'
+  ...
+# Subtest: All menu references, descriptions and checkout background resolve locally
+ok 5 - All menu references, descriptions and checkout background resolve locally
+  ---
+  duration_ms: 10.687729
+  type: 'test'
+  ...
+# Subtest: Default evidence covers licensed copy, category and item pictures, logo and checkout banner
+ok 6 - Default evidence covers licensed copy, category and item pictures, logo and checkout banner
+  ---
+  duration_ms: 0.734371
+  type: 'test'
+  ...
+# Subtest: Full postcode checks distinguish unsupported, unknown, invalid and observed destinations
+ok 7 - Full postcode checks distinguish unsupported, unknown, invalid and observed destinations
+  ---
+  duration_ms: 4.076457
+  type: 'test'
+  ...
+# Subtest: Breakfast cards and purchase restrictions are independent, including the 10:30 gap
+ok 8 - Breakfast cards and purchase restrictions are independent, including the 10:30 gap
+  ---
+  duration_ms: 7.286441
+  type: 'test'
+  ...
+# Subtest: Mixed baskets expire at the earliest London deadline and cannot be confirmed at equality
+ok 9 - Mixed baskets expire at the earliest London deadline and cannot be confirmed at equality
+  ---
+  duration_ms: 26.96859
+  type: 'test'
+  ...
+# Subtest: Amendment quote expiry respects the section deadline without changing the existing order
+ok 10 - Amendment quote expiry respects the section deadline without changing the existing order
+  ---
+  duration_ms: 10.94731
+  type: 'test'
+  ...
+# Subtest: Supplemental probes reproduce visible groups and the provisional E14 basket
+ok 11 - Supplemental probes reproduce visible groups and the provisional E14 basket
+  ---
+  duration_ms: 3.066744
+  type: 'test'
+  ...
+# Subtest: private candidates, independently valid quotes, exact price and disclosure
+ok 12 - private candidates, independently valid quotes, exact price and disclosure
+  ---
+  duration_ms: 4.982238
   type: 'test'
   ...
 # Subtest: same order amendment swaps capacity and preserves exact original commitment
-ok 2 - same order amendment swaps capacity and preserves exact original commitment
+ok 13 - same order amendment swaps capacity and preserves exact original commitment
   ---
-  duration_ms: 1.814121
+  duration_ms: 2.057652
   type: 'test'
   ...
 # Subtest: capacity is rechecked after quotes, failed amendment leaves allocation intact
-ok 3 - capacity is rechecked after quotes, failed amendment leaves allocation intact
+ok 14 - capacity is rechecked after quotes, failed amendment leaves allocation intact
   ---
-  duration_ms: 1.911255
+  duration_ms: 1.535028
   type: 'test'
   ...
 # Subtest: package and terms changes invalidate only relevant quotes, accepted prices frozen
-ok 4 - package and terms changes invalidate only relevant quotes, accepted prices frozen
+ok 15 - package and terms changes invalidate only relevant quotes, accepted prices frozen
   ---
-  duration_ms: 1.401591
+  duration_ms: 1.542374
   type: 'test'
   ...
 # Subtest: booking and amendment deadlines differ; equality is closed
-ok 5 - booking and amendment deadlines differ; equality is closed
+ok 16 - booking and amendment deadlines differ; equality is closed
   ---
-  duration_ms: 2.279873
+  duration_ms: 2.054089
   type: 'test'
   ...
 # Subtest: cancellation permits rebooking, preparation locks forever after terms extension
-ok 6 - cancellation permits rebooking, preparation locks forever after terms extension
+ok 17 - cancellation permits rebooking, preparation locks forever after terms extension
   ---
-  duration_ms: 2.920064
+  duration_ms: 2.202753
   type: 'test'
   ...
 # Subtest: invoice reconciles exact final revision and delivery; identical duplicates are no-op
-ok 7 - invoice reconciles exact final revision and delivery; identical duplicates are no-op
+ok 18 - invoice reconciles exact final revision and delivery; identical duplicates are no-op
   ---
-  duration_ms: 2.559471
+  duration_ms: 2.367338
   type: 'test'
   ...
 # Subtest: unknown dietary declarations stay unknown; drafts cannot alter disclosures
-ok 8 - unknown dietary declarations stay unknown; drafts cannot alter disclosures
+ok 19 - unknown dietary declarations stay unknown; drafts cannot alter disclosures
   ---
-  duration_ms: 0.780155
+  duration_ms: 0.702569
   type: 'test'
   ...
 # Subtest: integer tax rounds half up once
-ok 9 - integer tax rounds half up once
+ok 20 - integer tax rounds half up once
   ---
-  duration_ms: 0.25378
+  duration_ms: 0.206474
   type: 'test'
   ...
 # Subtest: seed validation rejects foreign accounts and forged financial history
-ok 10 - seed validation rejects foreign accounts and forged financial history
+ok 21 - seed validation rejects foreign accounts and forged financial history
   ---
-  duration_ms: 1.129196
+  duration_ms: 0.824774
   type: 'test'
   ...
 # Subtest: expired quote, premature preparation and out-of-order delivery leave business state intact
-ok 11 - expired quote, premature preparation and out-of-order delivery leave business state intact
+ok 22 - expired quote, premature preparation and out-of-order delivery leave business state intact
   ---
-  duration_ms: 1.307864
+  duration_ms: 1.30713
   type: 'test'
   ...
 # Subtest: two quoted bookings compete at commit, without overbooking
-ok 12 - two quoted bookings compete at commit, without overbooking
+ok 23 - two quoted bookings compete at commit, without overbooking
   ---
-  duration_ms: 1.150977
+  duration_ms: 0.874929
   type: 'test'
   ...
 # Subtest: cancellation preserves prices, clears current liability and ends invoice eligibility
-ok 13 - cancellation preserves prices, clears current liability and ends invoice eligibility
+ok 24 - cancellation preserves prices, clears current liability and ends invoice eligibility
   ---
-  duration_ms: 1.398676
+  duration_ms: 1.446877
   type: 'test'
   ...
 # Subtest: history selection excludes boundary/future records and stages only Infra continuation
-ok 14 - history selection excludes boundary/future records and stages only Infra continuation
+ok 25 - history selection excludes boundary/future records and stages only Infra continuation
   ---
-  duration_ms: 18.462101
+  duration_ms: 85.723106
   type: 'test'
   ...
-# Subtest: public observations respect collection boundaries and local references
-ok 15 - public observations respect collection boundaries and local references
+# Subtest: the GBP export excludes the archival catalogue and isolates private data
+ok 26 - the GBP export excludes the archival catalogue and isolates private data
   ---
-  duration_ms: 82.76006
+  duration_ms: 235.76695
   type: 'test'
   ...
-# Subtest: task export has all observed site/category rows while customer orders remain isolated
-ok 16 - task export has all observed site/category rows while customer orders remain isolated
+# Subtest: migration preserves event identity, participants, revisions and settlement across all accounts
+ok 27 - migration preserves event identity, participants, revisions and settlement across all accounts
   ---
-  duration_ms: 69.576514
+  duration_ms: 6.218128
   type: 'test'
   ...
 # Subtest: service offers follow the local task date through both DST changes
-ok 17 - service offers follow the local task date through both DST changes
+ok 28 - service offers follow the local task date through both DST changes
   ---
-  duration_ms: 38.393001
+  duration_ms: 156.455647
   type: 'test'
   ...
 # Subtest: reproducible customer histories vary initial choices independently of amendments
-ok 18 - reproducible customer histories vary initial choices independently of amendments
+ok 29 - reproducible customer histories vary initial choices independently of amendments
   ---
-  duration_ms: 722.401036
+  duration_ms: 2040.852358
+  type: 'test'
+  ...
+# Subtest: private visits retain their individual context in exports and amendments
+ok 30 - private visits retain their individual context in exports and amendments
+  ---
+  duration_ms: 988.68584
+  type: 'test'
+  ...
+# Subtest: venue details follow the visit through quoting, amendment and merchant disclosure
+ok 31 - venue details follow the visit through quoting, amendment and merchant disclosure
+  ---
+  duration_ms: 1.518608
+  type: 'test'
+  ...
+# Subtest: Historical variety survives ignoring quantities, line order and option IDs
+ok 32 - Historical variety survives ignoring quantities, line order and option IDs
+  ---
+  duration_ms: 0.982104
+  type: 'test'
+  ...
+# Subtest: Every revision covers the group, keeps bundle choices and reconciles with its quote and invoice
+ok 33 - Every revision covers the group, keeps bundle choices and reconciles with its quote and invoice
+  ---
+  duration_ms: 3.524395
   type: 'test'
   ...
 # Subtest: real Agent/Infra MCP: writes, retries, stale business quotes, events, reset, isolation and seed replacement
-ok 19 - real Agent/Infra MCP: writes, retries, stale business quotes, events, reset, isolation and seed replacement
+ok 34 - real Agent/Infra MCP: writes, retries, stale business quotes, events, reset, isolation and seed replacement
   ---
-  duration_ms: 538.077571
+  duration_ms: 499.339553
   type: 'test'
   ...
 # Subtest: real catalogue MCP rejects wrong, duplicate, missing and excessive selections without partial disclosure
-ok 20 - real catalogue MCP rejects wrong, duplicate, missing and excessive selections without partial disclosure
+ok 35 - real catalogue MCP rejects wrong, duplicate, missing and excessive selections without partial disclosure
   ---
-  duration_ms: 761.797685
+  duration_ms: 728.198867
   type: 'test'
   ...
-# Subtest: Host default and reset serve original names, a live sandwich and zero checkout fees
-ok 21 - Host default and reset serve original names, a live sandwich and zero checkout fees
+# Subtest: Host default and reset serve the same synthetic London storefront and GBP prices
+ok 36 - Host default and reset serve the same synthetic London storefront and GBP prices
   ---
-  duration_ms: 238.374994
+  duration_ms: 228.249066
+  type: 'test'
+  ...
+# Subtest: offline replay is independent of capture order and retains source links
+ok 37 - offline replay is independent of capture order and retains source links
+  ---
+  duration_ms: 58.179935
+  type: 'test'
+  ...
+# Subtest: price versions do not cross the replay clock, postcode, date or service time
+ok 38 - price versions do not cross the replay clock, postcode, date or service time
+  ---
+  duration_ms: 43.627866
+  type: 'test'
+  ...
+# Subtest: failed revisits revoke old availability and missing targets never inherit prices
+ok 39 - failed revisits revoke old availability and missing targets never inherit prices
+  ---
+  duration_ms: 25.995083
+  type: 'test'
+  ...
+# Subtest: reject malformed input, contradictory snapshots and private fields
+ok 40 - reject malformed input, contradictory snapshots and private fields
+  ---
+  duration_ms: 36.065172
+  type: 'test'
+  ...
+# Subtest: London observation month is independent of UTC month and service dates
+ok 41 - London observation month is independent of UTC month and service dates
+  ---
+  duration_ms: 22.689413
   type: 'test'
   ...
 # Subtest: two independent MCP processes race; loser cannot overbook on retry
-ok 22 - two independent MCP processes race; loser cannot overbook on retry
+ok 42 - two independent MCP processes race; loser cannot overbook on retry
   ---
-  duration_ms: 347.514312
+  duration_ms: 314.060604
   type: 'test'
   ...
 # Subtest: lost confirmation response survives process disconnect and identical replay
-ok 23 - lost confirmation response survives process disconnect and identical replay
+ok 43 - lost confirmation response survives process disconnect and identical replay
   ---
-  duration_ms: 310.605528
+  duration_ms: 296.615872
   type: 'test'
   ...
 # Subtest: selected historical seed loads through Infra and staged events reconstruct final known orders
-ok 24 - selected historical seed loads through Infra and staged events reconstruct final known orders
+ok 44 - selected historical seed loads through Infra and staged events reconstruct final known orders
   ---
-  duration_ms: 279.026506
+  duration_ms: 389.725027
   type: 'test'
   ...
-1..24
-# tests 24
+# Subtest: VAT is rounded once per product, independent of line splitting and guest count
+ok 45 - VAT is rounded once per product, independent of line splitting and guest count
+  ---
+  duration_ms: 9.523218
+  type: 'test'
+  ...
+# Subtest: below-minimum private basket saves but cannot be quoted even if VAT crosses £35
+ok 46 - below-minimum private basket saves but cannot be quoted even if VAT crosses £35
+  ---
+  duration_ms: 8.899094
+  type: 'test'
+  ...
+# Subtest: server enforces London area, time band, quantity and item constraints
+ok 47 - server enforces London area, time band, quantity and item constraints
+  ---
+  duration_ms: 4.15209
+  type: 'test'
+  ...
+# Subtest: local calendar excludes weekends and closes exactly at 16:00 London on the previous date
+ok 48 - local calendar excludes weekends and closes exactly at 16:00 London on the previous date
+  ---
+  duration_ms: 6.167583
+  type: 'test'
+  ...
+# Subtest: basket revisions invalidate stale quotes, capacity uses guests and amendments cannot move postcode
+ok 49 - basket revisions invalidate stale quotes, capacity uses guests and amendments cannot move postcode
+  ---
+  duration_ms: 14.174936
+  type: 'test'
+  ...
+# Subtest: mixed VAT, saved item amounts and currency reconcile through delivery and invoice retries
+ok 50 - mixed VAT, saved item amounts and currency reconcile through delivery and invoice retries
+  ---
+  duration_ms: 16.233909
+  type: 'test'
+  ...
+# Subtest: catalogue updates invalidate quotes and retired products cannot be booked from a saved basket
+ok 51 - catalogue updates invalidate quotes and retired products cannot be booked from a saved basket
+  ---
+  duration_ms: 8.292721
+  type: 'test'
+  ...
+# Subtest: saved addresses are private copies and edits cannot rewrite quoted or disclosed details
+ok 52 - saved addresses are private copies and edits cannot rewrite quoted or disclosed details
+  ---
+  duration_ms: 13.518989
+  type: 'test'
+  ...
+# Subtest: checkout rejects mismatched delivery, malformed contacts and multiline PO before saving
+ok 53 - checkout rejects mismatched delivery, malformed contacts and multiline PO before saving
+  ---
+  duration_ms: 3.307943
+  type: 'test'
+  ...
+# Subtest: amendments keep the original location while allowing contact and PO changes
+ok 54 - amendments keep the original location while allowing contact and PO changes
+  ---
+  duration_ms: 6.496902
+  type: 'test'
+  ...
+# Subtest: the synthetic catalogue covers two services, nine categories and a weekday closure
+ok 55 - the synthetic catalogue covers two services, nine categories and a weekday closure
+  ---
+  duration_ms: 3.765591
+  type: 'test'
+  ...
+# Subtest: bundle choices are required in group order and independently priced per line
+ok 56 - bundle choices are required in group order and independently priced per line
+  ---
+  duration_ms: 5.093485
+  type: 'test'
+  ...
+# Subtest: regional prices use the selected London slot and district on the server
+ok 57 - regional prices use the selected London slot and district on the server
+  ---
+  duration_ms: 9.271623
+  type: 'test'
+  ...
+# Subtest: profile changes update defaults without rewriting existing orders or leaking account preferences
+ok 58 - profile changes update defaults without rewriting existing orders or leaking account preferences
+  ---
+  duration_ms: 17.177356
+  type: 'test'
+  ...
+# Subtest: terms must be accepted separately on each confirmation and change, with opt-in kept private
+ok 59 - terms must be accepted separately on each confirmation and change, with opt-in kept private
+  ---
+  duration_ms: 8.497174
+  type: 'test'
+  ...
+# Subtest: voucher is validated at the host, preserves VAT and cannot meet minimum spend
+ok 60 - voucher is validated at the host, preserves VAT and cannot meet minimum spend
+  ---
+  duration_ms: 6.873834
+  type: 'test'
+  ...
+1..60
+# tests 60
 # suites 0
-# pass 24
+# pass 60
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1572.343367
+# duration_ms 3587.443461

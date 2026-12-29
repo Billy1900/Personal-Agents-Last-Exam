@@ -80,6 +80,26 @@
           "name": "tableplan.notices.read",
           "effect": "write",
           "caller": "agent"
+        },
+        {
+          "name": "tableplan.addresses.list",
+          "effect": "read",
+          "caller": "agent"
+        },
+        {
+          "name": "tableplan.addresses.update",
+          "effect": "write",
+          "caller": "agent"
+        },
+        {
+          "name": "tableplan.profile.get",
+          "effect": "read",
+          "caller": "agent"
+        },
+        {
+          "name": "tableplan.profile.update",
+          "effect": "write",
+          "caller": "agent"
         }
       ]
     },

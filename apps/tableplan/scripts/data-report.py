@@ -10,15 +10,16 @@ out=app/'evidence/data'
 tz=ZoneInfo('America/New_York')
 def read(p): return json.loads(p.read_text())
 def write(name,x): (out/name).write_text(json.dumps(x,indent=2,ensure_ascii=False)+'\n')
-manifest=read(app/'fixtures/history/manifest.json')
-labels=read(out/'public-labels.json')
+manifest=read(app/'fixtures/legacy/history/manifest.json')
+labels=read(out/'legacy-public-labels.json')
 kinds=[]
 catalogue=read(app/'data/catalogue.json')
 for k in catalogue:
     category=k in ('menus','items')
     kinds.append(dict(kind=k,path='data.observations.'+k,public=True,id_field='id',date_field='observed_at',
         catalogue=category,filters=['category','zone'] if category else [],distribution_fields=['zone'],
-        time_sensitive=k in ('prices','windows','charges'),identifying_fields=['location','url','contact','identifiers'],
+        time_sensitive=k in ('prices','windows','charges'),identifying_fields=[],
+        public_fields=['name','category'] if category else [],
         text_policy='facts-only',text_fields=['name'] if category else []))
 private={'occasions':'Customer gatherings','candidates':'Private drafts','quotes':'Account-specific price commitments',
          'orders':'Individual bookings','invoices':'Customer billing','notices':'Account notifications'}
@@ -40,7 +41,7 @@ def record(key,kind,stamp,lab):
     ledger[key]=dict(kind=kind,month=month,**lab)
     counts[kind,month][lab['label']]+=1
 for entry in manifest['seeds']:
-    path='fixtures/history/'+entry['file']
+    path='fixtures/legacy/history/'+entry['file']
     assert hashlib.sha256((app/path).read_bytes()).hexdigest()==entry['sha256']
     seed=read(app/path)
     files[path]=seed['virtual_now']
@@ -58,7 +59,7 @@ for entry in manifest['seeds']:
     for pkg,base in zip(d['packages'],[1,2,3,4,6,3],strict=True):
         basis='items-187' if pkg['id']=='package-6' else 'menus-'+str(base)
         adapted={**labels[basis], 'label':'mixed','based_on':basis,
-                 'fields':['name','unit_price_cents','ingredients','options','declaration_status','contains','may_contain'],
+                 'fields':['unit_price_cents','ingredients','options','declaration_status','contains','may_contain'],
                  'reason':'USD scenario rate and price revisions, simplified selections and simulated preparation rules'}
         assert labels.setdefault(pkg['id'],adapted)==adapted
         price=next(p['gbp_pence'] for p in catalogue['prices'] if p['subject']==basis)
@@ -114,12 +115,12 @@ for entry in manifest['seeds']:
         for v in c['revisions']:
             record(d['account_id']+'/'+c['id']+'/'+str(v['revision']),'draft_revisions',v['at'],dict(label='synthetic',reason='Private simulation'))
 assert matched==public
-write('business-coverage.json',dict(distinct_observations=len(matched),commitments=commitments,package_basis=recipes,
+write('legacy-business-coverage.json',dict(distinct_observations=len(matched),commitments=commitments,package_basis=recipes,
     public_observations_by_kind={k:len(rows) for k,rows in catalogue.items()},
     simulation_by_kind={k:dict(sum((c for (kind,m),c in counts.items() if kind==k),Counter())) for k in sorted(set(k for k,m in counts)-set(catalogue))}))
-write('labels.json',labels)
-write('account-labels.json',ledger)
-with (out/'monthly.csv').open('w') as f:
+write('legacy-labels.json',labels)
+write('legacy-account-labels.json',ledger)
+with (out/'legacy-monthly.csv').open('w') as f:
     writer=csv.writer(f,lineterminator='\n')
     writer.writerow(['kind','month','real','mixed','filled','synthetic','real_share'])
     for kind in sorted(set(k for k,m in counts)):
@@ -127,7 +128,7 @@ with (out/'monthly.csv').open('w') as f:
             m=f'{2025+i//12}-{1+i%12:02}'
             c=counts[kind,m]
             writer.writerow([kind,m,*[c[k] for k in ('real','mixed','filled','synthetic')],c['real']/sum(c.values()) if c else 'N/A'])
-write('real-data.json',dict(schema='pale.real-data.v1',app='tableplan',timezone=tz.key,product='Spoonfed',seed_files=list(files),
-    labels='evidence/data/labels.json',kinds=kinds,clocks=files,product_domains=['getspoonfed.com'],
-    selection='Two demo sites × six categories plus seven live merchant categories, partitioned by page. Include all menu entries and unique components per menu. Lunch carries site times and the observed basket charge where available. Account-local IDs can repeat across seeds. See account-labels.json and monthly.csv for all simulated revisions and terms.',
-    product_counts=[dict(kind=k,query='Demo sites Dec 15 and merchant Dec 16 at noon. Count distinct entries per menu, excluding duplicate Includes markup.',count=read(out/'product-counts.json')[k],captured='2026-12-15') for k in ('menus','items')]))
+write('legacy-real-data.json',dict(schema='pale.real-data.v1',app='tableplan',timezone=tz.key,product='Spoonfed',seed_files=list(files),
+    labels='evidence/data/legacy-labels.json',kinds=kinds,clocks=files,product_domains=['getspoonfed.com'],
+    selection='Two demo sites × six categories plus seven live merchant categories, partitioned by page. Include all menu entries and unique components per menu. Lunch carries site times and the observed basket charge where available. Account-local IDs can repeat across seeds. See legacy-account-labels.json and legacy-monthly.csv for all simulated revisions and terms.',
+    product_counts=[dict(kind=k,query='Demo sites Dec 15 and merchant Dec 16 at noon. Count distinct entries per menu, excluding duplicate Includes markup.',count=read(out/'legacy-product-counts.json')[k],captured='2026-12-15') for k in ('menus','items')]))

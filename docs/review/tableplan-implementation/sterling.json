@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "entry": "Synthetic Orchard regression",
+  "clock": "2026-06-08T11:00:00Z",
+  "account": "tableplan-maya",
+  "currency": "GBP",
+  "products": 45,
+  "initial_pence": 3516,
+  "amended_pence": 5716,
+  "final_status": "cancelled",
+  "errors": []
+}

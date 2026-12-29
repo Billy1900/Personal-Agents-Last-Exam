@@ -1,454 +1,321 @@
 {
   "schema": "pale.real-data.v1",
   "app": "tableplan",
-  "timezone": "America/New_York",
-  "product": "Spoonfed",
+  "product": "Birley Sandwiches on Spoonfed",
+  "timezone": "Europe/London",
   "seed_files": [
-    "fixtures/history/customer-1.json",
-    "fixtures/history/customer-2.json",
-    "fixtures/history/customer-3.json",
-    "fixtures/history/customer-4.json",
-    "fixtures/history/customer-5.json",
-    "fixtures/history/customer-6.json",
-    "fixtures/history/customer-7.json",
-    "fixtures/history/customer-8.json",
-    "fixtures/history/customer-9.json",
-    "fixtures/history/customer-10.json",
-    "fixtures/history/customer-11.json",
-    "fixtures/history/customer-12.json"
+    "evidence/data/birley/catalogue.json"
   ],
+  "clocks": {
+    "evidence/data/birley/catalogue.json": "2026-12-29T02:33:35.793Z"
+  },
   "labels": "evidence/data/labels.json",
   "kinds": [
     {
-      "kind": "menus",
-      "path": "data.observations.menus",
+      "kind": "selections",
+      "path": "selections",
       "public": true,
       "id_field": "id",
       "date_field": "observed_at",
-      "catalogue": true,
-      "filters": [
-        "category",
-        "zone"
+      "identifying_fields": [],
+      "public_fields": [
+        "postcode",
+        "date",
+        "time",
+        "delivery",
+        "times"
       ],
-      "distribution_fields": [
-        "zone"
+      "time_sensitive": true
+    },
+    {
+      "kind": "boundaries",
+      "path": "boundaries",
+      "public": true,
+      "id_field": "id",
+      "date_field": "observed_at",
+      "identifying_fields": [],
+      "public_fields": [
+        "postcode",
+        "date",
+        "times",
+        "message"
       ],
-      "time_sensitive": false,
-      "identifying_fields": [
-        "location",
-        "url",
-        "contact",
-        "identifiers"
+      "time_sensitive": true
+    },
+    {
+      "kind": "categories",
+      "path": "categories",
+      "public": true,
+      "id_field": "id",
+      "date_field": "observed_at",
+      "identifying_fields": [],
+      "public_fields": [
+        "name",
+        "category_id",
+        "image"
       ],
-      "text_policy": "facts-only",
+      "time_sensitive": true,
       "text_fields": [
         "name"
+      ],
+      "text_policy": "facts-only",
+      "picture_fields": [
+        "image"
       ]
     },
     {
-      "kind": "prices",
-      "path": "data.observations.prices",
+      "kind": "menus",
+      "path": "menus",
       "public": true,
       "id_field": "id",
       "date_field": "observed_at",
-      "catalogue": false,
-      "filters": [],
-      "distribution_fields": [
-        "zone"
+      "identifying_fields": [],
+      "public_fields": [
+        "name",
+        "category",
+        "menu_id",
+        "minimum",
+        "image",
+        "pence",
+        "description"
       ],
       "time_sensitive": true,
-      "identifying_fields": [
-        "location",
-        "url",
-        "contact",
-        "identifiers"
+      "text_fields": [
+        "name",
+        "description"
       ],
-      "text_policy": "facts-only",
-      "text_fields": []
-    },
-    {
-      "kind": "portions",
-      "path": "data.observations.portions",
-      "public": true,
-      "id_field": "id",
-      "date_field": "observed_at",
-      "catalogue": false,
-      "filters": [],
+      "text_policy": "licensed",
+      "picture_fields": [
+        "image"
+      ],
+      "catalogue": true,
+      "filters": [
+        "category"
+      ],
       "distribution_fields": [
-        "zone"
-      ],
-      "time_sensitive": false,
-      "identifying_fields": [
-        "location",
-        "url",
-        "contact",
-        "identifiers"
-      ],
-      "text_policy": "facts-only",
-      "text_fields": []
+        "category"
+      ]
     },
     {
       "kind": "items",
-      "path": "data.observations.items",
+      "path": "items",
       "public": true,
       "id_field": "id",
       "date_field": "observed_at",
-      "catalogue": true,
-      "filters": [
+      "identifying_fields": [],
+      "public_fields": [
+        "name",
         "category",
-        "zone"
+        "menu_id",
+        "item_id",
+        "section",
+        "pence",
+        "marks",
+        "allergens",
+        "image"
       ],
-      "distribution_fields": [
-        "zone"
-      ],
-      "time_sensitive": false,
-      "identifying_fields": [
-        "location",
-        "url",
-        "contact",
-        "identifiers"
-      ],
-      "text_policy": "facts-only",
+      "time_sensitive": true,
       "text_fields": [
         "name"
+      ],
+      "text_policy": "facts-only",
+      "picture_fields": [
+        "image"
+      ],
+      "catalogue": true,
+      "filters": [
+        "category"
+      ],
+      "distribution_fields": [
+        "category"
       ]
     },
     {
-      "kind": "dietary",
-      "path": "data.observations.dietary",
+      "kind": "branding",
+      "path": "branding",
       "public": true,
       "id_field": "id",
       "date_field": "observed_at",
-      "catalogue": false,
-      "filters": [],
-      "distribution_fields": [
-        "zone"
-      ],
-      "time_sensitive": false,
-      "identifying_fields": [
-        "location",
-        "url",
-        "contact",
-        "identifiers"
-      ],
-      "text_policy": "facts-only",
-      "text_fields": []
-    },
-    {
-      "kind": "windows",
-      "path": "data.observations.windows",
-      "public": true,
-      "id_field": "id",
-      "date_field": "observed_at",
-      "catalogue": false,
-      "filters": [],
-      "distribution_fields": [
-        "zone"
+      "identifying_fields": [],
+      "public_fields": [
+        "logo"
       ],
       "time_sensitive": true,
-      "identifying_fields": [
-        "location",
-        "url",
-        "contact",
-        "identifiers"
-      ],
-      "text_policy": "facts-only",
-      "text_fields": []
-    },
-    {
-      "kind": "charges",
-      "path": "data.observations.charges",
-      "public": true,
-      "id_field": "id",
-      "date_field": "observed_at",
-      "catalogue": false,
-      "filters": [],
-      "distribution_fields": [
-        "zone"
-      ],
-      "time_sensitive": true,
-      "identifying_fields": [
-        "location",
-        "url",
-        "contact",
-        "identifiers"
-      ],
-      "text_policy": "facts-only",
-      "text_fields": []
-    },
-    {
-      "kind": "occasions",
-      "path": "data.occasions",
-      "id_field": "id",
-      "date_field": "created_at",
-      "public": false,
-      "reason": "Customer gatherings are unpublished and simulated.",
-      "people": "invented"
-    },
-    {
-      "kind": "candidates",
-      "path": "data.candidates",
-      "id_field": "id",
-      "date_field": "created_at",
-      "public": false,
-      "reason": "Private drafts are unpublished and simulated.",
-      "people": "invented"
-    },
-    {
-      "kind": "quotes",
-      "path": "data.quotes",
-      "id_field": "id",
-      "date_field": "issued_at",
-      "public": false,
-      "reason": "Account-specific price commitments are unpublished and simulated.",
-      "people": "invented"
-    },
-    {
-      "kind": "orders",
-      "path": "data.orders",
-      "id_field": "id",
-      "date_field": "created_at",
-      "public": false,
-      "reason": "Individual bookings are unpublished and simulated.",
-      "people": "invented"
-    },
-    {
-      "kind": "invoices",
-      "path": "data.invoices",
-      "id_field": "id",
-      "date_field": "issued_at",
-      "public": false,
-      "reason": "Customer billing are unpublished and simulated.",
-      "people": "invented"
-    },
-    {
-      "kind": "notices",
-      "path": "data.notices",
-      "id_field": "id",
-      "date_field": "created_at",
-      "public": false,
-      "reason": "Account notifications are unpublished and simulated.",
-      "people": "invented"
+      "picture_fields": [
+        "logo"
+      ]
     }
   ],
-  "clocks": {
-    "fixtures/history/customer-1.json": "2027-01-01T05:00:00Z",
-    "fixtures/history/customer-2.json": "2027-01-01T05:00:00Z",
-    "fixtures/history/customer-3.json": "2027-01-01T05:00:00Z",
-    "fixtures/history/customer-4.json": "2027-01-01T05:00:00Z",
-    "fixtures/history/customer-5.json": "2027-01-01T05:00:00Z",
-    "fixtures/history/customer-6.json": "2027-01-01T05:00:00Z",
-    "fixtures/history/customer-7.json": "2027-01-01T05:00:00Z",
-    "fixtures/history/customer-8.json": "2027-01-01T05:00:00Z",
-    "fixtures/history/customer-9.json": "2027-01-01T05:00:00Z",
-    "fixtures/history/customer-10.json": "2027-01-01T05:00:00Z",
-    "fixtures/history/customer-11.json": "2027-01-01T05:00:00Z",
-    "fixtures/history/customer-12.json": "2027-01-01T05:00:00Z"
-  },
   "product_domains": [
-    "getspoonfed.com"
+    "getspoonfed.com",
+    "imgix.net"
   ],
-  "selection": "Two demo sites × six categories plus seven live merchant categories, partitioned by page. Include all menu entries and unique components per menu. Lunch carries site times and the observed basket charge where available. Account-local IDs can repeat across seeds. See account-labels.json and monthly.csv for all simulated revisions and terms.",
+  "selection": "All observed public listings. Keep source IDs, menu membership and versions. No private orders or synthetic menu facts.",
   "product_counts": [
     {
       "kind": "menus",
-      "query": "Demo sites Dec 15 and merchant Dec 16 at noon. Count distinct entries per menu, excluding duplicate Includes markup.",
-      "count": 30,
-      "captured": "2026-12-15"
+      "count": 22,
+      "query": "Distinct menu IDs or menu, section and item ID tuples in all selected category pages"
     },
     {
       "kind": "items",
-      "query": "Demo sites Dec 15 and merchant Dec 16 at noon. Count distinct entries per menu, excluding duplicate Includes markup.",
-      "count": 266,
-      "captured": "2026-12-15"
+      "count": 206,
+      "query": "Distinct menu IDs or menu, section and item ID tuples in all selected category pages"
     }
   ],
+  "pictures": {
+    "licence": "Project-specific Birley permission confirmed by the project owner for data and materials. No general sublicence asserted.",
+    "source_id": "birley-store-215",
+    "inventory": "evidence/data/birley/assets.json",
+    "checkout_background": {
+      "page": "https://api.getspoonfed.com/215/birley-sandwiches/checkout/flow/",
+      "url": "https://spoonimg.imgix.net/215/images/logo/background.jpg?auto=format&max-w=2000&max-h=2000&q=80&fit=clip"
+    }
+  },
+  "runtime": {
+    "seed": "fixtures/catalogue.json",
+    "history": "fixtures/history/manifest.json",
+    "offers": "evidence/data/birley/offer-index.json",
+    "descriptions": "evidence/data/birley/descriptions.json",
+    "mapping": "scripts/birley-seed.cjs",
+    "delivery_probes": "evidence/data/birley/delivery-probes.json"
+  },
   "local_collection": [
     {
-      "kind": "menus",
-      "records": 30,
-      "pages": 19,
-      "raw_files": 19,
-      "raw_bytes": 4539124,
-      "raw_list_sha256": "62a22ded286f9168559edd4437cbbdd3e2a9f8c2d27d49df545c45864d2d5e3a",
+      "kind": "boundaries",
+      "records": 38,
+      "pages": 38,
+      "raw_files": 38,
+      "raw_bytes": 1123052,
+      "raw_list_sha256": "83488965b7841fc55dd32b26ab8d5d61721bec282d810982dabb3ff1a79bd410",
       "by_source": {
-        "menu-921a0a8dc7": 4,
-        "menu-72b615fcb3": 2,
-        "menu-f50e0b9c2a": 2,
-        "menu-3bc77955b9": 2,
-        "menu-bcedec4de7": 2,
-        "menu-35264bcff2": 2,
-        "menu-3f7eface72": 4,
-        "menu-38dfbb3c45": 2,
-        "menu-062be5e502": 1,
-        "menu-db62a0df9e": 2,
-        "menu-d099ea987e": 3,
-        "menu-d8d5f0aaeb": 2,
-        "menu-df65b5a3b0": 2
+        "birley-store-215": 38
       },
       "by_month": {
-        "2026-12": 30
+        "2026-12": 38
       },
       "dates": [
-        "2026-12-13",
-        "2026-12-15"
+        "2026-12-29"
       ]
     },
     {
-      "kind": "prices",
-      "records": 151,
-      "pages": 19,
-      "raw_files": 19,
-      "raw_bytes": 4539124,
-      "raw_list_sha256": "62a22ded286f9168559edd4437cbbdd3e2a9f8c2d27d49df545c45864d2d5e3a",
+      "kind": "branding",
+      "records": 54,
+      "pages": 54,
+      "raw_files": 54,
+      "raw_bytes": 1480195,
+      "raw_list_sha256": "e0a5e4dd2006e1e3256411f9af76260ca55479e96de4ceaeba990c49800a4cbc",
       "by_source": {
-        "menu-921a0a8dc7": 4,
-        "menu-72b615fcb3": 2,
-        "menu-f50e0b9c2a": 2,
-        "menu-3bc77955b9": 14,
-        "menu-bcedec4de7": 2,
-        "menu-35264bcff2": 20,
-        "menu-3f7eface72": 4,
-        "menu-38dfbb3c45": 24,
-        "menu-062be5e502": 6,
-        "menu-db62a0df9e": 11,
-        "menu-d099ea987e": 23,
-        "menu-d8d5f0aaeb": 24,
-        "menu-df65b5a3b0": 15
+        "birley-store-215": 54
       },
       "by_month": {
-        "2026-12": 151
+        "2026-12": 54
       },
       "dates": [
-        "2026-12-13",
-        "2026-12-15"
+        "2026-12-29"
       ]
     },
     {
-      "kind": "portions",
-      "records": 14,
-      "pages": 9,
-      "raw_files": 9,
-      "raw_bytes": 2424366,
-      "raw_list_sha256": "cb920f2ac9d1b04de86c3cd3a5e72288641b0fb3358d2326584077c06ef3e7d8",
+      "kind": "categories",
+      "records": 324,
+      "pages": 54,
+      "raw_files": 54,
+      "raw_bytes": 1480195,
+      "raw_list_sha256": "e0a5e4dd2006e1e3256411f9af76260ca55479e96de4ceaeba990c49800a4cbc",
       "by_source": {
-        "menu-921a0a8dc7": 4,
-        "menu-72b615fcb3": 2,
-        "menu-f50e0b9c2a": 2,
-        "menu-bcedec4de7": 2,
-        "menu-3f7eface72": 4
+        "birley-store-215": 324
       },
       "by_month": {
-        "2026-12": 14
+        "2026-12": 324
       },
       "dates": [
-        "2026-12-13",
-        "2026-12-15"
+        "2026-12-29"
       ]
     },
     {
       "kind": "items",
-      "records": 266,
-      "pages": 19,
-      "raw_files": 19,
-      "raw_bytes": 4539124,
-      "raw_list_sha256": "62a22ded286f9168559edd4437cbbdd3e2a9f8c2d27d49df545c45864d2d5e3a",
+      "records": 7155,
+      "pages": 324,
+      "raw_files": 324,
+      "raw_bytes": 116697927,
+      "raw_list_sha256": "97ad2031a6e46b18f7e4f91ff3ed672b23f190f2e978b1a3e2ae0ef9e735ae1c",
       "by_source": {
-        "menu-921a0a8dc7": 24,
-        "menu-72b615fcb3": 22,
-        "menu-f50e0b9c2a": 22,
-        "menu-3bc77955b9": 14,
-        "menu-bcedec4de7": 22,
-        "menu-35264bcff2": 20,
-        "menu-3f7eface72": 39,
-        "menu-38dfbb3c45": 24,
-        "menu-062be5e502": 6,
-        "menu-db62a0df9e": 11,
-        "menu-d099ea987e": 23,
-        "menu-d8d5f0aaeb": 24,
-        "menu-df65b5a3b0": 15
+        "birley-store-215": 7155
       },
       "by_month": {
-        "2026-12": 266
+        "2026-12": 7155
       },
       "dates": [
-        "2026-12-13",
-        "2026-12-15"
+        "2026-12-29"
       ]
     },
     {
-      "kind": "dietary",
-      "records": 137,
-      "pages": 17,
-      "raw_files": 17,
-      "raw_bytes": 4240724,
-      "raw_list_sha256": "ec76d5483cc6ed419c87d03a3d36f63a0c76274e2e212c8bc5d46c8e5fae61cd",
+      "kind": "menus",
+      "records": 756,
+      "pages": 324,
+      "raw_files": 324,
+      "raw_bytes": 116697927,
+      "raw_list_sha256": "97ad2031a6e46b18f7e4f91ff3ed672b23f190f2e978b1a3e2ae0ef9e735ae1c",
       "by_source": {
-        "menu-921a0a8dc7": 12,
-        "menu-72b615fcb3": 10,
-        "menu-f50e0b9c2a": 2,
-        "menu-3bc77955b9": 2,
-        "menu-bcedec4de7": 2,
-        "menu-3f7eface72": 31,
-        "menu-38dfbb3c45": 24,
-        "menu-062be5e502": 6,
-        "menu-db62a0df9e": 11,
-        "menu-d099ea987e": 19,
-        "menu-d8d5f0aaeb": 16,
-        "menu-df65b5a3b0": 2
+        "birley-store-215": 756
       },
       "by_month": {
-        "2026-12": 137
+        "2026-12": 756
       },
       "dates": [
-        "2026-12-13",
-        "2026-12-15"
+        "2026-12-29"
       ]
     },
     {
-      "kind": "windows",
-      "records": 2,
-      "pages": 2,
-      "raw_files": 2,
-      "raw_bytes": 74298,
-      "raw_list_sha256": "0dbaba55f108caad290e4c73e54612d66a9e98d28fc7e6d47e675f63c4833f70",
+      "kind": "selections",
+      "records": 54,
+      "pages": 54,
+      "raw_files": 54,
+      "raw_bytes": 1480195,
+      "raw_list_sha256": "e0a5e4dd2006e1e3256411f9af76260ca55479e96de4ceaeba990c49800a4cbc",
       "by_source": {
-        "menu-4d5dce1aee": 2
+        "birley-store-215": 54
       },
       "by_month": {
-        "2026-12": 2
+        "2026-12": 54
       },
       "dates": [
-        "2026-12-13"
-      ]
-    },
-    {
-      "kind": "charges",
-      "records": 1,
-      "pages": 1,
-      "raw_files": 1,
-      "raw_bytes": 186512,
-      "raw_list_sha256": "8486c37281aeec6135b612f26681b3c1be560bba1f465f0182224770eaae0e33",
-      "by_source": {
-        "menu-72b615fcb3": 1
-      },
-      "by_month": {
-        "2026-12": 1
-      },
-      "dates": [
-        "2026-12-13"
+        "2026-12-29"
       ]
     }
   ],
+  "local_distributions": {
+    "items": {
+      "category": {
+        "Breakfast Bundles": 378,
+        "Breakfasts": 1134,
+        "Dessert Items": 1134,
+        "Savoury & Sweet Snacks": 1350,
+        "Drinks": 810,
+        "Lunch Bundles": 1242,
+        "Sandwich Platters & Individual Sandwiches": 648,
+        "Sharing Buffets & Grazing Platters": 162,
+        "Salads - Sharing & Individual": 297
+      }
+    },
+    "menus": {
+      "category": {
+        "Breakfast Bundles": 81,
+        "Breakfasts": 81,
+        "Dessert Items": 135,
+        "Savoury & Sweet Snacks": 108,
+        "Drinks": 108,
+        "Lunch Bundles": 108,
+        "Sandwich Platters & Individual Sandwiches": 54,
+        "Sharing Buffets & Grazing Platters": 27,
+        "Salads - Sharing & Individual": 54
+      }
+    }
+  },
   "leak_scan": {
-    "run_at": "2026-12-15",
-    "terms": 23,
+    "run_at": "2026-12-29",
+    "terms": 0,
     "hits": 0,
-    "covers": [
-      "contact",
-      "identifiers",
-      "location",
-      "url"
-    ]
+    "covers": []
   }
 }

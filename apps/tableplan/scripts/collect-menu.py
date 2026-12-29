@@ -123,9 +123,9 @@ for code in (23452,19825,19826,2322,1065,19810,1046):
             if tags or allergens:add('dietary',subject=child,tags=tags,allergens=allergens)
 (raw/'parsed.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in rows))
 assert all(len(catalogue[k])==v for k,v in product_counts.items())
-write(out/'product-counts.json',product_counts)
-write(out/'captures.json',index)
-write(out/'public-labels.json',labels)
+write(out/'legacy-product-counts.json',product_counts)
+write(out/'legacy-captures.json',index)
+write(out/'legacy-public-labels.json',labels)
 write(app/'data/catalogue.json',catalogue)
 dataset=app/'contribution/dataset.json'
 ds=json.loads(dataset.read_text())

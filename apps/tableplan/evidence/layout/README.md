@@ -1,5 +1,9 @@
 # TablePlan layout evidence
 
+[Open the Birley gallery](birley/compare.html) or [review the state notes](birley/README.md). There are 29 desktop and 13 mobile pairs. Nine local checks cover missing or invalid selections, saved-address checkout, quote, order detail, change and cancellation including their results. See [measured image sizes](birley/frames.json).
+
+## Archived demo and exploration
+
 [Review all seven Spoonfed pairs](spoonfed/compare.html) with the [state mapping and differences](spoonfed/README.md). The ezCater files below cover the earlier exploration only.
 
 ## Historical ezCater comparison

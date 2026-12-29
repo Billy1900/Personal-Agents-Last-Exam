@@ -1,0 +1,129 @@
+{
+  "passed": true,
+  "source": "synthetic",
+  "catalogue_source": "birley-store-215",
+  "currency": "GBP",
+  "accounts": [
+    {
+      "account": "tableplan-customer-1",
+      "width": 390,
+      "orders": 8,
+      "items": 44,
+      "delivery_details_checked": 8,
+      "invoices": 7,
+      "cancelled": 1,
+      "reorder_pence": 22682
+    },
+    {
+      "account": "tableplan-customer-2",
+      "width": 1280,
+      "orders": 8,
+      "items": 40,
+      "delivery_details_checked": 8,
+      "invoices": 6,
+      "cancelled": 2,
+      "reorder_pence": 32842
+    },
+    {
+      "account": "tableplan-customer-3",
+      "width": 320,
+      "orders": 8,
+      "items": 36,
+      "delivery_details_checked": 8,
+      "invoices": 5,
+      "cancelled": 3,
+      "reorder_pence": 10282
+    },
+    {
+      "account": "tableplan-customer-4",
+      "width": 768,
+      "orders": 8,
+      "items": 43,
+      "delivery_details_checked": 8,
+      "invoices": 7,
+      "cancelled": 1,
+      "reorder_pence": 30247
+    },
+    {
+      "account": "tableplan-customer-5",
+      "width": 390,
+      "orders": 8,
+      "items": 35,
+      "delivery_details_checked": 8,
+      "invoices": 6,
+      "cancelled": 2,
+      "reorder_pence": 14855
+    },
+    {
+      "account": "tableplan-customer-6",
+      "width": 1280,
+      "orders": 8,
+      "items": 36,
+      "delivery_details_checked": 8,
+      "invoices": 5,
+      "cancelled": 3,
+      "reorder_pence": 9420
+    },
+    {
+      "account": "tableplan-customer-7",
+      "width": 320,
+      "orders": 8,
+      "items": 39,
+      "delivery_details_checked": 8,
+      "invoices": 7,
+      "cancelled": 1,
+      "reorder_pence": 23556
+    },
+    {
+      "account": "tableplan-customer-8",
+      "width": 768,
+      "orders": 8,
+      "items": 39,
+      "delivery_details_checked": 8,
+      "invoices": 8,
+      "cancelled": 0,
+      "reorder_pence": 57132
+    },
+    {
+      "account": "tableplan-customer-9",
+      "width": 390,
+      "orders": 8,
+      "items": 36,
+      "delivery_details_checked": 8,
+      "invoices": 7,
+      "cancelled": 1,
+      "reorder_pence": 18811
+    },
+    {
+      "account": "tableplan-customer-10",
+      "width": 1280,
+      "orders": 8,
+      "items": 47,
+      "delivery_details_checked": 8,
+      "invoices": 8,
+      "cancelled": 0,
+      "reorder_pence": 24334
+    },
+    {
+      "account": "tableplan-customer-11",
+      "width": 320,
+      "orders": 8,
+      "items": 39,
+      "delivery_details_checked": 8,
+      "invoices": 7,
+      "cancelled": 1,
+      "reorder_pence": 11576
+    },
+    {
+      "account": "tableplan-customer-12",
+      "width": 768,
+      "orders": 8,
+      "items": 39,
+      "delivery_details_checked": 8,
+      "invoices": 7,
+      "cancelled": 1,
+      "reorder_pence": 24052
+    }
+  ],
+  "errors": []
+}

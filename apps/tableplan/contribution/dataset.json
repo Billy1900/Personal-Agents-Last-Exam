@@ -2,9 +2,11 @@
   "schema_version": "pale.dataset.v1",
   "dataset_id": "tableplan-smoke",
   "version": "1.0.0",
-  "description": "Spoonfed merchant offers and demo examples with separate simulated transactions. Photo credits cover static GUI files.",
+  "description": "Revised scope per December 25 review and #633. Birley store 215 public GBP catalogue replaces the fictional USD merchant. Dates use Europe/London. Licensed merchant descriptions and imagery accompany public facts. Customers, occasions, orders and invoices are synthetic. Other merchant sources are archived.",
   "record_source_ids": [
-    "authored"
+    "authored",
+    "history-generator",
+    "birley-store-215"
   ],
   "sources": [
     {
@@ -26,7 +28,7 @@
     {
       "source_id": "history-generator",
       "kind": "synthetic",
-      "description": "Simulated account histories and service rules with reconstructed USD offers.",
+      "description": "Twelve fictional accounts, each with eight individually authored events, venue-specific delivery details and optional directions. Synthetic GBP baskets, London service slots, amendments and settlement.",
       "uri": null,
       "license": "MIT",
       "usage": "permitted",
@@ -34,7 +36,7 @@
       "generation": {
         "method": "deterministic",
         "tool": "scripts/generate-history.cjs",
-        "tool_version": "1.0.0",
+        "tool_version": "2.0.0",
         "seed": null,
         "parameters": {
           "customers": 12,
@@ -238,93 +240,16 @@
       "generation": null
     },
     {
-      "source_id": "photo-package-1",
-      "kind": "reused",
-      "description": "gui/public/img/package-1.jpg — Smashed Avocado On Toast (with one poached egg) - Jonny's 2026-01-06.jpg by Andy Li. Wikimedia Commons rendition, unchanged bytes. Cropped by CSS.",
-      "uri": "https://commons.wikimedia.org/wiki/File:Smashed_Avocado_On_Toast_(with_one_poached_egg)_-_Jonny%27s_2026-01-06.jpg",
-      "license": "CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source_id": "birley-store-215",
+      "kind": "collected",
+      "description": "Birley menu, prices, descriptions and 170 local images including checkout background. No customer records or purchases.",
+      "uri": "https://api.getspoonfed.com/215/birley-sandwiches/",
+      "license": "Merchant permission for data and assets reported by project owner. No general sublicence asserted.",
       "usage": "permitted",
-      "collection": null,
-      "generation": null
-    },
-    {
-      "source_id": "photo-package-2",
-      "kind": "reused",
-      "description": "gui/public/img/package-2.jpg — BreakfastPastries.JPG by Raysonho @ Open Grid Scheduler / Grid Engine. Wikimedia Commons rendition, unchanged bytes. Cropped by CSS.",
-      "uri": "https://commons.wikimedia.org/wiki/File:BreakfastPastries.JPG",
-      "license": "CC0 https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "usage": "permitted",
-      "collection": null,
-      "generation": null
-    },
-    {
-      "source_id": "photo-package-3",
-      "kind": "reused",
-      "description": "gui/public/img/package-3.jpg — Sandwich platter.jpg by Shoodho. Wikimedia Commons rendition, unchanged bytes. Cropped by CSS.",
-      "uri": "https://commons.wikimedia.org/wiki/File:Sandwich_platter.jpg",
-      "license": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0",
-      "usage": "permitted",
-      "collection": null,
-      "generation": null
-    },
-    {
-      "source_id": "photo-package-4",
-      "kind": "reused",
-      "description": "gui/public/img/package-4.jpg — Healthy Vegan Buddha Bowl.jpg by FitTasteTic. Wikimedia Commons rendition, unchanged bytes. Cropped by CSS.",
-      "uri": "https://commons.wikimedia.org/wiki/File:Healthy_Vegan_Buddha_Bowl.jpg",
-      "license": "CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0",
-      "usage": "permitted",
-      "collection": null,
-      "generation": null
-    },
-    {
-      "source_id": "photo-package-5",
-      "kind": "reused",
-      "description": "gui/public/img/package-5.jpg — Canapes-1024x699.jpg by Helmut Lauser. Wikimedia Commons rendition, unchanged bytes. Cropped by CSS.",
-      "uri": "https://commons.wikimedia.org/wiki/File:Canapes-1024x699.jpg",
-      "license": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0",
-      "usage": "permitted",
-      "collection": null,
-      "generation": null
-    },
-    {
-      "source_id": "photo-package-6",
-      "kind": "reused",
-      "description": "gui/public/img/package-6.jpg — Day 246- Vegetarian Shooter Sandwich (8045308361).jpg by Sodanie Chea from Norwalk, Ca, United States. Wikimedia Commons rendition, unchanged bytes. Cropped by CSS.",
-      "uri": "https://commons.wikimedia.org/wiki/File:Day_246-_Vegetarian_Shooter_Sandwich_(8045308361).jpg",
-      "license": "CC BY 2.0 https://creativecommons.org/licenses/by/2.0",
-      "usage": "permitted",
-      "collection": null,
-      "generation": null
-    },
-    {
-      "source_id": "photo-banner",
-      "kind": "reused",
-      "description": "gui/public/img/banner.jpg — BuddhaBowlLot.jpg by PizzaMan. Wikimedia Commons rendition, unchanged bytes. Cropped by CSS.",
-      "uri": "https://commons.wikimedia.org/wiki/File:BuddhaBowlLot.jpg",
-      "license": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0",
-      "usage": "permitted",
-      "collection": null,
-      "generation": null
-    },
-    {
-      "source_id": "photo-drinks",
-      "kind": "reused",
-      "description": "gui/public/img/drinks.jpg — Orange juice 1.jpg by Agricultural Research Service. Wikimedia Commons rendition, unchanged bytes. Cropped by CSS.",
-      "uri": "https://commons.wikimedia.org/wiki/File:Orange_juice_1.jpg",
-      "license": "Public domain https://commons.wikimedia.org/wiki/File:Orange_juice_1.jpg",
-      "usage": "permitted",
-      "collection": null,
-      "generation": null
-    },
-    {
-      "source_id": "photo-snacks",
-      "kind": "reused",
-      "description": "gui/public/img/snacks.jpg — Brownies 2010.jpg by eliztesch. Wikimedia Commons rendition, unchanged bytes. Cropped by CSS.",
-      "uri": "https://commons.wikimedia.org/wiki/File:Brownies_2010.jpg",
-      "license": "CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0",
-      "usage": "permitted",
-      "collection": null,
+      "collection": {
+        "method": "Anonymous Chromium delivery selection and linked category pages. See evidence/data/birley/pages.json.",
+        "collected_at": "2026-12-29T02:09:46.331Z"
+      },
       "generation": null
     }
   ],
@@ -343,6 +268,6 @@
   "review": {
     "status": "pending",
     "reviewer": null,
-    "notes": "Distinct record IDs may legitimately describe duplicate-looking gatherings or quotes; tasks judge mistaken real-world duplicates. Model validation rejects duplicate IDs and inconsistent histories. Human provenance and realism review remain required."
+    "notes": "The project owner confirmed permission for Birley data and materials. See evidence/data/birley/assets.json and evidence/layout/birley. Historical accounts, orders, VAT policy and service events are simulated."
   }
 }

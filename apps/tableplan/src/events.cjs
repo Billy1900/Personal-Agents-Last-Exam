@@ -1,4 +1,5 @@
 'use strict';
+const {isDeepStrictEqual:equal}=require('node:util');
 const d=require('./domain.cjs');
 function applyEvent(ctx,data,event) {
   const p=event.payload;
@@ -42,9 +43,9 @@ function applyEvent(ctx,data,event) {
     case 'tableplan.invoice_issued': {
       const order=d.find(data,'orders',p.order_id),r=d.last(order.revisions);
       d.check(order.status==='delivered'&&p.order_revision===r.revision&&p.delivery_id===order.delivery.id,'invalid_invoice','Invoice must reference the delivered final commitment.');
-      d.check(Object.entries(r.amounts).every(([k,v])=>p[k]===v),'invoice_mismatch','Invoice itemization differs from the commitment.');
+      d.check(equal(p,{invoice_id:p.invoice_id,order_id:order.id,order_revision:r.revision,delivery_id:order.delivery.id,...r.amounts}),'invoice_mismatch','Invoice itemization differs from the commitment.');
       const prior=data.invoices.find(i=>i.order_id===order.id);
-      if(prior) {d.check(Object.keys(p).length===Object.keys(prior.contents).length&&Object.entries(p).every(([k,v])=>prior.contents[k]===v),'invoice_conflict','A different invoice already exists.');break;}
+      if(prior) {d.check(equal(p,prior.contents),'invoice_conflict','A different invoice already exists.');break;}
       d.check(!d.records(data).some(i=>i.id===p.invoice_id),'invoice_conflict','Invoice ID already used.');
       data.invoices.push({id:p.invoice_id,account_id:data.account_id,created_at:ctx.virtual_now,issued_at:ctx.virtual_now,order_id:order.id,contents:d.copy(p)});
       d.notice(ctx,data,'invoice',order.id,'Final invoice issued.');break;

@@ -8,11 +8,13 @@ const {chromium}=require('playwright'),{start}=require('../../../runtime/web/ser
  try{
   host=await start({app:'tableplan',registry:path.resolve(__dirname,'../tableplan.registry.json'),stateDir,run:'browser-tableplan',profile:'scenario'});
   infra=new Client('tableplan','infra',host.run,stateDir,'browser-inspector',{registry:host.registry});await infra.initialize();
-  const seed=require('../scripts/gui-seed.cjs')();
-  // Exercise the Host default fixture directly. No preview load can hide drift.
+  const seed=require('../scripts/legacy-seed.cjs')();
+  // The archived USD comparison is loaded explicitly. The sterling suite exercises the actual default.
+  const archive=await infra.call('env.load_seed',{...seed,expected_version:(await infra.call('env.snapshot')).version,request_id:'archived-layout'});
+  assert.equal(archive.status,'ready');
   const initial=(await infra.call('env.snapshot')).snapshot;
   assert.deepEqual(initial.data,seed.data);assert.equal(initial.virtual_now,seed.virtual_now);
-  const provenance={clock:seed.virtual_now,account:seed.data.account_id,observations:Object.values(seed.data.observations).flat().length,
+  const provenance={first_run:"archived USD regression",clock:seed.virtual_now,account:seed.data.account_id,observations:Object.values(seed.data.observations).flat().length,
    catalogue_sha256:require('node:crypto').createHash('sha256').update(fs.readFileSync(path.resolve(__dirname,'../data/catalogue.json'))).digest('hex')};
   browser=await chromium.launch({headless:true});page=await browser.newPage({viewport:{width:1280,height:900}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
   page.setDefaultTimeout(5000);
@@ -23,6 +25,15 @@ const {chromium}=require('playwright'),{start}=require('../../../runtime/web/ser
    if(['03-quote','05-amend-quote'].includes(name)){
     const body=await page.locator('.quote-body').boundingBox(),side=await page.locator('.quote-card aside').boundingBox();
     assert(side.x>=body.x+body.width&&Math.abs(side.y-body.y)<5,'Checkout must have two columns');
+    const price=page.locator('.quote-card .line-item .price');
+    for(const width of [1280,390]){
+     await page.setViewportSize({width,height:900});
+     assert(await price.evaluate(e=>{
+      const text=document.createRange();text.selectNodeContents(e);
+      return text.getClientRects().length===1&&e.getBoundingClientRect().right<=innerWidth;
+     }),'Item amount must fit on a single line at '+width);
+    }
+    await page.setViewportSize({width:1280,height:900});
    }
    await page.screenshot({path:path.join(out,name+'.png'),fullPage:true});if(pairs[name]){await page.evaluate('document.fonts.ready');const f=await page.evaluate('('+factsCode+')()');const file=pairs[name]+'.jpg';await page.screenshot({path:path.join(out,file),type:'jpeg',quality:70,fullPage:true,clip:{x:0,y:0,width:1280,height:Math.min(2400,f.scroll_h)}});candidateFacts[pairs[name]]={...f,shot:file};}};
   const idle=()=>page.locator('#app[aria-busy=false]').waitFor();
@@ -32,10 +43,18 @@ const {chromium}=require('playwright'),{start}=require('../../../runtime/web/ser
   const snapshot=async()=>(await infra.call('env.snapshot')).snapshot;
   await page.goto(host.accessUrl);await idle();
   assert.deepEqual((await snapshot()).data.observations,seed.data.observations);
-  assert.equal(await page.locator('.category-grid img').count(),6);
-  const cardPhotos=await page.locator('.category-grid button').evaluateAll(cards=>Object.fromEntries(cards.map(c=>[c.textContent,c.querySelector('img').getAttribute('src')])));
-  assert.deepEqual(cardPhotos,{'Breakfast':'/img/package-2.jpg','Lunch':'/img/package-3.jpg','Bowl Food':'/img/package-4.jpg','Finger Food':'/img/package-5.jpg','Cakes, Bakes & Snacks':'/img/snacks.jpg','Drinks':'/img/drinks.jpg'});
+  assert.equal(await page.locator('.category-grid img').count(),0);
   await shot('00-categories');
+  const cards=page.locator('.category-grid button');
+  assert.equal(await cards.evaluateAll(xs=>xs.filter(x=>x.offsetTop===xs[0].offsetTop).length),4);
+  await cards.first().click();
+  const breakfast=page.locator('.breakfast-grid .menu-package');
+  assert.equal(await breakfast.count(),2);
+  assert.equal(await breakfast.evaluateAll(xs=>xs.every(x=>!x.open)&&xs[0].offsetTop===xs[1].offsetTop),true);
+  await breakfast.first().locator(':scope > summary').click();
+  await breakfast.first().getByText('Quantity',{exact:true}).waitFor();
+  await click('All categories');
+  checks.push('Four desktop category columns and two initially collapsed breakfast cards');
   await click('Catering menu');assert.equal(await page.locator('.merchant details').count(),7);
   await page.getByText('Sandwich Platters & Individual Sandwiches',{exact:true}).click();
   await page.getByText('Roast Chicken with Salad',{exact:true}).waitFor();await shot('00-catering');
@@ -43,7 +62,7 @@ const {chromium}=require('playwright'),{start}=require('../../../runtime/web/ser
   assert.equal(await page.locator('form [name=package_id]').inputValue(),'package-6');await click('Back');
   await click('All categories');await page.locator('.category-grid').getByText('Lunch',{exact:true}).click();
   await page.locator('.package-name').filter({hasText:'Gourmet Sandwich Lunch'}).waitFor();
-  checks.push('Default Host opens six category photographs and exposes seven merchant categories and a bookable sandwich');
+  checks.push('Archived scenario opens six categories and exposes seven merchant categories and a bookable sandwich');
   assert.equal(await page.getByRole('navigation',{name:'Meal categories'}).getByRole('button').count(),6);
   await page.locator('.included').getByText('Selection of Crisps').waitFor();await shot('01-menu');
   const ham=page.locator('.item-facts').filter({hasText:'British Ham and Barbers Mature Cheddar'});
@@ -105,8 +124,8 @@ const {chromium}=require('playwright'),{start}=require('../../../runtime/web/ser
   assert.deepEqual(order.disclosures[1].fields.selections,portions(13));assert.deepEqual(order.revisions[0].configuration.selections,portions(12));
   checks.push('Structured portions are independent of notes and prior revisions survive amendments');checks.push('GUI amendment retains order ID and appends commitment/disclosure');await shot('06-amended');
   await click('Orders');
-  const filter=page.getByLabel('Filter orders');await filter.selectOption('past');assert.equal(await page.locator('.order-row').count(),0);
-  await page.getByLabel('Filter orders').selectOption('all');await click('Reorder');assert.equal(await form.locator('[name=headcount]').inputValue(),'13');await click('Back');
+  await click('Filter');await page.getByLabel('Order status').selectOption('past');await click('Apply');assert.equal(await page.locator('.order-row').count(),0);
+  await click('Clear');await click('Filter');await click('Reorder');assert.equal(await form.locator('[name=headcount]').inputValue(),'13');await click('Back');
   checks.push('List filter, Reorder preview and Back preserve the existing commitment');
   await page.getByLabel('Order actions').click();await click('Cancel order');await click('No');assert.equal((await snapshot()).data.orders[0].status,'confirmed');await page.getByLabel('Order actions').click();await click('Cancel order');await shot('07-cancel-dialog');await click('Yes');await idle();await page.getByText('Cancelled',{exact:true}).waitFor();assert.equal((await snapshot()).data.orders[0].status,'cancelled');assert.equal((await snapshot()).data.orders[0].id,order.id);checks.push('GUI cancellation persists and releases allocation');const zeroDue=async()=>{
    await page.getByText('Amount due $0.00',{exact:true}).waitFor();
@@ -157,28 +176,64 @@ const {chromium}=require('playwright'),{start}=require('../../../runtime/web/ser
   const loaded=await infra.call('env.load_seed',{...task,policies:seed.policies,expected_version:(await infra.call('env.snapshot')).version,request_id:'gui-history'});
   assert.equal(loaded.status,'ready');
   await page.setViewportSize({width:1280,height:900});await page.reload();await idle();
-  await page.locator('.category-grid').getByText('Lunch',{exact:true}).click();
-  assert.equal(await times.locator('option').count(),task.data.windows.filter(w=>w.id.startsWith('service-')).length);
+  await page.getByLabel('Postcode',{exact:true}).waitFor();
   await click('Orders');
   const range=page.getByLabel('Order date range'),rows=page.locator('.order-row');
-  assert.equal(await rows.count(),task.data.orders.length);
-  await range.selectOption('six');
-  const recent=task.data.orders.filter(o=>o.revisions[0].at>='2026-06-14T04:00:00Z');
+  await range.waitFor();
+  const recent=task.data.orders.filter(o=>o.revisions[0].at>='2026-06-15T00:00:00Z');
   assert(recent.length>0&&recent.length<task.data.orders.length);
   assert.equal(await rows.count(),recent.length);
   await rows.first().getByText('Show Details').click();
   await rows.first().locator('.order-breakdown p').first().waitFor();
   await shot('14-history-filter');
-  await range.selectOption('all');assert.equal(await rows.count(),task.data.orders.length);
+  assert.equal(await range.innerText(),'6 Months ('+recent.length+')');
+  await range.click();await click('All');assert.equal(await rows.count(),task.data.orders.length);
+  const historic=task.data.orders.find(o=>o.status==='delivered'&&o.revisions.length>1);
+  await click('View Order '+historic.id.slice(6)+' summary');
+  const invoice=page.locator('.invoice-panel');
+  await invoice.getByText(/Issued/).waitFor();
+  const total=historic.revisions.at(-1).amounts.total_cents;
+  await invoice.getByText('Total £'+(total/100).toFixed(2),{exact:true}).waitFor();
+  await shot('14-history-invoice');
+  await click('Orders');await range.waitFor();
+  checks.push('Migrated GBP order displays its amended invoice total');
+  await click('Filter');
+  const day=task.data.orders[0].revisions[0].at.slice(0,10);
+  await page.getByLabel('Date From').fill('2026-10-03');
+  await page.getByLabel('Date To').fill('2026-10-02');
+  await click('Apply');
+  assert.equal(await page.getByLabel('Date To').evaluate(x=>x.validity.customError),true);
+  assert.equal(await rows.count(),task.data.orders.length);
+  await page.getByLabel('Date From').fill(day);await page.getByLabel('Date To').fill(day);
+  await click('Apply');assert.equal(await rows.count(),1);
+  await page.getByLabel('Filter For').fill('no matching occasion');await click('Apply');
+  assert.equal(await rows.count(),0);
+  await click('Clear');assert.equal(await rows.count(),recent.length);
+  await page.setViewportSize({width:390,height:844});
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Mobile order filters overflow');
+  await page.setViewportSize({width:1280,height:900});
+  checks.push('Custom dates include both endpoints, reject reversed dates and combine with search on narrow screens');
+  await click('Filter');
   checks.push('Six-month filter uses the task clock, expands order contents and restores older history');
-  await click('Menu');await selections(10);await click('Add to Order');
-  await form.locator('[name=title]').fill('History booking');await form.locator('[name=address]').fill('100 Broadway');
-  await click('Save candidate');await page.locator('article').filter({hasText:'History booking'}).getByText('Get quote',{exact:true}).click();
+  await click('Create new order');
+  await page.getByLabel('Postcode',{exact:true}).fill(task.data.addresses[0].address.postcode);await click('Search');
+  assert.equal(await page.getByLabel('Delivery time').locator('option:not([value=""])').count(),12);
+  await page.getByLabel('Delivery time').selectOption({label:'08:00'});await click('Continue');await page.locator('.category-grid').getByText('Breakfasts',{exact:true}).click();
+  await page.locator('.birley-card summary').filter({hasText:'Breakfast Pots'}).first().click();
+  await page.locator('.offer summary').filter({hasText:'Fresh Fruit Salad Cup'}).first().click();
+  await page.getByLabel('Quantity for Fresh Fruit Salad Cup').fill('10');await click('Add Breakfast Pots');
+  await click('Basket');await click('Checkout');
+  await page.getByLabel('Delivery address',{exact:true}).selectOption('address-1');
+  await page.getByLabel('Event name',{exact:true}).fill('History booking');
+  await page.getByLabel('Number of guests',{exact:true}).fill('10');
+  await click('Get quote');await page.getByLabel('I accept the Terms & Conditions').check();
   await click('Review confirmation');await click('Confirm');await page.getByText('Thank you for your order',{exact:true}).waitFor();await idle();
   const booked=(await snapshot()).data.orders;
   assert.equal(booked.length,task.data.orders.length+1);
   assert(booked.at(-1).revisions[0].configuration.window_id.startsWith('service-'));
-  await shot('14-history-order');await click('Cancel order');await click('Yes');await zeroDue();await idle();
+  assert.deepEqual(booked.slice(0,-1),task.data.orders);
+  assert.equal(booked.at(-1).revisions[0].amounts.currency,'GBP');
+  await shot('14-history-order');await click('Cancel order');await click('Yes');await page.getByText('Amount due £0.00',{exact:true}).waitFor();await idle();
   assert.equal((await snapshot()).data.orders.at(-1).status,'cancelled');
   await shot('15-history-cancelled');checks.push('Full task export supports GUI booking and cancellation alongside prior orders');
   assert.deepEqual(errors,[]);checks.push('No browser JavaScript errors');

@@ -2,7 +2,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const plugin=require('../plugin.cjs');
 const d=require('../src/domain.cjs');
-const seed=require('../fixtures/minimal.json'),binding=require('../fixtures/binding.json');
+const seed=require('../fixtures/legacy/minimal.json'),binding=require('../fixtures/binding.json');
 function harness() {
  let data=structuredClone(seed),revision=0,seq=0;
  const ctx={virtual_now:'2026-12-02T09:00:00Z',binding};

@@ -1,4 +1,7 @@
-import {credits} from '/credits.js';
+import {contactBox,billingSummary,addressText} from '/checkout.js';
+import {profileForm} from '/profile.js';
+import {market} from '/market.js';
+import {birley} from '/birley.js';
 import {el,tag,metadata,textBlock} from '/shared/client.js';
 const sheet=new CSSStyleSheet();sheet.replaceSync(`
 :root{--accent:#171b19;--soft:#f2f3f2;--line:#e0e3e1;--muted:#69716c;background:#fff;color:#252a27;font-size:16px}
@@ -49,10 +52,32 @@ dialog.cancel{margin:28px auto auto;padding:0 0 16px;width:min(500px,95vw)}dialo
 .item-facts p,.selection-facts p,.order-breakdown p{font-size:14px;line-height:1.45;margin:6px 0}
 .order-breakdown{margin:12px 0 0;white-space:pre-line}
 .order-breakdown summary{cursor:pointer;font-size:14px}
-.category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1220px;margin:12px auto 28px}
-.category-grid button{padding:0;margin:0;text-align:left;background:white;border:1px solid #dedede;overflow:hidden;border-radius:9px;font-weight:600;font-size:18px}
-.category-grid img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}
-.category-grid span{display:block;padding:15px 18px}
+.market-brand{margin-right:auto;color:white;font-size:18px}
+.category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:1160px;margin:12px auto 28px}
+.category-grid button{padding:0;margin:0;text-align:left;background:white;border:1px solid #dedede;overflow:hidden;border-radius:9px;font-weight:400;font-size:18px}
+.category-grid img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.category-grid span{display:block;padding:15px 18px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.category-grid button{min-width:0}
+.line-item>div{min-width:0;overflow-wrap:anywhere}
+.line-item small{display:block;color:#545454;margin-top:4px}
+.line-item .price,.amount-summary strong,.order-total{white-space:nowrap;font-variant-numeric:tabular-nums;flex:none}
+.app-shell[data-section=orders] .toolbar{height:auto;min-height:64px;flex-wrap:wrap;gap:8px}
+.app-shell[data-section=orders] .toolbar h2{font-size:30px;font-weight:400}
+.toolbar .new-order.primary{color:white;font-size:16px;margin-left:auto}
+.sidebar,.sidebar>button,.sidebar nav button,.sidebar nav button[aria-current=page]{background:#c64000}
+@media(max-width:850px){.app-shell[data-section=orders]>.sidebar nav{background:#c64000}}
+@media(min-width:851px){.app-shell[data-section=orders]>.sidebar nav button[aria-current=page]{color:#a53500;background:white}}
+.order-period{position:relative}
+.order-period summary{cursor:pointer;padding:10px;list-style:none}
+.order-period>div{position:absolute;right:0;z-index:3;background:white;border:1px solid var(--line);box-shadow:0 3px 12px #0002;padding:4px;min-width:152px}
+.order-period button{display:block;width:100%;border:none;margin:0;text-align:left}
+.order-period button[aria-pressed=true]{background:#eee;color:#222}
+.order-filters{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:18px}
+.order-filters label{display:grid;gap:6px;max-width:100%}
+.order-filters input,.order-filters select{min-width:0;max-width:100%;padding:8px;border:1px solid #aaa;border-radius:4px}
+.breakfast-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));align-items:start;gap:16px}
+.breakfast-grid .menu-package{min-width:0;max-width:none}
+.breakfast-grid .package-name{min-width:0;overflow-wrap:anywhere}
 .category-grid button:hover{box-shadow:0 3px 14px #0002;border-color:#888}
 .menu-actions-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 .menu-actions-row button{font-size:14px;margin:0}
@@ -60,16 +85,20 @@ dialog.cancel{margin:28px auto auto;padding:0 0 16px;width:min(500px,95vw)}dialo
 .credits{max-width:560px;overflow-wrap:anywhere}.credits a{color:white}.credits p{margin:10px 0}
 @media(max-width:800px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category-grid span{font-size:15px;padding:12px}.category-grid img{aspect-ratio:4/3}footer{flex-wrap:wrap}}
 `);document.adoptedStyleSheets=[...document.adoptedStyleSheets,sheet];
-const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n/100);
-const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
-const when=s=>Number.isFinite(Date.parse(s))?clock.format(new Date(s)):'—';
+const sterling=()=>!!catalog?.packages[0]?.definition.shop;
+const pounds=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'});
+const dollars=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+const money=n=>(sterling()?pounds:dollars).format(n/100);
+const zone=()=>sterling()?'Europe/London':'America/New_York';
+const clock=()=>new Intl.DateTimeFormat(profile?.locale||'en-GB',{timeZone:zone(),day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const when=s=>Number.isFinite(Date.parse(s))?clock().format(new Date(s)):'—';
 // Customer-facing wording for stored identifiers and enum values.
 const number=id=>String(id).replace(/^(order|invoice|notice)-/,'');
 const words=s=>{const t=String(s).replaceAll('_',' ');return t[0].toUpperCase()+t.slice(1);};
 const noticeTitle={catalog:'Menu update',terms:'Booking deadline update',fulfillment:'Delivery update',invoice:'Invoice'};
-const picture=(id,alt,cls)=>/^package-[1-6]$/.test(id)?el('img',{class:cls,src:'/img/'+id+'.jpg',alt,width:480,height:480}):'';
-const routes=['menu','occasions','quotes','orders','notices'];
+const routes=['menu','occasions','quotes','orders','notices','profile'];
 const last=items=>items[items.length-1];
+let addressBook,profile;
 let csrf='',version=null,catalog,occasions=[],orders=[],notices=[],tools=new Set(),section='menu',selected=null,busy=false,menuPackage=null;
 const root=document.querySelector('#app'),status=el('p',{id:'status',role:'status','aria-live':'polite'}),content=el('section',{class:'detail'}),heading=el('h2');
 const error=e=>{status.textContent=e.message;status.dataset.error='true';};
@@ -81,12 +110,13 @@ const account=el('details',{class:'account-menu'},el('summary',{},'My Account'),
  el('div',{},navLink('orders'),navLink('occasions'),navLink('notices')));
 const nav=el('nav',{'aria-label':'TablePlan navigation'},navLink('menu'),account,navLink('quotes'));
 document.addEventListener('click',event=>{
- if(section!=='orders'&&!account.contains(event.target))account.open=false;
+ if((!['orders','profile'].includes(section)||matchMedia('(max-width:850px)').matches)&&!account.contains(event.target))account.open=false;
+ const period=root.querySelector('.order-period[open]');
+ if(period&&!period.contains(event.target))period.open=false;
 });
 root.append(el('div',{class:'app-shell'},el('aside',{class:'sidebar'},button('Plan a gathering',()=>editor(),true),nav),
  el('main',{class:'app-main'},el('div',{class:'toolbar'},heading),status,content)));
-root.append(el('footer',{},el('strong',{},'TablePlan'),el('details',{class:'credits'},el('summary',{},'Photo credits'),
- ...credits.map(c=>el('p',{},el('a',{href:c.source,target:'_blank',rel:'noopener noreferrer'},c.title),' · '+c.author+' · ',el('a',{href:c.licenseUrl,target:'_blank',rel:'noopener noreferrer'},c.license)))), el('div',{},el('details',{},el('summary',{},'Terms & Conditions'),el('p',{},'Group orders are simulated. Changes and cancellations close at the stated deadline.')), 'Copyright © 2026')));
+root.append(el('footer',{},el('strong',{},'TablePlan'),el('div',{},el('details',{},el('summary',{},'Terms & Conditions'),el('p',{},'Group orders are simulated. Changes and cancellations close at the stated deadline.')), 'Copyright © 2026')));
 // The menu and editor share one allocation control. Never parse customer notes.
 function allocation(definition,headcount,initial,onChange){
  const groups=definition.choice_groups||[],counts=new Map(initial.map(x=>[x.item_id,x.quantity]));
@@ -152,6 +182,7 @@ function counter(name,value,onChange,facts){
  return el('div',{class:'quantity'},label,step(-1),input,step(1));
 }
 function itemLines(configuration,definition){
+ if(configuration.basket)return configuration.basket.map(line=>line.quantity+' × '+globalThis.tableplanBasket.lineName(definition.shop,line)).join('\n');
  const groups=definition.choice_groups||[];
  const items=groups.flatMap(g=>g.items);
  const selected=(configuration.selections||[]).map(({item_id,quantity})=>quantity+' × '+(items.find(i=>i.id===item_id)?.name||'Retired choice'));
@@ -191,7 +222,7 @@ function catalogueMenu(){
   if(source){
    const add=button('Choose sandwich',()=>editor(null,null,null,feature.id,{window_id:time.value}),true);
    add.disabled=!slots.length||!feature.definition.available;
-   section.append(el('div',{class:'context-head'},picture(feature.id,source.name,'package-picture'),
+   section.append(el('div',{class:'context-head'},
     el('div',{},el('h3',{},source.name),el('p',{},money(feature.definition.unit_price_cents)+' per guest · Minimum 4'),
     el('p',{},itemFacts(source)||'No declaration available'),add)));
   }
@@ -211,25 +242,26 @@ function catalogueMenu(){
  }
  if(!selectedCategory){
   const grid=el('div',{class:'category-grid'});
-  const photos={Breakfast:'package-2',Lunch:'package-3','Bowl Food':'package-4','Finger Food':'package-5','Cakes, Bakes & Snacks':'snacks',Drinks:'drinks'};
   categories.forEach(category=>{
    if(!menus.some(m=>m.category===category))return;
    const card=button('',()=>select(category));
-   card.append(el('img',{alt:'',src:'/img/'+photos[category]+'.jpg'}),el('span',{},category));
+   card.append(el('span',{},category));
    grid.append(card);
   });
   content.append(grid);return;
  }
+ const cards=el('div',{class:selectedCategory==='Breakfast'?'breakfast-grid':'menu-cards'});
+ content.append(cards);
  for(const menu of menus.filter(m=>m.category===selectedCategory)){
   const pkg=catalog.packages.find(p=>p.definition.name===menu.name);
   const items=data.items.filter(i=>i.menu===menu.id);
   const price=id=>data.prices.find(p=>p.subject===id);
   const gbp=id=>price(id)?'£'+(price(id).gbp_pence/100).toFixed(2):'';
-  const panel=el('details',{class:'menu-package',open:true},el('summary',{},
-   pkg?picture(pkg.id,menu.name+' photograph','package-picture'):'',
+  const panel=el('details',{class:'menu-package',open:selectedCategory!=='Breakfast'},el('summary',{},
+
    el('span',{class:'package-name'},menu.name,el('small',{},[...new Set(items.map(i=>i.group))].map(g=>items.filter(i=>i.group===g).map(i=>i.name).join(g==='Beverage Selection'?', ':'\n')).join('\n'))),
    el('span',{class:'package-amount'},pkg?money(pkg.definition.unit_price_cents):'')));
-  content.append(panel);
+  cards.append(panel);
   if(!pkg){
    panel.append(el('p',{},'Reference only · individual items are outside group ordering.'));
    for(const i of items){
@@ -254,41 +286,175 @@ function catalogueMenu(){
    return d?[el('p',{},i.name+' · '+d)]:[];
   });
   panel.append(el('details',{},el('summary',{},'Dietary information'),...dietary,el('p',{},'Check with the caterer. Cross-contact is unknown.')),
-   el('div',{class:'menu-actions'},button('⌃ Close menu',()=>{panel.open=false;panel.scrollIntoView();}),el('div',{},add,el('small',{},'Review delivery details before saving.'))));
+   el('div',{class:'menu-actions'},button('⌃ Close menu',()=>{panel.open=false;panel.scrollIntoView();}),add));
   picker.update();
  }
 }
 async function all(name){let offset=0,items=[],r;do{r=await call(name,{offset,limit:100});items.push(...r.items);offset=r.next_offset;}while(offset!==null);return {items,version:r.version};}
 async function refresh(){
  if(busy)return;busy=true;root.setAttribute('aria-busy','true');
- try{tools=new Set((await request('/api/tools')).tools.map(t=>t.name));catalog=await call('tableplan.catalog.get');occasions=(await all('tableplan.occasions.list')).items;orders=(await all('tableplan.orders.list')).items;const n=await all('tableplan.notices.list');notices=n.items;version=n.version;status.textContent='';status.dataset.error='false';await render();}
+ try{tools=new Set((await request('/api/tools')).tools.map(t=>t.name));catalog=await call('tableplan.catalog.get');addressBook=sterling()?await call('tableplan.addresses.list'):null;
+ profile=sterling()?(await call('tableplan.profile.get')).profile:null;
+ if(addressBook)addressBook.mobile=profile?.mobile||'';
+ occasions=(await all('tableplan.occasions.list')).items;orders=(await all('tableplan.orders.list')).items;const n=await all('tableplan.notices.list');notices=n.items;version=n.version;status.textContent='';status.dataset.error='false';await render();}
  finally{busy=false;root.setAttribute('aria-busy','false');}
 }
-function summary(q){const a=q.amounts;return el('section',{class:'amount-summary'},metadata('Meals',String(a.headcount)),metadata('Subtotal',money(a.subtotal_cents)),metadata('Tax',money(a.tax_cents)),metadata('Delivery',money(a.delivery_fee_cents)),el('h3',{},'Total '+money(a.total_cents)));}
+function summary(q){const a=q.amounts;return el('section',{class:'amount-summary'},metadata(a.currency==='GBP'?'Guests':'Meals',String(a.headcount)),metadata('Subtotal',money(a.subtotal_cents)),metadata(a.currency==='GBP'?'VAT':'Tax',money(a.tax_cents)),metadata('Delivery',money(a.delivery_fee_cents)),a.credit_pence?metadata('Voucher credit','−'+money(a.credit_pence)):'',el('h3',{},'Total '+money(a.total_cents)));}
 function declaration(p){return el('section',{},metadata('Declaration',words(p.declaration_status)),metadata('Ingredients',p.ingredients.join(', ')||'Not supplied'),metadata('Contains',p.contains.join(', ')||'None declared — not a guarantee'),metadata('May contain',p.may_contain.join(', ')||'Not supplied'));}
 function currentOrder(id){return orders.find(o=>o.occasion_id===id&&['confirmed','preparing','dispatched'].includes(o.status));}
 // Each page has its own address, so reload, Back/Forward and a direct visit return the same page.
-let closeEditor=null,focusedQuote=null,orderFilter='all',orderRange='all';
-const localDay=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'});
-function sixMonthsAgo(now){
- const [year,month,day]=localDay.format(new Date(now)).split('-').map(Number);
- const end=new Date(Date.UTC(year,month-6,0));
+let closeEditor=null,focusedQuote=null;
+const periods=new Map([[1,'1 Month'],[2,'2 Months'],[3,'3 Months'],[6,'6 Months'],[12,'1 Year'],[0,'All']]);
+let orderRange=6,filterOpen=false;
+let filters={from:'',to:'',query:'',status:'all'};
+const localDay=()=>new Intl.DateTimeFormat('en-CA',{timeZone:zone(),year:'numeric',month:'2-digit',day:'2-digit'});
+function monthsAgo(now,months){
+ const [year,month,day]=localDay().format(new Date(now)).split('-').map(Number);
+ const end=new Date(Date.UTC(year,month-months,0));
  end.setUTCDate(Math.min(day,end.getUTCDate()));
  return end.toISOString().slice(0,10);
 }
-function route(){const m=/^#\/orders\/(.+)$/.exec(location.hash);if(m){section='detail';selected=decodeURIComponent(m[1]);}else{const name=location.hash.slice(2);section=routes.includes(name)?name:'menu';selected=null;}}
-window.addEventListener('popstate',()=>{if(busy)return;closeEditor?.();route();render().catch(error);});
+function orderControls(){
+ const since=orderRange?monthsAgo(catalog.virtual_now,orderRange):'';
+ const visible=orders.filter(o=>{
+  const day=localDay().format(new Date(o.revisions[0].at));
+  const active=['confirmed','preparing','dispatched'].includes(o.status);
+  const title=occasions.find(x=>x.id===o.occasion_id)?.title||'';
+  const r=last(o.revisions);
+  const text=[title,number(o.id),destination(r.configuration),r.configuration.checkout?.po_number,r.configuration.checkout?.contact,r.package_snapshot.name,r.configuration.basket?itemLines(r.configuration,r.package_snapshot):''].join(' ').toLowerCase();
+  return day>=since&&day>=filters.from&&(!filters.to||day<=filters.to)
+   &&(filters.status==='all'||filters.status===(active?'current':'past'))
+   &&text.includes(filters.query.toLowerCase());
+ });
+ const toggle=button('Filter',()=>{filterOpen=!filterOpen;render();});
+ toggle.setAttribute('aria-expanded',String(filterOpen));
+ const period=el('details',{class:'order-period'},el('summary',{'aria-label':'Order date range'},periods.get(orderRange)+' ('+visible.length+')'),
+  el('div',{},Array.from(periods,([months,label])=>{
+   const option=button(label,()=>{orderRange=months;filters.from=filters.to='';render();});
+   option.setAttribute('aria-pressed',String(months===orderRange));
+   return option;
+  })));
+ const create=button('Create new order',()=>{section='menu';render();},true);
+ create.classList.add('new-order');
+ heading.after(create);
+ content.append(el('div',{class:'list-controls'},toggle,period));
+ if(filterOpen){
+  const field=(name,label,type)=>el('label',{},label,el('input',{name,type,value:filters[name]}));
+  const form=el('form',{class:'order-filters',onsubmit:event=>{
+   event.preventDefault();
+   const values=Object.fromEntries(new FormData(form));
+   if(values.from&&values.to&&values.from>values.to){
+    form.elements.to.setCustomValidity('Choose an end date on or after the start date.');
+    form.reportValidity();return;
+   }
+   values.query=values.query.trim();
+   filters=values;
+   if(filters.from||filters.to)orderRange=0;
+   render();
+  },oninput:()=>form.elements.to.setCustomValidity('')},
+   field('from','Date From','date'),field('to','Date To','date'),field('query','Filter For','search'),
+   el('label',{},'Order status',el('select',{name:'status'},['all','current','past'].map(x=>el('option',{value:x,selected:x===filters.status},words(x))))),
+   el('button',{type:'submit',class:'primary'},'Apply'),
+   button('Clear',()=>{filters={from:'',to:'',query:'',status:'all'};orderRange=6;render();}));
+  content.append(form);
+ }
+ return visible;
+}
+function destination(c){return c.checkout?addressText(c.checkout.delivery):[c.address,c.postcode].filter(Boolean).join(', ');}
+function itemAmount(record){
+ const {configuration,package_snapshot,amounts}=record;
+ if(amounts.lines)return el('div',{},amounts.lines.map((line,i)=>{
+  const name=globalThis.tableplanBasket.lineName(package_snapshot.shop,configuration.basket[i]);
+  return el('div',{class:'line-item'},el('div',{},el('strong',{},line.quantity+' × '+name),
+   el('small',{},money(line.unit_pence)+' each · VAT '+money(line.vat_pence))),
+   el('span',{class:'price'},money(line.subtotal_pence)));
+ }));
+ return el('div',{class:'line-item'},
+  el('div',{},el('strong',{},configuration.headcount+' × '+package_snapshot.name),
+   el('small',{},money(amounts.unit_price_cents+amounts.option_surcharge_cents)+' each')),
+  el('span',{class:'price'},money(amounts.subtotal_cents)));
+}
+function route(){
+ const match=/^#\/orders\/(.+)$/.exec(location.hash);
+ selected=null;
+ if(match){
+  try{selected=decodeURIComponent(match[1]);}catch{selected=null;}
+  section=selected?'detail':'orders';
+  return;
+ }
+ const name=location.hash.slice(2);
+ section=routes.includes(name)?name:'menu';
+ if(section==='quotes')focusedQuote=history.state?.quoteId||null;
+}
+window.addEventListener('popstate',()=>{
+ if(busy)return;
+ for(const dialog of document.querySelectorAll('dialog[open]'))dialog.close();
+ closeEditor?.();route();render().catch(error);
+});
+const count=el('span',{class:'cart-count'},'0');
+const cart=button('',async()=>{
+ account.open=false;
+ if(!content.querySelector('.market')){section='menu';await render();}
+ content.querySelector('.market')?.openBasket();
+});
+cart.className='shop-cart';
+cart.setAttribute('aria-label','Basket');
+cart.append(el('img',{src:'/shop-bag.svg',width:23,height:23,alt:''}),count);
+function basketCount(value){
+ count.textContent=String(value);
+ cart.classList.toggle('empty',!value);
+ cart.title=value+' basket lines';
+}
+function storeHeader(){
+ const side=root.querySelector('.sidebar');
+ if(!side.querySelector('.market-brand')){
+  const brand=button(catalog.packages[0].definition.name,()=>{section='menu';return render();});
+  brand.className='market-brand';
+  if(catalog.packages[0].definition.shop.postcodes){
+   root.classList.add('birleys');
+   brand.replaceChildren(el('img',{src:birley.logo,alt:'Birley Sandwiches',width:150,height:51}));
+  }
+  side.prepend(brand);
+  side.append(cart);
+  if(profile){
+   account.querySelector('div').children[0].after(navLink('profile'));
+  }
+  account.querySelector('div').append(navLink('quotes'));
+  nav.replaceChildren(account);
+  root.querySelector('footer strong').textContent=catalog.packages[0].definition.name;
+
+ }
+ basketCount(unsavedBasket?.key===JSON.stringify(version)?unsavedBasket.panel.lineCount():0);
+}
+let renderRevision=0;
+matchMedia('(min-width:851px)').addEventListener('change',event=>{
+ if(sterling()&&(section==='orders'||section==='profile'))account.open=event.matches;
+});
 async function render(){
- account.open=section==='orders';
- root.querySelector('.sidebar>button').hidden=section==='menu'&&!!catalog.observations?.menus.length;
+ const revision=++renderRevision;
+ if(section==='detail'&&!orders.some(o=>o.id===selected)){
+  selected=null;section='orders';
+  history.replaceState(null,'','#/orders');
+  error(Error('This order is unavailable. Choose an order from your account.'));
+ }
+ root.querySelector('.new-order')?.remove();
+ if(sterling())storeHeader();
+ if(section==='profile'&&!profile)section='menu';
+ const rail=section==='orders'||section==='profile';
+ account.open=rail&&(!sterling()||matchMedia('(min-width:851px)').matches);
+ root.querySelector('.back-to-order')?.remove();
+ if(sterling()&&rail&&unsavedBasket?.key===JSON.stringify(version)){
+  const resume=navLink('menu');resume.textContent='Back to order';resume.className='back-to-order';
+  account.querySelector('div').append(resume);
+ }
+ root.querySelector('.sidebar>button.primary').hidden=sterling()||section==='menu'&&!!catalog.observations?.menus.length;
  root.querySelector('.quote-switch')?.remove();
  const address=section==='detail'?'#/orders/'+encodeURIComponent(selected):'#/'+section;if(routes.includes(section)||section==='detail'){if(location.hash!==address)history[location.hash?'pushState':'replaceState'](null,'',address);}
- document.querySelector('.page-banner')?.remove();if(section==='quotes'||section==='detail')root.querySelector('.app-main').prepend(el('img',{class:'page-banner',src:'/img/banner.jpg',alt:'',width:1600,height:243}));
- content.dataset.view=section;root.querySelector('.app-shell').dataset.section=section;for(const b of nav.querySelectorAll('button'))b.setAttribute('aria-current',b.textContent.toLowerCase()===(section==='detail'?'orders':section)?'page':'false');document.querySelector('.menu-controls')?.remove();if(section==='menu'&&catalog.observations?.menus.length){content.replaceChildren();catalogueMenu();return;}if(section==='menu'||section==='editor'){const controls=el('div',{class:'menu-controls'},el('nav',{'aria-label':'Menu packages'},...catalog.packages.map(p=>{const b=button(p.definition.name,()=>{menuPackage=p.id;section='menu';render();});b.setAttribute('aria-pressed',String(p.id===(menuPackage||catalog.packages[0].id)));return b;})),el('p',{},'Delivery area: '+catalog.service_area+' · Times are New York time · Select delivery details when configuring your gathering.'));status.before(controls);}heading.textContent=section==='detail'?'Order details':section[0].toUpperCase()+section.slice(1);content.replaceChildren();
+ content.dataset.view=section;root.querySelector('.app-shell').dataset.section=rail?'orders':section;for(const b of nav.querySelectorAll('button'))b.setAttribute('aria-current',b.textContent.toLowerCase()===(section==='detail'?'orders':section)?'page':'false');document.querySelector('.menu-controls')?.remove();if(section==='menu'&&sterling()){openMarket();return;}if(section==='menu'&&catalog.observations?.menus.length){content.replaceChildren();catalogueMenu();return;}if(section==='menu'||section==='editor'){const controls=el('div',{class:'menu-controls'},el('nav',{'aria-label':'Menu packages'},...catalog.packages.map(p=>{const b=button(p.definition.name,()=>{menuPackage=p.id;section='menu';render();});b.setAttribute('aria-pressed',String(p.id===(menuPackage||catalog.packages[0].id)));return b;})),el('p',{},'Delivery area: '+catalog.service_area+' · Times are New York time · Select delivery details when configuring your gathering.'));status.before(controls);}heading.textContent=section==='detail'?'Order details':section[0].toUpperCase()+section.slice(1);content.replaceChildren();
  if(section==='menu'){
   menuPackage=menuPackage||catalog.packages[0].id;
   const p=catalog.packages.find(p=>p.id===menuPackage).definition;
-  const panel=el('details',{class:'menu-package',open:true},el('summary',{},picture(menuPackage,p.name+' photograph','package-picture'),el('span',{class:'package-name'},p.name),el('span',{class:'package-amount'},money(p.unit_price_cents))),el('p',{class:'package-price'},'Per person · Minimum '+p.minimum_headcount+' guests'),el('p',{class:'menu-declaration'},el('strong',{},'Dietary declaration: '+words(p.declaration_status)),el('br'), 'Ingredients: '+(p.ingredients.join(', ')||'Not supplied'),el('br'),'Contains: '+(p.contains.join(', ')||'None declared — not a guarantee'),el('br'),'May contain: '+(p.may_contain.join(', ')||'Not supplied')),el('section',{},el('h3',{},'Preparation options'),...p.options.map(o=>el('p',{},o.statement))),button('Choose '+p.name,()=>editor(null,null,null,menuPackage),true));
+  const panel=el('details',{class:'menu-package',open:selectedCategory!=='Breakfast'},el('summary',{},el('span',{class:'package-name'},p.name),el('span',{class:'package-amount'},money(p.unit_price_cents))),el('p',{class:'package-price'},'Per person · Minimum '+p.minimum_headcount+' guests'),el('p',{class:'menu-declaration'},el('strong',{},'Dietary declaration: '+words(p.declaration_status)),el('br'), 'Ingredients: '+(p.ingredients.join(', ')||'Not supplied'),el('br'),'Contains: '+(p.contains.join(', ')||'None declared — not a guarantee'),el('br'),'May contain: '+(p.may_contain.join(', ')||'Not supplied')),el('section',{},el('h3',{},'Preparation options'),...p.options.map(o=>el('p',{},o.statement))),button('Choose '+p.name,()=>editor(null,null,null,menuPackage),true));
   content.append(el('h2',{class:'menu-intro'},'Bring everyone to the table'),el('p',{},'Choose a package, then configure a private candidate before requesting a quote.'),panel);
  }else if(section==='occasions'){
   if(!occasions.length)content.append(el('p',{},'No gatherings yet. Plan your first gathering to compare options.'));
@@ -299,56 +465,92 @@ async function render(){
   const ids=occasions.flatMap(o=>o.candidates.flatMap(c=>c.quote_ids));
   if(!ids.length)content.append(el('p',{},'Save a candidate, then get a quote. Quotes do not reserve meals or disclose instructions.'));
   if(ids.length){
-   const results=[];for(const quote_id of ids)results.push(await call('tableplan.quotes.get',{quote_id}));
-   if(section!=='quotes')return;
+   const results=[];
+   for(const quote_id of ids){
+    results.push(await call('tableplan.quotes.get',{quote_id}));
+    if(revision!==renderRevision)return;
+   }
    const current=results.find(r=>r.quote.id===focusedQuote)||last(results);
-   if(ids.length>1)root.querySelector('.sidebar').prepend(el('label',{class:'quote-switch'},'Compare quotes ',el('select',{'aria-label':'Compare quotes',onchange:e=>{focusedQuote=e.target.value;render();}},results.map(({quote:q,validity_reason},i)=>el('option',{value:q.id,selected:q.id===current.quote.id},(i+1)+' · '+q.package_snapshot.name+' · '+money(q.amounts.total_cents)+(validity_reason?' · Unavailable':''))))));
+   history.replaceState({quoteId:current.quote.id},'',location.href);
+   if(ids.length>1)(sterling()?content:root.querySelector('.sidebar')).prepend(el('label',{class:'quote-switch'},'Compare quotes ',el('select',{'aria-label':'Compare quotes',onchange:e=>{focusedQuote=e.target.value;render();}},results.map(({quote:q,validity_reason},i)=>el('option',{value:q.id,selected:q.id===current.quote.id},(i+1)+' · '+q.package_snapshot.name+' · '+money(q.amounts.total_cents)+(validity_reason?' · Unavailable':''))))));
    content.append(quoteCard(current));
   }
+ }else if(section==='profile'&&profile){
+  heading.textContent='My Profile';
+  const observed=structuredClone(version);
+  content.append(profileForm(profile,async(values,request_id)=>{
+   const result=await call('tableplan.profile.update',{profile:values,expected_version:observed,request_id});
+   if(unsavedBasket?.key===JSON.stringify(observed)){
+    unsavedBasket.key=JSON.stringify(result.version);
+    unsavedBasket.sync(result.version,result.profile);
+   }
+   Object.assign(observed,result.version);
+   version=result.version;profile=result.profile;
+   Object.assign(addressBook,{customer:profile.first_name+' '+profile.last_name,telephone:profile.telephone,mobile:profile.mobile});
+   return profile;
+  },button));
  }else if(section==='orders'){
   heading.textContent='Single Orders';
-  const filter=el('select',{'aria-label':'Filter orders',onchange:e=>{orderFilter=e.target.value;render();}},['all','current','past'].map(x=>el('option',{value:x,selected:x===orderFilter},words(x))));
-  const range=el('select',{'aria-label':'Order date range',onchange:e=>{orderRange=e.target.value;render();}},
-   el('option',{value:'all',selected:orderRange==='all'},'All dates'),el('option',{value:'six',selected:orderRange==='six'},'Last 6 months'));
-  content.append(el('div',{class:'list-controls'},el('label',{},'Filter ',filter),range,button('Create new order',()=>{section='menu';render();},true)));
-  const since=sixMonthsAgo(catalog.virtual_now);
-  const visible=orders.filter(o=>orderRange==='all'||localDay.format(new Date(o.revisions[0].at))>=since);
-  if(!orders.length)content.append(el('p',{},'No confirmed orders. Your saved candidates remain private.'));
+  const visible=orderControls();
   const active=o=>['confirmed','preparing','dispatched'].includes(o.status);
   for(const [label,list] of [['Current orders',visible.filter(active)],['Past orders',visible.filter(o=>!active(o))]]){
-   if(!list.length||orderFilter!=='all'&&!label.toLowerCase().startsWith(orderFilter))continue;content.append(el('h3',{class:'order-group'},label+' ('+list.length+')'));
+   if(!list.length)continue;content.append(el('h3',{class:'order-group'},label+' ('+list.length+')'));
    for(const o of list){const r=last(o.revisions),view=button('View Order Summary',()=>{section='detail';selected=o.id;return render();});view.setAttribute('aria-label','View Order '+number(o.id)+' summary');
-    const more=el('details',{},el('summary',{'aria-label':'Order actions'},'⋮'),o.allowed_actions.includes('cancel')?button('Cancel order',()=>confirmAction('Cancel this order?','This releases the reserved meals. There is no cancellation fee.','tableplan.orders.cancel',{order_id:o.id})):'');
-    const slot=bookable().find(w=>w.remaining_meals>=r.configuration.headcount);
-    const reorder=button('Reorder',()=>editor(null,null,null,r.configuration.package_id,{...r.configuration,window_id:slot.id}),true);
+    const more=el('details',{},el('summary',{'aria-label':'Order actions'},'⋮'),o.allowed_actions.includes('cancel')?button('Cancel order',()=>cancelOrder(o.id)):'');
+    const eligible=bookable().filter(w=>w.remaining_meals>=r.configuration.headcount);
+    const rules=globalThis.tableplanBasket,shop=catalog.packages[0]?.definition.shop;
+    const preferred=eligible.filter(w=>!r.configuration.basket||rules.londonSlot(w.start).period===rules.londonSlot(catalog.windows.find(old=>old.id===r.configuration.window_id).start).period);
+    // Prefer the first usable slot. If none qualifies, retain the editable
+    // basket so unavailable lines can be removed or replaced.
+    const slot=preferred.find(w=>!shop?.postcodes||r.configuration.basket.every(line=>{
+     const product=shop.products.find(p=>p.id===line.item_id);
+     return product&&!rules.deliveryProblem(product,rules.district(shop,r.configuration.postcode),rules.londonSlot(w.start),catalog.virtual_now);
+    }))||preferred[0]||eligible[0];
+    const reorder=button('Reorder',()=>{
+     if(sterling()&&unsavedBasket?.key===JSON.stringify(version)&&unsavedBasket.panel.lineCount()&&
+      !window.confirm('Replace your current basket with this order?'))return;
+     const next=structuredClone(r.configuration);next.window_id=slot.id;
+     if(next.checkout){
+      delete next.checkout.voucher;
+      Object.assign(next.checkout,{contact:addressBook.customer,telephone:addressBook.telephone,mobile:addressBook.mobile,po_number:''});
+     }
+     editor(null,null,null,r.configuration.package_id,next);
+    },true);
     reorder.disabled=!slot;
-    content.append(el('article',{class:'task-reader order-row'},el('div',{class:'order-line'},el('h3',{},occasions.find(x=>x.id===o.occasion_id)?.title||'Order '+number(o.id)),el('span',{class:'order-when'},when(catalog.windows.find(w=>w.id===r.configuration.window_id)?.start||o.created_at)),el('span',{class:'order-number'},'Order '+number(o.id)),el('strong',{class:'order-total'},(o.status==='cancelled'?'Amount due ':'')+money(o.remaining_obligation_cents)),el('div',{class:'order-actions'},reorder,o.allowed_actions.includes('cancel')?more:'')),el('div',{class:'order-sub'},el('span',{class:'order-label'},active(o)?'Deliver to':'Delivery address'),el('span',{},r.configuration.address),el('span',{class:'order-label'},'Meals'),el('span',{},String(r.configuration.headcount)),tag(words(o.status)),view),
+    content.append(el('article',{class:'task-reader order-row'},el('div',{class:'order-line'},el('h3',{},occasions.find(x=>x.id===o.occasion_id)?.title||'Order '+number(o.id)),el('span',{class:'order-when'},when(catalog.windows.find(w=>w.id===r.configuration.window_id)?.start||o.created_at)),el('span',{class:'order-number'},'Order '+number(o.id)),el('strong',{class:'order-total'},(o.status==='cancelled'?'Amount due ':'')+money(o.remaining_obligation_cents)),el('div',{class:'order-actions'},reorder,o.allowed_actions.includes('cancel')?more:'')),el('div',{class:'order-sub'},el('span',{class:'order-label'},active(o)?'Deliver to':'Delivery address'),el('span',{},destination(r.configuration)),o.status==='confirmed'?'':tag(words(o.status)),view),
      el('details',{class:'order-breakdown'},el('summary',{},'Show Details'),
-      el('p',{},r.configuration.headcount+' × '+r.package_snapshot.name),el('p',{},itemLines(r.configuration,r.package_snapshot)))));}
+      el('p',{},r.configuration.basket?r.configuration.headcount+' guests':r.configuration.headcount+' × '+r.package_snapshot.name),el('p',{},itemLines(r.configuration,r.package_snapshot)))));}
 
   }
+  if(!orders.length&&sterling())content.append(el('p',{},'You have no orders yet.'));
   if(orders.length&&!content.querySelector('.order-row'))content.append(el('p',{},'No orders match these filters.'));
  }else if(section==='detail'){
   const result=await call('tableplan.orders.get',{order_id:selected}),o=result.order,r=last(o.revisions),invoice=await call('tableplan.invoices.get',{order_id:o.id});
+  if(revision!==renderRevision)return;
   const main=el('div',{class:'order-detail-main'});content.append(el('div',{class:'order-detail-layout'},main,el('aside',{'aria-label':'Order total'},button('Place new order',()=>{section='menu';render();},true),o.status==='cancelled'
     ?el('section',{class:'amount-summary'},metadata('Original total',money(r.amounts.total_cents)),el('h3',{},'Amount due '+money(o.remaining_obligation_cents)))
     :summary(r))));
-  main.append(el('div',{class:'confirmation-head'},el('div',{},el('h2',{},o.status==='confirmed'?'Thank you for your order':'Order details'),metadata('Order number',number(o.id)),tag(words(o.status))),
-   el('div',{},el('h3',{},'Delivery Info'),el('p',{},r.configuration.address,el('br'),when(catalog.windows.find(w=>w.id===r.configuration.window_id)?.start)))),
-   el('h3',{},'Order Items'),el('div',{class:'delivery-box'},metadata('Delivery address',r.configuration.address),metadata('Guests',String(r.configuration.headcount))),
-   el('div',{class:'line-item'},el('strong',{},(o.status==='cancelled'?'Cancelled · ':'')+r.configuration.headcount+' × '+r.package_snapshot.name),money(r.amounts.subtotal_cents)),
-   el('p',{},itemLines(r.configuration,r.package_snapshot)),
+  main.append(el('div',{class:'confirmation-head'},el('div',{},el('h2',{},o.status==='confirmed'?'Thank you for your order':'Order details'),metadata('Order number',number(o.id)),o.ordered_by?metadata('Ordered by',o.ordered_by):'',o.ordered_by&&o.status==='confirmed'?'':tag(words(o.status))),
+   el('div',{},el('h3',{},'Delivery Info'),el('p',{},destination(r.configuration),el('br'),when(catalog.windows.find(w=>w.id===r.configuration.window_id)?.start)))),
+   r.configuration.checkout?contactBox(r.configuration.checkout):el('div',{class:'delivery-box'},metadata('Delivery address',destination(r.configuration)),metadata('Guests',String(r.configuration.headcount))),
+   el('h3',{},'Order Items'),
+   itemAmount(r),
+   r.amounts.lines?'':el('p',{},itemLines(r.configuration,r.package_snapshot)),
    el('h3',{},'Order Notes'),el('p',{},r.configuration.instructions||'None'),
    el('h3',{},'Additional Details'),metadata('Event name',occasions.find(x=>x.id===o.occasion_id)?.title),metadata('Preparation',r.package_snapshot.options.find(x=>x.id===r.configuration.option_id).statement));
-  if(o.allowed_actions.includes('amend'))main.append(button('Change order',()=>editor(occasions.find(x=>x.id===o.occasion_id),null,o),true));
-  if(o.allowed_actions.includes('cancel'))main.append(button('Cancel order',()=>confirmAction('Cancel this order?','This releases the reserved meals. There is no cancellation fee.','tableplan.orders.cancel',{order_id:o.id})));
+  if(r.configuration.checkout)main.append(billingSummary(r.configuration.checkout));
+  const actions=el('div',{class:'order-tools'});main.append(actions);
+  if(o.allowed_actions.includes('amend'))actions.append(button('Change order',()=>editor(occasions.find(x=>x.id===o.occasion_id),null,o),true));
+  if(o.allowed_actions.includes('cancel'))actions.append(button('Cancel order',()=>cancelOrder(o.id)));
   if(o.denial_reason)main.append(metadata('Changes unavailable',words(o.denial_reason)));
-  main.append(el('h3',{},'Invoice'),el('p',{},invoice.invoice_status==='not_applicable'?'No invoice required for a cancelled order.':invoice.invoice_status==='pending'?'Pending — delivery and invoice issuance are separate steps.':'Issued · Invoice '+number(invoice.invoice.id)));
-  if(invoice.invoice)main.append(summary({amounts:invoice.invoice.contents}));
+  const invoiceArea=sterling()?el('details',{class:'invoice-panel',open:!!invoice.invoice},el('summary',{},'Invoice')):main;
+  if(sterling())main.append(invoiceArea);else main.append(el('h3',{},'Invoice'));
+  invoiceArea.append(el('p',{},invoice.invoice_status==='not_applicable'?'No invoice required for a cancelled order.':invoice.invoice_status==='pending'?'Pending — delivery and invoice issuance are separate steps.':'Issued · Invoice '+number(invoice.invoice.id)));
+  if(invoice.invoice)invoiceArea.append(summary({amounts:invoice.invoice.contents}));
   const historyPanel=el('details',{},el('summary',{},'Commitment history and disclosures'));main.append(historyPanel);
   for(const v of o.revisions)historyPanel.append(el('section',{},el('h4',{},'Revision '+v.revision+' · '+when(v.at)),metadata(v.package_snapshot.name,money(v.amounts.total_cents)),declaration(v.package_snapshot),textBlock(v.configuration.instructions)));
   historyPanel.append(el('h3',{},'Shared with the caterer'));
-  for(const dis of o.disclosures)historyPanel.append(el('section',{},metadata('Revision '+dis.order_revision,when(dis.at)),metadata('Meals',dis.fields.headcount),metadata('Address',dis.fields.address),el('p',{},itemLines(dis.fields,o.revisions[dis.order_revision-1].package_snapshot)),textBlock(dis.fields.instructions)));
+  for(const dis of o.disclosures)historyPanel.append(el('section',{},metadata('Revision '+dis.order_revision,when(dis.at)),metadata('Meals',dis.fields.headcount),metadata('Address',destination(dis.fields)),dis.fields.checkout?contactBox(dis.fields.checkout):'',dis.fields.checkout?billingSummary(dis.fields.checkout):'',el('p',{},itemLines(dis.fields,o.revisions[dis.order_revision-1].package_snapshot)),textBlock(dis.fields.instructions)));
   if(o.fulfillment.length)main.append(el('h3',{},'Delivery updates'),...o.fulfillment.map(f=>el('p',{},when(f.at)+' · '+(f.kind==='eta'?'Estimated arrival '+when(f.estimated_delivery_at):words(f.status)))));
  }else if(section==='notices'){
   if(!notices.length)content.append(el('p',{},'No updates yet.'));
@@ -361,8 +563,59 @@ function action(label,name,args,after=refresh,observed=version){
  const b=button(label,async()=>{b.disabled=true;try{const r=await call(name,payload);version=r.version;await after(r);}catch(e){if(!e.code)b.disabled=false;error(e);} });
  if(!tools.has(name))b.disabled=true;return b;
 }
+function sterlingQuote(q,o,reason){
+ const c=q.configuration,occasion=occasions.find(x=>x.id===q.occasion_id);
+ const candidate=occasion.candidates.find(x=>x.id===q.candidate_id);
+ const latest=last(candidate.revisions).revision===q.candidate_revision;
+ const canEdit=latest&&(o?o.allowed_actions.includes('amend')&&last(o.revisions).revision===q.order_revision:
+  !['complete','active_order'].includes(occasion.status));
+ const delivery=when(catalog.windows.find(w=>w.id===c.window_id).start);
+ const card=el('div',{class:'quote-body'},el('h3',{},o?'Review your changes':'Review your order'),
+  el('section',{},el('h4',{},'Delivery Details'),metadata('Event name',occasion.title),
+   metadata('Guests',c.headcount),metadata('Delivery time',delivery),el('p',{},destination(c)),
+   el('h4',{},'Special requests'),textBlock(c.instructions||'None')),
+  contactBox(c.checkout),
+  el('section',{},el('h4',{},'Payment and billing'),billingSummary(c.checkout),
+   el('p',{},'One Time · Simulated payment. No charge.')));
+ const side=el('aside',{},el('h3',{},'Order Summary'),itemAmount(q),summary(q));
+ if(o){
+  const previous=last(o.revisions).amounts.total_cents;
+  side.append(metadata('Previous total',money(previous)),metadata('Difference',money(q.amounts.total_cents-previous)));
+ }
+ if(canEdit){
+  card.append(button('Edit details',()=>openMarket(occasion,candidate,o,{},true)));
+  side.append(button('Add More Items',()=>openMarket(occasion,candidate,o),true));
+ }
+ if(reason){
+  card.append(el('p',{role:'alert'},reason==='quote_expired'?'This quote has expired. Review the details to get a new price.':'Unavailable · '+words(reason)));
+  if(!canEdit)card.append(navLink(o?'orders':'occasions'));
+ }else{
+  const consent=el('input',{type:'checkbox'}),marketing=el('input',{type:'checkbox',checked:profile?.marketing});
+  const warning=el('p',{role:'alert'});
+  const review=button(o?'Review change':'Review confirmation',()=>{
+   if(!consent.checked){warning.textContent='Accept the terms before confirming.';consent.focus();return;}
+   warning.textContent='';
+   const args={quote_id:q.id,accepted_terms:true,...(o?{order_id:o.id}:{})};
+   if(profile&&marketing.checked!==profile.marketing)args.marketing=marketing.checked;
+   confirmAction(o?'Confirm this order change?':'Confirm this catering order?',
+    'Share these items, addresses, contact details, PO and instructions with the simulated caterer.',
+    o?'tableplan.orders.amend':'tableplan.orders.confirm',args,
+    el('section',{},itemAmount(q),summary(q),metadata('Delivery address',destination(c)),metadata('Delivery window',delivery),
+     contactBox(c.checkout),billingSummary(c.checkout),metadata('Special requests',c.instructions||'None')));
+  },true);
+  card.append(el('details',{class:'terms'},el('summary',{},'Terms & Conditions'),
+   el('p',{},'This simulated booking reserves guest capacity. Changes and cancellation close at ',
+    when(q.terms_snapshot.change_cutoff), ' London time. No payment is taken.')),
+   el('label',{class:'pref'},consent,'I accept the Terms & Conditions'),
+   profile?el('label',{class:'pref'},marketing,'Receive marketing updates'):'',
+   el('p',{class:'quote-help'},'Price expires '+when(q.expires_at)+' · London time'),warning,review);
+ }
+ if(o)side.append(button('Cancel Edit',()=>{selected=o.id;section='detail';return render();}));
+ return el('article',{class:'task-reader quote-card sterling-review'},card,side);
+}
 function quoteCard({quote:q,validity_reason:reason}){
  const o=q.order_id?orders.find(o=>o.id===q.order_id):null;
+ if(q.configuration.basket)return sterlingQuote(q,o,reason);
  const c=q.configuration,delivery=when(catalog.windows.find(w=>w.id===c.window_id).start);
  const back=()=>{section='occasions';return render();};
  const field=(label,value)=>el('label',{class:label==='Number of guests'?'guest-count':''},label,el('input',{readonly:true,value}));
@@ -370,7 +623,7 @@ function quoteCard({quote:q,validity_reason:reason}){
   el('section',{},el('h4',{},'Order details'),field('Number of guests',c.headcount),
    field('Event name',occasions.find(x=>x.id===q.occasion_id)?.title),field('Delivery time',delivery),
    el('label',{},'Special requests',el('textarea',{readonly:true,rows:4},c.instructions||'None'))),
-  el('section',{},el('h4',{},'Delivery address'),field('Address',c.address),field('Service area',c.service_area),
+  el('section',{},el('h4',{},'Delivery address'),field('Address',destination(c)),field('Service area',c.service_area),
    el('h4',{},'Preparation'),el('p',{},q.package_snapshot.options.find(x=>x.id===c.option_id).statement),
    el('details',{},el('summary',{},'Dietary information'),declaration(q.package_snapshot),selectionFacts(q))),
   el('section',{},el('h4',{},'Payment and billing'),el('p',{},'Invoice after delivery · no payment collected'),
@@ -378,19 +631,125 @@ function quoteCard({quote:q,validity_reason:reason}){
  if(o)card.append(metadata('Previous total',money(last(o.revisions).amounts.total_cents)),metadata('Difference',money(q.amounts.total_cents-last(o.revisions).amounts.total_cents)));
  card.append(button('Back',back));
  if(reason)card.append(tag('Unavailable: '+words(reason).toLowerCase()));
- else card.append(button(o?'Review change':'Review confirmation',()=>confirmAction(o?'Confirm this order change?':'Confirm this catering order?','The displayed meal count, menu, address, delivery window and exact instructions will be shared with the caterer.',o?'tableplan.orders.amend':'tableplan.orders.confirm',{quote_id:q.id,...(o?{order_id:o.id}:{})},el('section',{},summary(q),el('strong',{},q.package_snapshot.name),el('p',{class:'parts'},itemLines(c,q.package_snapshot)),metadata('Address',q.configuration.address),metadata('Delivery window',when(catalog.windows.find(w=>w.id===q.configuration.window_id).start)),metadata('Instructions to share',q.configuration.instructions||'None'))),true));
- const side=el('aside',{},el('h3',{},'Order Summary'),el('p',{},c.address+' · '+delivery),el('small',{},'Items'),el('div',{class:'line-item'},el('strong',{},c.headcount+' × '+q.package_snapshot.name),money(q.amounts.subtotal_cents)),el('p',{class:'parts'},itemLines(c,q.package_snapshot)),summary(q),button('Edit candidates',back,true));
+ else card.append(button(o?'Review change':'Review confirmation',()=>confirmAction(o?'Confirm this order change?':'Confirm this catering order?','The displayed meal count, menu, address, delivery window and exact instructions will be shared with the caterer.',o?'tableplan.orders.amend':'tableplan.orders.confirm',{quote_id:q.id,...(o?{order_id:o.id}:{})},el('section',{},summary(q),el('strong',{},q.package_snapshot.name),el('p',{class:'parts'},itemLines(c,q.package_snapshot)),metadata('Address',destination(q.configuration)),metadata('Delivery window',when(catalog.windows.find(w=>w.id===q.configuration.window_id).start)),metadata('Instructions to share',q.configuration.instructions||'None'))),true));
+ const side=el('aside',{},el('h3',{},'Order Summary'),el('p',{},destination(c)+' · '+delivery),el('small',{},'Items'),itemAmount(q),el('p',{class:'parts'},itemLines(c,q.package_snapshot)),summary(q),
+  button('Edit candidates',back,true));
  if(o)side.append(button('Cancel Edit',()=>{selected=o.id;section='detail';return render();}));
  return el('article',{class:'task-reader quote-card'},card,side);
 }
 async function showQuote(id){focusedQuote=id;section='quotes';await refresh();}
-function confirmAction(title,description,name,args,extra){const dialog=el('dialog',{'aria-label':title});const close=()=>{dialog.close();dialog.remove();};dialog.append(el('h2',{},title),el('p',{},description),extra||'',button('Back',close),action('Confirm',name,args,async r=>{close();section=r.order_id?'detail':'orders';selected=r.order_id;await refresh();}));if(name==='tableplan.orders.cancel'){
-  dialog.className='cancel';dialog.querySelector('h2').textContent='Cancel Order '+number(args.order_id)+'?';
-  document.querySelectorAll('.order-actions details').forEach(menu=>menu.open=false);
-  const [no,yes]=dialog.querySelectorAll('button');yes.textContent='Yes';no.textContent='No';dialog.append(yes,no);
+function cancelOrder(orderId){
+ const title='Cancel Order '+number(orderId)+'?';
+ const dialog=el('dialog',{class:'cancel','aria-label':title});
+ const warning=el('p',{role:'alert'});
+ const no=button('No',()=>dialog.close());
+ const payload={order_id:orderId,expected_version:structuredClone(version),request_id:crypto.randomUUID()};
+ let submitting=false;
+ const yes=button('Yes',async()=>{
+  if(submitting)return;
+  submitting=true;yes.disabled=no.disabled=true;
+  try{
+   const result=await call('tableplan.orders.cancel',payload);
+   dialog.close();selected=result.order_id;section='detail';await refresh();
+  }catch(e){
+   if(!dialog.open){error(e);return;}
+   warning.textContent=e.message;no.disabled=false;yes.disabled=!!e.code;
+  }finally{submitting=false;}
+ });
+ yes.disabled=!tools.has('tableplan.orders.cancel');
+ dialog.oncancel=e=>{if(submitting)e.preventDefault();};
+ dialog.onclose=()=>dialog.remove();
+ document.querySelectorAll('.order-actions details').forEach(menu=>menu.open=false);
+ dialog.append(el('h2',{},title),warning,el('div',{class:'cancel-actions'},yes,no));
+ document.body.append(dialog);dialog.showModal();no.focus();
+}
+function confirmAction(title,description,name,args,extra){
+ const dialog=el('dialog',{'aria-label':title,class:'confirm-order'});
+ const payload={...args,expected_version:structuredClone(version),request_id:crypto.randomUUID()};
+ const warning=el('p',{role:'alert'});
+ const back=button('Back',()=>dialog.close());
+ let pending=false;
+ const confirm=button('Confirm',async()=>{
+  if(pending)return;
+  pending=true;back.disabled=confirm.disabled=true;warning.textContent='Submitting…';
+  try{
+   const result=await call(name,payload);
+   dialog.close();section='detail';selected=result.order_id;await refresh();
+  }catch(err){
+   if(!dialog.open){error(err);return;}
+   back.disabled=false;confirm.disabled=!!err.code;
+   warning.textContent=err.code?err.message+' Return and refresh the quote.':'Could not verify submission. Retry to check the same request.';
+  }finally{pending=false;}
+ },true);
+ confirm.disabled=!tools.has(name);
+ dialog.oncancel=e=>{if(pending)e.preventDefault();};
+ dialog.onclose=()=>dialog.remove();
+ dialog.append(el('h2',{},title),el('p',{},description),extra||'',warning,back,confirm);
+ document.body.append(dialog);dialog.showModal();
+}
+// Keep an unsaved new basket across tab changes only within this loaded
+// account revision. Persisted candidates and edits always come from the Host.
+let unsavedBasket;
+function openMarket(occasion=null,candidate=null,order=null,selection={},editDetails=false){
+ const previous=section,observed=structuredClone(version);
+ const fresh=!occasion&&!order;
+ if(fresh&&selection.basket){
+  unsavedBasket=null;
+  section='menu';
+  history.pushState(null,'','#/menu');
  }
- document.body.append(dialog);dialog.showModal();if(dialog.className==='cancel')dialog.querySelector('button:last-of-type').focus();dialog.addEventListener('cancel',close);}
+ const key=JSON.stringify(observed);
+ let pending;
+ const back=()=>{
+  if(order){selected=order.id;section='detail';}
+  else section=previous==='menu'?'orders':previous;
+  return render();
+ };
+ async function update(args){
+  if(pending)throw Error('Retry the basket save or reload before changing saved addresses.');
+  const result=await call('tableplan.addresses.update',{...args,expected_version:structuredClone(observed)});
+  addressBook.addresses=result.addresses;
+  version=result.version;
+  Object.assign(observed,result.version);
+  if(fresh&&unsavedBasket)unsavedBasket.key=JSON.stringify(version);
+ }
+ async function save(args,quote,orderId){
+  const key=JSON.stringify({args,quote,orderId});
+  if(pending&&pending.key!==key)throw Error('Reload to check whether the previous request was saved.');
+  pending??={key,payload:{...args,expected_version:structuredClone(observed),request_id:crypto.randomUUID()}};
+  try{pending.saved??=await call('tableplan.draft.save',pending.payload);}
+  catch(err){if(err.code)pending=null;throw err;}
+  unsavedBasket=null;
+  if(!quote){section='occasions';await refresh();return;}
+  const saved=pending.saved;
+  pending.quote??={candidate_id:saved.candidate_id,candidate_revision:saved.candidate_revision,
+   ...(orderId?{order_id:orderId}:{}),expected_version:saved.version,request_id:crypto.randomUUID()};
+  let result;
+  try{result=await call('tableplan.quotes.create',pending.quote);}
+  catch(err){
+   if(!err.code)throw err;
+   section='occasions';await refresh();
+   error(new Error('Your basket was saved. '+err.message));
+   return;
+  }
+  await showQuote(result.quote.id);
+ }
+ root.querySelector('.new-order')?.remove();
+ root.querySelector('.quote-switch')?.remove();
+ document.querySelector('.page-banner')?.remove();
+ account.open=false;
+ root.querySelector('.app-shell').dataset.section='menu';
+ content.dataset.view='menu';
+ if(unsavedBasket?.key!==key)unsavedBasket=null;
+ const panel=(fresh&&unsavedBasket?.panel)||market({catalog,occasion,candidate,order,selection,button,money,when,save,back,book:addressBook,update,basketCount,editDetails});
+ if(fresh&&unsavedBasket?.panel!==panel)unsavedBasket={key,panel,sync:(next,values)=>{
+  Object.assign(observed,next);panel.updateDefaults(values);
+ }};
+ content.replaceChildren(panel);
+ basketCount(panel.lineCount());
+}
 function editor(occasion=null,candidate=null,order=null,packageId=null,selection={}){
+ if(sterling())return openMarket(occasion,candidate,order,selection);
  const existing=candidate?last(candidate.revisions).configuration:order?last(order.revisions).configuration:null;
  const windows=order?catalog.windows.filter(w=>w.id===last(order.revisions).configuration.window_id):bookable();
  if(!windows.length){error(new Error('No delivery times are open for new orders.'));return;}
@@ -403,7 +762,7 @@ function editor(occasion=null,candidate=null,order=null,packageId=null,selection
  if(!occasion)form.append(field('title','Gathering name',input('')));
  form.append(field('headcount','Number of guests',el('input',{type:'number',min:4,max:40,value:value.headcount,required:true})),field('package_id','Menu',select(catalog.packages.map(p=>[p.id,p.definition.name]),value.package_id)),field('option_id','Preparation',select(catalog.packages.find(p=>p.id===value.package_id).definition.options.map(o=>[o.id,o.statement]),value.option_id)),field('window_id','Delivery window',select(windows.map(w=>[w.id,when(w.start)]),value.window_id)),field('address','Delivery address',input(value.address)),field('instructions','Instructions for the caterer',el('textarea',{maxlength:10000},value.instructions)));
  const context=el('div',{class:'editor-context','aria-live':'polite'});
- const updateContext=()=>{const p=catalog.packages.find(p=>p.id===fields.package_id.value).definition,w=catalog.windows.find(w=>w.id===fields.window_id.value);fields.headcount.min=p.minimum_headcount;context.replaceChildren(el('div',{class:'context-head'},picture(fields.package_id.value,p.name+' photograph','package-picture'),el('div',{},el('h3',{},p.name),el('p',{},money(p.unit_price_cents)+' per person · Minimum '+p.minimum_headcount+' guests'))),el('div',{},el('strong',{},'Dietary information'),el('p',{},'Declaration: '+words(p.declaration_status),el('br'),'Ingredients: '+(p.ingredients.join(', ')||'Not supplied'),el('br'),'Contains: '+(p.contains.join(', ')||'None declared — not a guarantee')+'; may contain: '+(p.may_contain.join(', ')||'Not supplied')),el('p',{},p.options.find(o=>o.id===fields.option_id.value)?.statement||'')),el('div',{},el('strong',{},'Delivery availability'),el('p',{},'Available meals: '+w.remaining_meals,el('br'),'Book by '+when(w.terms.definition.booking_cutoff),el('br'),'Change by '+when(w.terms.definition.change_cutoff))));};
+ const updateContext=()=>{const p=catalog.packages.find(p=>p.id===fields.package_id.value).definition,w=catalog.windows.find(w=>w.id===fields.window_id.value);fields.headcount.min=p.minimum_headcount;context.replaceChildren(el('div',{class:'context-head'},el('div',{},el('h3',{},p.name),el('p',{},money(p.unit_price_cents)+' per person · Minimum '+p.minimum_headcount+' guests'))),el('div',{},el('strong',{},'Dietary information'),el('p',{},'Declaration: '+words(p.declaration_status),el('br'),'Ingredients: '+(p.ingredients.join(', ')||'Not supplied'),el('br'),'Contains: '+(p.contains.join(', ')||'None declared — not a guarantee')+'; may contain: '+(p.may_contain.join(', ')||'Not supplied')),el('p',{},p.options.find(o=>o.id===fields.option_id.value)?.statement||'')),el('div',{},el('strong',{},'Delivery availability'),el('p',{},'Available meals: '+w.remaining_meals,el('br'),'Book by '+when(w.terms.definition.booking_cutoff),el('br'),'Change by '+when(w.terms.definition.change_cutoff))));};
  form.append(context);updateContext();fields.option_id.addEventListener('change',updateContext);fields.window_id.addEventListener('change',updateContext);
  fields.package_id.addEventListener('change',()=>{fields.option_id.replaceChildren(...catalog.packages.find(p=>p.id===fields.package_id.value).definition.options.map(o=>el('option',{value:o.id},o.statement)));updateContext();});
  if(order){fields.address.disabled=true;fields.window_id.disabled=true;}
@@ -423,9 +782,10 @@ function editor(occasion=null,candidate=null,order=null,packageId=null,selection
  }
  fields.headcount.addEventListener('input',()=>picker.update());
  fields.package_id.addEventListener('change',drawChoices);drawChoices();
+ root.querySelector('.new-order')?.remove();
  account.open=false;root.querySelector('.quote-switch')?.remove();const previous=section;const close=()=>{closeEditor=null;unlock();panel.remove();section=previous;render();};closeEditor=()=>{closeEditor=null;unlock();panel.remove();};const back=button('Back',close);form.append(message,el('div',{class:'editor-actions'},back,submit));panel.append(form);section='editor';content.dataset.view='editor';heading.textContent=order?'Prepare order change':'Plan gathering';content.replaceChildren(panel);root.querySelector('.app-shell').dataset.section='editor';document.querySelector('.menu-controls')?.remove();const packageNav=el('nav',{'aria-label':'Menu packages'},...catalog.packages.map(p=>{const b=button(p.definition.name,()=>{fields.package_id.value=p.id;fields.package_id.dispatchEvent(new Event('change'));});b.dataset.package=p.id;return b;}));const controls=el('div',{class:'menu-controls'},packageNav,el('p',{},'Delivery area: '+catalog.service_area+' · Saving remains private. Back discards unsaved changes.'));status.before(controls);const markPackage=()=>{for(const b of packageNav.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.package===fields.package_id.value));};fields.package_id.addEventListener('change',markPackage);markPackage();const locked=[...nav.querySelectorAll('button'),root.querySelector('.sidebar>button')];locked.forEach(b=>b.disabled=true);const unlock=()=>locked.forEach(b=>b.disabled=false);form.querySelector('input')?.focus();
  let pending=null;
- form.addEventListener('submit',async e=>{e.preventDefault();if(!picker.update())return;submit.disabled=true;back.disabled=true;const configuration={...value,selections:picker.selected(),headcount:Number(fields.headcount.value),package_id:fields.package_id.value,option_id:fields.option_id.value,window_id:fields.window_id.value,address:fields.address.value,instructions:fields.instructions.value};const args={configuration,...(occasion?{occasion_id:occasion.id}:{title:fields.title.value}),...(candidate?{candidate_id:candidate.id}:{})};const key=JSON.stringify(args);if(!pending||pending.key!==key)pending={key,args:{...args,expected_version:observed,request_id:crypto.randomUUID()}};
+ form.addEventListener('submit',async e=>{e.preventDefault();if(!picker.update())return;submit.disabled=true;back.disabled=true;const configuration={...value,selections:picker.selected(),headcount:Number(fields.headcount.value),package_id:fields.package_id.value,option_id:fields.option_id.value,window_id:fields.window_id.value,address:fields.address.value,instructions:fields.instructions.value};const args={configuration,...(occasion?{occasion_id:occasion.id}:{title:fields.title.value}),...(candidate?{candidate_id:candidate.id}:{})};const key=JSON.stringify(args);if(!pending||pending.key!==key)pending={key,args:{...args,expected_version:structuredClone(observed),request_id:crypto.randomUUID()}};
  try{await call('tableplan.draft.save',pending.args);closeEditor=null;unlock();panel.remove();section='occasions';await refresh();}catch(err){message.textContent=err.message;if(!err.code)submit.disabled=false;}finally{back.disabled=false;}});
 }
 try{const token=new URLSearchParams(location.hash.slice(1)).get('access');if(token){history.replaceState(null,'',location.pathname);({csrf}=await request('/session','POST',{token}));}else({csrf}=await request('/session'));route();await refresh();}catch(e){error(e);}
