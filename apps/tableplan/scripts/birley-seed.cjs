@@ -1,5 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
+const {usdCents}=require('../src/currency.cjs');
 const {sterlingSeed,serviceWindows}=require('./sterling-seed.cjs');
 const data=require('../evidence/data/birley/catalogue.json');
 const {observations,versions}=require('../evidence/data/birley/offer-index.json');
@@ -35,20 +36,20 @@ function birleyShop(){
     // VAT is a simulation policy. The captured checkout confirms Coke and the egg sandwich.
     const taxed=r.marks?.includes('Served Hot')||['Drinks','Savoury & Sweet Snacks'].includes(r.category);
     if(!products.has(id))products.set(id,{id,name:r.name,category:r.category,section:m.name,
-      pence:r.pence,vat_bps:taxed?2000:0,periods:[],districts,
+      cents:r.usd_cents,vat_bps:taxed?2000:0,periods:[],districts,
       ...(['Breakfasts','Breakfast Bundles'].includes(r.category)?{
         breakfast:m.name==='Hot Breakfast'?'hot':m.name==='Pastries & Bagels'?'pastries':'standard'
       }:{}),
       ...(r.allergens?{allergens:r.allergens}:{}),...(r.marks?.length?{tags:r.marks.map(x=>tags[x])}:{}),
       ...(m.minimum?{groups:groups(m)}:{})});
     const product=products.get(id);
-    assert.equal(product.pence,r.pence);assert.equal(product.section,m.name);
+    assert.equal(product.cents,usdCents(r.pence));assert.equal(product.section,m.name);
     product.periods.push(period);
    }
   }
  }
  assert.equal(products.size,151);
- return structuredClone({minimum_pence:3500,districts,postcodes:destinations,refusals,products:[...products.values()]});
+ return structuredClone({currency:'USD',minimum_cents:usdCents(3500),districts,postcodes:destinations,refusals,products:[...products.values()]});
 }
 function birleySeed(){
  const seed=sterlingSeed(),d=seed.data;

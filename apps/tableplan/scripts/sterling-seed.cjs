@@ -9,7 +9,7 @@ function sterlingSeed(){
   data.profile={first_name:'Maya',last_name:'Chen',email:'maya@example.test',additional_email:'',
     telephone:'020 7946 0123',mobile:'',locale:'en-GB',marketing:false};
   const districts=['EC2M','E14'];
-  const shop={minimum_pence:3500,districts,products:require('./orchard-menu.cjs').orchardMenu(districts)};
+  const shop={currency:'USD',minimum_cents:3500,districts,products:require('./orchard-menu.cjs').orchardMenu(districts)};
   data.packages=[{id:'market',versions:[{revision:1,at,definition:{
     name:'Orchard Kitchen',available:true,minimum_headcount:4,unit_price_cents:0,
     ingredients:[],contains:[],may_contain:[],declaration_status:'unknown',

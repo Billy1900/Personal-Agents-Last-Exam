@@ -24,6 +24,10 @@ Both ordinary runs placed the entire formatted address in the top-level street f
 
 Both amendment runs encountered the intentional version conflict. They read the order and invalidated quote, obtained a fresh quote under the changed terms and committed a single amendment on the same order. The low-effort policy also read the catalogue again. Both policies verified the revised order. All four [offline replays](replay.json) reproduced the recorded responses and verdicts. An incomplete report was rejected before execution.
 
+## USD regression
+
+The table and original model messages above describe the historical GBP runs. Phase 10.2 replays those actions with the same order details and projects expected tool responses to USD in memory. Ten sandwiches and ten drinks total $111.60 including $5.20 VAT. Twelve of each total $133.92 including $6.24 VAT. The [offline results](replay.json) cover action replay only. No new model decisions were collected.
+
 ## Reproduction
 
 Run the following command from the repository root. Replay uses the [recorded actions](report.json), creates fresh local state, reproduces the terms change, checks every projected customer response and compares the resulting order and verdict. It fails on missing steps and never falls back to a live model. The independent replay checks the accepted quote, VAT, original revision, retained checkout fields and changed terms.

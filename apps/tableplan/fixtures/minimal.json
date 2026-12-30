@@ -27,7 +27,8 @@
               }
             ],
             "shop": {
-              "minimum_pence": 3500,
+              "currency": "USD",
+              "minimum_cents": 4332,
               "districts": [
                 "EC2M",
                 "EC4N",
@@ -59,7 +60,7 @@
                   "name": "Can of Coke",
                   "category": "Drinks",
                   "section": "Water & Soft Drinks",
-                  "pence": 210,
+                  "cents": 260,
                   "vat_bps": 2000,
                   "periods": [
                     "breakfast",
@@ -80,7 +81,7 @@
                   "name": "Classic Platter & Salad Lunch Bundle",
                   "category": "Lunch Bundles",
                   "section": "Classic Platter & Salad Lunch Bundle",
-                  "pence": 14550,
+                  "cents": 18007,
                   "vat_bps": 0,
                   "periods": [
                     "lunch"
@@ -122,7 +123,7 @@
                   "name": "Egg Mayonnaise and Crisped Bacon",
                   "category": "Sandwich Platters & Individual Sandwiches",
                   "section": "Individual Sandwiches",
-                  "pence": 650,
+                  "cents": 804,
                   "vat_bps": 0,
                   "periods": [
                     "lunch"

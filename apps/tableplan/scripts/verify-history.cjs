@@ -18,7 +18,7 @@ function dates(data){
 (async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'tableplan-coverage-')),registry=path.resolve(__dirname,'../tableplan.registry.json');
  const ledger={};
- const report={passed:false,timezone:'Europe/London',source_partition:'synthetic',currency:'GBP',seeds:[],monthly:{},distinct_dates:0,invalid_dates:[],out_of_window_records:0,synthetic:{records:0,by_type:{},monthly:{}},real:{records:0,monthly:{},facts:[]}};const allDates=new Set(),syntheticDates=new Set();
+ const report={passed:false,timezone:'Europe/London',source_partition:'synthetic',currency:'USD',seeds:[],monthly:{},distinct_dates:0,invalid_dates:[],out_of_window_records:0,synthetic:{records:0,by_type:{},monthly:{}},real:{records:0,monthly:{},facts:[]}};const allDates=new Set(),syntheticDates=new Set();
  try{
  for(const entry of manifest.seeds){
   const bytes=fs.readFileSync(path.join(folder,entry.file));assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),entry.sha256);const seed=JSON.parse(bytes);
@@ -26,7 +26,7 @@ function dates(data){
   try{
    await infra.initialize();await agent.initialize();const initial=await infra.call('env.snapshot');
    const args={...seed,policies:require('../fixtures/policies.json'),expected_version:initial.version,request_id:'coverage-load'};
-   assert(Buffer.byteLength(JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'env.load_seed',arguments:args}}))<=512*1024);
+   assert(Buffer.byteLength(JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'env.load_seed',arguments:args}}))<=2*1024*1024);
    const load=await infra.call('env.load_seed',args);assert.equal(load.status,'ready',JSON.stringify(load));
    const list=async name=>{let offset=0,items=[];do{const r=await agent.call(name,{offset,limit:3});assert.equal(r.status,'ok');items.push(...r.items);offset=r.next_offset;}while(offset!==null);return items;};
    const catalog=await agent.call('tableplan.catalog.get');
@@ -49,7 +49,7 @@ function dates(data){
    for(const q of seed.data.quotes)assert.deepEqual((await agent.call('tableplan.quotes.get',{quote_id:q.id})).quote,q);
    for(const p of seed.data.packages)for(const v of p.versions)assert.deepEqual((await agent.call('tableplan.catalog.get',{package_id:p.id,package_revision:v.revision})).packages[0],{id:p.id,...v});
    for(const w of seed.data.windows)assert.deepEqual(catalog.windows.find(x=>x.id===w.id).terms,w.terms.at(-1));
-   for(const order of orders)for(const revision of order.revisions)assert.equal(revision.amounts.currency,'GBP');
+   for(const order of orders)for(const revision of order.revisions)assert.equal(revision.amounts.currency,'USD');
    const records=dates(seed.data);
    for(const record of records){
     const key=[seed.data.account_id,record.type,record.id].join('/');
@@ -63,7 +63,7 @@ function dates(data){
    assert.deepEqual(full,seed);
    const fullArgs={...args,...full,expected_version:(await infra.call('env.snapshot')).version,request_id:'full-task-load'};
    const fullBytes=Buffer.byteLength(JSON.stringify({jsonrpc:'2.0',id:2,method:'tools/call',params:{name:'env.load_seed',arguments:fullArgs}}));
-   assert(fullBytes<512*1024);
+   assert(fullBytes<2*1024*1024);
    assert.equal((await infra.call('env.load_seed',fullArgs)).status,'ready');
    assert.deepEqual((await agent.call('tableplan.catalog.get')).observations,null);
    assert.deepEqual((await infra.call('env.snapshot')).snapshot.data,full.data);
@@ -73,8 +73,8 @@ function dates(data){
  report.synthetic.distinct_dates=syntheticDates.size;
  report.total_represented_records=report.synthetic.records;
  report.gaps={synthetic_empty_months:[],real_fact_months:[],note:'Fictional customer activity repriced with the December 2026 Birley catalogue. No historical merchant price claims.'};
- assert.equal(report.synthetic.by_type.occasion,96);
- assert.equal(report.synthetic.by_type.invoice,80);
+ assert.equal(report.synthetic.by_type.occasion,manifest.totals.orders);
+ assert.equal(report.synthetic.by_type.invoice,manifest.totals.invoices);
  assert.equal(Object.keys(report.monthly).length,24);assert(allDates.has('2025-01-01'));assert(allDates.has('2026-12-31'));report.distinct_dates=allDates.size;report.earliest=[...allDates].sort()[0];report.latest=[...allDates].sort().at(-1);report.passed=true;
  assert.equal(Object.keys(ledger).length,report.synthetic.records);
  if(process.argv.includes('--write-evidence')){

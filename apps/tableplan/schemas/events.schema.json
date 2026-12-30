@@ -153,7 +153,10 @@
                 "shop": {
                   "type": "object",
                   "properties": {
-                    "minimum_pence": {
+                    "currency": {
+                      "const": "USD"
+                    },
+                    "minimum_cents": {
                       "type": "integer",
                       "minimum": 0,
                       "maximum": 100000000
@@ -179,7 +182,7 @@
                             "type": "string",
                             "maxLength": 10000
                           },
-                          "pence": {
+                          "cents": {
                             "type": "integer",
                             "minimum": 1,
                             "maximum": 1000000
@@ -305,7 +308,7 @@
                                     "lunch"
                                   ]
                                 },
-                                "pence": {
+                                "cents": {
                                   "type": "integer",
                                   "minimum": 1,
                                   "maximum": 1000000
@@ -314,7 +317,7 @@
                               "required": [
                                 "area",
                                 "period",
-                                "pence"
+                                "cents"
                               ],
                               "additionalProperties": false
                             }
@@ -330,7 +333,7 @@
                         "required": [
                           "id",
                           "name",
-                          "pence",
+                          "cents",
                           "vat_bps",
                           "periods",
                           "districts"
@@ -372,7 +375,7 @@
                                   "type": "string",
                                   "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
                                 },
-                                "pence": {
+                                "cents": {
                                   "type": "integer",
                                   "minimum": 1,
                                   "maximum": 1000000
@@ -380,7 +383,7 @@
                               },
                               "required": [
                                 "item_id",
-                                "pence"
+                                "cents"
                               ],
                               "additionalProperties": false
                             }
@@ -405,7 +408,8 @@
                     }
                   },
                   "required": [
-                    "minimum_pence",
+                    "currency",
+                    "minimum_cents",
                     "districts",
                     "products"
                   ],
@@ -711,7 +715,7 @@
               "maximum": 100000000
             },
             "currency": {
-              "const": "GBP"
+              "const": "USD"
             },
             "lines": {
               "type": "array",
@@ -727,12 +731,12 @@
                     "minimum": 1,
                     "maximum": 100
                   },
-                  "unit_pence": {
+                  "unit_cents": {
                     "type": "integer",
                     "minimum": 0,
                     "maximum": 100000000
                   },
-                  "subtotal_pence": {
+                  "subtotal_cents": {
                     "type": "integer",
                     "minimum": 0,
                     "maximum": 100000000
@@ -742,7 +746,7 @@
                     "minimum": 0,
                     "maximum": 100000000
                   },
-                  "vat_pence": {
+                  "vat_cents": {
                     "type": "integer",
                     "minimum": 0,
                     "maximum": 100000000
@@ -751,15 +755,15 @@
                 "required": [
                   "item_id",
                   "quantity",
-                  "unit_pence",
-                  "subtotal_pence",
+                  "unit_cents",
+                  "subtotal_cents",
                   "vat_bps",
-                  "vat_pence"
+                  "vat_cents"
                 ],
                 "additionalProperties": false
               }
             },
-            "credit_pence": {
+            "credit_cents": {
               "type": "integer",
               "minimum": 0,
               "maximum": 100000000

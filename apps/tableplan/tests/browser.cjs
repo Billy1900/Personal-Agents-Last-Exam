@@ -79,7 +79,7 @@ const {chromium}=require('playwright'),{start}=require('../../../runtime/web/ser
   assert(await bowl.getByRole('button',{name:'Add to Order'}).isEnabled());
   await bowl.getByText('45/45 selected').waitFor();
   checks.push('Observed three-dish bowl rule requires 45 units for 15 guests');
-  await click('Drinks');await page.getByText('£2.05',{exact:true}).first().waitFor();await click('Lunch');
+  await click('Drinks');await page.getByText('$2.54',{exact:true}).first().waitFor();await click('Lunch');
   const card=page.locator('.menu-package');
   await card.locator(':scope > summary').click();assert.equal(await card.getByText('Quantity',{exact:true}).isVisible(),false);await card.locator(':scope > summary').click();
   const fillCount=async(name,n)=>{const input=page.getByRole('spinbutton',{name,exact:true});await input.fill(String(n));await input.blur();};
@@ -193,10 +193,10 @@ const {chromium}=require('playwright'),{start}=require('../../../runtime/web/ser
   const invoice=page.locator('.invoice-panel');
   await invoice.getByText(/Issued/).waitFor();
   const total=historic.revisions.at(-1).amounts.total_cents;
-  await invoice.getByText('Total £'+(total/100).toFixed(2),{exact:true}).waitFor();
+  await invoice.getByText('Total $'+(total/100).toFixed(2),{exact:true}).waitFor();
   await shot('14-history-invoice');
   await click('Orders');await range.waitFor();
-  checks.push('Migrated GBP order displays its amended invoice total');
+  checks.push('Migrated USD order displays its amended invoice total');
   await click('Filter');
   const day=task.data.orders[0].revisions[0].at.slice(0,10);
   await page.getByLabel('Date From').fill('2026-10-03');
@@ -232,8 +232,8 @@ const {chromium}=require('playwright'),{start}=require('../../../runtime/web/ser
   assert.equal(booked.length,task.data.orders.length+1);
   assert(booked.at(-1).revisions[0].configuration.window_id.startsWith('service-'));
   assert.deepEqual(booked.slice(0,-1),task.data.orders);
-  assert.equal(booked.at(-1).revisions[0].amounts.currency,'GBP');
-  await shot('14-history-order');await click('Cancel order');await click('Yes');await page.getByText('Amount due £0.00',{exact:true}).waitFor();await idle();
+  assert.equal(booked.at(-1).revisions[0].amounts.currency,'USD');
+  await shot('14-history-order');await click('Cancel order');await click('Yes');await page.getByText('Amount due $0.00',{exact:true}).waitFor();await idle();
   assert.equal((await snapshot()).data.orders.at(-1).status,'cancelled');
   await shot('15-history-cancelled');checks.push('Full task export supports GUI booking and cancellation alongside prior orders');
   assert.deepEqual(errors,[]);checks.push('No browser JavaScript errors');

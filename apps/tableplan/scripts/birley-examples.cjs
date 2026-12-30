@@ -1,79 +1,57 @@
 'use strict';
-// Revisit the states sampled by the data checker. The source hash belongs to
-// the initial reading. The left-hand screenshot is a separate dated recheck.
+// Render privacy-filtered excerpts from hashed source pages and their capture
+// logs. Never load merchant scripts, external images or account information.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {createHash}=require('node:crypto');
 const {chromium}=require('playwright');
-const {base,key}=require('./birley-capture.cjs');
 const dir=path.resolve(__dirname,'../evidence/data');
-const read=name=>JSON.parse(fs.readFileSync(path.join(dir,'birley',name+'.json')));
-const data=read('catalogue'),labels=read('../labels'),pages=read('pages');
+const data=require('../evidence/data/birley/catalogue.json'),labels=require('../evidence/data/labels.json');
 const {samples}=JSON.parse(fs.readFileSync(process.argv[2]));
-const display=date=>date.split('-').reverse().join('/');
+const raw=process.argv[3];
+const logs=fs.readdirSync(raw).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(path.join(raw,f))));
 (async()=>{
  const browser=await chromium.launch();
  try{
-  const board=await browser.newPage({viewport:{width:1420,height:700}});
-  const opened=new Map();
+  const page=await browser.newPage({viewport:{width:1400,height:630}});
+  await page.route('**/*',route=>route.abort());
   for(const [kind,ids] of Object.entries(samples))for(const id of ids){
-   if(process.argv[3]&&process.argv[3]!==kind)continue;
-   const record=data[kind].find(r=>r.id===id),source=pages[labels[id].page_sha256];
-   const selection=kind==='items'?data.selections.find(x=>key(x)===source.selection):record;
-   assert(selection&&['items','boundaries'].includes(kind));
-   const state=source.selection||id;
-   if(!opened.has(state)){
-    const p=await browser.newPage({timezoneId:'Europe/London',locale:'en-GB',viewport:{width:1280,height:900}});
-    opened.set(state,p);
-    await p.goto(base,{waitUntil:'load',timeout:75000});
-    await p.locator('[id$=tbPostCode]').fill(selection.postcode);
-    await p.waitForTimeout(1600);
-    await p.locator('.btnSelPostcode').click();
-    const date=p.locator('input[id$=tbSelectionDate]:visible'),time=p.locator('select[id$=ddlSelectionTime]');
-    await date.waitFor();await time.locator('option[value="08:00"]').waitFor({state:'attached'});
-    await p.waitForTimeout(2400);
-    await p.waitForFunction(()=>!document.querySelector('select[id$=ddlSelectionTime]').disabled);
-    await date.fill(display(selection.date));await date.press('Tab');
-    await p.locator('body').click({position:{x:10,y:320}});
-    await p.waitForTimeout(2000);
-    await p.waitForFunction(()=>{const t=document.querySelector('select[id$=ddlSelectionTime]');return !t.disabled&&!t.textContent.includes('Loading');});
-    assert.equal(await date.inputValue(),display(selection.date));
-    assert.deepEqual((await time.locator('option').allTextContents()).map(s=>s.trim()).filter(s=>/^\d\d:\d\d$/.test(s)),selection.times);
+   const record=data[kind].find(r=>r.id===id),hash=labels[id].page_sha256;
+   const html=fs.readFileSync(path.join(raw,hash+'.html'),'utf8');
+   assert.equal(createHash('sha256').update(html).digest('hex'),hash);
+   const log=logs.find(r=>r.complete&&r.pages.some(p=>p.sha256===hash));
+   const excerpt=await page.evaluate(({html,record,kind})=>{
+    const doc=new DOMParser().parseFromString(html,'text/html');
+    const text=node=>node.textContent.trim().replace(/\s+/g,' ');
     if(kind==='items'){
-     await time.selectOption({label:selection.time});
-     await p.locator('[id$=btnContinue]').click();
-     await p.locator('.menu-category-item').first().waitFor();
-     await p.waitForTimeout(1400);
-     await p.goto(source.url,{waitUntil:'load',timeout:60000});
-     assert((await p.locator('body').innerText()).includes('05 Jan 08:00'));
-    }else assert.equal(await p.locator('[id$=btnContinue]').isVisible(),selection.continue_visible);
-   }
-   const page=opened.get(state);
-   let node=page.locator('.delivery-selection-wrapper').first();
+     const menu=doc.querySelector('[data-menuid="'+record.menu_id+'"]');
+     const row=menu.querySelector('[data-item="'+record.item_id+'"]').closest('.mod-item');
+     return [text(row.querySelector('.product-name')),text(row.querySelector('.item-amount'))];
+    }
+    if(kind==='boundaries')return [...doc.querySelectorAll('select[id$=ddlSelectionTime] option')].map(text).filter(v=>/^\d\d:\d\d$/.test(v));
+    if(kind==='selections')return [...doc.querySelectorAll('.menu-category-item')].map(text);
+    throw Error('Review the new record type before displaying it');
+   },{html,record,kind});
+   const {image,categories,...fields}=record;
+   let context=log.postcode;
    if(kind==='items'){
-    const menu=page.locator('[data-menuid="'+record.menu_id+'"]');
-    if(!await menu.isVisible())await menu.locator('xpath=ancestor::div[contains(@class,"menu-item-wapper")][1]').locator('.menu-item-title').first().click();
-    node=menu.locator('.mod-item').filter({has:page.locator('[data-item="'+record.item_id+'"]')});
-    await node.waitFor();
-    assert.equal((await node.locator('.product-name').innerText()).trim(),record.name);
-    assert.equal((await node.locator('.item-amount').innerText()).trim(),'£'+(record.pence/100).toFixed(2));
+    assert.deepEqual(excerpt,[record.name,'£'+(record.pence/100).toFixed(2)]);
+   }else if(kind==='boundaries'){
+    assert.deepEqual(excerpt,record.times);
+    context+=' · '+log.control.value;
+   }else{
+    fields.categories=categories.map(c=>data.categories.find(x=>x.id===c.category).name);
+    assert.deepEqual(excerpt,fields.categories);
+    context+=' · '+log.date+' · '+log.time+' · '+log.delivery;
    }
-   await node.evaluate(n=>n.scrollIntoView({block:"center",behavior:"instant"}));
-   await page.waitForTimeout(1000);
-   const shot=await node.screenshot();
-   await board.setContent(`<!doctype html><meta charset=utf-8><style>
-    body{font:18px/1.5 system-ui;padding:30px;margin:0;color:#223338;background:#f0f4f4}
-    main{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}section{padding:24px;background:white;min-width:0}
-    header{font-weight:bold;color:#00645c;font-size:16px;padding-bottom:14px;border-bottom:2px solid #addbd6}
-    pre{font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}footer{font:15px monospace;margin-top:24px}
-    img{display:block;max-width:100%;margin:40px auto}</style><h1>Birley Sandwiches · Public data check</h1>
-    <main><section><header>Original storefront · live recheck</header><p></p><img src="data:image/png;base64,${shot.toString('base64')}"></section>
-    <section><header>Normalized catalogue · GBP amounts in pence</header><pre></pre></section></main><footer></footer>`);
-   await board.evaluate(async({record,context,stamp,hash})=>{
-    document.querySelector('p').textContent=context+' · Rechecked '+stamp;
-    document.querySelector('pre').textContent=JSON.stringify(record,null,2);
-    document.querySelector('footer').textContent='Initial HTML SHA-256  '+hash;
-    await document.images[0].decode();
-   },{record,context:[selection.postcode,selection.date,selection.time,record.category].filter(Boolean).join(' · '),stamp:new Date().toISOString(),hash:labels[id].page_sha256});
-   await board.screenshot({path:path.join(dir,'examples',id+'.png'),fullPage:true});
+   await page.setContent(`<style>body{font:20px Arial;margin:38px;color:#153449}main{display:grid;grid-template-columns:1fr 1fr;gap:35px}article{background:#eef5f8;padding:22px}pre{font:18px/1.4 monospace;white-space:pre-wrap}footer{font:16px monospace;margin-top:22px}</style>
+    <h2>Birley Sandwiches · public catalogue audit</h2><main><article><b>Saved page excerpt and capture context</b><pre></pre></article><article><b>Seed record · selected fields</b><pre></pre></article></main><footer></footer>`);
+   await page.evaluate(({context,excerpt,fields,hash})=>{
+    const nodes=document.querySelectorAll('pre');
+    nodes[0].textContent=[context,'',...excerpt].join('\n');
+    nodes[1].textContent=JSON.stringify(fields,null,2);
+    document.querySelector('footer').textContent='Saved HTML SHA-256  '+hash;
+   },{context,excerpt,fields,hash});
+   await page.screenshot({path:path.join(dir,'examples',id+'.png'),fullPage:true});
    console.log(id);
   }
  }finally{await browser.close();}

@@ -41,17 +41,17 @@ const clocks=['2026-06-01T09:00:00Z','2026-12-13T22:00:00Z','2027-01-01T05:00:00
    const before=await read();
    assert.equal(await remaining(),slot.remaining_meals-10);
    assert(before.remaining_obligation_cents>0);
-   assert.equal(quote.amounts.currency,'GBP');assert.equal(before.remaining_obligation_cents,quote.amounts.lines[0].unit_pence*10);
+   assert.equal(quote.amounts.currency,'USD');assert.equal(before.remaining_obligation_cents,quote.amounts.lines[0].unit_cents*10);
    assert.equal(quote.amounts.delivery_fee_cents,0);assert.equal(quote.amounts.tax_cents,0);
    assert.equal((await call('invoices.get',{order_id})).invoice_status,'pending');
    await call('orders.cancel',{order_id},true);
    const after=await read(),invoice=await call('invoices.get',{order_id});
    assert.equal(after.status,'cancelled');assert.equal(after.remaining_obligation_cents,0);
    assert.deepEqual(after.revisions,before.revisions);
-   assert.deepEqual((await call('orders.list',{limit:10,offset:0})).items.find(o=>o.id===order_id),after);
+   assert.deepEqual((await call('orders.list',{limit:10,offset:seed.data.orders.length})).items.find(o=>o.id===order_id),after);
    assert.equal(invoice.invoice_status,'not_applicable');assert.equal(invoice.invoice,null);
    const released=await remaining();assert.equal(released,slot.remaining_meals);
-   runs.push({clock,account,package_id:configuration.package_id,prior_orders:seed.data.orders.length,open:open.length,window:slot.id,order_id,currency:quote.amounts.currency,original_pence:before.remaining_obligation_cents,due_pence:after.remaining_obligation_cents,invoice:invoice.invoice_status,restored_capacity:released});
+   runs.push({clock,account,package_id:configuration.package_id,prior_orders:seed.data.orders.length,open:open.length,window:slot.id,order_id,currency:quote.amounts.currency,original_cents:before.remaining_obligation_cents,due_cents:after.remaining_obligation_cents,invoice:invoice.invoice_status,restored_capacity:released});
    if(clock===clocks.at(-1)){
     const orders=seed.data.orders,initial=orders.map(o=>o.revisions[0]);
     const distinct=f=>new Set(initial.map(f)).size;

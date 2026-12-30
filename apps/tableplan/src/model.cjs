@@ -33,7 +33,7 @@ function validateSeed(ctx,data) {
   if(sterling){
     assert(data.packages.length===1&&data.service_area==='London','Use one London basket catalogue per account.');
     for(const {definition:p} of data.packages[0].versions){
-      assert(p.shop&&p.unit_price_cents===0&&!p.choice_groups?.length&&p.options.every(o=>o.surcharge_cents===0),'Invalid GBP catalogue.');
+      assert(p.shop&&p.unit_price_cents===0&&!p.choice_groups?.length&&p.options.every(o=>o.surcharge_cents===0),'Invalid USD catalogue.');
       const products=p.shop.products;
       assert(new Set(products.map(i=>i.id)).size===products.length,'Duplicate product.');
       if(p.shop.postcodes)assert(p.shop.postcodes.every(c=>c&&postcode(c)===c&&p.shop.districts.includes(c.split(' ')[0])),'Invalid shop postcode.');
@@ -50,7 +50,7 @@ function validateSeed(ctx,data) {
           for(const offer of row.offers){
             const product=products.find(x=>x.id===offer.item_id);
             assert(product&&!ids.has(product.id)&&offered(product,area,slot.period,slot.date)&&
-              Number.isInteger(offer.pence)&&offer.pence>0,'Invalid slot offer.');
+              Number.isInteger(offer.cents)&&offer.cents>0,'Invalid slot offer.');
             ids.add(product.id);
           }
         }

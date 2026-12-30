@@ -1,6 +1,6 @@
 'use strict';
 // Shared by the browser preview and the authoritative quote calculation.
-// All monetary inputs are integer pence. No client-provided price is accepted.
+// All monetary inputs are integer cents. No client-provided price is accepted.
 const londonClock = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit',
   hour: '2-digit', minute: '2-digit', hourCycle: 'h23', weekday: 'short'
@@ -29,7 +29,7 @@ function postcodeProblem(shop,input){
   if(district(shop,code))return null;
   if((shop.postcodes||shop.readings)&&!shop.refusals?.includes(code))
     return {code:'unavailable',message:'No delivery data for this postcode.'};
-  return {code:'unsupported_area',message:'This postcode is outside our delivery area.'};
+  return {code:'unsupported_area',message:shop.postcodes?'This location is outside of our normal delivery zone. Please email or call 020 7240 3340 to see if we can help.':'This postcode is outside our delivery area.'};
 }
 // Visibility and delivery eligibility differ. Keep published cards visible in
 // the morning even when a section has a stricter postcode or booking rule.
@@ -67,14 +67,14 @@ function deliveryShop(shop,input,start){
   if(!shop.readings)return shop;
   const code=postcode(input);
   const row=shop.readings.find(r=>r.postcode===code&&r.start===start);
-  const prices=new Map(row?.offers.map(o=>[o.item_id,o.pence]));
-  return {...shop,products:shop.products.filter(p=>prices.has(p.id)).map(p=>({...p,pence:prices.get(p.id)}))};
+  const prices=new Map(row?.offers.map(o=>[o.item_id,o.cents]));
+  return {...shop,products:shop.products.filter(p=>prices.has(p.id)).map(p=>({...p,cents:prices.get(p.id)}))};
 }
 function offered(product,area,period,date) {
   return product.districts.includes(area) && product.periods.includes(period) && !product.sold_out?.includes(date);
 }
 function basePrice(product,area,period){
-  return product.prices?.find(p=>p.area===area&&p.period===period)?.pence??product.pence;
+  return product.prices?.find(p=>p.area===area&&p.period===period)?.cents??product.cents;
 }
 function optionsFor(product,choices=[]){
   const groups=product.groups||[];
@@ -118,12 +118,12 @@ function priceBasket(shop,lines,fee=0,area='',period='',voucher) {
     const lineTax=vat(before+value)-vat(before);
     subtotal+=value;
     tax+=lineTax;
-    return {item_id,quantity,unit_pence:unit,subtotal_pence:value,vat_bps:product.vat_bps,vat_pence:lineTax};
+    return {item_id,quantity,unit_cents:unit,subtotal_cents:value,vat_bps:product.vat_bps,vat_cents:lineTax};
   });
   const total=subtotal+tax+fee;
   requireBasket(Number.isSafeInteger(total)&&total<=100000000,'invalid_total','Order total exceeds the supported amount.');
   const credit=voucherCredit(voucher,total);
-  return {items,subtotal,tax,fee,credit,total:total-credit,shortfall:Math.max(0,shop.minimum_pence-subtotal)};
+  return {items,subtotal,tax,fee,credit,total:total-credit,shortfall:Math.max(0,shop.minimum_cents-subtotal)};
 }
 function validateBasket(shop,config,start,fee=0) {
   const slot=londonSlot(start),area=district(shop,config.postcode);

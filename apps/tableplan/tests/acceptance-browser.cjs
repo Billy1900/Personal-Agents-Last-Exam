@@ -22,7 +22,7 @@ async function checkCustomers(first,last){
   const button=name=>page.getByRole('button',{name,exact:true});
   const click=name=>button(name).first().click();
   const field=name=>page.getByLabel(name,{exact:true});
-  const money=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(n/100);
+  const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n/100);
   const rows=page.locator('.order-row');
   const fit=async label=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),label+' overflow');
   const account=async name=>{
@@ -47,14 +47,14 @@ async function checkCustomers(first,last){
    await button('Search').waitFor();await fit('start');
    await account('Orders');await rows.first().waitFor();
    await page.locator('.order-period summary').click();await click('All');
-   assert.equal(await rows.count(),8);
+   assert.equal(await rows.count(),orders.length);
    await fit('orders');if(i<=2)await shot('orders-'+width);
    let items=0;
    for(const order of orders){
     const r=order.revisions.at(-1),id=order.id.split('-')[1];
     const name='View Order '+id+' summary';
     const row=rows.filter({has:button(name)});
-    assert.equal(await row.locator('.order-total').innerText(),order.status==='cancelled'?'Amount due £0.00':money(r.amounts.total_cents));
+    assert.equal(await row.locator('.order-total').innerText(),order.status==='cancelled'?'Amount due $0.00':money(r.amounts.total_cents));
     await click(name);
     const main=page.locator('.order-detail-main');
     await main.waitFor();await fit(order.id);
@@ -77,8 +77,8 @@ async function checkCustomers(first,last){
     for(const [j,line] of r.amounts.lines.entries()){
      const detail=await lines.nth(j).innerText();
      assert(detail.includes(line.quantity+' × '+lineName(r.package_snapshot.shop,r.configuration.basket[j])));
-     assert(detail.includes(money(line.unit_pence)+' each · VAT '+money(line.vat_pence)));
-     assert(detail.includes(money(line.subtotal_pence)));items++;
+     assert(detail.includes(money(line.unit_cents)+' each · VAT '+money(line.vat_cents)));
+     assert(detail.includes(money(line.subtotal_cents)));items++;
     }
     const invoice=invoices.find(x=>x.order_id===order.id);
     const panel=main.locator('.invoice-panel');
@@ -97,9 +97,11 @@ async function checkCustomers(first,last){
     }
     await page.goBack();await rows.first().waitFor();
    }
-   const source=orders[0].revisions.at(-1);
-   await rows.filter({has:button('View Order 1 summary')}).getByRole('button',{name:'Reorder'}).click();
-   await button('Change delivery').waitFor();
+   const branch=seed.data.addresses.at(-1).address;
+   const prior=orders.find(o=>o.status==='delivered'&&o.revisions.at(-1).configuration.address===branch.street);
+   const source=prior.revisions.at(-1);
+   await rows.filter({has:button('View Order '+prior.id.slice(6)+' summary')}).getByRole('button',{name:'Reorder'}).click();
+   await page.locator('.shop-menu').waitFor();
    assert.equal(new URL(page.url()).hash,'#/menu');
    await account('Profile');await field('First name').waitFor();
    await account('Back to order');
@@ -118,19 +120,21 @@ async function checkCustomers(first,last){
    await button('Review confirmation').waitFor();await fit('quote');
    const quote=(await snapshot()).data.quotes.at(-1);
    assert.deepEqual(quote.configuration.basket,source.configuration.basket);
+   assert.deepEqual(quote.configuration.checkout.delivery,branch);
+   assert.deepEqual(quote.configuration.checkout.billing,source.configuration.checkout.billing);
    assert(quote.configuration.window_id.startsWith('service-'));
-   assert.equal(quote.amounts.currency,'GBP');
+   assert.equal(quote.amounts.currency,'USD');
    await field('I accept the Terms & Conditions').check();
    await click('Review confirmation');await click('Confirm');await button('Change order').waitFor();
    await page.reload();await button('Change order').waitFor();await fit('reloaded order');
    const state=(await snapshot()).data;
-   assert.deepEqual(state.orders.slice(0,8),orders);
+   assert.deepEqual(state.orders.slice(0,-1),orders);
    assert.deepEqual(state.invoices,invoices);
-   assert.equal(state.orders.length,9);
+   assert.equal(state.orders.length,orders.length+1);
    assert.deepEqual(state.orders.at(-1).revisions[0].amounts,quote.amounts);
    assert.deepEqual(errors,[]);
-   accounts.push({account:seed.data.account_id,width,orders:orders.length,items,delivery_details_checked:orders.length,invoices:invoices.length,
-    cancelled:orders.filter(o=>o.status==='cancelled').length,reorder_pence:quote.amounts.total_cents});
+   accounts.push({account:seed.data.account_id,width,orders:orders.length,items,addresses:seed.data.addresses.length,reordered_from:prior.id,delivery_details_checked:orders.length,invoices:invoices.length,
+    cancelled:orders.filter(o=>o.status==='cancelled').length,reorder_cents:quote.amounts.total_cents});
    console.log('Verified customer '+i);
   }
   return accounts;
@@ -141,5 +145,5 @@ const out=path.resolve(process.env.TABLEPLAN_EVIDENCE||'.artifacts/tableplan','a
 Promise.all([checkCustomers(1,6),checkCustomers(7,12)]).then(groups=>{
  const accounts=groups.flat();
  assert.equal(new Set(accounts.map(a=>a.account)).size,12);
- fs.writeFileSync(path.join(out,'flow.json'),JSON.stringify({passed:true,source:'synthetic',catalogue_source:'birley-store-215',currency:'GBP',accounts,errors:[]},null,2)+'\n');
+ fs.writeFileSync(path.join(out,'flow.json'),JSON.stringify({passed:true,source:'synthetic',catalogue_source:'birley-store-215',currency:'USD',accounts,errors:[]},null,2)+'\n');
 }).catch(err=>{console.error(err);process.exitCode=1;});

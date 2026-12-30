@@ -1,58 +1,27 @@
 {
   "after": {
-    "orders": 96,
+    "orders": 482,
     "building": {
-      "filled": 88,
-      "blank": 8,
-      "distinct": 11
+      "filled": 457,
+      "blank": 25,
+      "distinct": 23
     },
     "room": {
-      "filled": 64,
-      "blank": 32,
-      "distinct": 57
+      "filled": 333,
+      "blank": 149,
+      "distinct": 58
     },
     "delivery_instructions": {
-      "filled": 76,
-      "blank": 20,
-      "distinct": 76
+      "filled": 368,
+      "blank": 114,
+      "distinct": 78
     },
     "po_number": {
-      "filled": 32,
-      "blank": 64,
-      "distinct": 32
+      "filled": 119,
+      "blank": 363,
+      "distinct": 119
     }
   },
-  "revisions": 123,
-  "disclosures": 123,
-  "before": {
-    "orders": 96,
-    "building": {
-      "filled": 0,
-      "blank": 96,
-      "distinct": 0
-    },
-    "room": {
-      "filled": 0,
-      "blank": 96,
-      "distinct": 0
-    },
-    "delivery_instructions": {
-      "filled": 31,
-      "blank": 65,
-      "distinct": 1
-    },
-    "po_number": {
-      "filled": 32,
-      "blank": 64,
-      "distinct": 32
-    }
-  },
-  "accountsCompared": 12,
-  "allowedChanges": [
-    "building",
-    "room",
-    "delivery_instructions",
-    "po_number"
-  ],
-  "poPresencePreserved": true
+  "revisions": 562,
+  "disclosures": 562
 }

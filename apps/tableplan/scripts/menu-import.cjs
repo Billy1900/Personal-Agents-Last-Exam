@@ -2,6 +2,7 @@
 const {isDeepStrictEqual:equal}=require('node:util');
 const {createHash}=require('node:crypto');
 const path=require('node:path');
+const {usdCents}=require('../src/currency.cjs');
 const {compile}=require('../../../runtime/contracts/schema-validator.cjs');
 const {postcode,londonSlot}=require('../gui/public/basket.js');
 const {sterlingSeed,serviceWindows}=require('./sterling-seed.cjs');
@@ -10,7 +11,9 @@ const schema=require('../schemas/seed.schema.json');
 const root=path.resolve(__dirname,'../schemas');
 const validSeed=compile(schema,root);
 const productSchema=schema.properties.packages.items.properties.versions.items.properties.definition.properties.shop.properties.products.items;
-const validProduct=compile({...productSchema,required:productSchema.required.filter(k=>!['districts','periods'].includes(k))},root);
+const {cents,...properties}=productSchema.properties;
+const validProduct=compile({...productSchema,properties:{...properties,pence:cents},
+ required:productSchema.required.filter(k=>!['districts','periods','cents'].includes(k)).concat('pence')},root);
 const hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const check=(ok,message)=>{if(!ok)throw Error(message);};
 const by=(a,b)=>a<b?-1:a>b?1:0;
@@ -143,7 +146,7 @@ function build(input,asOf){
    const record=products.get(info.id);
    check(equal(record.info,info),'Conflicting product definition '+info.id);
    record.districts.add(area);record.periods.add(period);
-   if(availability==='available')offers.push({item_id:info.id,pence});
+   if(availability==='available')offers.push({item_id:info.id,cents:usdCents(pence)});
    else sold++;
   }
   readings.push({postcode:page.postcode,start:window.start,offers});
@@ -152,9 +155,11 @@ function build(input,asOf){
   for(const name of ['logo|store','banner|store',...latest.items.map(p=>'item|'+p.id),...[...categories].map(c=>'category|'+c)])
    media.push(name.split('|')[0]+'.'+(refs.get(name)||'unknown'));
  }
- const catalogue=[...products.values()].map(({info,pence,districts,periods})=>({...info,pence,districts:[...districts],periods:[...periods]}));
+ const catalogue=[...products.values()].map(({info,pence,districts,periods})=>({...info,cents:usdCents(pence),
+  ...(info.groups?{groups:info.groups.map(g=>({...g,options:g.options.map(o=>({...o,extra:usdCents(o.extra)}))}))}:{}),
+  districts:[...districts],periods:[...periods]}));
  const districts=[...new Set(readings.map(r=>r.postcode.split(' ')[0]))];
- pkg.definition.shop={minimum_pence:3500,districts,products:catalogue,readings,refusals:[...refusals]};
+ pkg.definition.shop={currency:'USD',minimum_cents:usdCents(3500),districts,products:catalogue,readings,refusals:[...refusals]};
  seed.data.windows=[...windows.values()].sort((a,b)=>by(a.start,b.start));
  if(readings.length){
   check(validSeed(seed.data),'Invalid generated seed '+JSON.stringify(validSeed.errors));

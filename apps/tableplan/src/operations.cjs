@@ -27,7 +27,7 @@ function handleTool(ctx,data,name,args) {
         const booking_open=Date.parse(ctx.virtual_now)<Date.parse(d.last(w.terms).definition.booking_cutoff)&&remaining>=4;
         return {...d.copy(w),terms:d.copy(t),committed_meals:committed,remaining_meals:remaining,booking_open};
       });
-      result={observations:d.copy(data.observations??null),source_facts:d.copy(data.source_facts),packages,windows,service_area:data.service_area,merchant_id:data.merchant_id,virtual_now:ctx.virtual_now}; break;
+      result={observations:require('./currency.cjs').usdObservations(data.observations),source_facts:d.copy(data.source_facts),packages,windows,service_area:data.service_area,merchant_id:data.merchant_id,virtual_now:ctx.virtual_now}; break;
     }
     case 'tableplan.occasions.list': {
       const items=data.occasions.filter(o=>!args.occasion_id||o.id===args.occasion_id).map(o=>({...o,status:d.occasionStatus(data,o.id),candidates:data.candidates.filter(c=>c.occasion_id===o.id&&(!args.candidate_id||c.id===args.candidate_id)).map(c=>({...c,quote_ids:data.quotes.filter(q=>q.candidate_id===c.id).map(q=>q.id)}))}));

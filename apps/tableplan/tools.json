@@ -1,7 +1,7 @@
 [
   {
     "name": "tableplan.catalog.get",
-    "description": "Read packages, capacity and terms. A definition with shop uses GBP pence, London times and a postcode-dependent basket. booking_open reflects current deadlines and room for at least four guests. For shops with postcodes use a listed full postcode. Only refusals are confirmed outside. Breakfast ends at 10:00 inclusive. Hot and pastries require EC1–EC4 and close at 14:00 and 10:00 respectively on the previous London day. The earliest applicable deadline wins. Check package minimum and remaining meals for your group. If shop.readings exists, only its exact postcode/start offers are bookable and their pence override product defaults.",
+    "description": "Read packages, capacity and terms. A definition with shop uses USD cents, London times and a postcode-dependent basket. booking_open reflects current deadlines and room for at least four guests. For shops with postcodes use a listed full postcode. Only refusals are confirmed outside. Breakfast ends at 10:00 inclusive. Hot and pastries require EC1–EC4 and close at 14:00 and 10:00 respectively on the previous London day. The earliest applicable deadline wins. Check package minimum and remaining meals for your group. If shop.readings exists, only its exact postcode/start offers are bookable and their cents override product defaults.",
     "read_only": true,
     "scope": "tableplan.catalog.get",
     "resource_target": "current account",
@@ -169,7 +169,7 @@
                         "type": "string",
                         "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
                       },
-                      "gbp_pence": {
+                      "usd_cents": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 100000000
@@ -180,7 +180,7 @@
                       "observed_at",
                       "zone",
                       "subject",
-                      "gbp_pence"
+                      "usd_cents"
                     ],
                     "additionalProperties": false
                   }
@@ -363,17 +363,17 @@
                         "minimum": 0,
                         "maximum": 100000000
                       },
-                      "subtotal_gbp_pence": {
+                      "subtotal_usd_cents": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 100000000
                       },
-                      "charge_gbp_pence": {
+                      "charge_usd_cents": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 100000000
                       },
-                      "tax_gbp_pence": {
+                      "tax_usd_cents": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 100000000
@@ -384,9 +384,9 @@
                       "observed_at",
                       "zone",
                       "guests",
-                      "subtotal_gbp_pence",
-                      "charge_gbp_pence",
-                      "tax_gbp_pence"
+                      "subtotal_usd_cents",
+                      "charge_usd_cents",
+                      "tax_usd_cents"
                     ],
                     "additionalProperties": false
                   }
@@ -633,7 +633,10 @@
                   "shop": {
                     "type": "object",
                     "properties": {
-                      "minimum_pence": {
+                      "currency": {
+                        "const": "USD"
+                      },
+                      "minimum_cents": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 100000000
@@ -659,7 +662,7 @@
                               "type": "string",
                               "maxLength": 10000
                             },
-                            "pence": {
+                            "cents": {
                               "type": "integer",
                               "minimum": 1,
                               "maximum": 1000000
@@ -785,7 +788,7 @@
                                       "lunch"
                                     ]
                                   },
-                                  "pence": {
+                                  "cents": {
                                     "type": "integer",
                                     "minimum": 1,
                                     "maximum": 1000000
@@ -794,7 +797,7 @@
                                 "required": [
                                   "area",
                                   "period",
-                                  "pence"
+                                  "cents"
                                 ],
                                 "additionalProperties": false
                               }
@@ -810,7 +813,7 @@
                           "required": [
                             "id",
                             "name",
-                            "pence",
+                            "cents",
                             "vat_bps",
                             "periods",
                             "districts"
@@ -852,7 +855,7 @@
                                     "type": "string",
                                     "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
                                   },
-                                  "pence": {
+                                  "cents": {
                                     "type": "integer",
                                     "minimum": 1,
                                     "maximum": 1000000
@@ -860,7 +863,7 @@
                                 },
                                 "required": [
                                   "item_id",
-                                  "pence"
+                                  "cents"
                                 ],
                                 "additionalProperties": false
                               }
@@ -885,7 +888,8 @@
                       }
                     },
                     "required": [
-                      "minimum_pence",
+                      "currency",
+                      "minimum_cents",
                       "districts",
                       "products"
                     ],
@@ -1259,7 +1263,7 @@
                                 },
                                 "minItems": 1,
                                 "maxItems": 50,
-                                "description": "For a GBP shop supply item IDs and quantities plus postcode. Repeated lines are allowed up to 100 units per item."
+                                "description": "For a USD shop supply item IDs and quantities plus postcode. Repeated lines are allowed up to 100 units per item."
                               },
                               "postcode": {
                                 "type": "string",
@@ -1422,7 +1426,7 @@
                                   "po_number"
                                 ],
                                 "additionalProperties": false,
-                                "description": "For GBP checkout, supply a delivery address matching address and postcode, a billing address, delivery contact and telephone. Use empty strings for optional fields."
+                                "description": "For USD checkout, supply a delivery address matching address and postcode, a billing address, delivery contact and telephone. Use empty strings for optional fields."
                               }
                             },
                             "required": [
@@ -1700,7 +1704,7 @@
                   },
                   "minItems": 1,
                   "maxItems": 50,
-                  "description": "For a GBP shop supply item IDs and quantities plus postcode. Repeated lines are allowed up to 100 units per item."
+                  "description": "For a USD shop supply item IDs and quantities plus postcode. Repeated lines are allowed up to 100 units per item."
                 },
                 "postcode": {
                   "type": "string",
@@ -1863,7 +1867,7 @@
                     "po_number"
                   ],
                   "additionalProperties": false,
-                  "description": "For GBP checkout, supply a delivery address matching address and postcode, a billing address, delivery contact and telephone. Use empty strings for optional fields."
+                  "description": "For USD checkout, supply a delivery address matching address and postcode, a billing address, delivery contact and telephone. Use empty strings for optional fields."
                 }
               },
               "required": [
@@ -2010,7 +2014,10 @@
                 "shop": {
                   "type": "object",
                   "properties": {
-                    "minimum_pence": {
+                    "currency": {
+                      "const": "USD"
+                    },
+                    "minimum_cents": {
                       "type": "integer",
                       "minimum": 0,
                       "maximum": 100000000
@@ -2036,7 +2043,7 @@
                             "type": "string",
                             "maxLength": 10000
                           },
-                          "pence": {
+                          "cents": {
                             "type": "integer",
                             "minimum": 1,
                             "maximum": 1000000
@@ -2162,7 +2169,7 @@
                                     "lunch"
                                   ]
                                 },
-                                "pence": {
+                                "cents": {
                                   "type": "integer",
                                   "minimum": 1,
                                   "maximum": 1000000
@@ -2171,7 +2178,7 @@
                               "required": [
                                 "area",
                                 "period",
-                                "pence"
+                                "cents"
                               ],
                               "additionalProperties": false
                             }
@@ -2187,7 +2194,7 @@
                         "required": [
                           "id",
                           "name",
-                          "pence",
+                          "cents",
                           "vat_bps",
                           "periods",
                           "districts"
@@ -2229,7 +2236,7 @@
                                   "type": "string",
                                   "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
                                 },
-                                "pence": {
+                                "cents": {
                                   "type": "integer",
                                   "minimum": 1,
                                   "maximum": 1000000
@@ -2237,7 +2244,7 @@
                               },
                               "required": [
                                 "item_id",
-                                "pence"
+                                "cents"
                               ],
                               "additionalProperties": false
                             }
@@ -2262,7 +2269,8 @@
                     }
                   },
                   "required": [
-                    "minimum_pence",
+                    "currency",
+                    "minimum_cents",
                     "districts",
                     "products"
                   ],
@@ -2367,13 +2375,13 @@
                   "minimum": 0,
                   "maximum": 100000000
                 },
-                "credit_pence": {
+                "credit_cents": {
                   "type": "integer",
                   "minimum": 0,
                   "maximum": 100000000
                 },
                 "currency": {
-                  "const": "GBP"
+                  "const": "USD"
                 },
                 "lines": {
                   "type": "array",
@@ -2389,12 +2397,12 @@
                         "minimum": 1,
                         "maximum": 100
                       },
-                      "unit_pence": {
+                      "unit_cents": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 100000000
                       },
-                      "subtotal_pence": {
+                      "subtotal_cents": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 100000000
@@ -2404,7 +2412,7 @@
                         "minimum": 0,
                         "maximum": 100000000
                       },
-                      "vat_pence": {
+                      "vat_cents": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 100000000
@@ -2413,10 +2421,10 @@
                     "required": [
                       "item_id",
                       "quantity",
-                      "unit_pence",
-                      "subtotal_pence",
+                      "unit_cents",
+                      "subtotal_cents",
                       "vat_bps",
-                      "vat_pence"
+                      "vat_cents"
                     ],
                     "additionalProperties": false
                   }
@@ -2677,7 +2685,7 @@
                           },
                           "minItems": 1,
                           "maxItems": 50,
-                          "description": "For a GBP shop supply item IDs and quantities plus postcode. Repeated lines are allowed up to 100 units per item."
+                          "description": "For a USD shop supply item IDs and quantities plus postcode. Repeated lines are allowed up to 100 units per item."
                         },
                         "postcode": {
                           "type": "string",
@@ -2840,7 +2848,7 @@
                             "po_number"
                           ],
                           "additionalProperties": false,
-                          "description": "For GBP checkout, supply a delivery address matching address and postcode, a billing address, delivery contact and telephone. Use empty strings for optional fields."
+                          "description": "For USD checkout, supply a delivery address matching address and postcode, a billing address, delivery contact and telephone. Use empty strings for optional fields."
                         }
                       },
                       "required": [
@@ -2979,7 +2987,10 @@
                         "shop": {
                           "type": "object",
                           "properties": {
-                            "minimum_pence": {
+                            "currency": {
+                              "const": "USD"
+                            },
+                            "minimum_cents": {
                               "type": "integer",
                               "minimum": 0,
                               "maximum": 100000000
@@ -3005,7 +3016,7 @@
                                     "type": "string",
                                     "maxLength": 10000
                                   },
-                                  "pence": {
+                                  "cents": {
                                     "type": "integer",
                                     "minimum": 1,
                                     "maximum": 1000000
@@ -3131,7 +3142,7 @@
                                             "lunch"
                                           ]
                                         },
-                                        "pence": {
+                                        "cents": {
                                           "type": "integer",
                                           "minimum": 1,
                                           "maximum": 1000000
@@ -3140,7 +3151,7 @@
                                       "required": [
                                         "area",
                                         "period",
-                                        "pence"
+                                        "cents"
                                       ],
                                       "additionalProperties": false
                                     }
@@ -3156,7 +3167,7 @@
                                 "required": [
                                   "id",
                                   "name",
-                                  "pence",
+                                  "cents",
                                   "vat_bps",
                                   "periods",
                                   "districts"
@@ -3198,7 +3209,7 @@
                                           "type": "string",
                                           "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
                                         },
-                                        "pence": {
+                                        "cents": {
                                           "type": "integer",
                                           "minimum": 1,
                                           "maximum": 1000000
@@ -3206,7 +3217,7 @@
                                       },
                                       "required": [
                                         "item_id",
-                                        "pence"
+                                        "cents"
                                       ],
                                       "additionalProperties": false
                                     }
@@ -3231,7 +3242,8 @@
                             }
                           },
                           "required": [
-                            "minimum_pence",
+                            "currency",
+                            "minimum_cents",
                             "districts",
                             "products"
                           ],
@@ -3336,13 +3348,13 @@
                           "minimum": 0,
                           "maximum": 100000000
                         },
-                        "credit_pence": {
+                        "credit_cents": {
                           "type": "integer",
                           "minimum": 0,
                           "maximum": 100000000
                         },
                         "currency": {
-                          "const": "GBP"
+                          "const": "USD"
                         },
                         "lines": {
                           "type": "array",
@@ -3358,12 +3370,12 @@
                                 "minimum": 1,
                                 "maximum": 100
                               },
-                              "unit_pence": {
+                              "unit_cents": {
                                 "type": "integer",
                                 "minimum": 0,
                                 "maximum": 100000000
                               },
-                              "subtotal_pence": {
+                              "subtotal_cents": {
                                 "type": "integer",
                                 "minimum": 0,
                                 "maximum": 100000000
@@ -3373,7 +3385,7 @@
                                 "minimum": 0,
                                 "maximum": 100000000
                               },
-                              "vat_pence": {
+                              "vat_cents": {
                                 "type": "integer",
                                 "minimum": 0,
                                 "maximum": 100000000
@@ -3382,10 +3394,10 @@
                             "required": [
                               "item_id",
                               "quantity",
-                              "unit_pence",
-                              "subtotal_pence",
+                              "unit_cents",
+                              "subtotal_cents",
                               "vat_bps",
-                              "vat_pence"
+                              "vat_cents"
                             ],
                             "additionalProperties": false
                           }
@@ -3552,7 +3564,7 @@
                           },
                           "minItems": 1,
                           "maxItems": 50,
-                          "description": "For a GBP shop supply item IDs and quantities plus postcode. Repeated lines are allowed up to 100 units per item."
+                          "description": "For a USD shop supply item IDs and quantities plus postcode. Repeated lines are allowed up to 100 units per item."
                         },
                         "postcode": {
                           "type": "string",
@@ -3715,7 +3727,7 @@
                             "po_number"
                           ],
                           "additionalProperties": false,
-                          "description": "For GBP checkout, supply a delivery address matching address and postcode, a billing address, delivery contact and telephone. Use empty strings for optional fields."
+                          "description": "For USD checkout, supply a delivery address matching address and postcode, a billing address, delivery contact and telephone. Use empty strings for optional fields."
                         }
                       },
                       "required": [
@@ -4098,7 +4110,7 @@
                         },
                         "minItems": 1,
                         "maxItems": 50,
-                        "description": "For a GBP shop supply item IDs and quantities plus postcode. Repeated lines are allowed up to 100 units per item."
+                        "description": "For a USD shop supply item IDs and quantities plus postcode. Repeated lines are allowed up to 100 units per item."
                       },
                       "postcode": {
                         "type": "string",
@@ -4261,7 +4273,7 @@
                           "po_number"
                         ],
                         "additionalProperties": false,
-                        "description": "For GBP checkout, supply a delivery address matching address and postcode, a billing address, delivery contact and telephone. Use empty strings for optional fields."
+                        "description": "For USD checkout, supply a delivery address matching address and postcode, a billing address, delivery contact and telephone. Use empty strings for optional fields."
                       }
                     },
                     "required": [
@@ -4400,7 +4412,10 @@
                       "shop": {
                         "type": "object",
                         "properties": {
-                          "minimum_pence": {
+                          "currency": {
+                            "const": "USD"
+                          },
+                          "minimum_cents": {
                             "type": "integer",
                             "minimum": 0,
                             "maximum": 100000000
@@ -4426,7 +4441,7 @@
                                   "type": "string",
                                   "maxLength": 10000
                                 },
-                                "pence": {
+                                "cents": {
                                   "type": "integer",
                                   "minimum": 1,
                                   "maximum": 1000000
@@ -4552,7 +4567,7 @@
                                           "lunch"
                                         ]
                                       },
-                                      "pence": {
+                                      "cents": {
                                         "type": "integer",
                                         "minimum": 1,
                                         "maximum": 1000000
@@ -4561,7 +4576,7 @@
                                     "required": [
                                       "area",
                                       "period",
-                                      "pence"
+                                      "cents"
                                     ],
                                     "additionalProperties": false
                                   }
@@ -4577,7 +4592,7 @@
                               "required": [
                                 "id",
                                 "name",
-                                "pence",
+                                "cents",
                                 "vat_bps",
                                 "periods",
                                 "districts"
@@ -4619,7 +4634,7 @@
                                         "type": "string",
                                         "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
                                       },
-                                      "pence": {
+                                      "cents": {
                                         "type": "integer",
                                         "minimum": 1,
                                         "maximum": 1000000
@@ -4627,7 +4642,7 @@
                                     },
                                     "required": [
                                       "item_id",
-                                      "pence"
+                                      "cents"
                                     ],
                                     "additionalProperties": false
                                   }
@@ -4652,7 +4667,8 @@
                           }
                         },
                         "required": [
-                          "minimum_pence",
+                          "currency",
+                          "minimum_cents",
                           "districts",
                           "products"
                         ],
@@ -4757,13 +4773,13 @@
                         "minimum": 0,
                         "maximum": 100000000
                       },
-                      "credit_pence": {
+                      "credit_cents": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 100000000
                       },
                       "currency": {
-                        "const": "GBP"
+                        "const": "USD"
                       },
                       "lines": {
                         "type": "array",
@@ -4779,12 +4795,12 @@
                               "minimum": 1,
                               "maximum": 100
                             },
-                            "unit_pence": {
+                            "unit_cents": {
                               "type": "integer",
                               "minimum": 0,
                               "maximum": 100000000
                             },
-                            "subtotal_pence": {
+                            "subtotal_cents": {
                               "type": "integer",
                               "minimum": 0,
                               "maximum": 100000000
@@ -4794,7 +4810,7 @@
                               "minimum": 0,
                               "maximum": 100000000
                             },
-                            "vat_pence": {
+                            "vat_cents": {
                               "type": "integer",
                               "minimum": 0,
                               "maximum": 100000000
@@ -4803,10 +4819,10 @@
                           "required": [
                             "item_id",
                             "quantity",
-                            "unit_pence",
-                            "subtotal_pence",
+                            "unit_cents",
+                            "subtotal_cents",
                             "vat_bps",
-                            "vat_pence"
+                            "vat_cents"
                           ],
                           "additionalProperties": false
                         }
@@ -4973,7 +4989,7 @@
                         },
                         "minItems": 1,
                         "maxItems": 50,
-                        "description": "For a GBP shop supply item IDs and quantities plus postcode. Repeated lines are allowed up to 100 units per item."
+                        "description": "For a USD shop supply item IDs and quantities plus postcode. Repeated lines are allowed up to 100 units per item."
                       },
                       "postcode": {
                         "type": "string",
@@ -5136,7 +5152,7 @@
                           "po_number"
                         ],
                         "additionalProperties": false,
-                        "description": "For GBP checkout, supply a delivery address matching address and postcode, a billing address, delivery contact and telephone. Use empty strings for optional fields."
+                        "description": "For USD checkout, supply a delivery address matching address and postcode, a billing address, delivery contact and telephone. Use empty strings for optional fields."
                       }
                     },
                     "required": [
@@ -5467,13 +5483,13 @@
                       "minimum": 0,
                       "maximum": 100000000
                     },
-                    "credit_pence": {
+                    "credit_cents": {
                       "type": "integer",
                       "minimum": 0,
                       "maximum": 100000000
                     },
                     "currency": {
-                      "const": "GBP"
+                      "const": "USD"
                     },
                     "lines": {
                       "type": "array",
@@ -5489,12 +5505,12 @@
                             "minimum": 1,
                             "maximum": 100
                           },
-                          "unit_pence": {
+                          "unit_cents": {
                             "type": "integer",
                             "minimum": 0,
                             "maximum": 100000000
                           },
-                          "subtotal_pence": {
+                          "subtotal_cents": {
                             "type": "integer",
                             "minimum": 0,
                             "maximum": 100000000
@@ -5504,7 +5520,7 @@
                             "minimum": 0,
                             "maximum": 100000000
                           },
-                          "vat_pence": {
+                          "vat_cents": {
                             "type": "integer",
                             "minimum": 0,
                             "maximum": 100000000
@@ -5513,10 +5529,10 @@
                         "required": [
                           "item_id",
                           "quantity",
-                          "unit_pence",
-                          "subtotal_pence",
+                          "unit_cents",
+                          "subtotal_cents",
                           "vat_bps",
-                          "vat_pence"
+                          "vat_cents"
                         ],
                         "additionalProperties": false
                       }
@@ -5809,7 +5825,7 @@
               },
               "minItems": 1,
               "maxItems": 50,
-              "description": "For a GBP shop supply item IDs and quantities plus postcode. Repeated lines are allowed up to 100 units per item."
+              "description": "For a USD shop supply item IDs and quantities plus postcode. Repeated lines are allowed up to 100 units per item."
             },
             "postcode": {
               "type": "string",
@@ -5972,7 +5988,7 @@
                 "po_number"
               ],
               "additionalProperties": false,
-              "description": "For GBP checkout, supply a delivery address matching address and postcode, a billing address, delivery contact and telephone. Use empty strings for optional fields."
+              "description": "For USD checkout, supply a delivery address matching address and postcode, a billing address, delivery contact and telephone. Use empty strings for optional fields."
             }
           },
           "required": [
@@ -6294,7 +6310,7 @@
                   },
                   "minItems": 1,
                   "maxItems": 50,
-                  "description": "For a GBP shop supply item IDs and quantities plus postcode. Repeated lines are allowed up to 100 units per item."
+                  "description": "For a USD shop supply item IDs and quantities plus postcode. Repeated lines are allowed up to 100 units per item."
                 },
                 "postcode": {
                   "type": "string",
@@ -6457,7 +6473,7 @@
                     "po_number"
                   ],
                   "additionalProperties": false,
-                  "description": "For GBP checkout, supply a delivery address matching address and postcode, a billing address, delivery contact and telephone. Use empty strings for optional fields."
+                  "description": "For USD checkout, supply a delivery address matching address and postcode, a billing address, delivery contact and telephone. Use empty strings for optional fields."
                 }
               },
               "required": [
@@ -6604,7 +6620,10 @@
                 "shop": {
                   "type": "object",
                   "properties": {
-                    "minimum_pence": {
+                    "currency": {
+                      "const": "USD"
+                    },
+                    "minimum_cents": {
                       "type": "integer",
                       "minimum": 0,
                       "maximum": 100000000
@@ -6630,7 +6649,7 @@
                             "type": "string",
                             "maxLength": 10000
                           },
-                          "pence": {
+                          "cents": {
                             "type": "integer",
                             "minimum": 1,
                             "maximum": 1000000
@@ -6756,7 +6775,7 @@
                                     "lunch"
                                   ]
                                 },
-                                "pence": {
+                                "cents": {
                                   "type": "integer",
                                   "minimum": 1,
                                   "maximum": 1000000
@@ -6765,7 +6784,7 @@
                               "required": [
                                 "area",
                                 "period",
-                                "pence"
+                                "cents"
                               ],
                               "additionalProperties": false
                             }
@@ -6781,7 +6800,7 @@
                         "required": [
                           "id",
                           "name",
-                          "pence",
+                          "cents",
                           "vat_bps",
                           "periods",
                           "districts"
@@ -6823,7 +6842,7 @@
                                   "type": "string",
                                   "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$"
                                 },
-                                "pence": {
+                                "cents": {
                                   "type": "integer",
                                   "minimum": 1,
                                   "maximum": 1000000
@@ -6831,7 +6850,7 @@
                               },
                               "required": [
                                 "item_id",
-                                "pence"
+                                "cents"
                               ],
                               "additionalProperties": false
                             }
@@ -6856,7 +6875,8 @@
                     }
                   },
                   "required": [
-                    "minimum_pence",
+                    "currency",
+                    "minimum_cents",
                     "districts",
                     "products"
                   ],
@@ -6961,13 +6981,13 @@
                   "minimum": 0,
                   "maximum": 100000000
                 },
-                "credit_pence": {
+                "credit_cents": {
                   "type": "integer",
                   "minimum": 0,
                   "maximum": 100000000
                 },
                 "currency": {
-                  "const": "GBP"
+                  "const": "USD"
                 },
                 "lines": {
                   "type": "array",
@@ -6983,12 +7003,12 @@
                         "minimum": 1,
                         "maximum": 100
                       },
-                      "unit_pence": {
+                      "unit_cents": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 100000000
                       },
-                      "subtotal_pence": {
+                      "subtotal_cents": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 100000000
@@ -6998,7 +7018,7 @@
                         "minimum": 0,
                         "maximum": 100000000
                       },
-                      "vat_pence": {
+                      "vat_cents": {
                         "type": "integer",
                         "minimum": 0,
                         "maximum": 100000000
@@ -7007,10 +7027,10 @@
                     "required": [
                       "item_id",
                       "quantity",
-                      "unit_pence",
-                      "subtotal_pence",
+                      "unit_cents",
+                      "subtotal_cents",
                       "vat_bps",
-                      "vat_pence"
+                      "vat_cents"
                     ],
                     "additionalProperties": false
                   }
@@ -7121,7 +7141,7 @@
         },
         "accepted_terms": {
           "type": "boolean",
-          "description": "Required and true for GBP orders and changes after explicit terms acceptance."
+          "description": "Required and true for USD orders and changes after explicit terms acceptance."
         },
         "marketing": {
           "type": "boolean",
@@ -7177,7 +7197,7 @@
           "maximum": 100000000
         },
         "currency": {
-          "const": "GBP"
+          "const": "USD"
         }
       },
       "required": [
@@ -7233,7 +7253,7 @@
         },
         "accepted_terms": {
           "type": "boolean",
-          "description": "Required and true for GBP orders and changes after explicit terms acceptance."
+          "description": "Required and true for USD orders and changes after explicit terms acceptance."
         },
         "marketing": {
           "type": "boolean",
@@ -7290,7 +7310,7 @@
           "maximum": 100000000
         },
         "currency": {
-          "const": "GBP"
+          "const": "USD"
         }
       },
       "required": [

@@ -52,13 +52,13 @@ The terms require an active account and describe delivery and billing addresses,
 
 ## Use of evidence
 
-The store's [License and Site Access and Copyrights sections](https://api.getspoonfed.com/215/birley-sandwiches/terms/) exclude collection or reuse of product listings, descriptions and prices, derivative use and automated extraction from the stated licence. They also identify images and logos as protected content. The project owner subsequently confirmed permission for the data and materials used here. No merchant assets, raw sessions or catalogue exports are attached to this note.
+The store's [License and Site Access and Copyrights sections](https://api.getspoonfed.com/215/birley-sandwiches/terms/) exclude collection or reuse of product listings, descriptions and prices, derivative use and automated extraction from the stated licence. They also identify images and logos as protected content. The current version omits the original pictures and menu prose. See [source restrictions](../../../apps/tableplan/README.md#source-material-and-licensing). No merchant assets, raw sessions or catalogue exports are attached to this note.
 
 ### Personal registration and permissions follow-up
 
 Selecting No on the [personal registration form](https://api.getspoonfed.com/215/birley-sandwiches/register/) hides the organisation field. Empty-field validation requires first name, last name, telephone, email, password and confirmation. The separate mobile field is optional. No customer credentials or personal contact details belong in the evidence.
 
-The merchant's [delivery contact](https://www.birleysandwiches.co.uk/contact) matches the contact in the storefront terms. The project-specific permission does not establish a general redistribution licence. A test tenant with sample orders would enable further comparisons without initiating a live transaction.
+The merchant's [delivery contact](https://www.birleysandwiches.co.uk/contact) matches the contact in the storefront terms. A test tenant with sample orders would enable further comparisons without initiating a live transaction.
 
 ### Authenticated walkthrough, 25 December 2026 GMT
 
@@ -72,7 +72,7 @@ This second session extends the earlier anonymous observations. A personal regis
 
 ## 29 December 2026 · Follow-up comparison
 
-The [gallery](../../../apps/tableplan/evidence/layout/birley/README.md) now pairs 29 desktop states and 13 phone states. The new anonymous basket combines four egg and bacon sandwiches with two Coronation Chicken sandwiches using one menu action. The resulting two lines total £39.90. Saturday 2 January offered no times. At noon, Dessert Platters & Boxes appeared alongside cakes and fruit.
+The [gallery](../../../apps/tableplan/evidence/layout/birley/README.md) at that point paired 29 desktop states and 13 phone states. The new anonymous basket combines four egg and bacon sandwiches with two Coronation Chicken sandwiches using one menu action. The resulting two lines total £39.90. Saturday 2 January offered no times. At noon, Dessert Platters & Boxes appeared alongside cakes and fruit.
 
 In a separate authenticated session the six-sandwich checkout totalled £39. The delivery form opened automatically. After closing it, the billing Add Address link opened a separate form. Both contain a country selector, four street lines, city, postcode and Save. Only delivery adds Deliver to after the postcode. The [delivery](../../../apps/tableplan/evidence/layout/birley/source-address.jpg) and [billing](../../../apps/tableplan/evidence/layout/birley/source-billing.jpg) images are masked captures of the embedded forms. Desktop and phone comparisons exclude the outer dialog and background. TablePlan uses fixed UK country text, labels the additional street lines individually, locks the scheduled delivery postcode and adds Cancel.
 
@@ -83,3 +83,20 @@ Some merchant script and stylesheet requests failed intermittently. Empty modal 
 On 29 December 2026 a fresh anonymous [basket replay](../../../apps/tableplan/scripts/birley-basket-reference.cjs) used EC2M 1JJ for noon on 6 January 2027. The sandwich menu was captured with details collapsed and quantities clear. Five egg sandwiches and one Coke gave £34.60 before VAT, £0.42 VAT and £35.02 total. The £35 minimum still required £0.40 before tax. Adding one more sandwich created a separate adjacent line and brought the total to £41.52. Both drawer states have desktop and phone captures. The replay stopped at the drawer.
 
 The earlier authenticated captures still supply Profile and checkout. Pair the empty-address forms only. The earlier unsaved checkout is supplementary. No merchant address was saved. The 390 px merchant checkout extends to 405 px in its full-page image. We retained that overflow and the blank banner. The local header uses the bound account, the drawer offers explicit editing controls and the footer omits platform branding. These differences and unavailable post-order states remain visible in the gallery.
+
+## 30 December 2026 · Order access and validation
+
+At 11:06:15 UTC a fresh authenticated visit to [Single Orders](https://api.getspoonfed.com/215/birley-sandwiches/previous/) showed **6 Months (0)**, Filter, Create new order and Profile. There were no visible order rows or actions for summary, reorder, change or cancellation. This verifies the default period on this account only. The earlier [empty list](../../../apps/tableplan/evidence/layout/birley/source-orders.png) and [filter](../../../apps/tableplan/evidence/layout/birley/source-filter.png) remain the Birley references.
+
+| State | Evidence and boundary |
+| --- | --- |
+| Empty list, filter and unsaved-address checkout | Observed at Birley. No address was saved. |
+| Populated list, confirmation detail, change and cancellation prompt | [Spoonfed demo template](../../../apps/tableplan/evidence/layout/birley/compare.html#templates), store 1329, 2 December 2026. The demo change screen is editable checkout, while TablePlan shows the subsequent review. |
+| Saved-address checkout and quote | Local simulation. The merchant form was left unsigned. |
+| Confirmed changes, cancellation result, delivery and invoice | No Birley transaction evidence. TablePlan uses simulated records. |
+
+The signed-in check stopped at the list. Validation attempts used a separate anonymous session. No order, payment or contact submission was made at Birley.
+
+Both [validation attempts](../../../apps/tableplan/evidence/layout/birley/compare.html#bundle-error) used EC2M 1JJ, 6 January 2027 at noon, with a 1280 × 900 browser. One Classic Platter & Salad Lunch Bundle with no salad produced a red zero-selection message. The count stayed at zero.
+
+The [quantity replay](../../../apps/tableplan/evidence/layout/birley/compare.html#quantity-error) first added four egg sandwiches and two Coronation Chicken sandwiches, then one egg and 99 chicken sandwiches. The merchant displayed “Basket updated”. The four lines totalled £734.45 (5 × £6.50 + 101 × £6.95). The observed result applies to an anonymous basket only. It does not establish a maximum quantity or whether checkout would accept it. TablePlan rejects the second batch because of its own 100-unit cap per product and leaves the first two lines intact.

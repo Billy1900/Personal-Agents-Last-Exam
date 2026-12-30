@@ -42,10 +42,14 @@
     "page_sha256": "b33daaccec7a6c7c0bf57520ec3a297866d1bc6a9814531c6a1c972acd8fba89"
   },
   "b215-menus-ce4e_da65_ab9e_f981": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:03.557Z",
-    "page_sha256": "b33daaccec7a6c7c0bf57520ec3a297866d1bc6a9814531c6a1c972acd8fba89"
+    "page_sha256": "b33daaccec7a6c7c0bf57520ec3a297866d1bc6a9814531c6a1c972acd8fba89",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-baee_7851_bca3_7b8c": {
     "label": "real",
@@ -102,10 +106,14 @@
     "page_sha256": "b33daaccec7a6c7c0bf57520ec3a297866d1bc6a9814531c6a1c972acd8fba89"
   },
   "b215-menus-51a0_c2d3_2107_58d7": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:03.557Z",
-    "page_sha256": "b33daaccec7a6c7c0bf57520ec3a297866d1bc6a9814531c6a1c972acd8fba89"
+    "page_sha256": "b33daaccec7a6c7c0bf57520ec3a297866d1bc6a9814531c6a1c972acd8fba89",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-f6a0_6820_e85d_00d2": {
     "label": "real",
@@ -132,10 +140,14 @@
     "page_sha256": "b33daaccec7a6c7c0bf57520ec3a297866d1bc6a9814531c6a1c972acd8fba89"
   },
   "b215-menus-26b0_e23c_a2c2_6e7f": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:03.557Z",
-    "page_sha256": "b33daaccec7a6c7c0bf57520ec3a297866d1bc6a9814531c6a1c972acd8fba89"
+    "page_sha256": "b33daaccec7a6c7c0bf57520ec3a297866d1bc6a9814531c6a1c972acd8fba89",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-categories-21a8_12c8_0e84_9e77": {
     "label": "real",
@@ -144,40 +156,64 @@
     "page_sha256": "4266262945aa71a94f8b5c1255619378f4d47c1397ed79d92272ce999c1f04ef"
   },
   "b215-items-f855_aeae_6b61_9ff5": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-e35f_2982_554f_439e": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-eee7_60d2_9293_5488": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-c46e_1ca6_a371_974f": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-6919_33d4_0e7f_b07d": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-01e9_d50a_952e_508f": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-menus-0d56_2be8_9a35_6bb7": {
     "label": "real",
@@ -186,88 +222,144 @@
     "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
   },
   "b215-items-40f6_bad1_d6b2_6bdb": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-1b57_fd50_75ac_372d": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-b196_7f40_f9fa_1c71": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-959f_2821_8375_fb4c": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-5f5e_f8e1_fb09_0542": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-5656_5ff1_9a28_7c6a": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-dc66_cef8_123b_d010": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-1779_5519_054d_d702": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-3b59_7bab_7be3_95a2": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-f82e_5b52_5782_b2b3": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-d4be_5c82_504c_ba93": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-6b31_b9a2_1418_a38a": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-738b_fa11_2c9d_9bc9": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-b3eb_c78f_e912_28d8": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-cb02_c8a1_3136_7480": {
     "label": "real",
@@ -282,52 +374,84 @@
     "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
   },
   "b215-items-1c8a_579d_ba1c_ea07": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-0d5f_8e66_162c_bf39": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-6379_75dd_7099_0570": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-7096_6e07_3f56_4597": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-5e46_46ef_c9b3_d521": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-1abf_3831_22c5_ae01": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-6d0d_fa61_00e0_418d": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-9530_8a20_6720_9d1e": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-menus-77cb_48a9_ff1e_79af": {
     "label": "real",
@@ -336,76 +460,124 @@
     "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
   },
   "b215-items-c24f_da84_fa75_fbd6": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-45fa_c420_3e16_6d78": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-467a_b3a7_7688_34a1": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-6231_eadb_a5b4_0df7": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-5285_cd0a_5348_3312": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-0530_2614_8ae4_bba2": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-8aa2_ff2f_07d9_c97c": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-04ab_c28d_ae49_9dca": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-cf1e_d193_cdd7_cde6": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-21b5_50db_60fe_fa9c": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-f16c_8a76_ac7a_91ec": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-d579_dc83_783d_9e43": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:05.835Z",
-    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9"
+    "page_sha256": "e05fa62d47d94a70ecd1617ea495d976521955d74f16b61832ba1abd960b52c9",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-menus-1b96_49cb_0f75_c10a": {
     "label": "real",
@@ -420,46 +592,74 @@
     "page_sha256": "4266262945aa71a94f8b5c1255619378f4d47c1397ed79d92272ce999c1f04ef"
   },
   "b215-items-4f59_575b_6345_77f4": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:08.020Z",
-    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c"
+    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-07b8_cc0a_805b_44b2": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:08.020Z",
-    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c"
+    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-9671_1c1c_9b77_3612": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:08.020Z",
-    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c"
+    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-c32f_0a6d_34ad_40b7": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:08.020Z",
-    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c"
+    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-4ce9_cd9e_cc18_cab5": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:08.020Z",
-    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c"
+    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-1946_1229_91cb_91c2": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:08.020Z",
-    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c"
+    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-ae81_d4e9_d213_2a3d": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:08.020Z",
-    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c"
+    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-menus-6f07_dd82_128c_5530": {
     "label": "real",
@@ -468,76 +668,124 @@
     "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c"
   },
   "b215-items-8b47_2b10_8e79_4dd3": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:08.020Z",
-    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c"
+    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-8bba_5fb6_2767_5cb7": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:08.020Z",
-    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c"
+    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-8bc8_703a_3886_10e5": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:08.020Z",
-    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c"
+    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-e4e0_c6c8_3ee1_1c4f": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:08.020Z",
-    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c"
+    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-4d4c_1246_69fa_42cc": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:08.020Z",
-    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c"
+    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-e934_dc6d_2b9f_cb89": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:08.020Z",
-    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c"
+    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-d7db_d86b_d912_43e0": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:08.020Z",
-    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c"
+    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-1b03_bc3a_9f2a_7944": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:08.020Z",
-    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c"
+    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-58b4_7b7f_5d23_1340": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:08.020Z",
-    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c"
+    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-bcc8_8bc6_9b9a_4adc": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:08.020Z",
-    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c"
+    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-356c_1422_5507_264b": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:08.020Z",
-    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c"
+    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-2070_bf34_77f7_43c0": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:08.020Z",
-    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c"
+    "page_sha256": "227a1c532f2e28551e0bcd39b6447edec63b539e5414fdf91b32e8ee0a85a50c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-menus-ddbf_3d60_4d4f_1f9c": {
     "label": "real",
@@ -552,70 +800,114 @@
     "page_sha256": "4266262945aa71a94f8b5c1255619378f4d47c1397ed79d92272ce999c1f04ef"
   },
   "b215-items-cfd1_ef7c_d50c_ccd9": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:10.226Z",
-    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f"
+    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-f687_2280_4e59_39ab": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:10.226Z",
-    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f"
+    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-4ae5_ca19_0f6e_f343": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:10.226Z",
-    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f"
+    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-d059_0c68_c8da_3d06": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:10.226Z",
-    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f"
+    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-9246_6a86_2f9c_9dbd": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:10.226Z",
-    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f"
+    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-1dc5_ee78_3a2d_3bc1": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:10.226Z",
-    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f"
+    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-6cb0_3e8d_f283_def5": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:10.226Z",
-    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f"
+    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-cabd_b483_84c6_fa3f": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:10.226Z",
-    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f"
+    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-d629_0f19_9973_aeeb": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:10.226Z",
-    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f"
+    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-745f_2b34_73df_564d": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:10.226Z",
-    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f"
+    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-7f18_3c4c_1ea0_6e57": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:10.226Z",
-    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f"
+    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-menus-3b97_bb53_e9d4_13a4": {
     "label": "real",
@@ -624,88 +916,144 @@
     "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f"
   },
   "b215-items-1434_304d_9390_4eda": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:10.226Z",
-    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f"
+    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-f04f_023b_717a_0e23": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:10.226Z",
-    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f"
+    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-537d_d3ec_674f_9092": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:10.226Z",
-    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f"
+    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-dbad_eaf7_d276_4296": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:10.226Z",
-    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f"
+    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-992c_8e1c_ea0e_7d8a": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:10.226Z",
-    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f"
+    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-ae4d_921c_18f8_c829": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:10.226Z",
-    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f"
+    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-6243_07fb_c2b6_d16c": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:10.226Z",
-    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f"
+    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-921c_1bd2_f951_4931": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:10.226Z",
-    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f"
+    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-fd31_c3d2_b4d4_707b": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:10.226Z",
-    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f"
+    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-5cf5_2f8b_0f73_ca20": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:10.226Z",
-    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f"
+    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-0ff8_ccc3_fb99_b02d": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:10.226Z",
-    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f"
+    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-7367_efa2_735e_39a9": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:10.226Z",
-    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f"
+    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-3d3e_7627_509a_9d02": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:10.226Z",
-    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f"
+    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-2a3d_149a_46d1_e882": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:10.226Z",
-    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f"
+    "page_sha256": "55703b90036dbc2c38149f77eaf538225ccf1a857c0fb1070c7cbedeffef579f",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-menus-c593_d0ff_e895_b8a0": {
     "label": "real",
@@ -720,70 +1068,114 @@
     "page_sha256": "4266262945aa71a94f8b5c1255619378f4d47c1397ed79d92272ce999c1f04ef"
   },
   "b215-items-57a4_e3f2_9615_6058": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:12.377Z",
-    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c"
+    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-9d75_c87d_cbf5_a34a": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:12.377Z",
-    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c"
+    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-26c6_7f1e_b3a1_daff": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:12.377Z",
-    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c"
+    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-1fe6_c899_60a2_152e": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:12.377Z",
-    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c"
+    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-4b0c_c225_50b0_a259": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:12.377Z",
-    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c"
+    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-0eea_f4f9_7c88_2b0a": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:12.377Z",
-    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c"
+    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-3e0a_6575_37d3_29a8": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:12.377Z",
-    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c"
+    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-2918_c581_865d_cee4": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:12.377Z",
-    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c"
+    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-39ee_b551_7949_2a76": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:12.377Z",
-    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c"
+    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-270a_8cdc_a728_d42a": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:12.377Z",
-    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c"
+    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-28f5_6f9b_bd2d_ed9d": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:12.377Z",
-    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c"
+    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-menus-64c1_8601_4556_4158": {
     "label": "real",
@@ -792,28 +1184,44 @@
     "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c"
   },
   "b215-items-55da_c03c_dd19_0ddc": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:12.377Z",
-    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c"
+    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-d2ec_4fbd_52ae_31bf": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:12.377Z",
-    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c"
+    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-5ac3_ba9f_2014_77bd": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:12.377Z",
-    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c"
+    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-7826_0258_4cbc_5619": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:12.377Z",
-    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c"
+    "page_sha256": "589a9e3d4ad54b79bd7bcf122be842878a9cd66651d231d58a6e52c637efac7c",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-menus-d94d_64ca_fac9_f00c": {
     "label": "real",
@@ -894,10 +1302,14 @@
     "page_sha256": "d60baa2f9ad84d2440e7b110ace049fe88057152709e6f3f6dd7809ad87316c8"
   },
   "b215-menus-aea8_6d35_5f3f_272e": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:23.633Z",
-    "page_sha256": "d60baa2f9ad84d2440e7b110ace049fe88057152709e6f3f6dd7809ad87316c8"
+    "page_sha256": "d60baa2f9ad84d2440e7b110ace049fe88057152709e6f3f6dd7809ad87316c8",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-40fb_a68d_bd5c_ad7a": {
     "label": "real",
@@ -984,10 +1396,14 @@
     "page_sha256": "d60baa2f9ad84d2440e7b110ace049fe88057152709e6f3f6dd7809ad87316c8"
   },
   "b215-menus-1bdd_b3a1_55e6_7faa": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:23.633Z",
-    "page_sha256": "d60baa2f9ad84d2440e7b110ace049fe88057152709e6f3f6dd7809ad87316c8"
+    "page_sha256": "d60baa2f9ad84d2440e7b110ace049fe88057152709e6f3f6dd7809ad87316c8",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-28f2_854e_a33d_8079": {
     "label": "real",
@@ -1062,10 +1478,14 @@
     "page_sha256": "d60baa2f9ad84d2440e7b110ace049fe88057152709e6f3f6dd7809ad87316c8"
   },
   "b215-menus-a4b1_390a_88f0_f14f": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:23.633Z",
-    "page_sha256": "d60baa2f9ad84d2440e7b110ace049fe88057152709e6f3f6dd7809ad87316c8"
+    "page_sha256": "d60baa2f9ad84d2440e7b110ace049fe88057152709e6f3f6dd7809ad87316c8",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-afbe_cf90_89a4_8bea": {
     "label": "real",
@@ -1128,10 +1548,14 @@
     "page_sha256": "d60baa2f9ad84d2440e7b110ace049fe88057152709e6f3f6dd7809ad87316c8"
   },
   "b215-menus-14ec_29c0_3a4c_a702": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:23.633Z",
-    "page_sha256": "d60baa2f9ad84d2440e7b110ace049fe88057152709e6f3f6dd7809ad87316c8"
+    "page_sha256": "d60baa2f9ad84d2440e7b110ace049fe88057152709e6f3f6dd7809ad87316c8",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-categories-b513_be39_a3f6_49ef": {
     "label": "real",
@@ -1140,28 +1564,44 @@
     "page_sha256": "75a28f65d0187a07de7e93ccf703524714d630c532465f9d1a4de36478793965"
   },
   "b215-items-fce5_56ca_01a4_f06d": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:25.859Z",
-    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186"
+    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-2184_02cd_629d_0495": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:25.859Z",
-    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186"
+    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-0a86_9691_c182_0b60": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:25.859Z",
-    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186"
+    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-6c85_a648_02a0_04ea": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:25.859Z",
-    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186"
+    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-menus-fdfa_2b41_49b4_94a8": {
     "label": "real",
@@ -1170,124 +1610,204 @@
     "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186"
   },
   "b215-items-50f8_b01e_6a07_309e": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:25.859Z",
-    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186"
+    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-9344_b7d3_d5a6_6669": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:25.859Z",
-    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186"
+    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-625c_6ad0_bb5a_d24a": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:25.859Z",
-    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186"
+    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-78d5_4e3a_0312_5f5b": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:25.859Z",
-    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186"
+    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-86a9_1acd_9489_8062": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:25.859Z",
-    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186"
+    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-b4e2_df32_9d6c_7c47": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:25.859Z",
-    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186"
+    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-7637_ca04_786d_3f46": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:25.859Z",
-    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186"
+    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-54be_5936_93e7_3aff": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:25.859Z",
-    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186"
+    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-e32b_b6e7_e668_ba8d": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:25.859Z",
-    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186"
+    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-f85a_44b0_07a1_dda6": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:25.859Z",
-    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186"
+    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-13ca_f531_b7e3_deb1": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:25.859Z",
-    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186"
+    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-dedf_bfcc_4c96_f812": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:25.859Z",
-    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186"
+    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-bba3_6137_64f7_ca32": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:25.859Z",
-    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186"
+    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-6690_ff88_bcc6_19e6": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:25.859Z",
-    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186"
+    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-66dd_5f1b_c272_c76b": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:25.859Z",
-    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186"
+    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-9698_a867_f4d6_ea9c": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:25.859Z",
-    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186"
+    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-e6a4_bce6_d1e6_6e60": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:25.859Z",
-    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186"
+    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-f9bb_ef46_4afc_e44a": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:25.859Z",
-    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186"
+    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-7918_dbb8_094d_b17d": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:25.859Z",
-    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186"
+    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-b0d0_1325_e351_277d": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:25.859Z",
-    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186"
+    "page_sha256": "5863d595f9cdf15e7d36bd8fff17de5fe34d2ff1d6b93ab98a5a6c6bb53cf186",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-menus-d064_e595_f80b_adf2": {
     "label": "real",
@@ -1302,40 +1822,64 @@
     "page_sha256": "75a28f65d0187a07de7e93ccf703524714d630c532465f9d1a4de36478793965"
   },
   "b215-items-6086_d2f3_5225_b363": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:28.074Z",
-    "page_sha256": "71b1d1f5786b430f994299a53e5b483980f10acdd05a3bd533876a41905dee8b"
+    "page_sha256": "71b1d1f5786b430f994299a53e5b483980f10acdd05a3bd533876a41905dee8b",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-1cb7_88ac_bc9d_bb60": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:28.074Z",
-    "page_sha256": "71b1d1f5786b430f994299a53e5b483980f10acdd05a3bd533876a41905dee8b"
+    "page_sha256": "71b1d1f5786b430f994299a53e5b483980f10acdd05a3bd533876a41905dee8b",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-fb39_048c_a443_1910": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:28.074Z",
-    "page_sha256": "71b1d1f5786b430f994299a53e5b483980f10acdd05a3bd533876a41905dee8b"
+    "page_sha256": "71b1d1f5786b430f994299a53e5b483980f10acdd05a3bd533876a41905dee8b",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-e394_4243_6533_6b52": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:28.074Z",
-    "page_sha256": "71b1d1f5786b430f994299a53e5b483980f10acdd05a3bd533876a41905dee8b"
+    "page_sha256": "71b1d1f5786b430f994299a53e5b483980f10acdd05a3bd533876a41905dee8b",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-c137_efdb_1c48_f0b9": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:28.074Z",
-    "page_sha256": "71b1d1f5786b430f994299a53e5b483980f10acdd05a3bd533876a41905dee8b"
+    "page_sha256": "71b1d1f5786b430f994299a53e5b483980f10acdd05a3bd533876a41905dee8b",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-d856_a231_eb13_6fda": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:28.074Z",
-    "page_sha256": "71b1d1f5786b430f994299a53e5b483980f10acdd05a3bd533876a41905dee8b"
+    "page_sha256": "71b1d1f5786b430f994299a53e5b483980f10acdd05a3bd533876a41905dee8b",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-menus-46ee_e802_c156_634c": {
     "label": "real",
@@ -1350,22 +1894,34 @@
     "page_sha256": "75a28f65d0187a07de7e93ccf703524714d630c532465f9d1a4de36478793965"
   },
   "b215-items-549a_b069_d056_f974": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:30.334Z",
-    "page_sha256": "8d5181126c7296d5922eef7e5b8005c49766970d4914c4b1aa8deab21a15f396"
+    "page_sha256": "8d5181126c7296d5922eef7e5b8005c49766970d4914c4b1aa8deab21a15f396",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-7562_ce0c_6281_1b3c": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:30.334Z",
-    "page_sha256": "8d5181126c7296d5922eef7e5b8005c49766970d4914c4b1aa8deab21a15f396"
+    "page_sha256": "8d5181126c7296d5922eef7e5b8005c49766970d4914c4b1aa8deab21a15f396",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-b93c_db03_fda1_5b21": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:30.334Z",
-    "page_sha256": "8d5181126c7296d5922eef7e5b8005c49766970d4914c4b1aa8deab21a15f396"
+    "page_sha256": "8d5181126c7296d5922eef7e5b8005c49766970d4914c4b1aa8deab21a15f396",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-menus-faa3_a546_082d_3ca3": {
     "label": "real",
@@ -1374,52 +1930,84 @@
     "page_sha256": "8d5181126c7296d5922eef7e5b8005c49766970d4914c4b1aa8deab21a15f396"
   },
   "b215-items-9e10_a8dd_83b1_abd4": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:30.334Z",
-    "page_sha256": "8d5181126c7296d5922eef7e5b8005c49766970d4914c4b1aa8deab21a15f396"
+    "page_sha256": "8d5181126c7296d5922eef7e5b8005c49766970d4914c4b1aa8deab21a15f396",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-72bb_1801_2955_3e1d": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:30.334Z",
-    "page_sha256": "8d5181126c7296d5922eef7e5b8005c49766970d4914c4b1aa8deab21a15f396"
+    "page_sha256": "8d5181126c7296d5922eef7e5b8005c49766970d4914c4b1aa8deab21a15f396",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-b961_faa4_c57d_8bd8": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:30.334Z",
-    "page_sha256": "8d5181126c7296d5922eef7e5b8005c49766970d4914c4b1aa8deab21a15f396"
+    "page_sha256": "8d5181126c7296d5922eef7e5b8005c49766970d4914c4b1aa8deab21a15f396",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-f49e_4656_60d1_0d3f": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:30.334Z",
-    "page_sha256": "8d5181126c7296d5922eef7e5b8005c49766970d4914c4b1aa8deab21a15f396"
+    "page_sha256": "8d5181126c7296d5922eef7e5b8005c49766970d4914c4b1aa8deab21a15f396",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-0208_eb02_64a1_bff9": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:30.334Z",
-    "page_sha256": "8d5181126c7296d5922eef7e5b8005c49766970d4914c4b1aa8deab21a15f396"
+    "page_sha256": "8d5181126c7296d5922eef7e5b8005c49766970d4914c4b1aa8deab21a15f396",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-1acb_a1d0_41f6_c251": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:30.334Z",
-    "page_sha256": "8d5181126c7296d5922eef7e5b8005c49766970d4914c4b1aa8deab21a15f396"
+    "page_sha256": "8d5181126c7296d5922eef7e5b8005c49766970d4914c4b1aa8deab21a15f396",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-f621_648e_3965_f704": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:30.334Z",
-    "page_sha256": "8d5181126c7296d5922eef7e5b8005c49766970d4914c4b1aa8deab21a15f396"
+    "page_sha256": "8d5181126c7296d5922eef7e5b8005c49766970d4914c4b1aa8deab21a15f396",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-63bf_f7f6_b702_c412": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:30.334Z",
-    "page_sha256": "8d5181126c7296d5922eef7e5b8005c49766970d4914c4b1aa8deab21a15f396"
+    "page_sha256": "8d5181126c7296d5922eef7e5b8005c49766970d4914c4b1aa8deab21a15f396",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-menus-0eee_664f_424b_d8a1": {
     "label": "real",
@@ -1428,28 +2016,44 @@
     "page_sha256": "8d5181126c7296d5922eef7e5b8005c49766970d4914c4b1aa8deab21a15f396"
   },
   "b215-items-a01c_7efa_b12f_92d3": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:32.608Z",
-    "page_sha256": "74435bf7b10197534f3d5b95c2dfa2c8940bc2b80a7412202bee4936d535bb3e"
+    "page_sha256": "74435bf7b10197534f3d5b95c2dfa2c8940bc2b80a7412202bee4936d535bb3e",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-b407_e5c8_30b5_6494": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:32.608Z",
-    "page_sha256": "74435bf7b10197534f3d5b95c2dfa2c8940bc2b80a7412202bee4936d535bb3e"
+    "page_sha256": "74435bf7b10197534f3d5b95c2dfa2c8940bc2b80a7412202bee4936d535bb3e",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-fe63_165a_6a30_ac9e": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:32.608Z",
-    "page_sha256": "74435bf7b10197534f3d5b95c2dfa2c8940bc2b80a7412202bee4936d535bb3e"
+    "page_sha256": "74435bf7b10197534f3d5b95c2dfa2c8940bc2b80a7412202bee4936d535bb3e",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-items-bae5_96fc_ff73_6d94": {
-    "label": "real",
+    "label": "mixed",
     "source_id": "birley-store-215",
     "collected_at": "2026-12-29T02:10:32.608Z",
-    "page_sha256": "74435bf7b10197534f3d5b95c2dfa2c8940bc2b80a7412202bee4936d535bb3e"
+    "page_sha256": "74435bf7b10197534f3d5b95c2dfa2c8940bc2b80a7412202bee4936d535bb3e",
+    "fields": [
+      "usd_cents"
+    ],
+    "reason": "Derived from published pence using DEXUSUK 2025-01-02 at 1.2376 USD/GBP, rounded per unit."
   },
   "b215-menus-dd26_4105_df77_c40e": {
     "label": "real",

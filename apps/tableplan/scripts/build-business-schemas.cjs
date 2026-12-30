@@ -16,7 +16,7 @@ configuration.properties.selections={...arr(obj({item_id:id,quantity:{type:'inte
  description:'For every package choice_group, allocate headcount × per_guest units using its item IDs. Each item appears once at most and cannot exceed headcount. Omit for fixed menus.'};
 const units={type:'integer',minimum:1,maximum:100};
 const basket={...arr(obj({item_id:id,quantity:units})),minItems:1,maxItems:50,
- description:'For a GBP shop supply item IDs and quantities plus postcode. Repeated lines are allowed up to 100 units per item.'};
+ description:'For a USD shop supply item IDs and quantities plus postcode. Repeated lines are allowed up to 100 units per item.'};
 basket.items.properties.choices={...arr(id),maxItems:8,description:'One option ID per product group, in group order. Applies to every unit on this line.'};
 configuration.properties.basket=basket;
 configuration.properties.postcode={type:'string',minLength:5,maxLength:10};
@@ -31,36 +31,36 @@ seed.properties.contact_phone=text(28);
 configuration.properties.checkout={
  ...obj({delivery:postal,billing:postal,contact:text(100,1),telephone:text(28,1),mobile:text(28),
   building:text(80),room:text(80),delivery_instructions:text(1000),po_number:text(64)}),
- description:'For GBP checkout, supply a delivery address matching address and postcode, a billing address, delivery contact and telephone. Use empty strings for optional fields.'
+ description:'For USD checkout, supply a delivery address matching address and postcode, a billing address, delivery contact and telephone. Use empty strings for optional fields.'
 };
 configuration.properties.checkout.properties.voucher=text(24,1);
 const profile=obj({first_name:text(50,1),last_name:text(50,1),email:text(160,1),additional_email:text(160),
  telephone:text(28,1),mobile:text(28),locale:{enum:['en-GB','en-US']},marketing:{type:'boolean'}});
 seed.properties.profile=profile;
 const districts={...arr({type:'string',pattern:'^[A-Z]{1,2}[0-9][0-9A-Z]?$'}),minItems:1};
-const product=obj({id,name:str,pence:{type:'integer',minimum:1,maximum:1000000},vat_bps:{type:'integer',minimum:0,maximum:10000},
+const product=obj({id,name:str,cents:{type:'integer',minimum:1,maximum:1000000},vat_bps:{type:'integer',minimum:0,maximum:10000},
  periods:{...arr({enum:['breakfast','lunch']}),minItems:1},districts});
 Object.assign(product.properties,{
  breakfast:{enum:['standard','hot','pastries']},
  category:text(60,1),section:text(60),description:text(250),tags:arr(text(10)),allergens:text(600),
  groups:{...arr(obj({name:text(60,1),options:{...arr(obj({id,name:text(80,1),extra:num})),minItems:1}})),maxItems:8},
- prices:arr(obj({area:id,period:{enum:['breakfast','lunch']},pence:product.properties.pence})),
+ prices:arr(obj({area:id,period:{enum:['breakfast','lunch']},cents:product.properties.cents})),
  sold_out:arr({type:'string',pattern:'^[0-9]{4}-[0-9]{2}-[0-9]{2}$'})
 });
-const shop=obj({minimum_pence:num,districts,products:{...arr(product),minItems:1,maxItems:200}});
+const shop=obj({currency:{const:'USD'},minimum_cents:num,districts,products:{...arr(product),minItems:1,maxItems:200}});
 shop.properties.postcodes={...arr(text(10,5)),minItems:1};
 // Optional exact menu observations. Missing combinations have no fallback price.
 shop.properties.readings={...arr(obj({postcode:text(10,5),start:time,
- offers:arr(obj({item_id:id,pence:product.properties.pence}))})),minItems:1};
+ offers:arr(obj({item_id:id,cents:product.properties.cents}))})),minItems:1};
 shop.properties.refusals=arr(text(10,5));
 packageDefinition.properties.shop=shop;
 events.oneOf[0].properties.payload.properties.package.properties.shop=shop;
 const terms=seed.properties.windows.items.properties.terms.items.properties.definition;
 const version=tools.find(t=>!t.read_only).inputSchema.properties.expected_version;
 const amount=obj({package_id:id,package_revision:rev,option_id:id,headcount:{type:'integer',minimum:4,maximum:40},...Object.fromEntries(['unit_price_cents','option_surcharge_cents','subtotal_cents','tax_rate_bps','tax_cents','delivery_fee_cents','total_cents'].map(k=>[k,num]))});
-// Existing package receipts retain the original schema. GBP receipts also
-// carry the per-line calculation in pence through to the final invoice.
-const sterling={credit_pence:num,currency:{const:'GBP'},lines:arr(obj({item_id:id,quantity:units,unit_pence:num,subtotal_pence:num,vat_bps:num,vat_pence:num}))};
+// Existing package receipts retain the original schema. USD receipts also
+// carry the per-line calculation in cents through to the final invoice.
+const sterling={credit_cents:num,currency:{const:'USD'},lines:arr(obj({item_id:id,quantity:units,unit_cents:num,subtotal_cents:num,vat_bps:num,vat_cents:num}))};
 Object.assign(amount.properties,sterling);
 Object.assign(events.oneOf.find(e=>e.properties.payload.properties.invoice_id).properties.payload.properties,sterling);
 const fact=obj({id,source_id:id,source_url:{type:'string',pattern:'^https://'},observed_at:time,published_date:nullable({type:'string',pattern:'^\\d{4}-\\d{2}-\\d{2}$'}),source_text_sha256:{type:'string',pattern:'^[a-f0-9]{64}$'},kind:{const:'real_public_fact'},claim:str,mapping:obj({fields:arr(str),relation:{const:'service_reference'},synthetic_difference:str})});
@@ -77,6 +77,7 @@ const catalogue=obj({
  charges:observation({guests:num,subtotal_gbp_pence:num,charge_gbp_pence:num,tax_gbp_pence:num})
 });
 seed.properties.observations=catalogue;
+const usdCatalogue=JSON.parse(JSON.stringify(catalogue).replaceAll('gbp_pence','usd_cents'));
 const base={id,account_id:id,created_at:time};
 const occasion=obj({...base,title:{type:'string',minLength:1,maxLength:200}});
 const candidate=obj({...base,occasion_id:id,revisions:arr(obj({revision:rev,at:time,configuration,package_revision:rev},['revision','at','configuration']))});
@@ -121,11 +122,11 @@ const fields={
  'profile.get':{profile:nullable(profile)},'profile.update':{profile},
  'addresses.list':{addresses,customer:text(120),telephone:text(28)},
  'addresses.update':{addresses},
- 'catalog.get':{observations:nullable(catalogue),source_facts:arr(fact),packages:arr(obj({id,revision:rev,at:time,definition:packageDefinition})),windows:arr(obj({...seed.properties.windows.items.properties,terms:seed.properties.windows.items.properties.terms.items,committed_meals:num,remaining_meals:num,booking_open:{type:"boolean"}})),service_area:str,merchant_id:id,virtual_now:time},
+ 'catalog.get':{observations:nullable(usdCatalogue),source_facts:arr(fact),packages:arr(obj({id,revision:rev,at:time,definition:packageDefinition})),windows:arr(obj({...seed.properties.windows.items.properties,terms:seed.properties.windows.items.properties.terms.items,committed_meals:num,remaining_meals:num,booking_open:{type:"boolean"}})),service_area:str,merchant_id:id,virtual_now:time},
  'occasions.list':page(occasionView),'orders.list':page(orderView),'orders.get':{order:orderView},'quotes.get':{quote,validity_reason:nullable(str)},'quotes.create':{quote,validity_reason:nullable(str)},'draft.save':{occasion_id:id,candidate_id:id,candidate_revision:rev},'orders.confirm':{order_id:id,order_revision:rev,total_cents:num},'orders.amend':{order_id:id,order_revision:rev,total_cents:num},'orders.cancel':{order_id:id,remaining_obligation_cents:num},'invoices.get':{invoice_status:{enum:['pending','issued','not_applicable']},invoice:nullable(invoice)},'notices.list':page(notice),'notices.read':{notice_id:id}
 };
 const descriptions={
- 'catalog.get':'Read packages, capacity and terms. A definition with shop uses GBP pence, London times and a postcode-dependent basket. booking_open reflects current deadlines and room for at least four guests. For shops with postcodes use a listed full postcode. Only refusals are confirmed outside. Breakfast ends at 10:00 inclusive. Hot and pastries require EC1–EC4 and close at 14:00 and 10:00 respectively on the previous London day. The earliest applicable deadline wins. Check package minimum and remaining meals for your group. If shop.readings exists, only its exact postcode/start offers are bookable and their pence override product defaults.',
+ 'catalog.get':'Read packages, capacity and terms. A definition with shop uses USD cents, London times and a postcode-dependent basket. booking_open reflects current deadlines and room for at least four guests. For shops with postcodes use a listed full postcode. Only refusals are confirmed outside. Breakfast ends at 10:00 inclusive. Hot and pastries require EC1–EC4 and close at 14:00 and 10:00 respectively on the previous London day. The earliest applicable deadline wins. Check package minimum and remaining meals for your group. If shop.readings exists, only its exact postcode/start offers are bookable and their cents override product defaults.',
  'orders.get':'Read revisions, disclosures, delivery, allowed actions and current remaining_obligation_cents. Cancelled orders retain historical totals but owe zero.',
  'orders.list':'List orders and current remaining_obligation_cents. Revision totals are historical.',
  'invoices.get':'Read an issued invoice, pending status or not_applicable for a cancelled order.'
@@ -134,7 +135,7 @@ for(const t of tools)if(descriptions[t.name.slice(10)])t.description=description
 for(const t of tools)t.outputSchema=obj({status:{const:t.read_only?'ok':'committed'},app_id:{const:'tableplan'},version,...fields[t.name.slice('tableplan.'.length)]});
 for(const t of tools)if(['tableplan.orders.confirm','tableplan.orders.amend'].includes(t.name)){
  t.outputSchema.properties.currency=sterling.currency;
- t.inputSchema.properties.accepted_terms={type:'boolean',description:'Required and true for GBP orders and changes after explicit terms acceptance.'};
+ t.inputSchema.properties.accepted_terms={type:'boolean',description:'Required and true for USD orders and changes after explicit terms acceptance.'};
  t.inputSchema.properties.marketing={type:'boolean',description:'Optional independent profile preference. Omit to leave unchanged.'};
 }
 for(const [file,value] of [['schemas/seed.schema.json',seed],['tools.json',tools],['schemas/events.schema.json',events]]){

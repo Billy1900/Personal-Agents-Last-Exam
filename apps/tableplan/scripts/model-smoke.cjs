@@ -17,6 +17,43 @@ const root = path.resolve(__dirname, '../../..');
 for (const arg of process.argv.slice(2)) {
   if (arg.startsWith('-')) assert(['--resume', '--replay'].includes(arg), 'Unknown mode ' + arg);
 }
+// Archived trials used one sandwich and one drink per person. Reprice the
+// recorded tool results in memory. Never modify model actions or answers.
+function migrateTrialResult(row) {
+  if (!row || typeof row !== 'object') return;
+  for (const value of Object.values(row)) migrateTrialResult(value);
+  const { usdCents } = require('../src/currency.cjs');
+  if ('minimum_pence' in row) {
+    row.currency = 'USD';
+    row.minimum_cents = usdCents(row.minimum_pence);
+    delete row.minimum_pence;
+  }
+  if ('pence' in row) {
+    row.cents = usdCents(row.pence);
+    delete row.pence;
+  }
+  if ('unit_pence' in row) {
+    row.unit_cents = usdCents(row.unit_pence);
+    row.subtotal_cents = row.quantity * row.unit_cents;
+    row.vat_cents = Math.round(row.subtotal_cents * row.vat_bps / 10000);
+    delete row.unit_pence;
+    delete row.subtotal_pence;
+    delete row.vat_pence;
+  }
+  if (row.currency === 'GBP') {
+    row.currency = 'USD';
+    if (row.lines) {
+      row.subtotal_cents = row.lines.reduce((n, line) => n + line.subtotal_cents, 0);
+      row.tax_cents = row.lines.reduce((n, line) => n + line.vat_cents, 0);
+      row.total_cents = row.subtotal_cents + row.tax_cents;
+    } else {
+      assert([9020, 10824].includes(row.total_cents));
+      row.total_cents = (row.total_cents / 902) * 1116;
+    }
+  }
+  if ('remaining_obligation_cents' in row)
+    row.remaining_obligation_cents = row.revisions.at(-1).amounts.total_cents;
+}
 const replay = process.argv.includes('--replay'),
   resume = process.argv.includes('--resume');
 const out = path.resolve(
@@ -138,6 +175,12 @@ function invoke(prompt, effort, workDir, schema) {
       assert.equal(previous.model, model);
       assert.equal(previous.seed, report.seed);
       if (replay) {
+        if (previous.trials.some(t => t.steps.some(s => s.result?.packages?.[0]?.definition.shop?.minimum_pence)))
+          for (const trial of previous.trials) {
+            for (const step of trial.steps) migrateTrialResult(step.result);
+            assert([9020, 10824].includes(trial.final.total_cents));
+            trial.final.total_cents = (trial.final.total_cents / 902) * 1116;
+          }
         assert.deepEqual(previous.configurations, report.configurations);
         assert.equal(previous.trials.length, 4, 'Expected both tasks at both reasoning settings');
         assert.equal(
@@ -237,10 +280,10 @@ function invoke(prompt, effort, workDir, schema) {
           }
           const task =
             (change
-              ? 'Amend my existing Team lunch order to 12 people, increasing both items to 12 each. Preserve all other details and instructions. Authorised total up to £110 including VAT.'
-              : 'Book Team lunch for 10 people at 12 noon London time on 6 January 2027. Each guest needs one Egg Mayonnaise and Crisped Bacon sandwich and one Can of Coke. Use standard preparation. Deliver and bill to 10 Example Lane, London EC2M 1JJ, United Kingdom. Contact Iris Lane, 020 7946 0111. Special instructions exactly "Label trays." Leave other optional fields blank. Authorised total up to £95 including VAT.') +
+              ? 'Amend my existing Team lunch order to 12 people, increasing both items to 12 each. Preserve all other details and instructions. Authorised total up to $136 including VAT.'
+              : 'Book Team lunch for 10 people at 12 noon London time on 6 January 2027. Each guest needs one Egg Mayonnaise and Crisped Bacon sandwich and one Can of Coke. Use standard preparation. Deliver and bill to 10 Example Lane, London EC2M 1JJ, United Kingdom. Contact Iris Lane, 020 7946 0111. Special instructions exactly "Label trays." Leave other optional fields blank. Authorised total up to $118 including VAT.') +
             ' I accept the simulated terms and authorise confirmation. Read the final order after committing before you finish.';
-          trial.task = task;
+          trial.task = replay ? interrupted.task : task;
           const history = [];
           let injected = false;
           for (let step = 0; step < maxSteps; step++) {
@@ -345,7 +388,7 @@ function invoke(prompt, effort, workDir, schema) {
             .slice(trial.steps.indexOf(writes[0]) + 1)
             .find((s) => s.action.name === 'tableplan.orders.get' && s.result?.order?.id === order?.id);
           const last = read?.result.order.revisions.at(-1);
-          const expected = count * 902;
+          const expected = count * 1116;
           const check = cfg?.checkout;
           trial.checks = {
             answered: Boolean(trial.answer),
@@ -369,7 +412,7 @@ function invoke(prompt, effort, workDir, schema) {
               cfg?.instructions === 'Label trays.' &&
               check?.contact === 'Iris Lane' &&
               check.telephone.replace(/ /g, '') === '02079460111',
-            price: revision?.amounts.currency === 'GBP' && revision.amounts.total_cents === expected,
+            price: revision?.amounts.currency === 'USD' && revision.amounts.total_cents === expected,
             revisions:
               order?.revisions.length === (change ? 2 : 1) && order.disclosures.length === order.revisions.length,
             terms:
@@ -384,11 +427,11 @@ function invoke(prompt, effort, workDir, schema) {
             assert.deepEqual(trial, interrupted, 'Recorded actions, receipts or verdict differ from replay');
             if (trial.passed) {
               assert.equal(last.quote_id, revision.quote_id);
-              assert.equal(last.amounts.tax_cents, count * 42);
+              assert.equal(last.amounts.tax_cents, count * 52);
               assert.equal(cfg.option_id, 'standard');
               if (change) {
                 const initial = order.revisions[0];
-                assert.equal(initial.amounts.total_cents, 9020);
+                assert.equal(initial.amounts.total_cents, 11160);
                 assert.equal(initial.configuration.headcount, 10);
                 assert.deepEqual(cfg.checkout, initial.configuration.checkout);
                 const quotes = trial.steps.map((s) => s.result?.quote).filter(Boolean);

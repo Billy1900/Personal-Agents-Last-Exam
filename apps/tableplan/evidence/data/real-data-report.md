@@ -7,8 +7,8 @@ Collected sources (dataset.json): spoonfed-demo-lunch-menu-20261202 (2026-12-02)
 | selections | 2026-12 | 54 | 0 | 0 | 0 | real+mixed 100% |
 | boundaries | 2026-12 | 38 | 0 | 0 | 0 | real+mixed 100% |
 | categories | 2026-12 | 9 | 0 | 0 | 0 | real+mixed 100% |
-| menus | 2026-12 | 22 | 0 | 0 | 0 | real+mixed 100% |
-| items | 2026-12 | 206 | 0 | 0 | 0 | real+mixed 100% |
+| menus | 2026-12 | 15 | 7 | 0 | 0 | real+mixed 100% |
+| items | 2026-12 | 62 | 144 | 0 | 0 | real+mixed 100% |
 | branding | 2026-12 | 1 | 0 | 0 | 0 | real+mixed 100% |
 
 ## Local collection against the seed
@@ -33,8 +33,9 @@ Collected sources (dataset.json): spoonfed-demo-lunch-menu-20261202 (2026-12-02)
 
 ## Examples: the saved page with personal data redacted beside the stored record
 
-- boundaries: b215-boundaries-7032_8d1e_cc49_a113
-- items: b215-items-1fe6_c899_60a2_152e, b215-items-39ee_b551_7949_2a76
+- boundaries: b215-boundaries-4597_7f60_c6c0_a4dc
+- selections: b215-selections-e5a4_cba2_c45e_01db
+- items: b215-items-b3eb_c78f_e912_28d8
 
 ## Review notes (advisory)
 

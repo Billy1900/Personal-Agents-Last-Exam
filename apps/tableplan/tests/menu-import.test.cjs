@@ -26,9 +26,9 @@ test('offline replay is independent of capture order and retains source links',(
 test('price versions do not cross the replay clock, postcode, date or service time',()=>{
  const input=sample(),early=build(input,'2026-06-08T09:30:00Z'),late=build(input);
  assert.equal(early.coverage.excluded_future,1);assert.equal(early.coverage.changes.length,0);
- assert.equal(cost(early.seed),3500);assert.equal(cost(late.seed),3625);
- assert.equal(cost(late.seed,'ec2m0ab'),3675);
- assert.equal(cost(late.seed,'EC2M 0AA','10'),3500);
+ assert.equal(cost(early.seed),4330);assert.equal(cost(late.seed),4485);
+ assert.equal(cost(late.seed,'ec2m0ab'),4550);
+ assert.equal(cost(late.seed,'EC2M 0AA','10'),4330);
  assert.throws(()=>cost(late.seed,'EC2M 0AA','09',540),{code:'unavailable'});
  assert.throws(()=>cost(late.seed,'EC2M 0AC','11'),{code:'unavailable'});
  assert.throws(()=>cost(late.seed,'EC2M 0AZ'),/No delivery data/);

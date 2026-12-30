@@ -71,6 +71,45 @@ fs.mkdirSync(dir,{recursive:true});
   await p.mouse.click(6,310);await wait(3300);
   await p.locator('select[id$=ddlSelectionTime]').selectOption({label:'12:00'});
   await p.locator('[id$=btnContinue]').click();await p.locator('.menu-category-item').first().waitFor();
+  if(process.argv.includes('--validation')){
+   if(!process.argv.includes('--quantity-only')){
+    await visit('menus/?c=23452');
+    await p.getByText('Classic Platter & Salad Lunch Bundle',{exact:true}).first().click();
+    const count=p.locator('.txtNumPerson.menu-m151869');
+    await count.fill('1');await count.press('Tab');await wait(1800);
+    await p.locator('.btnAddToOrder[data-id="151869"]').click();await wait(1200);
+    await p.getByText(/0 Selected.*Up to 1 item choices/).first().waitFor();
+    await shot('bundle-error',true);
+   }
+   // Mirror the App's aggregate limit test. Do not assume the source rejects it.
+   async function sandwichBatch(egg,chicken){
+    await visit('menus/?c=19825');
+    assert((await p.locator('body').innerText()).includes('06 Jan 12:00'));
+    await p.getByText('Individual Sandwiches',{exact:true}).first().click();
+    for(const [id,n] of [[33850,egg],[33852,chicken]]){
+     const input=p.locator('.menuitem-m2986-i'+id);
+     await input.fill(String(n));await input.press('Tab');await wait(800);
+     assert.equal(await input.inputValue(),String(n));
+    }
+    if(chicken===99)await shot('quantity-input',true);
+    await p.locator('.btnAddToOrder[data-id="2986"]').click();
+    // The first toast heading belongs to a permanently hidden popover template.
+    await wait(1800);
+    if(chicken===99)await shot('quantity-error',true);
+    await wait(4800);
+   }
+   await sandwichBatch(4,2);
+   await sandwichBatch(1,99);
+   const panel=p.locator('#order-basket.show');
+   if(!await panel.count())await p.locator('#hlBasket').click();
+   await panel.locator('.calculations-wrapper.total').waitFor();
+   await wait(1500);
+   await shot('quantity-basket');
+   const total=await panel.locator('.calculations-wrapper.total').innerText();
+   console.log(total);
+   assert(total.includes('734.45'));
+   return;
+  }
   const egg=n=>add(19825,2986,33850,n,'Individual Sandwiches');
   await egg(5);
   await add(1046,3572,48903,1,'Water & Soft Drinks');

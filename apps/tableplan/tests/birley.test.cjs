@@ -44,7 +44,7 @@ test('Birley offer sets never reprice components or fill missing prices from a n
 test('Default fixture reproduces every observed selection and price without separate component sales',()=>{
  const {birleySeed}=require('../scripts/birley-seed.cjs');
  const {district,offered,londonSlot,basePrice}=require('../gui/public/basket.js');
- const seed=birleySeed();
+ const seed=require('../scripts/gui-seed.cjs')();
  assert.deepEqual(seed.data,require('../fixtures/catalogue.json'));
  const shop=seed.data.packages[0].versions[0].definition.shop;
  const {observations,versions}=read('offer-index');
@@ -58,17 +58,20 @@ test('Default fixture reproduces every observed selection and price without sepa
    const m=data.menus.find(x=>x.id===record);
    const r=m||data.items.find(x=>x.id===record);
    assert(!r.component&&Number.isInteger(pence));
-   return [m?'m'+m.menu_id:'i'+r.item_id,pence,r.name];
+   return [m?'m'+m.menu_id:'i'+r.item_id,Math.round(pence*12376/10000),r.name];
   });
   assert.deepEqual(projected.map(p=>[p.id,basePrice(p,area,period),p.name]).sort(),expected.sort());
  }
 });
-test('All menu references, descriptions and checkout background resolve locally',()=>{
- const assets=read('assets'),descriptions=read('descriptions');
- assert.equal(Object.keys(assets).length,170);
- for(const m of data.menus)assert(pages[descriptions[m.menu_id].page]);
+test('All menu summaries are local and no merchant image is shipped or referenced by the UI',()=>{
+ const summaries=read('descriptions');
  const map=fs.readFileSync(path.join(dir,'../../../gui/public/birley.js'),'utf8');
- for(const a of Object.values(assets))assert(map.includes('/birley/'+a.file),a.file);
+ assert.doesNotMatch(map,/imgix\.net|\/birley\/|\.webp/);
+ assert.equal(Object.keys(read('assets')).length,170);
+ for(const m of data.menus){
+  assert(!('description' in m));
+  assert(map.includes(JSON.stringify(summaries[m.menu_id])));
+ }
  require('../scripts/build-pictures.cjs');
 });
 
@@ -76,24 +79,18 @@ const {birleySeed}=require('../scripts/birley-seed.cjs');
 const plugin=require('../plugin.cjs');
 const rules=require('../gui/public/basket.js');
 
-test('Default evidence covers licensed copy, category and item pictures, logo and checkout banner',()=>{
+test('Provenance records distinguish source facts from authored text and omit media grants',()=>{
  const manifest=require('../evidence/data/real-data.json');
+ const source=require('../contribution/dataset.json').sources.find(s=>s.source_id==='birley-store-215');
+ assert.equal(source.usage,'review_required');
  assert.equal(manifest.labels,'evidence/data/labels.json');
  assert.deepEqual(manifest.seed_files,['evidence/data/birley/catalogue.json']);
  const menus=manifest.kinds.find(x=>x.kind==='menus');
- assert.equal(menus.text_policy,'licensed');
- assert(menus.text_fields.includes('description'));
- assert(manifest.pictures.licence);
- const urls=new Set([manifest.pictures.checkout_background.url]);
- for(const kind of manifest.kinds){
-  for(const field of kind.picture_fields||[])for(const row of data[kind.kind])if(row[field])urls.add(row[field]);
- }
- assert.deepEqual(urls,new Set(Object.keys(read('assets'))));
- const copy=read('descriptions');
- for(const m of data.menus){
-  assert.equal(m.description,copy[m.menu_id].text);
-  assert.equal(copy[m.menu_id].page,labels[m.id].page_sha256);
- }
+ assert.equal(menus.text_policy,'facts-only');
+ assert.deepEqual(menus.text_fields,['name']);
+ assert.equal(manifest.runtime.text_policy,'rewritten');
+ assert(!manifest.pictures);
+ assert(Object.values(read('assets')).every(a=>!a.file));
 });
 
 test('Full postcode checks distinguish unsupported, unknown, invalid and observed destinations',()=>{
@@ -180,11 +177,34 @@ test('Supplemental probes reproduce visible groups and the provisional E14 baske
   assert.equal(new Set(visible.map(p=>p.category)).size,row.categories);
   if(!row.basket)continue;
   const bill=rules.priceBasket(shop,[row.basket],0,area,slot.period);
-  for(const key of ['subtotal','tax','fee','total'])assert.equal(bill[key],row.basket[key]);
-  assert.equal(bill.items[0].unit_pence,row.basket.unit_pence);
+  for(const key of ['subtotal','tax','fee','total'])assert.equal(bill[key],{subtotal:5448,tax:1090,fee:0,total:6538}[key]);
+  assert.equal(bill.items[0].unit_cents,681);
   const toastie=visible.find(p=>p.id===row.basket.item_id);
   assert(!rules.itemClosed(toastie,slot,row.observed_at));
   assert.match(rules.deliveryProblem(toastie,area,slot,row.observed_at),/EC1–EC4/);
   assert(rules.itemClosed(toastie,slot,'2027-01-05T14:00:00Z'));
  }
+});
+
+test('Fixed USD rate is applied once to priced records, never components or missing prices',()=>{
+ const {usdCents}=require('../src/currency.cjs');
+ assert.deepEqual(require('../data/exchange-rate.json'),{
+  series:'DEXUSUK',source:'https://fred.stlouisfed.org/data/DEXUSUK',date:'2025-01-02',usd_per_gbp:'1.2376'
+ });
+ assert.equal(usdCents(625),774); // 773.5 cents
+ assert.equal(usdCents(3500),4332);
+ for(const bad of [null,NaN,-1,1.5,Number.MAX_SAFE_INTEGER])assert.throws(()=>usdCents(bad),RangeError);
+ let count=0;
+ for(const r of [...data.items,...data.menus]){
+  if(r.component||r.pence===null){
+   assert.equal(r.usd_cents,undefined);
+   assert.equal(labels[r.id].label,'real');
+   continue;
+  }
+  assert.equal(labels[r.id].label,'mixed');
+  assert.deepEqual(labels[r.id].fields,['usd_cents']);
+  assert.equal(r.usd_cents,Math.round(r.pence*12376/10000));
+  count++;
+ }
+ assert.equal(count,151);
 });

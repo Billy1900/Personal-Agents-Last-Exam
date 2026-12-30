@@ -52,8 +52,8 @@ const pools={
 const packs={croissants:'m152377',pastries:'m152602',breakfast:'m151944',
  classic:'m151869',speciality:'m151973',double:'m152376',sharer:'m151945'};
 
-function basketFor({customer,visit,shop,postcode,start,booked,guests,shuffle}){
- const [meal,...sides]=visits[customer-1][visit].split(' ');
+function basketFor({customer,visit,shop,postcode,start,booked,guests,shuffle,style}){
+ const [meal,...sides]=(style||visits[customer-1][visit]).split(' ');
  const products=new Map(shop.products.map(p=>[p.id,p]));
  const slot=londonSlot(start),area=postcode.split(' ')[0];
  const lines=[];

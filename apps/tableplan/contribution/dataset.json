@@ -2,7 +2,7 @@
   "schema_version": "pale.dataset.v1",
   "dataset_id": "tableplan-smoke",
   "version": "1.0.0",
-  "description": "Revised scope per December 25 review and #633. Birley store 215 public GBP catalogue replaces the fictional USD merchant. Dates use Europe/London. Licensed merchant descriptions and imagery accompany public facts. Customers, occasions, orders and invoices are synthetic. Other merchant sources are archived.",
+  "description": "Revised scope under #633. Birley store 215 source prices in GBP, mixed USD prices at the fixed DEXUSUK rate and Europe/London dates. TablePlan supplies original summaries. Customers, orders and invoices are simulated.",
   "record_source_ids": [
     "authored",
     "history-generator",
@@ -28,7 +28,7 @@
     {
       "source_id": "history-generator",
       "kind": "synthetic",
-      "description": "Twelve fictional accounts, each with eight individually authored events, venue-specific delivery details and optional directions. Synthetic GBP baskets, London service slots, amendments and settlement.",
+      "description": "Twelve fictional accounts, each with 25 to 60 orders including eight individually authored events, venue-specific delivery details and optional directions. Synthetic USD baskets, London service slots, amendments and settlement.",
       "uri": null,
       "license": "MIT",
       "usage": "permitted",
@@ -36,11 +36,11 @@
       "generation": {
         "method": "deterministic",
         "tool": "scripts/generate-history.cjs",
-        "tool_version": "2.0.0",
+        "tool_version": "3.0.0",
         "seed": null,
         "parameters": {
           "customers": 12,
-          "occasions": 96
+          "occasions": 482
         }
       }
     },
@@ -242,10 +242,10 @@
     {
       "source_id": "birley-store-215",
       "kind": "collected",
-      "description": "Birley menu, prices, descriptions and 170 local images including checkout background. No customer records or purchases.",
+      "description": "Public business names, prices, menu membership and scheduling observations. Image URLs and hashes are provenance metadata only.",
       "uri": "https://api.getspoonfed.com/215/birley-sandwiches/",
-      "license": "Merchant permission for data and assets reported by project owner. No general sublicence asserted.",
-      "usage": "permitted",
+      "license": "No merchant licence claimed. The 170 original images and merchant menu prose are excluded from the App. Third-party content in comparison screenshots is outside the MIT licence.",
+      "usage": "review_required",
       "collection": {
         "method": "Anonymous Chromium delivery selection and linked category pages. See evidence/data/birley/pages.json.",
         "collected_at": "2026-12-29T02:09:46.331Z"
@@ -257,7 +257,7 @@
     "Normalize timestamps and account identifiers."
   ],
   "expected_counts": {
-    "records": 0,
+    "records": 327,
     "assets": 0
   },
   "quality_policy": {
@@ -268,6 +268,6 @@
   "review": {
     "status": "pending",
     "reviewer": null,
-    "notes": "The project owner confirmed permission for Birley data and materials. See evidence/data/birley/assets.json and evidence/layout/birley. Historical accounts, orders, VAT policy and service events are simulated."
+    "notes": "Public display rights for the 170 images and original menu copy are not asserted. Use text branding and independently written summaries. Review source terms and comparison evidence separately. No grantor or grant date is claimed."
   }
 }

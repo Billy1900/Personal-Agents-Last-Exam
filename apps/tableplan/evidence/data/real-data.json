@@ -58,10 +58,7 @@
       "text_fields": [
         "name"
       ],
-      "text_policy": "facts-only",
-      "picture_fields": [
-        "image"
-      ]
+      "text_policy": "facts-only"
     },
     {
       "kind": "menus",
@@ -76,18 +73,13 @@
         "menu_id",
         "minimum",
         "image",
-        "pence",
-        "description"
+        "pence"
       ],
       "time_sensitive": true,
       "text_fields": [
-        "name",
-        "description"
+        "name"
       ],
-      "text_policy": "licensed",
-      "picture_fields": [
-        "image"
-      ],
+      "text_policy": "facts-only",
       "catalogue": true,
       "filters": [
         "category"
@@ -119,9 +111,6 @@
         "name"
       ],
       "text_policy": "facts-only",
-      "picture_fields": [
-        "image"
-      ],
       "catalogue": true,
       "filters": [
         "category"
@@ -140,10 +129,7 @@
       "public_fields": [
         "logo"
       ],
-      "time_sensitive": true,
-      "picture_fields": [
-        "logo"
-      ]
+      "time_sensitive": true
     }
   ],
   "product_domains": [
@@ -163,20 +149,14 @@
       "query": "Distinct menu IDs or menu, section and item ID tuples in all selected category pages"
     }
   ],
-  "pictures": {
-    "licence": "Project-specific Birley permission confirmed by the project owner for data and materials. No general sublicence asserted.",
-    "source_id": "birley-store-215",
-    "inventory": "evidence/data/birley/assets.json",
-    "checkout_background": {
-      "page": "https://api.getspoonfed.com/215/birley-sandwiches/checkout/flow/",
-      "url": "https://spoonimg.imgix.net/215/images/logo/background.jpg?auto=format&max-w=2000&max-h=2000&q=80&fit=clip"
-    }
-  },
   "runtime": {
+    "currency": "USD",
+    "exchange_rate": "data/exchange-rate.json",
     "seed": "fixtures/catalogue.json",
     "history": "fixtures/history/manifest.json",
     "offers": "evidence/data/birley/offer-index.json",
     "descriptions": "evidence/data/birley/descriptions.json",
+    "text_policy": "rewritten",
     "mapping": "scripts/birley-seed.cjs",
     "delivery_probes": "evidence/data/birley/delivery-probes.json"
   },
@@ -313,7 +293,7 @@
     }
   },
   "leak_scan": {
-    "run_at": "2026-12-29",
+    "run_at": "2026-12-30",
     "terms": 0,
     "hits": 0,
     "covers": []

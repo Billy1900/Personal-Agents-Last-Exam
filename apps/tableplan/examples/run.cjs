@@ -13,6 +13,6 @@ const configuration={headcount:10,package_id:'market',option_id:'standard',windo
 const c=call('draft.save',{title:'Team gathering',configuration});
 const q=call('quotes.create',{candidate_id:c.candidate_id,candidate_revision:1});
 const order=call('orders.confirm',{quote_id:q.quote.id,accepted_terms:true});
-assert.equal(order.currency,'GBP');assert.equal(order.total_cents,6500);
+assert.equal(order.currency,'USD');assert.equal(order.total_cents,8040);
 assert.equal(data.orders.length,1);assert.equal(data.orders[0].disclosures.length,1);
 console.log(JSON.stringify({kind:'app-only-example',order},null,2));

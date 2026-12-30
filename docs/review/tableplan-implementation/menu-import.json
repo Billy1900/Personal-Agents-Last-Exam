@@ -3,7 +3,7 @@
   "postcode": "EC2M 0AA",
   "quantity": 5,
   "item": "wrap",
-  "currency": "GBP",
-  "total_pence": 3625,
+  "currency": "USD",
+  "total_cents": 4485,
   "errors": []
 }

@@ -62,7 +62,7 @@ export function checkoutFields({initial,book,update,locked,zip,title,guests,note
  const instructions=el('textarea',{'aria-label':'Delivery Instructions',rows:3,maxlength:1000},saved?.delivery_instructions||'');
  const po=input(saved?.po_number,64);
  let applied=saved?.voucher;
- const voucher=input(applied,24,{placeholder:'Try ORCHARD5'});
+ const voucher=input(applied,24,{placeholder:'Enter code'});
  const feedback=el('small',{role:'status'});
  const apply=plainButton('Apply voucher',()=>{
   if(applied){applied=undefined;voucher.value='';}
@@ -76,7 +76,7 @@ export function checkoutFields({initial,book,update,locked,zip,title,guests,note
  function showVoucher(){
   voucher.readOnly=!!applied;
   apply.textContent=applied?'Remove voucher':'Apply voucher';
-  feedback.textContent=applied?'ORCHARD5 applied · up to £5.00 off after VAT':'Sample code ORCHARD5 · £5 credit after VAT';
+  feedback.textContent=applied?'Voucher applied':'';
  }
  showVoucher();
  voucher.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(!applied)apply.click();}};

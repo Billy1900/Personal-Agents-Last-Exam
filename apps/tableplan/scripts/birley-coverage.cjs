@@ -14,7 +14,15 @@ function validate(data,labels,pages,images){
  assert.equal(all.length,Object.keys(labels).length);
  for(const r of all){
   const lab=labels[r.id];
-  assert.equal(lab.label,'real');assert.equal(lab.source_id,'birley-store-215');
+  if(Number.isInteger(r.pence)&&!r.component){
+   assert.equal(lab.label,'mixed');
+   assert.deepEqual(lab.fields,['usd_cents']);
+   assert.equal(r.usd_cents,require('../src/currency.cjs').usdCents(r.pence));
+  }else{
+   assert.equal(lab.label,'real');
+   assert(!('usd_cents' in r));
+  }
+  assert.equal(lab.source_id,'birley-store-215');
   assert.equal(lab.collected_at,r.observed_at);
   assert.equal(pages[lab.page_sha256].observed_at,r.observed_at);
  }
@@ -88,6 +96,9 @@ function validate(data,labels,pages,images){
  const report=['# Birley public menu coverage','',
   '[Review request](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/290#issuecomment-8058196932) · [Real-data check](../real-data-report.md) · [Rendered check](../real-data-report.html) · [Reproduction](../../../README.md#birley-observation-audit)','',
   'Anonymous [storefront]('+base+') observations on 29 December 2026, Europe/London. Service dates are in January 2027. No historical prices are inferred. The [store list](https://www.birleysandwiches.co.uk/) supplies delivery postcodes, not the identity of the fulfilling kitchen.',
+  '', '## Currency and rounding','',
+  'The fixed [Federal Reserve DEXUSUK observation](https://fred.stlouisfed.org/data/DEXUSUK) for 2025-01-02 is 1 GBP = 1.2376 USD. See the [rate file](../../../data/exchange-rate.json). Source pence remain unchanged. The 144 standalone offers and seven bundles carry a derived usd_cents field marked mixed in [labels](../labels.json). Unpriced rows and components have no derived price.',
+  '', 'Round each unit and the GBP 35 minimum half up to cents before multiplication. The USD 43.32 minimum applies before VAT. Recompute simulated VAT per product on the USD subtotal, allocating rounding differences across lines. Quotes, order revisions and invoices retain the same cents. Source screenshots show GBP.',
   '', '## Delivery matrix','',
   'The first seven rows are the 42 requested weekday selections. Bank Street and Mark Lane extend the check to 54. Each cell shows the observed offer sets at 08:00 and 12:00 in that order. The final columns count options in the date selector.',
   '', '| Postcode | Delivery label | 5 Jan | 6 Jan | 7 Jan | Sat 9 Jan | 29 Dec | Control 5 Jan |',
@@ -115,7 +126,7 @@ function validate(data,labels,pages,images){
   '', '## Sources and images','',
   Object.keys(pages).length+' hashed page states, including '+origin.size+' category pages. [Page ledger](pages.json) and [record labels](../labels.json) link the [catalogue](catalogue.json) to capture times and hashes. Full anonymous session HTML stays private.',
   '', (refs.length-unresolved.length)+' of '+refs.length+' distinct referenced images decoded in Chromium. '+absent.length+' item records lack a picture reference. See [image checks](images.json). No separate banner is inferred from the logo filename. No stock photography, account data, raw session fields or image bytes are included in the catalogue.',
-  '', 'This is an offline observation dataset. The GBP runtime and fictional histories replay these prices. See [local assets](assets.json), [menu copy](descriptions.json) and [page comparisons](../../layout/birley/README.md). Permission for data and materials was confirmed by the project owner. No separate redistribution licence is inferred. The report does not verify payment, stock, merchant fulfilment or storefront visual parity.','');
+  '', 'The [image inventory](assets.json) retains URL and digest metadata only. The storefront uses [original summaries](descriptions.json) instead of merchant prose. The [comparison screenshots](../../layout/birley/README.md) are separate third-party references. See [source restrictions](../../../README.md#source-material-and-licensing). This report does not verify payment, stock or fulfilment.','');
  return {'offer-index.json':json({currency:'GBP',observations,versions,varying,unresolved}),'README.md':report.join('\n')};
 }
 module.exports={validate};

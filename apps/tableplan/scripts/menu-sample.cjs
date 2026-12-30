@@ -17,7 +17,7 @@ function sample(){
   const categories=new Set();
   for(const p of products){
    if(!p.districts.includes(area)||!p.periods.includes(period))continue;
-   const {prices,periods,districts,sold_out,pence,...product}=p;
+   const {prices,periods,districts,sold_out,cents,...product}=p;
    const sold=sold_out?.includes(date)||p.id==='wrap'&&postcode==='EC2M 0AC'&&date==='2026-06-11';
    const premium=p.id==='wrap'&&postcode==='EC2M 0AB'?35:0;
    capture.items.push({...product,pence:basePrice(p,area,period)+premium,availability:sold?'sold_out':'available'});

@@ -17,7 +17,7 @@
   },
   "fixtures": {
     "seed": "fixtures/catalogue.json",
-    "binding": "fixtures/binding.json",
+    "binding": "fixtures/default-binding.json",
     "policies": "fixtures/policies.json"
   },
   "dependencies": [],

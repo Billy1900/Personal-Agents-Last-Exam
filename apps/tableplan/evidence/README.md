@@ -1,10 +1,10 @@
 # TablePlan implementation evidence
 
-[Current Birley comparison](layout/birley/compare.html) covers 42 paired states and nine local checks. The [state notes](layout/birley/README.md) identify form crops and unavailable references.
+[Current Birley comparison](layout/birley/compare.html) covers 44 Birley comparisons and seven states without Birley references. The [state notes](layout/birley/README.md) identify form crops and unavailable references.
 
 [Birley observation audit](data/birley/README.md) covers the public delivery matrix, category documents, price index and image references for the [Birley storefront comparisons](layout/birley/README.md).
 
-The current default, smoke example and all twelve customer exports replay Birley GBP prices with simulated customers. The historical Spoonfed reports below refer to archived USD fixtures under `fixtures/legacy/`. The December 25 review changed the target to Birley Sandwiches. The earlier demo comparisons remain historical. The [archived data check](data/legacy-real-data-report.md) lacks one sampled comparison. The default [Birley check](data/real-data-report.md) covers the [current data and permissions](data/record-kinds.md). Verification logs live [outside the App package](../../../docs/review/tableplan-implementation/README.md).
+The current default, smoke example and all twelve customer exports replay Birley prices in USD with simulated customers. The historical Spoonfed reports below refer to archived USD fixtures under `fixtures/legacy/`. The December 25 review changed the target to Birley Sandwiches. Four demo captures also appear beside current TablePlan screens as [Spoonfed template examples](layout/birley/compare.html#templates), separate from Birley observations. The [archived data check](data/legacy-real-data-report.md) lacks one sampled comparison. The default [Birley check](data/real-data-report.md) covers the [current data and source restrictions](data/record-kinds.md). Verification logs live [outside the App package](../../../docs/review/tableplan-implementation/README.md).
 
 [Synthetic import coverage](import/coverage.md) and [structured counts](import/coverage.json) exercise the planned sampling and replay logic offline.
 
@@ -14,13 +14,13 @@ The current default, smoke example and all twelve customer exports replay Birley
 | Atomicity and retry | Two real Agent processes race for capacity; transport proxy drops a committed confirmation response; identical retry preserves one order/disclosure |
 | Lifecycle and isolation | Eight reusable scenario fixtures, 68 checked steps: confirmation, amendment, shortened cutoff, stale capacity, privacy/dietary, cancel/rebook, delivery/invoice, multiple accounts |
 | Task booking | [All 36 exports](../../../docs/review/tableplan-implementation/booking.json) support booking, cancellation and capacity restoration |
-| GBP acceptance | [Screen checklist and evidence](../../../docs/review/tableplan-implementation/acceptance.md) and [twelve-account browser results](../../../docs/review/tableplan-implementation/acceptance.json) |
-| History | Twelve GBP seeds, 96 occasions and orders; real MCP readback; timestamp/type/provenance counts; six selection boundaries and staged-event replay |
+| USD acceptance | [Screen checklist and evidence](../../../docs/review/tableplan-implementation/acceptance.md) and [twelve-account browser results](../../../docs/review/tableplan-implementation/acceptance.json) |
+| History | Twelve USD seeds, 482 occasions and orders; real MCP readback; timestamp/type/provenance counts; six selection boundaries and staged-event replay |
 | Archived real-source partition | [Coverage and limits](data/legacy-record-kinds.md), [HTML report](data/legacy-real-data-report.html), [monthly ledger](data/legacy-monthly.csv) and [checker output](data/legacy-real-data-report.md) for 378 merchant records and 223 demo observations |
 | Birley browser | [51 states and 16 price checks](layout/birley/flow.json) cover the standard order, validation failures, amendment, cancellation and a separate bundle replay |
 | Model usability | [Birley trials and replay](../../../docs/review/tableplan-implementation/birley-trials/README.md) cover ordinary bookings and changes after a shortened cutoff at two reasoning settings |
 | Package verification | [Candidate](../../../docs/review/tableplan-implementation/public-verifier.json) and [independent base](../../../docs/review/tableplan-implementation/base-verifier.json) cover the same package |
-| Legacy GUI and GBP compatibility | [Thirty browser checks](../../../docs/review/tableplan-implementation/browser.json), ordered screenshots, reload and Back/Forward on page addresses, delivery/pending invoice/final invoice and mobile layout |
+| Legacy GUI and USD compatibility | [Thirty browser checks](../../../docs/review/tableplan-implementation/browser.json), ordered screenshots, reload and Back/Forward on page addresses, delivery/pending invoice/final invoice and mobile layout |
 | Archived USD usability | [Catalogue trials](../../../docs/review/tableplan-implementation/catalogue-trials.json) scored 2/4 under exact street matching. [Separate review](../../../docs/review/tableplan-implementation/catalogue-trial-review.json) verified 4/4 with one permitted service-area suffix. |
 | Archived Spoonfed layout | [Seven matching states](layout/spoonfed/compare.html) cover a demo booking, amendment and cancellation. Human review remains open. |
 
@@ -47,6 +47,6 @@ The archived USD run used ChatGPT-authenticated Codex CLI as a JSON action polic
 
 See the App README for reproduction commands. Source-fact suitability and visual fidelity still require human review. The actual byte counts and package digest are recorded in the manifest and public verifier; no minimum-size padding is used.
 
-## Synthetic GBP regression
+## Synthetic USD regression
 
 The separate [browser run](../tests/sterling-browser.cjs) exercises the [synthetic London scenario](../scripts/sterling-seed.cjs) through the public Host at desktop and mobile widths. The storefront regression checks desktop cards, mobile category selection, regional repricing, bundle choices, the basket drawer, order changes and reordering. The account and checkout regression covers profile edits and cancellation, a retained shopping basket, voucher application and removal, explicit terms acceptance, independent marketing preferences, editing a quote, PO search, address edits and removal, separate billing, invalid contact input, PO changes, reload, amendment locks and cancellation via No, Escape and Yes. [Domain tests](../tests/sterling.test.cjs) cover minimum spend, mixed VAT, postcode and item availability, London cutoff and daylight saving boundaries, quote invalidation, capacity, amendments and invoice replay. These checks make no claim of visual parity with a merchant.

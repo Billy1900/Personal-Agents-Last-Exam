@@ -34,17 +34,17 @@ test('VAT is rounded once per product, independent of line splitting and guest c
  assert.equal(split.tax,107);
  assert.equal(split.tax,priceBasket(h.shop,[line('tea',2)]).tax);
  assert.equal(split.total,761);
- assert.deepEqual(split.items.map(r=>r.vat_pence),[53,54]);
+ assert.deepEqual(split.items.map(r=>r.vat_cents),[53,54]);
  assert.equal(h.quote(h.draft({headcount:18})).amounts.total_cents,3500);
  assert.throws(()=>priceBasket(h.shop,Array.from({length:51},()=>line('tea'))),{code:'invalid_basket'});
 });
-test('below-minimum private basket saves but cannot be quoted even if VAT crosses £35',()=>{
+test('below-minimum private basket saves but cannot be quoted even if VAT crosses $35',()=>{
  const h=setup();
  const saved=h.draft({basket:[line('wrap',4),line('lime',3)]});
  assert.throws(()=>h.quote(saved),{code:'below_minimum'});
  assert.equal(h.data.quotes.length,0);
  const q=h.quote(h.draft());
- assert.equal(q.amounts.currency,'GBP');
+ assert.equal(q.amounts.currency,'USD');
  assert.equal(q.amounts.subtotal_cents,3500);
  assert.equal(q.amounts.tax_cents,0);
  assert.equal(h.commit(q).total_cents,3500);
@@ -94,14 +94,14 @@ test('mixed VAT, saved item amounts and currency reconcile through delivery and 
  const h=setup(),q=h.quote(h.draft({checkout:{...h.config.checkout,voucher:'ORCHARD5'},basket:[line('wrap',5),line('lime',2)]}));
  const {order_id}=h.commit(q);
  const bad=structuredClone(h.data);
- bad.quotes[0].amounts.lines[1].vat_pence=0;
+ bad.quotes[0].amounts.lines[1].vat_cents=0;
  assert.throws(()=>plugin.validateSeed(h.ctx,bad),/pricing mismatch/);
  for(const [i,status] of ['preparing','dispatched','delivered'].entries()){
   h.event('fulfillment_changed',{kind:'status',status,order_id,expected_order_revision:1,expected_fulfillment_revision:i,
    ...(i===2?{delivery_id:'delivery-test'}:{})},'2026-06-09T'+['09','10','11'][i]+':00:00Z');
  }
  const payload={invoice_id:'invoice-test',order_id,delivery_id:'delivery-test',order_revision:1,...q.amounts};
- assert.throws(()=>h.event('invoice_issued',{...payload,credit_pence:0}),{code:'invoice_mismatch'});
+ assert.throws(()=>h.event('invoice_issued',{...payload,credit_cents:0}),{code:'invoice_mismatch'});
  assert.throws(()=>h.event('invoice_issued',{...payload,lines:[]}),{code:'invoice_mismatch'});
  h.event('invoice_issued',payload);h.event('invoice_issued',structuredClone(payload));
  assert.equal(h.data.invoices.length,1);
@@ -173,7 +173,7 @@ test('bundle choices are required in group order and independently priced per li
  assert.throws(()=>h.draft({basket:[{...line('wrap',5),choices:['coffee']}]}),{code:'invalid_choices'});
  const basket=[{...line('garden',2),choices:['slaw','coffee']},{...line('garden'),choices:['leaves','juice']}];
  const q=h.quote(h.draft({basket}));
- assert.deepEqual(q.amounts.lines.map(l=>l.unit_pence),[1500,1275]);
+ assert.deepEqual(q.amounts.lines.map(l=>l.unit_cents),[1500,1275]);
  assert.equal(h.commit(q).total_cents,4275);
  assert.deepEqual(h.data.orders[0].disclosures[0].fields.basket,basket);
 });
@@ -224,7 +224,7 @@ test('voucher is validated at the host, preserves VAT and cannot meet minimum sp
  assert.throws(()=>h.draft({checkout:{...checkout,voucher:'OTHER'}}),{code:'invalid_voucher'});
  assert.throws(()=>h.quote(h.draft({checkout,basket:[line('wrap',4)]})),{code:'below_minimum'});
  const q=h.quote(h.draft({checkout,basket:[line('wrap',5),line('lime',2)]}));
- assert.equal(q.amounts.tax_cents,86);assert.equal(q.amounts.credit_pence,500);
+ assert.equal(q.amounts.tax_cents,86);assert.equal(q.amounts.credit_cents,500);
  assert.equal(h.commit(q).total_cents,3516);
  assert.equal(h.call('orders.list').items[0].remaining_obligation_cents,3516);
 });

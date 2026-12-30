@@ -1,9 +1,13 @@
+import {icon} from '/icons.js';
 import {birley} from '/birley.js';
 import {el} from '/shared/client.js';
 import '/basket.js';
 const {basePrice,onMenu,deliveryProblem,itemClosed}=globalThis.tableplanBasket;
 const art=['Morning boxes','Breakfast','Lunch boxes','Sandwiches','Sharing trays','Salads','Sweet bites','Snacks','Drinks'];
-const diet={V:'Vegetarian',VE:'Vegan',GF:'Gluten free',DF:'Dairy free',CF:'Caffeine free'};
+const diet={CF:'Caffeine free',V:'Vegetarian',VE:'Vegan',GF:'Gluten Free',DF:'Dairy Free',Hot:'Served Hot'};
+function mark(name){
+ return el('span',{class:'diet-icon',role:'img',title:name,'aria-label':name},icon(name));
+}
 
 export function shopMenu({shop,area,slot,now,money,addLines,button,selected,select}){
  const live=!!shop.postcodes;
@@ -18,7 +22,8 @@ export function shopMenu({shop,area,slot,now,money,addLines,button,selected,sele
  const menu=el('section',{class:'shop-menu'});
  const tabs=el('div',{class:'shop-tabs',role:'group','aria-label':'Menu categories'});
  const mobile=el('select',{'aria-label':'Menu category',onchange:e=>select(e.target.value)});
- for(const key of ['',...categories]){
+ if(live)mobile.append(el('option',{value:'',selected:!current},'Choose a category'));
+ for(const key of live?categories:['',...categories]){
   const name=key||'All menus';
   const tab=button(name,()=>select(key));
   tab.setAttribute('aria-pressed',String(key===current));
@@ -52,7 +57,6 @@ export function shopMenu({shop,area,slot,now,money,addLines,button,selected,sele
   const grid=el('div',{class:'category-grid'});
   for(const key of categories){
    const card=button('',()=>select(key)),index=art.indexOf(key);
-   if(live&&birley.categories[key])card.append(el('img',{src:birley.categories[key],alt:''}));
    if(!live&&index>=0&&!shop.readings)card.append(el('div',{class:'orchard-art illustration-'+index,'aria-hidden':true}));
    card.append(el('span',{},key));
    grid.append(card);
@@ -75,9 +79,8 @@ export function shopMenu({shop,area,slot,now,money,addLines,button,selected,sele
    }
    const info=birley.menus[section],rows=items.filter(p=>p.section===section);
    const card=el('details',{class:'birley-card'},el('summary',{},
-    info?.image?el('img',{src:info.image,alt:''}):'',
-    el('div',{},el('div',{class:'menu-heading'},el('strong',{},section),info?.parts?el('span',{},money(rows[0].pence)):''),
-     el('p',{},info.description))));
+    el('div',{},el('div',{class:'menu-heading'},el('strong',{},section),info?.parts?el('span',{},money(rows[0].cents)):''),
+     info.description.split('\n').map(text=>el('p',{},text)))));
    editor(card,section,rows,info);
    if(sections.length===1)card.open=true;
    // The source lists each column top to bottom. On phones read across rows.
@@ -106,12 +109,12 @@ export function shopMenu({shop,area,slot,now,money,addLines,button,selected,sele
   add.setAttribute('aria-label','Add '+section);
   const close=button('Close menu',()=>{card.open=false;card.querySelector('summary').focus();});
   const stepper=(p,minimum)=>{
-   const input=el('input',{type:'number',min:minimum,max:100,step:1,value:minimum||'',placeholder:'0',
+   const input=el('input',{type:'number',min:minimum,max:100,step:1,value:'',
     'aria-label':'Quantity for '+p.name,oninput:refresh,disabled:itemClosed(p,slot,now)});
    fields.push({p,input,minimum});
    const step=delta=>{
     const control=button(delta>0?'+':'−',()=>{
-     input.value=Math.max(minimum,Math.min(100,Number(input.value)+delta))||'';
+     input.value=Math.max(0,Math.min(100,Number(input.value)+delta))||'';
      refresh();
     });
     control.disabled=input.disabled;
@@ -122,10 +125,8 @@ export function shopMenu({shop,area,slot,now,money,addLines,button,selected,sele
    return el('div',{class:'step'},step(-1),input,step(1));
   };
   function details(part,title=part.name){
-   const marks=part.marks.map(mark=>el('span',{class:'diet',title:mark},
-    Object.keys(diet).find(key=>diet[key].toLowerCase()===mark.toLowerCase())||mark));
+   const marks=part.marks.map(mark);
    return el('details',{class:'part-info'},el('summary',{},title,marks),
-    part.image?el('img',{loading:'lazy',src:part.image,alt:part.name}):'',
     el('small',{},part.marks.join(' · ')),el('small',{},'Allergens · '+(part.allergens||'Ask the kitchen')));
   }
   if(bundle){
@@ -146,13 +147,12 @@ export function shopMenu({shop,area,slot,now,money,addLines,button,selected,sele
   }else{
    let previous;
    for(const p of rows){
-    const {group,image}=birley.items[p.id];
+    const {group}=birley.items[p.id];
     if(group!==previous&&group!==section)card.append(el('h3',{class:'item-group'},group));
     previous=group;
-    const tags=(p.tags||[]).map(t=>el('span',{class:'diet',title:diet[t]||t},t));
+    const tags=(p.tags||[]).map(t=>mark(diet[t]));
     const info=el('details',{class:'offer'},el('summary',{},el('div',{},el('strong',{},p.name),tags),
       el('span',{},money(basePrice(p,area,slot.period)))),
-      image?el('img',{class:'product-photo',loading:'lazy',src:image,alt:p.name}):'',
       el('small',{},'Allergens · '+(p.allergens||'Ask the kitchen')+' · VAT '+p.vat_bps/100+'%'));
     const problem=deliveryProblem(p,area,slot,now);
     card.append(el('div',{class:'item-line'},info,el('div',{class:'buy'},stepper(p,0)),
@@ -182,7 +182,7 @@ export function shopMenu({shop,area,slot,now,money,addLines,button,selected,sele
     (lines[0].choices??=[]).push(selected.value);
    }
    try{addLines(lines);}catch(e){status.textContent=e.message;return;}
-   for(const {input,minimum} of fields)input.value=minimum||'';
+   for(const {input} of fields)input.value='';
    for(const {options} of choices)for(const radio of options)radio.checked=false;
    refresh();status.textContent='Basket updated';
   }

@@ -19,3 +19,16 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Third-party materials
+---------------------
+
+The MIT licence above applies to the original TablePlan software and original
+project content. It does not cover Birley or Spoonfed photographs, logos,
+menu prose, trademarks or third-party content visible in reference screenshots.
+Those rights remain with their respective owners. TablePlan grants no right
+to extract or redistribute those materials. The storefront uses text branding
+and independently written summaries.
+
+The bundled Inter font is distributed separately under the SIL Open Font
+License 1.1. See gui/public/fonts/Inter-OFL.txt for copyright and terms.

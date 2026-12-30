@@ -1,5 +1,5 @@
 'use strict';
-// Fictional menu. Prices are pence before VAT. Labels are fixture data only.
+// Fictional menu. Prices are cents before VAT. Labels are fixture data only.
 function orchardMenu(districts){
  const products=[];
  const fruit=[['apple','Apple slices',0],['berries','Summer berries',125]];
@@ -10,8 +10,8 @@ function orchardMenu(districts){
  const picnic=[group('Side',side),group('Drink',drink)];
  const breakfast=['breakfast'],lunch=['lunch'],both=[...breakfast,...lunch];
  function section(category,periods,rows,vat_bps=0){
-  for(const [id,name,pence,description,tags,allergens,extra] of rows){
-   products.push({id,name,pence,category,description,tags:tags.split(' '),allergens,periods,districts,vat_bps,...extra});
+  for(const [id,name,cents,description,tags,allergens,extra] of rows){
+   products.push({id,name,cents,category,description,tags:tags.split(' '),allergens,periods,districts,vat_bps,...extra});
   }
  }
  section('Morning boxes',breakfast,[
@@ -64,7 +64,7 @@ function orchardMenu(districts){
   ['pudding','Vanilla pudding',385,'Vanilla custard with berry sauce','V GF','Milk, egg']
  ]);
  section('Snacks',both,[
-  ['pear','Orchard pear',125,'A whole ripe pear','VE GF DF','None listed',{prices:[{area:'E14',period:'lunch',pence:150}]}],
+  ['pear','Orchard pear',125,'A whole ripe pear','VE GF DF','None listed',{prices:[{area:'E14',period:'lunch',cents:150}]}],
   ['carrots','Carrot sticks',260,'Crunchy carrots and hummus','VE GF DF','Sesame'],
   ['olive','Rosemary olives',295,'Green olives in herb oil','VE GF DF','None listed'],
   ['chips','Sea salt crisps',175,'Small bag of salted potato crisps','VE GF DF','None listed',{vat_bps:2000}],

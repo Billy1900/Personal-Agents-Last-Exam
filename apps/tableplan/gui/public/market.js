@@ -1,3 +1,4 @@
+import {icon} from '/icons.js';
 import {birley} from '/birley.js';
 import {shopMenu} from '/shop-menu.js';
 import {checkoutFields} from '/checkout.js';
@@ -72,8 +73,9 @@ export function market({catalog,occasion,candidate,order,selection,button,money,
  if(live){close.textContent='×';close.setAttribute('aria-label','Close');}
  drawer.append(summary);
  const delivery=el('div',{class:'delivery-start'},el('h2',{},live?'Place Delivery Order Now':'Start your order'),
-  live?el('p',{},'We offer a comprehensive delivery menu enabling clients to enjoy the experience without setting foot out of the office.'):'',
-  pair(label('Postcode',zip),button('Search',()=>chooseArea(),true)),
+  live?el('p',{},'Enter your London postcode to check delivery times and see the menu.'):'',
+  live?el('div',{class:'pair postcode-search'},el('label',{},'Postcode',icon('pin'),zip),button('Search',chooseArea,true)):
+   pair(label('Postcode',zip),button('Search',chooseArea,true)),
   live?'':el('small',{},shop.readings?'London delivery · Try '+shop.readings[0].postcode:'London delivery · Try EC2M 0AA or E14 0AA'),schedule,message);
  browse.append(delivery,menu);
  main.append(browse,details);
@@ -140,14 +142,50 @@ export function market({catalog,occasion,candidate,order,selection,button,money,
   }
   if(shopping&&w){
    const slot=londonSlot(w.start);
-   const change=button('Change delivery',()=>{shopping=false;category='';draw();zip.focus();});
-   menu.append(el('div',{class:'delivery-strip'},el('div',{},el('strong',{},modifying?'Change order':'Delivery to '+zip.value),
-    el('small',{},when(w.start)+' · London time')),modifying?button('Cancel Edit',back):change),
-    shopMenu({shop:deliveryShop(shop,zip.value,w.start),area,slot,now:catalog.virtual_now,money,button,selected:category,
+   if(!live)menu.append(el('div',{class:'delivery-strip'},el('div',{},el('strong',{},modifying?'Change order':'Delivery to '+zip.value),
+    el('small',{},when(w.start)+' · London time')),modifying?button('Cancel Edit',back):button('Change delivery',changeDelivery)));
+   menu.append(shopMenu({shop:deliveryShop(shop,zip.value,w.start),area,slot,now:catalog.virtual_now,money,button,selected:category,
      select:key=>{category=key;draw();window.scrollTo(0,0);},
      addLines:batch=>{price([...lines,...batch]);lines.push(...batch);totals();}}));
   }
   totals();
+ }
+ function changeDelivery(){
+  drawer.close();
+  shopping=false;category='';draw();
+  window.scrollTo(0,0);zip.focus();
+ }
+ function iconButton(name,label,action){
+  const control=button('',action);
+  control.className='basket-icon';
+  control.title=label;
+  control.setAttribute('aria-label',label);
+  control.append(icon(name));
+  return control;
+ }
+ function editLine(index,product){
+  const original=lines[index];
+  const quantity=el('input',{type:'number',min:1,max:100,step:1,required:true,value:original.quantity});
+  const options=(product.groups||[]).map((group,i)=>el('select',{},
+   group.options.map(o=>el('option',{value:o.id,selected:o.id===original.choices[i]},o.name))));
+  const warning=el('p',{role:'alert'});
+  const editor=el('dialog',{class:'line-editor','aria-label':'Edit basket item'},
+   el('h2',{},product.name),label('Quantity',quantity),
+   options.map((select,i)=>label(product.groups[i].name,select)),warning,
+   button('Cancel',()=>editor.close()),button('Save changes',commit,true));
+  function commit(){
+   if(!quantity.reportValidity())return;
+   const updated={...original,quantity:quantity.valueAsNumber};
+   if(options.length)updated.choices=options.map(s=>s.value);
+   try{price(lines.map((row,i)=>i===index?updated:row));}
+   catch(error){warning.textContent=error.message;return;}
+   lines[index]=updated;
+   editor.close();totals();
+   summary.querySelector('[data-line="'+index+'"] .basket-icon')?.focus();
+  }
+  quantity.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();commit();}};
+  editor.onclose=()=>editor.remove();
+  form.append(editor);editor.showModal();quantity.select();
  }
  function totals(){
   const w=area&&current();
@@ -159,7 +197,8 @@ export function market({catalog,occasion,candidate,order,selection,button,money,
   if(w){
    const location=live&&birley.delivery[zip.value];
    const destination=location?location+' · '+zip.value:zip.value;
-   summary.append(live?el('p',{class:'summary-slot'},'Delivered to',el('span',{},destination,el('br'),when(w.start))):
+   const change=live&&!checking&&!modifying?iconButton('pencil','Change delivery',changeDelivery):'';
+   summary.append(live?el('div',{class:'summary-slot'},icon('truck'),'Delivered to:',el('span',{title:destination},location||zip.value,el('br'),when(w.start)),change):
     el('p',{},zip.value+' · '+when(w.start)));
   }
   let unavailable=false;
@@ -177,6 +216,20 @@ export function market({catalog,occasion,candidate,order,selection,button,money,
    const problem=item&&w?deliveryProblem(p,area,slot,catalog.virtual_now):'Unavailable for this delivery';
    const allowed=!problem;
    if(!allowed)unavailable=true;
+   if(live){
+    const edit=iconButton('pencil','Edit '+p.name,()=>editLine(index,p));
+    edit.disabled=!item;
+    const remove=iconButton('bin','Remove '+p.name,()=>{
+     lines.splice(index,1);totals();
+     (summary.querySelector('.shop-row .basket-icon:not(:disabled)')||close).focus();
+    });
+    summary.append(el('div',{class:'shop-row','data-line':index},
+     el('div',{},el('span',{},item?lineName(shop,line):p.name),item?el('small',{},money(item.unit_cents)+' each'):'',
+      !allowed?el('p',{class:'warning'},problem):''),
+     el('div',{class:'line-tools'},edit,remove),el('span',{class:'line-qty'},String(line.quantity)),
+     el('strong',{},item?money(item.subtotal_cents):'—')));
+    continue;
+   }
    const adjust=delta=>{
     const next=lines.map((row,i)=>i===index?{...row,quantity:row.quantity+delta}:row);
     try{price(next);}catch(e){summary.prepend(el('p',{role:'alert'},e.message));return;}
@@ -189,13 +242,13 @@ export function market({catalog,occasion,candidate,order,selection,button,money,
    };
    const remove=button('Remove',()=>{lines.splice(index,1);totals();});
    remove.className='remove';remove.setAttribute('aria-label','Remove '+p.name);
-   summary.append(el('div',{class:'shop-row'},el('div',{},el('span',{},item?lineName(shop,line):p.name),item?el('small',{},money(item.unit_pence)+' each'):'',
+   summary.append(el('div',{class:'shop-row'},el('div',{},el('span',{},item?lineName(shop,line):p.name),item?el('small',{},money(item.unit_cents)+' each'):'',
     !allowed?el('p',{class:'warning'},problem):''),
-    el('strong',{},item?money(item.subtotal_pence):'—'),
+    el('strong',{},item?money(item.subtotal_cents):'—'),
     el('div',{class:'step'},step(-1,'−'),String(line.quantity),step(1,'+'),remove)));
   }
   if(!lines.length)summary.append(el('p',{},'Your basket is empty.'));
-  if(lines.length)summary.append(button('Clear basket',()=>{lines.length=0;totals();}));
+  if(!live&&lines.length)summary.append(button('Clear basket',()=>{lines.length=0;totals();}));
   const totalsStart=el('div',{class:'basket-totals'});
   summary.append(totalsStart);
   totalsStart.append(metadata('Subtotal',money(bill.subtotal)),metadata('Delivery',money(bill.fee)),
@@ -206,17 +259,13 @@ export function market({catalog,occasion,candidate,order,selection,button,money,
   const full=Number(guests.value)>capacity;
   const closed=!w||!pkg.definition.available||(modifying&&!order.allowed_actions.includes('amend'));
   if(w&&full)summary.append(el('p',{class:'warning'},'Only '+capacity+' guests available.'));
-  if(bill.shortfall)summary.append(el('p',{class:'warning'},'Add '+money(bill.shortfall)+' to reach the '+money(shop.minimum_pence)+' item minimum.'));
+  if(bill.shortfall)summary.append(el('p',{class:'warning'},'Add '+money(bill.shortfall)+' to reach the '+money(shop.minimum_cents)+' item minimum.'));
   if(w&&closed)summary.append(el('p',{class:'warning'},'Ordering is closed.'));
   blocked=!!(closed||!lines.length||unavailable||(checking&&full));
   function showCheckout(value){
    drawer.close();
    checking=value;
    form.classList.toggle('checking',value);
-   if(live){
-    form.querySelector('.birley-banner')?.remove();
-    if(value)form.prepend(el('img',{class:'birley-banner',src:birley.banner,alt:''}));
-   }
    if(value){form.append(summary);main.append(message);}
    else{drawer.append(summary);delivery.append(message);}
    browse.hidden=value;
@@ -233,8 +282,8 @@ export function market({catalog,occasion,candidate,order,selection,button,money,
    draft.disabled=blocked;
    const more=button(shopping?'Add More Items':'Choose delivery',()=>drawer.close());
    if(live){
-    const links=el('div',{class:'basket-links'},more,bill.shortfall?draft:'');
-    totalsStart.before(links);
+    if(modifying||bill.shortfall)totalsStart.before(el('div',{class:'basket-links'},
+     modifying?button('Cancel Edit',()=>{drawer.close();back();}):'',bill.shortfall?draft:''));
     summary.append(next);
    }
    else summary.append(next,...(bill.shortfall?[draft]:[]),more);

@@ -2,7 +2,7 @@
   "passed": true,
   "merchant": "merchant-birleys",
   "run": "birley-test",
-  "account": "tableplan-maya",
+  "account": "tableplan-customer-2",
   "browser": "141.0.7390.37",
   "shots": [
     "start",
@@ -81,12 +81,12 @@
     "orders": {
       "width": 1280,
       "height": 900,
-      "scope": "page"
+      "scope": "viewport"
     },
     "filter": {
       "width": 1280,
       "height": 900,
-      "scope": "page"
+      "scope": "viewport"
     },
     "outside": {
       "width": 1280,
@@ -318,127 +318,127 @@
   "receipt": {
     "status": "cancelled",
     "totals": [
-      3900,
-      4550
+      4824,
+      5628
     ]
   },
   "bundleReceipt": {
     "status": "cancelled",
     "totals": [
-      14550,
-      29100
+      18007,
+      36014
     ]
   },
   "measurements": [
     {
       "stage": "quote",
       "width": 320,
-      "text": "£39.00",
+      "text": "$48.24",
       "lines": 1,
       "fits": true
     },
     {
       "stage": "quote",
       "width": 390,
-      "text": "£39.00",
+      "text": "$48.24",
       "lines": 1,
       "fits": true
     },
     {
       "stage": "quote",
       "width": 768,
-      "text": "£39.00",
+      "text": "$48.24",
       "lines": 1,
       "fits": true
     },
     {
       "stage": "quote",
       "width": 1280,
-      "text": "£39.00",
+      "text": "$48.24",
       "lines": 1,
       "fits": true
     },
     {
       "stage": "change",
       "width": 320,
-      "text": "£45.50",
+      "text": "$56.28",
       "lines": 1,
       "fits": true
     },
     {
       "stage": "change",
       "width": 390,
-      "text": "£45.50",
+      "text": "$56.28",
       "lines": 1,
       "fits": true
     },
     {
       "stage": "change",
       "width": 768,
-      "text": "£45.50",
+      "text": "$56.28",
       "lines": 1,
       "fits": true
     },
     {
       "stage": "change",
       "width": 1280,
-      "text": "£45.50",
+      "text": "$56.28",
       "lines": 1,
       "fits": true
     },
     {
       "stage": "quote",
       "width": 320,
-      "text": "£145.50",
+      "text": "$180.07",
       "lines": 1,
       "fits": true
     },
     {
       "stage": "quote",
       "width": 390,
-      "text": "£145.50",
+      "text": "$180.07",
       "lines": 1,
       "fits": true
     },
     {
       "stage": "quote",
       "width": 768,
-      "text": "£145.50",
+      "text": "$180.07",
       "lines": 1,
       "fits": true
     },
     {
       "stage": "quote",
       "width": 1280,
-      "text": "£145.50",
+      "text": "$180.07",
       "lines": 1,
       "fits": true
     },
     {
       "stage": "change",
       "width": 320,
-      "text": "£291.00",
+      "text": "$360.14",
       "lines": 1,
       "fits": true
     },
     {
       "stage": "change",
       "width": 390,
-      "text": "£291.00",
+      "text": "$360.14",
       "lines": 1,
       "fits": true
     },
     {
       "stage": "change",
       "width": 768,
-      "text": "£291.00",
+      "text": "$360.14",
       "lines": 1,
       "fits": true
     },
     {
       "stage": "change",
       "width": 1280,
-      "text": "£291.00",
+      "text": "$360.14",
       "lines": 1,
       "fits": true
     }

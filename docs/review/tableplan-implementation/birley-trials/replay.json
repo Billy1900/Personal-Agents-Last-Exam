@@ -1,6 +1,8 @@
 {
   "mode": "offline",
   "model_calls": 0,
+  "recorded_currency": "GBP",
+  "runtime_currency": "USD",
   "trials": [
     {
       "effort": "low",

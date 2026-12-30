@@ -1,6 +1,6 @@
 'use strict';
 
-// Each fictional account returns to one venue. Rows are in visit order so a
+// The original eight visits use the primary venue. Rows are in visit order so a
 // partial export and a later amendment resolve the same handoff details.
 // Columns: event, special request, room, additional directions, optional PO.
 const venues = [

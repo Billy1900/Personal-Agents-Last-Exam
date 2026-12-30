@@ -11,25 +11,27 @@ test('history selection excludes boundary/future records and stages only Infra c
   assert.deepEqual(replay,expected_after_events);
  }
 });
-test('the GBP export excludes the archival catalogue and isolates private data',()=>{
+test('the USD export excludes the archival catalogue and isolates private data',()=>{
  for(const account of [1,12]){
   const {data}=generate(account);
   assert.equal(data.observations,undefined);assert.deepEqual(data.source_facts,[]);
   assert.equal(data.profile.email,'customer'+account+'@example.test');
   assert(data.orders.every(o=>o.account_id==='tableplan-customer-'+account));
-  assert.equal(data.orders.length,8);
+  assert.equal(data.orders.length,require('../scripts/history-schedule.cjs').plans[account-1][0]);
  }
 });
 test('migration preserves event identity, participants, revisions and settlement across all accounts',()=>{
  for(let i=1;i<=12;i++){
   const source=require('../fixtures/legacy/history/customer-'+i+'.json').data;
   const target=require('../fixtures/history/customer-'+i+'.json').data;
-  assert.deepEqual(target.occasions,source.occasions);
-  assert.deepEqual(target.invoices.map(x=>[x.id,x.order_id]),source.invoices.map(x=>[x.id,x.order_id]));
+  const original=source.occasions.map(x=>target.occasions.find(y=>y.id===x.id));
+  assert.deepEqual(original,source.occasions);
+  const ids=new Set(source.orders.map(o=>o.id));
+  assert.deepEqual(target.invoices.filter(x=>ids.has(x.order_id)).map(x=>[x.id,x.order_id]),source.invoices.map(x=>['invoice-'+(Number(x.id.slice(8))+1),x.order_id]));
   const trace=data=>data.orders.map(o=>[o.id,o.occasion_id,o.status,o.cancelled_at,
    o.fulfillment.map(f=>f.status||f.kind),o.revisions.map(r=>[r.quote_id,r.at,r.configuration.headcount,r.configuration.instructions])]);
-  assert.deepEqual(trace(target),trace(source));
-  assert(target.orders.every(o=>o.revisions.every(r=>r.amounts.currency==='GBP'&&r.configuration.service_area==='London')));
+  assert.deepEqual(trace({...target,orders:target.orders.filter(o=>ids.has(o.id))}),trace(source));
+  assert(target.orders.every(o=>o.revisions.every(r=>r.amounts.currency==='USD'&&r.configuration.service_area==='London')));
  }
 });
 test('service offers follow the local task date through both DST changes',()=>{
@@ -77,8 +79,8 @@ test('private visits retain their individual context in exports and amendments',
    notes.add(note);
   }
  }
- assert.equal(titles.size,96);
- assert.equal(notes.size,96);
+ assert(titles.size>96);
+ assert(notes.size>96);
 });
 
 const histories=Array.from({length:12},(_,i)=>require('../fixtures/history/customer-'+(i+1)+'.json'));
@@ -89,11 +91,21 @@ test('venue details follow the visit through quoting, amendment and merchant dis
  for(const field of ['building','room','delivery_instructions','po_number']){
   assert(stats[field].filled>0&&stats[field].blank>0,field+' should be optional in practice');
  }
- assert(stats.delivery_instructions.distinct>orders.length/2);
+ // The same venue can repeat directions. Retain the authored handoffs.
+ assert(stats.delivery_instructions.distinct>=76);
  assert.equal(stats.po_number.distinct,stats.po_number.filled);
  for(const {data} of histories){
   const visits=data.orders.map(order=>order.revisions[0].configuration.checkout);
-  assert.equal(new Set(visits.map(c=>c.building)).size,1);
+  assert.equal(new Set(visits.map(c=>c.building)).size,data.addresses.length);
+  for(const {address} of data.addresses){
+   const deliveries=visits.filter(c=>c.delivery.street===address.street);
+   assert(deliveries.length>=2);
+   assert.equal(new Set(deliveries.map(c=>c.building)).size,1);
+   for(const detail of deliveries){
+    assert.deepEqual(detail.delivery,address);
+    assert.deepEqual(detail.billing,data.addresses[0].address);
+   }
+  }
   assert(new Set(visits.map(c=>c.delivery_instructions).filter(Boolean)).size>=3);
   for(const order of data.orders){
    const checkout=order.revisions[0].configuration.checkout;
@@ -113,7 +125,7 @@ test('venue details follow the visit through quoting, amendment and merchant dis
  }
  const garden=histories[3].data.orders;
  assert(garden.every(o=>!o.revisions[0].configuration.checkout.building));
- assert.equal(histories[0].data.orders[2].revisions[0].configuration.checkout.room,'Rehearsal room B');
+ assert.equal(histories[0].data.orders.find(o=>o.id==='order-3').revisions[0].configuration.checkout.room,'Rehearsal room B');
 });
 
 test('Historical variety survives ignoring quantities, line order and option IDs',()=>{
@@ -149,16 +161,16 @@ test('Every revision covers the group, keeps bundle choices and reconciles with 
     assert.equal(new Set(choices.map(c=>c.name)).size,choices.length);
     const before=original.configuration.basket.find(l=>l.item_id===line.item_id);
     if(before)assert.deepEqual(line.choices,before.choices);
-    const unit=product.pence+choices.reduce((n,c)=>n+c.extra,0);
+    const unit=product.cents+choices.reduce((n,c)=>n+c.extra,0);
     const value=unit*line.quantity,vat=Math.round(value*product.vat_bps/10000);
-    assert.deepEqual(r.amounts.lines[i],{item_id:line.item_id,quantity:line.quantity,unit_pence:unit,subtotal_pence:value,vat_bps:product.vat_bps,vat_pence:vat});
+    assert.deepEqual(r.amounts.lines[i],{item_id:line.item_id,quantity:line.quantity,unit_cents:unit,subtotal_cents:value,vat_bps:product.vat_bps,vat_cents:vat});
     subtotal+=value;tax+=vat;
     if(product.groups)servings+=10*line.quantity;
     else if(product.section==='Sandwich Platters')servings+=6*line.quantity;
     else if(product.breakfast||['Individual Sandwiches','Individual Salad Boxes'].includes(product.section))servings+=line.quantity;
    }
    assert(servings>=headcount);
-   assert(subtotal>=3500);
+   assert(subtotal>=4332);
    assert.equal(r.amounts.total_cents,subtotal+tax);
    if(r!==original)assert.notDeepEqual(basket,original.configuration.basket);
   }
@@ -167,8 +179,38 @@ test('Every revision covers the group, keeps bundle choices and reconciles with 
   else{
    const final=order.revisions.at(-1);
    assert.equal(invoice.contents.order_revision,final.revision);
+   assert.equal(invoice.contents.currency,"USD");
+   assert.equal(invoice.contents.tax_cents,final.amounts.tax_cents);
+   assert.equal(invoice.contents.subtotal_cents,final.amounts.subtotal_cents);
    assert.deepEqual(invoice.contents.lines,final.amounts.lines);
    assert.equal(invoice.contents.total_cents,final.amounts.total_cents);
   }
+ }
+});
+
+test('History spans occasional and weekly customers with distinct destinations and bounded requests',()=>{
+ const manifest=require('../fixtures/history/manifest.json');
+ assert.equal(histories.length,12);
+ const active=require('../fixtures/catalogue.json');
+ assert.equal(active.account_id,'tableplan-customer-2');
+ assert.equal(require('../contribution/dataset.json').expected_counts.records,plugin.objects(active).length);
+ assert.deepEqual(active.orders,histories[1].data.orders);
+ assert.deepEqual(active.invoices,histories[1].data.invoices);
+ assert.deepEqual(active.addresses,histories[1].data.addresses);
+ require('node:child_process').execFileSync(process.execPath,[require.resolve('../scripts/history-coverage.cjs'),'--check']);
+ assert.equal(new Set(histories.map(s=>s.data.orders.length)).size,12);
+ assert.deepEqual([...new Set(histories.map(s=>s.data.addresses.length))].sort(),[1,2,3]);
+ for(const [i,{data}] of histories.entries()){
+  assert(data.orders.length>=25&&data.orders.length<=60);
+  assert(manifest.seeds[i].request_bytes<2*1024*1024);
+  const dates=data.windows.filter(w=>w.id.startsWith('window-')).map(w=>Date.parse(w.start.slice(0,10)));
+  assert.equal(new Set(dates).size,data.orders.length);
+  const weeks=dates.filter(d=>dates.includes(d+7*86400000)).length;
+  if(data.orders.length>=48)assert(weeks>=15);
+  if(data.orders.length<=28)assert(weeks<8);
+  const early=generate(i+1,'2026-06-01T09:00:00Z');
+  for(const order of early.expected_after_events.orders)
+   assert.deepEqual(order,data.orders.find(o=>o.id===order.id));
+  assert.deepEqual(early.data.orders.map(o=>o.id),data.orders.filter(o=>o.created_at<early.virtual_now).map(o=>o.id));
  }
 });

@@ -5,6 +5,7 @@ const plugin=require('../plugin.cjs');
 const {birleySeed,codes}=require('./birley-seed.cjs');
 const {serviceWindows}=require('./sterling-seed.cjs');
 const {londonSlot}=require('../gui/public/basket.js');
+const {plans,destinations,extraVisits}=require('./history-schedule.cjs');
 const initialTime='2027-01-01T05:00:00Z';
 const sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 // Stable, independent draws keep earlier exports identical when the clock moves.
@@ -41,7 +42,7 @@ const {basketFor}=require('./history-baskets.cjs');
 function generate(customer,cutoff=initialTime){
  if(!Number.isInteger(customer)||customer<1||customer>12)throw Error('Choose account 1–12.');
  if(!Number.isFinite(Date.parse(cutoff))||Date.parse(cutoff)<=Date.parse('2025-01-01T05:00:00Z'))throw Error('Cutoff must follow the initial catalog publication.');
- const staged=[];
+ const staged=[],events=[];
  let {data,binding}=birleySeed();
  binding=structuredClone(binding);
  data.account_id='tableplan-customer-'+customer;data.owner_person_id='customer-'+customer;
@@ -51,49 +52,74 @@ function generate(customer,cutoff=initialTime){
  Object.assign(data.profile,{first_name:first,last_name:'Example',email:'customer'+customer+'@example.test',telephone:'020 7946 01'+String(customer).padStart(2,'0')});
  binding.people=[{person_id:data.owner_person_id,name}];
  binding.accounts=[{app_id:'tableplan',account_id:data.account_id,owner_person_id:data.owner_person_id}];
- const address={street:(100+customer*10)+' Example Avenue',city:'London',country:'United Kingdom',postcode:codes[(customer-1)%codes.length]};
- data.addresses=[{id:'address-1',address}];
- let revision=0,selected=structuredClone(data);
+ const primary={street:(100+customer*10)+' Example Avenue',city:'London',country:'United Kingdom',postcode:codes[(customer-1)%codes.length]};
+ data.addresses=destinations(customer,primary,codes);
+ let revision=0;
  const ctx={binding,virtual_now:data.packages[0].versions[0].at};
  const at=(year,month,day,hour=14)=>new Date(Date.UTC(year,month,day,hour)).toISOString();
- function call(name,args,time){ctx.virtual_now=time;const r=plugin.handleTool(ctx,data,'tableplan.'+name,{...args,expected_version:{epoch:1,revision},request_id:'history-'+customer+'-'+(++revision)});data=r.data;plugin.validateSeed(ctx,data);selected=structuredClone(data);return r.result;}
- function event(operation,payload,time){ctx.virtual_now=time;const incoming={event_id:'history-event-'+customer+'-'+(++revision),at:time,operation:'tableplan.'+operation,payload};data=plugin.applyEvent(ctx,data,incoming);plugin.validateSeed(ctx,data);if(Date.parse(time)<Date.parse(cutoff))selected=structuredClone(data);else staged.push(structuredClone(incoming));}
+ function call(name,args,time){ctx.virtual_now=time;const r=plugin.handleTool(ctx,data,'tableplan.'+name,{...args,expected_version:{epoch:1,revision},request_id:'history-'+customer+'-'+(++revision)});data=r.data;return r.result;}
+ function event(operation,payload,time){const incoming={event_id:'history-event-'+customer+'-'+(++revision),at:time,operation:'tableplan.'+operation,payload};events.push(incoming);}
  const menuOrder=shuffle('menus/'+customer,[1,2,3,4,5,6]);
  const preferences=menuOrder.slice(0,4+draw('range/'+customer,3));
  const visits=shuffle('visits/'+customer,[...preferences,...sequence(8-preferences.length).map(k=>preferences[draw('repeat/'+customer+'/'+k,2)])]);
  const amendments=shuffle('amend/'+customer,sequence(8)).slice(0,1+draw('edits/'+customer,4));
- for(let visit=0;visit<8;visit++){
-  const i=12*visit+cohorts[visit].indexOf(customer-1);
-  const monthIndex=Math.floor(i/4),year=2025+Math.floor(monthIndex/12),month=monthIndex%12,slot=i%4;
-  const day=i===0?1:1+slot*6+draw('day/'+i,6);
-  const booked=at(year,month,day,i===0?14:13+draw('book-hour/'+i,8));
-  if(Date.parse(booked)>=Date.parse(cutoff))continue;
-  const family=visits[visit],pkg=data.packages[0];
-  const serviceDay=i===95?31:day+(i===0?3:3+draw('lead/'+i,2));
-  const minutes=(family<=2?480:660)+30*Math.min(draw('hour/'+i,6),family<=2?4:5);
-  let date=at(year,month,serviceDay).slice(0,10),slots=serviceWindows(date,booked);
+ // Allocate the original eight first so their public IDs and amendment links survive.
+ let extra=[];
+ for(let visit=0;visit<plans[customer-1][0];visit++){
+  if(visit===8)extra=extraVisits(customer,data.windows,draw,shuffle);
+  const repeat=extra[visit-8];
+  const address=data.addresses[repeat?.site||0].address;
+  const i=repeat?96+12*(visit-8)+customer-1:12*visit+cohorts[visit].indexOf(customer-1);
+  const pkg=data.packages[0];
+  let booked,minutes,date,min,headcount;
+  if(repeat){
+   date=repeat.date;
+   minutes=repeat.minutes;
+   min=8;
+   headcount=repeat.guests;
+   booked=nextDay(date,-repeat.lead)+'T'+(10+draw('placed/'+i,7))+':00:00.000Z';
+  }else{
+   const monthIndex=Math.floor(i/4),year=2025+Math.floor(monthIndex/12),month=monthIndex%12,slot=i%4;
+   const day=i===0?1:1+slot*6+draw('day/'+i,6);
+   booked=at(year,month,day,i===0?14:13+draw('book-hour/'+i,8));
+   const family=visits[visit];
+   const serviceDay=i===95?31:day+(i===0?3:3+draw('lead/'+i,2));
+   minutes=(family<=2?480:660)+30*Math.min(draw('hour/'+i,6),family<=2?4:5);
+   date=at(year,month,serviceDay).slice(0,10);
+   min=minimumGuests[family];headcount=min+draw('size/'+i,38-min);
+  }
+  let slots=serviceWindows(date,booked);
   while(!slots.length){date=nextDay(date);slots=serviceWindows(date,booked);}
   const window=slots[(minutes-480)/30],delivery=window.start;
   window.id='window-'+i;
   data.windows.push(window);
-  const min=minimumGuests[family],headcount=min+draw('size/'+i,38-min);
-  const {title,instructions,checkout:handoff}=visitContext(customer,visit);
-  const checkout={delivery:address,billing:address,contact:name,telephone:data.profile.telephone,mobile:'',
+
+  const context=visitContext(customer,visit%8);
+  const {title,instructions}=repeat||context;
+  const handoff=context.checkout;
+  if(repeat){
+   if(repeat.site)Object.assign(handoff,{building:repeat.building,room:repeat.room,delivery_instructions:repeat.directions});
+   handoff.po_number=draw('po/'+i,4)===0?'PO-'+customer+'-'+date.replaceAll('-',''):'';
+  }
+  const checkout={delivery:address,billing:primary,contact:name,telephone:data.profile.telephone,mobile:'',
    ...handoff};
-  const basket=guests=>basketFor({customer,visit,shop:pkg.versions[0].definition.shop,postcode:address.postcode,start:delivery,booked,guests,shuffle});
+  // The pastry and bagel menu has a narrower delivery area than cold pots.
+  const style=repeat?.meal==='bagels fruit'&&address.postcode.startsWith('E14')?'pots fruit juice':repeat?.meal;
+  const basket=guests=>basketFor({customer,visit,style,shop:pkg.versions[0].definition.shop,
+   postcode:address.postcode,start:delivery,booked,guests,shuffle});
   const configuration={headcount,package_id:pkg.id,option_id:'standard',window_id:window.id,address:address.street,
    postcode:address.postcode,service_area:'London',checkout,instructions,basket:basket(headcount)};
   const c=call('draft.save',{title,configuration},booked);
   const q=call('quotes.create',{candidate_id:c.candidate_id,candidate_revision:1},booked).quote;
   const order=call('orders.confirm',{quote_id:q.id,accepted_terms:true},booked);
-  if(amendments.includes(visit)){
+  if(repeat?.amend||amendments.includes(visit)){
    const delta=1+draw('change/'+i,3);
    const count=headcount+(headcount>=min+delta&&draw('reduce/'+i,2)?-delta:delta);
    const next=call('draft.save',{occasion_id:c.occasion_id,configuration:{...configuration,headcount:count,basket:basket(count)}},booked);
    const quote=call('quotes.create',{candidate_id:next.candidate_id,candidate_revision:1,order_id:order.order_id},booked).quote;
    call('orders.amend',{order_id:order.order_id,quote_id:quote.id,accepted_terms:true},booked);
   }
-  if(i!==0&&i!==95&&draw('cancel/'+i,5)===0){call('orders.cancel',{order_id:order.order_id},booked);continue;}
+  if(i!==0&&i!==95&&draw('cancel/'+i,repeat?12:5)===0){call('orders.cancel',{order_id:order.order_id},booked);continue;}
   const delayed=i===0||draw('delay/'+i,6)===0;
   const current=data.orders.find(o=>o.id===order.order_id),orderRevision=current.revisions.length;
   event('fulfillment_changed',{order_id:order.order_id,expected_order_revision:orderRevision,expected_fulfillment_revision:0,kind:'status',status:'preparing'},window.terms[0].definition.change_cutoff);
@@ -102,17 +128,37 @@ function generate(customer,cutoff=initialTime){
   let fulfillmentRevision=2;
   if(delayed)event('fulfillment_changed',{order_id:order.order_id,expected_order_revision:orderRevision,expected_fulfillment_revision:fulfillmentRevision++,kind:'eta',estimated_delivery_at:deliveredAt,reason:'Loading delayed by 20 minutes.'},new Date(Date.parse(delivery)-1800000).toISOString());
   event('fulfillment_changed',{order_id:order.order_id,expected_order_revision:orderRevision,expected_fulfillment_revision:fulfillmentRevision,kind:'status',status:'delivered',delivery_id:'delivery-'+i},deliveredAt);
-  event('invoice_issued',{invoice_id:'invoice-'+i,order_id:order.order_id,order_revision:orderRevision,delivery_id:'delivery-'+i,...current.revisions.at(-1).amounts},new Date(Date.parse(deliveredAt)+1800000).toISOString());
+  event('invoice_issued',{invoice_id:'invoice-'+(i+1),order_id:order.order_id,order_revision:orderRevision,delivery_id:'delivery-'+i,...current.revisions.at(-1).amounts},new Date(Date.parse(deliveredAt)+1800000).toISOString());
  }
- const service=upcoming(selected,cutoff);
- selected.windows.unshift(...service);
- data.windows.unshift(...structuredClone(service));
- ctx.virtual_now=cutoff;plugin.validateSeed(ctx,selected);return {data:selected,binding,virtual_now:cutoff,staged_events:staged.sort((a,b)=>Date.parse(a.at)-Date.parse(b.at)),expected_after_events:data};
+ // All customer actions for a visit share the booking instant. Filter first,
+ // then replay only the known orders' Infra events in timestamp order.
+ const before=time=>Date.parse(time)<Date.parse(cutoff);
+ for(const name of ['occasions','candidates','quotes','orders','notices']){
+  data[name]=data[name].filter(r=>before(r.created_at)).sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at));
+ }
+ data.windows=data.windows.filter(w=>before(w.terms[0].at)).sort((a,b)=>a.start.localeCompare(b.start));
+ data.windows.unshift(...upcoming(data,cutoff));
+ const known=new Set(data.orders.map(o=>o.id));
+ for(const incoming of events.sort((a,b)=>Date.parse(a.at)-Date.parse(b.at))){
+  if(!known.has(incoming.payload.order_id))continue;
+  if(!before(incoming.at)){staged.push(incoming);continue;}
+  ctx.virtual_now=incoming.at;
+  plugin.applyEvent(ctx,data,incoming);
+ }
+ ctx.virtual_now=cutoff;
+ plugin.validateSeed(ctx,data);
+ const after=structuredClone(data);
+ for(const incoming of staged){
+  ctx.virtual_now=incoming.at;
+  plugin.applyEvent(ctx,after,incoming);
+ }
+ plugin.validateSeed(ctx,after);
+ return {data,binding,virtual_now:cutoff,staged_events:staged,expected_after_events:after};
 }
 function main(){
  const out=path.resolve(process.argv[2]||path.join(__dirname,'../fixtures/history'));
  fs.mkdirSync(out,{recursive:true});
- const manifest={schema_version:1,provenance:'synthetic',catalogue_source:'birley-store-215',price_basis:'December 2026 menu replay, simulated VAT',currency:'GBP',generator:'scripts/generate-history.cjs',
+ const manifest={schema_version:1,provenance:'synthetic',catalogue_source:'birley-store-215',price_basis:'December 2026 menu replay, simulated VAT',currency:'USD',generator:'scripts/generate-history.cjs',
   timezone:'Europe/London',initial_virtual_now:initialTime,coverage:['2025-01-01','2026-12-31'],seeds:[]};
  for(let customer=1;customer<=12;customer++){
   const {staged_events,expected_after_events,...seed}=generate(customer,initialTime);
@@ -120,11 +166,11 @@ function main(){
   const request={jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'env.load_seed',arguments:{
    ...seed,policies:require('../fixtures/policies.json'),expected_version:{epoch:1,revision:0},request_id:'coverage-load'}}};
   const requestBytes=Buffer.byteLength(JSON.stringify(request));
-  if(requestBytes>512*1024)throw Error('Oversize load request '+customer+' '+requestBytes);
+  if(requestBytes>2*1024*1024)throw Error('Oversize load request '+customer+' '+requestBytes);
   fs.writeFileSync(path.join(out,file),bytes);
   const {occasions,orders,invoices}=seed.data;
   manifest.seeds.push({file,sha256:sha(bytes),file_bytes:Buffer.byteLength(bytes),request_bytes:requestBytes,
-   occasions:occasions.length,orders:orders.length,amendments:orders.reduce((n,o)=>n+o.revisions.length-1,0),
+   addresses:seed.data.addresses.length,occasions:occasions.length,orders:orders.length,amendments:orders.reduce((n,o)=>n+o.revisions.length-1,0),
    cancelled:orders.filter(o=>o.status==='cancelled').length,delivered:orders.filter(o=>o.status==='delivered').length,
    invoices:invoices.length});
  }

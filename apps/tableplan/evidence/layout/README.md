@@ -1,6 +1,6 @@
 # TablePlan layout evidence
 
-[Open the Birley gallery](birley/compare.html) or [review the state notes](birley/README.md). There are 29 desktop and 13 mobile pairs. Nine local checks cover missing or invalid selections, saved-address checkout, quote, order detail, change and cancellation including their results. See [measured image sizes](birley/frames.json).
+[Open the Birley gallery](birley/compare.html) or [review the state notes](birley/README.md). The 31 desktop and 13 mobile comparisons include two validation attempts. Seven states lack Birley originals. The [Spoonfed demo template](birley/compare.html#templates) supplies four additional examples for populated orders, detail, change and cancellation. They do not count towards Birley coverage. See [measured image sizes](birley/frames.json).
 
 ## Archived demo and exploration
 

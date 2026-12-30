@@ -64,7 +64,6 @@ def parse(raw, output, partial=False):
     records = {k: {} for k in FIELDS}
     parsed, labels, sources = [], {}, {}
     counts = defaultdict(set)
-    descriptions = {}
 
     def add(kind, fields, page):
         # Content versions are immutable. Keep distinct merchant IDs even for equal display names.
@@ -154,9 +153,6 @@ def parse(raw, output, partial=False):
             for menu in soup.select('.menu-item-wapper'):
                 mid = menu.select_one('[data-menuid]')['data-menuid']
                 counts['menus'].add(mid)
-                description = menu.select_one('.menu-item-description').get_text(' ', strip=True)
-                previous = descriptions.setdefault(mid, dict(page=page['sha256'], text=description))
-                assert previous['text'] == description, 'Menu copy changed during capture'
                 bundle = menu.select_one('.txtNumPerson')
                 amount = price(menu.select_one('.menu-item-title'))
                 assert (amount is not None) == bool(bundle), (mid,amount)
@@ -187,11 +183,15 @@ def parse(raw, output, partial=False):
     print({k:len(v) for k,v in data.items()},len(sources),'pages',flush=True)
     if not partial:
         assert len(data['selections'])==54 and len(data['boundaries'])==38
-    # Menu IDs identify the offer and its components. Link licensed display copy
-    # separately so changes to wording do not mint another priced offer.
-    for menu in data['menus']:
-        menu['description'] = descriptions[menu['menu_id']]['text']
-    save(output/'descriptions.json', descriptions)
+    # Derive prices after hashing the source so IDs and raw observations stay stable.
+    rate = json.loads((APP/'data/exchange-rate.json').read_text())
+    numerator = int(rate['usd_per_gbp'].replace('.', ''))
+    for row in data['menus'] + data['items']:
+        if row['pence'] is not None and not row.get('component'):
+            row['usd_cents'] = (row['pence'] * numerator + 5000) // 10000
+            labels[row['id']].update(label='mixed', fields=['usd_cents'],
+                reason=f"Derived from published pence using {rate['series']} {rate['date']} at {rate['usd_per_gbp']} USD/GBP, rounded per unit.")
+    # Keep the independently authored GUI summaries outside the source records.
     save(output/'catalogue.json',data)
     save((output if partial else output.parent)/'labels.json',labels)
     save(output/'pages.json',sources)
@@ -206,10 +206,6 @@ def parse(raw, output, partial=False):
                  identifying_fields=[], public_fields=fields, time_sensitive=True)
         if 'name' in fields:
             k.update(text_fields=['name'], text_policy='facts-only')
-        if kind == 'menus':
-            k.update(text_fields=['name','description'], text_policy='licensed', public_fields=fields+['description'])
-        if 'image' in fields or 'logo' in fields:
-            k['picture_fields'] = ['logo' if kind == 'branding' else 'image']
         if kind in counts:
             k.update(catalogue=True, filters=['category'], distribution_fields=['category'])
         kinds.append(k)
@@ -219,20 +215,17 @@ def parse(raw, output, partial=False):
         labels='evidence/data/labels.json', kinds=kinds, product_domains=['getspoonfed.com','imgix.net'],
         selection='All observed public listings. Keep source IDs, menu membership and versions. No private orders or synthetic menu facts.',
         product_counts=[dict(kind=k,count=len(v),query='Distinct menu IDs or menu, section and item ID tuples in all selected category pages') for k,v in counts.items()])
-    manifest['pictures'] = dict(
-        licence='Project-specific Birley permission confirmed by the project owner for data and materials. No general sublicence asserted.',
-        source_id=SOURCE, inventory=ROOT+'assets.json',
-        checkout_background=dict(page=URL+'checkout/flow/', url=next(url for url in json.loads((output/'assets.json').read_text()) if '/logo/background.jpg' in url)))
-    manifest['runtime'] = dict(seed='fixtures/catalogue.json', history='fixtures/history/manifest.json',
-        offers=ROOT+'offer-index.json', descriptions=ROOT+'descriptions.json', mapping='scripts/birley-seed.cjs', delivery_probes=ROOT+'delivery-probes.json')
+    manifest['runtime'] = dict(currency='USD', exchange_rate='data/exchange-rate.json', seed='fixtures/catalogue.json', history='fixtures/history/manifest.json',
+        offers=ROOT+'offer-index.json', descriptions=ROOT+'descriptions.json', text_policy='rewritten', mapping='scripts/birley-seed.cjs', delivery_probes=ROOT+'delivery-probes.json')
     save(output.parent/'real-data.json',manifest)
     dataset=APP/'contribution/dataset.json'
     ds=json.loads(dataset.read_text())
-    ds['description']='Revised scope per December 25 review and #633. Birley store 215 public GBP catalogue replaces the fictional USD merchant. Customers and orders are synthetic. Other merchant sources are archived.'
+    ds['description']='Revised scope under #633. Birley store 215 source prices in GBP, mixed USD prices at the fixed DEXUSUK rate and Europe/London dates. TablePlan supplies original summaries. Customers, orders and invoices are simulated.'
+    ds['review']['notes']='Public display rights for the 170 images and original menu copy are not asserted. Use text branding and independently written summaries. Review source terms and comparison evidence separately. No grantor or grant date is claimed.'
     ds['sources']=[s for s in ds['sources'] if s['source_id']!=SOURCE]+[dict(source_id=SOURCE,kind='collected',
-        description='Birley menu, prices, descriptions and 170 local images including checkout background. No customer records or purchases.',
-        uri=URL,license='Merchant permission for data and assets reported by project owner. No general sublicence asserted.',
-        usage='permitted',collection=dict(method='Anonymous Chromium delivery selection and linked category pages. See evidence/data/birley/pages.json.',
+        description='Public business names, prices, menu membership and scheduling observations. Image URLs and hashes are provenance metadata only.',
+        uri=URL,license='No merchant licence claimed. The 170 original images and merchant menu prose are excluded from the App. Third-party content in comparison screenshots is outside the MIT licence.',
+        usage='review_required',collection=dict(method='Anonymous Chromium delivery selection and linked category pages. See evidence/data/birley/pages.json.',
         collected_at=min(p['observed_at'] for p in sources.values())),generation=None)]
     save(dataset,ds)
 

@@ -27,7 +27,7 @@ function amounts(configuration, packageVersion, termsVersion, start) {
     const receipt=basket.validateBasket(p.shop,configuration,start,t.delivery_fee_cents);
     check(!receipt.shortfall,'below_minimum','Minimum item subtotal has not been reached.');
     return {package_id:configuration.package_id,package_revision:packageVersion.revision,option_id:option.id,
-      headcount:configuration.headcount,currency:'GBP',...(receipt.credit?{credit_pence:receipt.credit}:{}),lines:receipt.items,unit_price_cents:0,option_surcharge_cents:0,
+      headcount:configuration.headcount,currency:'USD',...(receipt.credit?{credit_cents:receipt.credit}:{}),lines:receipt.items,unit_price_cents:0,option_surcharge_cents:0,
       subtotal_cents:receipt.subtotal,tax_rate_bps:0,tax_cents:receipt.tax,delivery_fee_cents:receipt.fee,total_cents:receipt.total};
   }
   const subtotal=configuration.headcount*(p.unit_price_cents+option.surcharge_cents);

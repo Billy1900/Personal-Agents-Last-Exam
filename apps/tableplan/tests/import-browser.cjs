@@ -49,25 +49,25 @@ const {sample}=require('../scripts/menu-sample.cjs');
    await click('Change delivery');await zip(code);await field('Date').fill('2026-06-'+day);
    await field('Delivery time').selectOption({label:'12:00'});await click('View menus');await basket();
   };
-  await move('EC2M 0AB','09');await see('£7.35 each');await see('£36.75');await click('Close');
+  await move('EC2M 0AB','09');await see('$9.10 each');await see('$45.50');await click('Close');
   await move('EC2M 0AC','11');await see('Unavailable for this delivery');
   assert(await button('Checkout').isDisabled());await click('Close');
-  await move('EC2M 0AA','09');await see('£7.25 each');await fit();
+  await move('EC2M 0AA','09');await see('$8.97 each');await fit();
   await page.setViewportSize({width:1280,height:900});await shot('basket');await click('Checkout');
   await field('Street address').fill('10 Example Lane');await click('Save address');
   await page.locator('dialog.address-dialog[open]').waitFor({state:'hidden'});
   await field('Event name').fill('Garden club');await click('Get quote');
-  await see('Total £36.25');await shot('quote');
+  await see('Total $44.85');await shot('quote');
   await field('I accept the Terms & Conditions').check();
   await click('Review confirmation');await click('Confirm');await button('Change order').waitFor();
   const {orders}= (await snapshot()).data;
   assert.equal(orders.length,1);
   const {currency,total_cents}=orders[0].revisions[0].amounts;
-  assert.equal(currency,'GBP');assert.equal(total_cents,3625);
+  assert.equal(currency,'USD');assert.equal(total_cents,4485);
   assert.deepEqual(errors,[]);
   await shot('confirmed');
   fs.writeFileSync(path.join(out,'flow.json'),JSON.stringify({source:'synthetic',postcode:'EC2M 0AA',
-   quantity:5,item:'wrap',currency,total_pence:total_cents,errors},null,2)+'\n');
+   quantity:5,item:'wrap',currency,total_cents:total_cents,errors},null,2)+'\n');
   console.log('Imported menu browser flow passed');
  }catch(err){console.error((await page?.locator('body').innerText())?.slice(-900));throw err;}
  finally{await browser?.close();await infra?.close();await host?.close();fs.rmSync(stateDir,{recursive:true,force:true});}
