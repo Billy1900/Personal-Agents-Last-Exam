@@ -1,6 +1,8 @@
 # SpaceBook implementation evidence
 
-**Latest delivery** · [Private dataset checks, new LibreBooking web pairs and ordered replay](web-review/README.md) · [Data report](../../../apps/spacebook/evidence/data/real-data-report.html). Desktop 0.9395 and mobile 0.9002, including mobile search 0.8457.
+**Latest delivery** · [Final desktop and mobile replay, MCP state and private data checks](final-review/README.md)
+
+**Previous** · [Private dataset checks, new LibreBooking web pairs and ordered replay](web-review/README.md) · [Data report](../../../apps/spacebook/evidence/data/real-data-report.html). Desktop 0.9395 and mobile 0.9002, including mobile search 0.8457.
 
 **Previous:** [desktop completion](desktop-completion/README.md): desktop **0.8399 pass**, all four stages individually above 0.5; mobile **0.7251 pass**. Fixed reference and unchanged scoring defaults. Reviewer acceptance remains pending.
 
