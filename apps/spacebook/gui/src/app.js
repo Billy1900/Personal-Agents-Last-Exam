@@ -147,6 +147,7 @@ dialog [role=alert]:empty { display:none; }
   .results-heading { gap:3px; justify-content:space-between; }
   .booking-editor .booking-fields { padding:12px; gap:8px; }
   .booking-times { gap:8px; }
+  .booking-editor .booking-summary { gap:4px; padding:10px 12px; }
   .booking-editor .actions { position:sticky; bottom:0; padding:10px 0; background:#f9faf8; }
   dialog.booking-editor { padding:16px 16px 0; scroll-padding-bottom:80px; }
   .booking-editor .booking-fields:has(input[type=checkbox]) { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -1012,6 +1013,11 @@ function showNotice(id) {
     detail.append(button("View booking", () => showBooking(n.object_id)));
 }
 function bookingSummary(b) {
+  const interval = new Intl.DateTimeFormat("en-US", {
+    timeZone: context.office.timezone,
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).formatRange(new Date(b.start_at), new Date(b.end_at));
   return el(
     "section",
     { class: "booking-summary", "aria-label": "Reservation summary" },
@@ -1019,7 +1025,7 @@ function bookingSummary(b) {
     el(
       "p",
       {},
-      `${fmt(b.start_at)} – ${fmt(b.end_at)} · ${(Date.parse(b.end_at) - Date.parse(b.start_at)) / 60000} min`,
+      `${interval} · ${(Date.parse(b.end_at) - Date.parse(b.start_at)) / 60000} min`,
     ),
     el("small", {}, context.office.timezone),
     el(
